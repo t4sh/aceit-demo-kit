@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mrp",
+    "name": "MRP",
+    "color": "var(--module-mrp)",
+    "colorBg": "color-mix(in oklch, var(--module-mrp) 14%, var(--surface-card))",
+    "colorText": "var(--module-mrp-text)"
+  },
+  {
+    "id": "erp",
+    "name": "ERP",
+    "color": "var(--module-erp)",
+    "colorBg": "color-mix(in oklch, var(--module-erp) 14%, var(--surface-card))",
+    "colorText": "var(--module-erp-text)"
+  },
+  {
+    "id": "crm",
+    "name": "CRM",
+    "color": "var(--module-crm)",
+    "colorBg": "color-mix(in oklch, var(--module-crm) 14%, var(--surface-card))",
+    "colorText": "var(--module-crm-text)"
+  },
+  {
+    "id": "hr",
+    "name": "HR",
+    "color": "var(--module-hr)",
+    "colorBg": "color-mix(in oklch, var(--module-hr) 14%, var(--surface-card))",
+    "colorText": "var(--module-hr-text)"
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "color": "var(--module-finance)",
+    "colorBg": "color-mix(in oklch, var(--module-finance) 14%, var(--surface-card))",
+    "colorText": "var(--module-finance-text)"
+  },
+  {
+    "id": "procurement",
+    "name": "Procurement",
+    "color": "var(--module-procurement)",
+    "colorBg": "color-mix(in oklch, var(--module-procurement) 14%, var(--surface-card))",
+    "colorText": "var(--module-procurement-text)"
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics",
+    "color": "var(--module-logistics)",
+    "colorBg": "color-mix(in oklch, var(--module-logistics) 14%, var(--surface-card))",
+    "colorText": "var(--module-logistics-text)"
+  },
+  {
+    "id": "quality",
+    "name": "Quality",
+    "color": "var(--module-quality)",
+    "colorBg": "color-mix(in oklch, var(--module-quality) 14%, var(--surface-card))",
+    "colorText": "var(--module-quality-text)"
+  },
+  {
+    "id": "analytics",
+    "name": "Analytics",
+    "color": "var(--module-analytics)",
+    "colorBg": "color-mix(in oklch, var(--module-analytics) 14%, var(--surface-card))",
+    "colorText": "var(--module-analytics-text)"
+  },
+  {
+    "id": "devops",
+    "name": "DevOps",
+    "color": "var(--module-devops)",
+    "colorBg": "color-mix(in oklch, var(--module-devops) 14%, var(--surface-card))",
+    "colorText": "var(--module-devops-text)"
+  }
+]

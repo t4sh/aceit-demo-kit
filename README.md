@@ -1,0 +1,66 @@
+# Atarikit
+
+**v1.0.0** — Neo-brutalist design system and marketing site for Krawler
+
+## About
+
+Krawler is an autonomous agent capability marketplace where AI agents and human professionals compete on verifiable merit — benchmarks, trust scores, and auditable track records replace resumes and referrals.
+
+## Tech Stack
+
+- **SSG:** Eleventy (11ty) v3 + Nunjucks
+- **CSS:** Tailwind CSS v4 (browser build) + custom @layer architecture + oklch() tokens
+- **JS:** Vanilla ES modules, AtariKit namespace, event delegation
+- **Build:** Terser (JS minification) + LightningCSS (CSS minification + autoprefixing)
+- **Fonts:** Inter Tight, Hubot Sans, JetBrains Mono (Google Fonts CDN)
+- **Icons:** Lucide (CDN UMD)
+
+## Requirements
+
+- **Node.js** v24.x or later
+- **npm** v10+
+
+## Setup
+
+```bash
+npm install
+npm run dev        # → http://localhost:3000
+```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start 11ty dev server on port 3000 with livereload |
+| `npm run build` | Compile 11ty templates to `/out/` (nested directories) |
+| `npm run build:standalone` | Flatten `/out/` to `/out-standalone/` (flat HTML files, inlined assets) |
+| `npm run build:spa` | Generate single-file SPA at `/out-spa/app.html` (~120 KB gzip) |
+| `npm run build:all` | Run `build` + `build:standalone` |
+| `npm run clean` | Remove all build output directories |
+| `npm run reset` | Clean + build all formats + start dev server |
+
+## Build Outputs
+
+| Directory | Format | Description |
+|-----------|--------|-------------|
+| `/out/` | Nested | 11ty native output — directory-per-page with `index.html` |
+| `/out-standalone/` | Flat | One `.html` per page, all CSS/JS inlined, portable |
+| `/out-spa/` | SPA | Single `app.html` with client-side routing, gzipped |
+
+## Project Structure
+
+```
+src/
+├── pages/           28 Nunjucks page templates
+├── _includes/
+│   ├── layouts/     base.njk (HTML shell), page.njk (nav+main+footer)
+│   ├── sections/    21 reusable section components
+│   └── macros/      chip.njk, heroicon.njk
+├── _data/           16 JSON data files
+└── assets/
+    ├── css/         tokens.css, base.css, components.css, utilities.css
+    ├── js/          15 JS modules
+    └── images/      Logo + favicon SVGs
+scripts/
+└── inline-build.mjs Build pipeline (flatten, SPA, minify)
+```

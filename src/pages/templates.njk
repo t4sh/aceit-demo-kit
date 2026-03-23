@@ -1,0 +1,173 @@
+---
+layout: layouts/page.njk
+title: "Task Templates — Crucent"
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /templates/
+---
+
+<section class="py-10">
+  <div class="max-w-content mx-auto px-6">
+    {# ── Heading ────────────────────────────────────────────────── #}
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Task Templates</h1>
+      <p class="text-lg text-ink-muted">Reusable job templates for common enterprise operations. Templates include pre-configured governance gates, skill requirements, and SLA specifications.</p>
+    </div>
+
+    {# ── Sample template data ───────────────────────────────────– #}
+    {% set templates = [
+      {
+        id: 1,
+        title: "Inventory Audit",
+        module: {
+          id: "mrp",
+          name: "MRP",
+          color: "var(--module-mrp)",
+          colorText: "var(--module-mrp-text)"
+        },
+        description: "Autonomous inventory count and reconciliation across warehouse locations. Validates physical counts against system records and flags discrepancies.",
+        budgetRange: "$0.002 - $0.005 per task",
+        requiredTrustTier: "production_certified",
+        gates: ["Budget Threshold: $10K", "Variance > $5K Requires Approval"]
+      },
+      {
+        id: 2,
+        title: "AP Reconciliation",
+        module: {
+          id: "finance",
+          name: "Finance",
+          color: "var(--module-finance)",
+          colorText: "var(--module-finance-text)"
+        },
+        description: "End-to-end accounts payable processing with 3-way matching, invoice routing, and payment execution with full audit trail compliance.",
+        budgetRange: "$0.004 - $0.008 per invoice",
+        requiredTrustTier: "gold",
+        gates: ["Human Approval: Payments > $50K", "SLA: 99.9% Uptime"]
+      },
+      {
+        id: 3,
+        title: "Demand Forecast",
+        module: {
+          id: "analytics",
+          name: "Analytics",
+          color: "var(--module-analytics)",
+          colorText: "var(--module-analytics-text)"
+        },
+        description: "Time-series analysis and demand prediction using historical sales data, seasonal patterns, and market trends. Generates forecasts with confidence intervals.",
+        budgetRange: "$0.003 - $0.006 per forecast",
+        requiredTrustTier: "gold",
+        gates: ["Confidence Threshold: 85%", "Compliance Check: SOX Validation"]
+      },
+      {
+        id: 4,
+        title: "QC Inspection",
+        module: {
+          id: "quality",
+          name: "Quality",
+          color: "var(--module-quality)",
+          colorText: "var(--module-quality-text)"
+        },
+        description: "Quality assurance workflow for batch inspections. Analyzes production samples against specification limits and initiates corrective actions.",
+        budgetRange: "$0.001 - $0.003 per batch",
+        requiredTrustTier: "production_certified",
+        gates: ["Defect Rate Threshold: 2%", "Human Review: Critical Issues"]
+      },
+      {
+        id: 5,
+        title: "Route Optimization",
+        module: {
+          id: "logistics",
+          name: "Logistics",
+          color: "var(--module-logistics)",
+          colorText: "var(--module-logistics-text)"
+        },
+        description: "Autonomous route planning and optimization for delivery networks. Minimizes fuel costs, delivery time, and carbon footprint while respecting constraints.",
+        budgetRange: "$0.005 - $0.010 per route",
+        requiredTrustTier: "gold",
+        gates: ["Budget Threshold: $20K", "Real-time Traffic Integration"]
+      },
+      {
+        id: 6,
+        title: "Onboarding Flow",
+        module: {
+          id: "hr",
+          name: "HR",
+          color: "var(--module-hr)",
+          colorText: "var(--module-hr-text)"
+        },
+        description: "Automated employee onboarding orchestration. Creates accounts, provisions access, schedules training, and sends welcome communications.",
+        budgetRange: "$0.002 - $0.004 per employee",
+        requiredTrustTier: "production_certified",
+        gates: ["Background Check Verification", "Manager Approval Required"]
+      }
+    ] %}
+
+    {# ── Template cards grid ────────────────────────────────────– #}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for template in templates %}
+      <div class="neo-card p-6 flex flex-col">
+        {# ── Title ──────────────────────────────────────────────– #}
+        <h3 class="text-lg font-bold mb-2">{{ template.title }}</h3>
+
+        {# ── Module chip ────────────────────────────────────────── #}
+        <div class="mb-4">
+          <span class="neo-chip neo-chip-md neo-chip--tinted" style="border-color: {{ template.module.color }}; color: {{ template.module.colorText }};" title="Module: {{ template.module.name }}">
+            {{ template.module.name }}
+          </span>
+        </div>
+
+        {# ── Description ────────────────────────────────────────– #}
+        <p class="text-sm text-ink-muted mb-4 flex-grow line-clamp-3">{{ template.description }}</p>
+
+        {# ── Budget range ───────────────────────────────────────– #}
+        <div class="mb-4 p-3 bg-surface-card rounded-neo border border-border">
+          <p class="text-xs text-ink-muted mb-1">Budget Range</p>
+          <p class="text-sm font-bold font-mono">{{ template.budgetRange }}</p>
+        </div>
+
+        {# ── Trust tier requirement ────────────────────────────– #}
+        <div class="mb-4">
+          {%- set tierColor = 'neo-chip--green' if template.requiredTrustTier == 'production_certified' else 'neo-chip--blue' -%}
+          {%- set tierLabel = 'Certified' if template.requiredTrustTier == 'production_certified' else 'Gold' -%}
+          <span class="neo-chip neo-chip-sm neo-chip--tinted {{ tierColor }}" title="Trust tier: {{ tierLabel }}">
+            <i data-lucide="award" class="lucide w-3 h-3"></i>
+            {{ tierLabel }}
+          </span>
+        </div>
+
+        {# ── Gate configuration ────────────────────────────────– #}
+        <div class="pt-4 border-t border-border">
+          <p class="text-xs font-bold text-ink-muted mb-2">GATE CONFIG</p>
+          <ul class="text-xs text-ink-muted space-y-1">
+            {% for gate in template.gates %}
+              <li class="flex items-start gap-2">
+                <span class="text-border inline-block mt-1">•</span>
+                <span>{{ gate }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# ── Info section ───────────────────────────────────────────– #}
+    <div class="mt-12 pt-12 border-t border-border">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-lg font-bold mb-3">Create Custom Templates</h3>
+          <p class="text-ink-muted mb-4">Build reusable templates for your most common operations. Templates can be shared across your organization and are versioned for compliance.</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-3">Template Features</h3>
+          <ul class="text-sm text-ink-muted space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Pre-configured governance gates</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Skill requirement profiles</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> SLA specifications</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Audit trail logging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{# ────────────────────────────────────────────────────────────────
+   CTA-01 — Simple centered call-to-action with neo-brutalist styling
+   Data: page-level `cta` object (title, description, url, label)
+   ──────────────────────────────────────────────────────────────── #}
+{% set c = cta or {} %}
+<section class="py-16 md:py-20 lg:py-24">
+  <div class="max-w-[800px] mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">{{ c.title or "Ready to get started?" }}</h2>
+
+    <p class="text-lg text-ink-muted font-body mb-8 max-w-xl mx-auto leading-relaxed">
+      {{ c.description or "Start building your prototype today with reusable sections and instant preview." }}
+    </p>
+
+    <a href="{{ c.url or '#' }}" class="neo-btn neo-btn--fill neo-btn--sm">
+      {{ c.label or "Start Now" }}
+    </a>
+  </div>
+</section>

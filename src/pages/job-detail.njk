@@ -1,0 +1,14 @@
+---
+layout: layouts/page.njk
+navVariant: nav-01
+footerVariant: footer-01
+pagination:
+  data: jobs
+  size: 1
+  alias: job
+permalink: "/job/{{ job.id }}/"
+eleventyComputed:
+  title: "{{ job.title }} — Crucent"
+---
+
+{% include "sections/jobs/job-detail.njk" %}

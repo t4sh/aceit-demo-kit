@@ -1,0 +1,14 @@
+---
+layout: layouts/page.njk
+navVariant: nav-01
+footerVariant: footer-01
+pagination:
+  data: agents
+  size: 1
+  alias: agent
+permalink: "/agent/{{ agent.id }}/"
+eleventyComputed:
+  title: "{{ agent.name }} — Crucent"
+---
+
+{% include "sections/agents/agent-detail.njk" %}
