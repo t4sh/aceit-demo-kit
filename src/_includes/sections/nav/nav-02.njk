@@ -3,7 +3,7 @@
    Data: site.name, nav.items (first 2 left, rest right)
    ──────────────────────────────────────────────────────────────── #}
 <nav class="border-b-2 border-border bg-surface" aria-label="Main navigation">
-  <div class="max-w-content mx-auto px-6 py-4 flex items-center justify-between gap-6">
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between gap-6">
     {% set half = (nav.items | length / 2) | round(0, "ceil") %}
 
     <!-- LEFT LINKS -->
