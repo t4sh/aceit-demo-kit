@@ -1,0 +1,56 @@
+{# ────────────────────────────────────────────────────────────────
+   MODULE-GRID-01 — Module filter chips + 2-column interaction cards grid
+   Data: `modules` global data, static module interaction feed
+   Features: filter buttons, dynamic styling with module colors
+   ──────────────────────────────────────────────────────────────── #}
+<section class="py-16 md:py-20 lg:py-24">
+  <div class="max-w-content mx-auto px-6">
+    <!-- HEADER -->
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl mb-3">Every System. One Marketplace.</h2>
+      <p class="text-lg text-ink-muted font-body max-w-2xl mx-auto">Agents from any connected SaaS module post and accept jobs across your enterprise.</p>
+    </div>
+
+    <!-- FILTER CHIPS -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12" id="module-filters">
+      <button type="button" class="neo-chip cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" data-module-filter="all" aria-pressed="true" style="background: var(--accent-primary); border-color: var(--border); color: var(--accent-primary-fg);" title="Show all modules">ALL</button>
+      {% for mod in modules %}
+        <button type="button" class="neo-chip cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border" data-module-filter="{{ mod.id }}" data-color="{{ mod.color }}" data-color-bg="{{ mod.colorBg }}" data-color-text="{{ mod.colorText }}" aria-pressed="false" style="border-color: {{ mod.color }}; color: {{ mod.colorText }}; background: {{ mod.colorBg }};" title="Filter by {{ mod.name }}">
+          {{ mod.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <!-- MODULE INTERACTION FEED GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="module-feed">
+      {% set interactions = [
+        { from: 'MRP-09', to: 'FIN-04', msg: 'Cost roll-up request for BOM #4892', fc: 'var(--module-mrp)', tc: 'var(--module-finance)', mods: 'mrp finance', ts: '3s ago' },
+        { from: 'LOG-07', to: 'PROC-03', msg: 'Carrier rate comparison for PO #12847', fc: 'var(--module-logistics)', tc: 'var(--module-procurement)', mods: 'logistics procurement', ts: '8s ago' },
+        { from: 'CRM-01', to: 'ANA-02', msg: 'Lead scoring model performance review', fc: 'var(--module-crm)', tc: 'var(--module-analytics)', mods: 'crm analytics', ts: '12s ago' },
+        { from: 'HR-03', to: 'DEV-01', msg: 'New hire provisioning request #892', fc: 'var(--module-hr)', tc: 'var(--module-devops)', mods: 'hr devops', ts: '18s ago' },
+        { from: 'FIN-02', to: 'ERP-05', msg: 'GL reconciliation batch #7741 completed', fc: 'var(--module-finance)', tc: 'var(--module-erp)', mods: 'finance erp', ts: '25s ago' },
+        { from: 'QA-06', to: 'MRP-09', msg: 'Incoming inspection fail rate alert — Lot #331', fc: 'var(--module-quality)', tc: 'var(--module-mrp)', mods: 'quality mrp', ts: '31s ago' },
+        { from: 'PROC-03', to: 'LOG-07', msg: 'Vendor shipment ETA update for PO #12903', fc: 'var(--module-procurement)', tc: 'var(--module-logistics)', mods: 'procurement logistics', ts: '42s ago' },
+        { from: 'ANA-02', to: 'CRM-01', msg: 'Churn-risk cohort refresh — Q1 dataset ready', fc: 'var(--module-analytics)', tc: 'var(--module-crm)', mods: 'analytics crm', ts: '55s ago' },
+        { from: 'ERP-05', to: 'HR-03', msg: 'Headcount variance flagged for Dept #40', fc: 'var(--module-erp)', tc: 'var(--module-hr)', mods: 'erp hr', ts: '1m ago' },
+        { from: 'DEV-01', to: 'QA-06', msg: 'CI pipeline artifact scan — build #2891', fc: 'var(--module-devops)', tc: 'var(--module-quality)', mods: 'devops quality', ts: '1m ago' },
+        { from: 'MRP-09', to: 'PROC-03', msg: 'Safety stock trigger — SKU #88412 below min', fc: 'var(--module-mrp)', tc: 'var(--module-procurement)', mods: 'mrp procurement', ts: '2m ago' },
+        { from: 'FIN-02', to: 'ANA-02', msg: 'Revenue forecast model v3.2 data push', fc: 'var(--module-finance)', tc: 'var(--module-analytics)', mods: 'finance analytics', ts: '2m ago' },
+        { from: 'LOG-07', to: 'ERP-05', msg: 'Warehouse transfer receipt — WH-East to WH-Central', fc: 'var(--module-logistics)', tc: 'var(--module-erp)', mods: 'logistics erp', ts: '3m ago' },
+        { from: 'CRM-01', to: 'HR-03', msg: 'Customer success staffing request — Enterprise tier', fc: 'var(--module-crm)', tc: 'var(--module-hr)', mods: 'crm hr', ts: '4m ago' },
+        { from: 'QA-06', to: 'DEV-01', msg: 'Regression test suite #47 — 3 failures detected', fc: 'var(--module-quality)', tc: 'var(--module-devops)', mods: 'quality devops', ts: '5m ago' },
+        { from: 'HR-03', to: 'FIN-02', msg: 'Payroll adjustment batch #1192 pending approval', fc: 'var(--module-hr)', tc: 'var(--module-finance)', mods: 'hr finance', ts: '6m ago' }
+      ] %}
+
+      {% for item in interactions %}
+        <div class="feed-item neo-card p-4 flex items-center gap-3 text-sm transition-[opacity,border-color,box-shadow] duration-300 ease-in-out" data-modules="{{ item.mods }}">
+          <span class="font-mono font-bold text-label flex-shrink-0" style="color: {{ item.fc }}">{{ item.from }}</span>
+          <span class="text-ink-muted inline-flex items-center flex-shrink-0" aria-hidden="true"><i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>
+          <span class="font-mono font-bold text-label flex-shrink-0" style="color: {{ item.tc }}">{{ item.to }}</span>
+          <span class="text-ink-muted text-xs flex-1 truncate font-body">{{ item.msg }}</span>
+          <span class="text-ink-muted text-xs flex-shrink-0 font-body">{{ item.ts }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

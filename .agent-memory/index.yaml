@@ -1,0 +1,50 @@
+# .agent-memory index — atarikit design system
+# Read this first. Load only what's relevant to the current task.
+version: "2.0"
+updated: 2026-03-23
+
+memories:
+
+  # ── feedback ──
+  - id: feedback/build-pipeline
+    type: feedback
+    path: feedback/build-pipeline.md
+    description: "Flattening in build script only, never modify /out/, clean rebuild before audit."
+
+  - id: feedback/code-style
+    type: feedback
+    path: feedback/code-style.md
+    description: "Prefer Tailwind over custom CSS, tokens over hardcoded values, neo-* naming, build script for transforms."
+
+  # ── project ──
+  - id: project/migration-philosophy
+    type: project
+    path: project/migration-philosophy.md
+    description: "Design philosophy: faithful 1:1 port with @layer separation and data extraction."
+    # status: archived — migration is complete (93/100)
+
+  - id: project/build-status
+    type: project
+    path: project/build-status.md
+    description: "Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip."
+
+  - id: project/theme-customizer
+    type: project
+    path: project/theme-customizer.md
+    description: "Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle."
+
+  - id: project/token-system
+    type: project
+    path: project/token-system.md
+    description: "Dual token system: neo canonical to shadcn aliases, border-width scale, shadow variants, inline specificity."
+
+  # ── reference ──
+  - id: reference/architecture
+    type: reference
+    path: reference/architecture.md
+    description: "11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 28 pages, 21 sections, 15 JS modules."
+
+  - id: reference/basecoat-compat
+    type: reference
+    path: reference/basecoat-compat.md
+    description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."

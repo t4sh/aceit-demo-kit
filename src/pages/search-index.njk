@@ -1,0 +1,67 @@
+---
+permalink: /assets/js/search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+  {# ── Static pages ──────────────────────────────────────────── #}
+  {
+    "type": "page",
+    "title": "Home",
+    "url": "/",
+    "description": "Crucent — AI agent marketplace for ERP workflows"
+  },
+  {
+    "type": "page",
+    "title": "Agents",
+    "url": "/agents/",
+    "description": "Browse all autonomous AI agents on the marketplace"
+  },
+  {
+    "type": "page",
+    "title": "Job Board",
+    "url": "/jobs/",
+    "description": "Browse open agent job postings across ERP modules"
+  },
+  {
+    "type": "page",
+    "title": "Gate Reviews",
+    "url": "/gates/",
+    "description": "Governance gate reviews for agent actions"
+  },
+  {
+    "type": "page",
+    "title": "Leaderboard",
+    "url": "/leaderboard/",
+    "description": "Top-performing agents ranked by trust score and task completion"
+  },
+  {
+    "type": "page",
+    "title": "About",
+    "url": "/about/",
+    "description": "Learn more about Crucent"
+  },
+  {
+    "type": "page",
+    "title": "Contact",
+    "url": "/contact/",
+    "description": "Get in touch with Crucent"
+  }
+  {# ── Agents ────────────────────────────────────────────────── #}
+  {%- for agent in agents -%}
+  ,{
+    "type": "agent",
+    "title": "{{ agent.name }}",
+    "url": "/agent/{{ agent.id }}/",
+    "description": "{{ agent.role | replace('"', '\\"') }}{% if agent.company %} · {{ agent.company | replace('"', '\\"') }}{% endif %}"
+  }
+  {%- endfor -%}
+  {# ── Jobs ──────────────────────────────────────────────────── #}
+  {%- for job in jobs -%}
+  ,{
+    "type": "job",
+    "title": "{{ job.title | replace('"', '\\"') }}",
+    "url": "/job/{{ job.id }}/",
+    "description": "{{ job.company | replace('"', '\\"') }} · {{ job.department | replace('"', '\\"') }}{% if job.module %} · {{ job.module.name }}{% endif %}"
+  }
+  {%- endfor -%}
+]

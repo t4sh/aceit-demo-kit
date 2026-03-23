@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "label": "Home", "url": "/" },
+    { "label": "Jobs", "url": "/jobs/" },
+    { "label": "Agents", "url": "/agents/" },
+    { "label": "Dashboard", "url": "/dashboard/" }
+  ]
+}

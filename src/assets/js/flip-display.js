@@ -1,0 +1,138 @@
+/**
+ * Hero Word Rotation (Flip Display)
+ * Reads from `data-flip-words` attribute (comma-separated).
+ * Color alternation using --hero-flip-a, --hero-flip-b.
+ * Width measurement batched into single read/write phases.
+ * 0.4s cubic-bezier strip translateY.
+ * Cycle every 2600ms.
+ */
+(function () {
+  const HERO_FLIP_WIDTH_BUFFER = 8;
+  let heroFlipIndex = 0;
+  let heroFlipInterval = null;
+  let heroFlipWords = [];
+
+  /**
+   * Measure a single flip face width.
+   * Batches DOM writes, then a single read, then restores.
+   */
+  function measureFaceWidth(wrap, strip, face) {
+    // Write phase: expand containers
+    var savedWrapWidth = wrap.style.width;
+    wrap.style.width = '9999px';
+    strip.style.width = 'max-content';
+    face.style.width = 'max-content';
+    face.style.minWidth = 'max-content';
+
+    // Single read phase
+    var w = Math.ceil(Math.max(face.getBoundingClientRect().width, face.scrollWidth)) + HERO_FLIP_WIDTH_BUFFER;
+
+    // Restore phase
+    face.style.width = '';
+    face.style.minWidth = '';
+    strip.style.width = '';
+    wrap.style.width = savedWrapWidth;
+
+    return w;
+  }
+
+  /** Set the flip container width for the word at the given index. */
+  function setFlipWrapWidthForIndex(index) {
+    var strip = document.getElementById('hero-flip-strip');
+    var wrap = document.getElementById('hero-flip-wrap');
+    if (!strip || !wrap) return;
+
+    var faces = strip.querySelectorAll('.hero-flip-face');
+    if (index < 0 || index >= faces.length) return;
+
+    var w = measureFaceWidth(wrap, strip, faces[index]);
+    wrap.style.width = w + 'px';
+
+    var group = wrap.closest('.hero-flip-group');
+    if (group) group.style.width = '';
+  }
+
+  /** Set which flip face is visible; opacity transition runs in sync with translate */
+  function setHeroFlipVisibleIndex(index) {
+    var strip = document.getElementById('hero-flip-strip');
+    if (!strip) return;
+
+    var faces = strip.querySelectorAll('.hero-flip-face');
+    faces.forEach(function (face, i) {
+      face.classList.toggle('hero-flip-visible', i === index);
+    });
+  }
+
+  function init() {
+    var container = document.getElementById('hero-flip-wrap');
+    if (!container) return;
+
+    var strip = document.getElementById('hero-flip-strip');
+    if (!strip) return;
+
+    // Read words from data attribute
+    var wordsAttr = container.dataset.flipWords;
+    if (!wordsAttr) return;
+
+    heroFlipWords = wordsAttr.split(',').map(function (w) { return w.trim(); }).filter(function (w) { return w.length > 0; });
+    if (heroFlipWords.length === 0) return;
+
+    if (heroFlipInterval) clearInterval(heroFlipInterval);
+    heroFlipIndex = 0;
+
+    strip.style.transform = 'translateY(-' + (heroFlipIndex * 20) + '%)';
+    setHeroFlipVisibleIndex(heroFlipIndex);
+
+    // Measure widths after layout settles, using single rAF
+    requestAnimationFrame(function () {
+      setFlipWrapWidthForIndex(heroFlipIndex);
+      var group = document.querySelector('.hero-flip-group');
+      if (group) {
+        group.classList.remove('hero-flip-not-ready');
+        group.classList.add('hero-flip-ready');
+      }
+    });
+
+    // Cycle interval — configurable via data-flip-interval on container (default 2600ms)
+    var flipMs = parseInt(container.dataset.flipInterval || '2600', 10);
+    heroFlipInterval = setInterval(function () {
+      var el = document.getElementById('hero-flip-strip');
+      var wrapEl = document.getElementById('hero-flip-wrap');
+      if (!el || !wrapEl) {
+        clearInterval(heroFlipInterval);
+        return;
+      }
+
+      heroFlipIndex = (heroFlipIndex + 1) % heroFlipWords.length;
+      el.style.transform = 'translateY(-' + (heroFlipIndex * 20) + '%)';
+      setHeroFlipVisibleIndex(heroFlipIndex);
+
+      // Measure width for this word in next frame
+      requestAnimationFrame(function () {
+        setFlipWrapWidthForIndex(heroFlipIndex);
+      });
+    }, flipMs);
+  }
+
+  // Run on DOMContentLoaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // Re-init after view transitions
+  document.addEventListener('proto-kit:page-loaded', init);
+
+  // Cleanup on page unload
+  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+    if (heroFlipInterval) {
+      clearInterval(heroFlipInterval);
+      heroFlipInterval = null;
+    }
+    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+  });
+
+  window.ProtoKit = window.ProtoKit || {};
+  window.ProtoKit.flipDisplay = { init: init };
+})();

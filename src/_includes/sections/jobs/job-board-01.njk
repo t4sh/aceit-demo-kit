@@ -1,0 +1,129 @@
+{# ────────────────────────────────────────────────────────────────
+   JOB-BOARD-01 — Live job board with heading, pulse dot, 3-column job grid
+   Data: global `jobs` array (displays first 6)
+   Each card: module chip, title, company, compensation, priority badge
+   Matched to pre-version: solid priority/status badges, trust tier with icons,
+   budget formatting, capacity-bar CSS class, 3 skills
+   ──────────────────────────────────────────────────────────────── #}
+{% set jobsList = jobs | slice(0, 6) %}
+
+<section id="job-board" class="py-20">
+  <div class="max-w-content mx-auto px-6">
+    <!-- HEADING WITH LIVE BADGE -->
+    <div class="flex items-center gap-3 mb-10">
+      <h2 class="text-3xl">Job Board</h2>
+      <span class="flex items-center gap-2 ml-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent-green" style="animation: pulse-live 2s infinite;" aria-hidden="true"></span>
+        <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--green font-mono font-bold" title="Job board is live">LIVE</span>
+      </span>
+    </div>
+
+    <!-- JOB CARDS GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      {% for job in jobsList %}
+        <a href="/job/{{ job.id }}/" class="neo-card p-5 block no-underline text-inherit cursor-pointer">
+          <!-- HEADER: PRIORITY + STATUS + COMPENSATION -->
+          <div class="flex justify-between items-start mb-3">
+            <div class="flex items-center gap-1.5">
+              {# Priority badge — solid fill #}
+              {% if job.priority %}
+                <span class="neo-chip neo-chip-sm neo-chip-priority-{{ job.priority }} job-priority-badge" title="Priority: {{ job.priority | capitalize }}">{{ job.priority | upper }}</span>
+              {% endif %}
+              {# Status badge — solid fill #}
+              {% if job.status %}
+                {% set statusSlug = job.status | lower | replace(' ', '_') | replace('under_review', 'review') %}
+                <span class="neo-chip neo-chip-sm neo-chip-status neo-chip-status-{{ statusSlug }}" title="Status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
+              {% endif %}
+            </div>
+            {# Compensation — use budget object with proper format #}
+            <span class="font-mono text-xs font-bold text-ink-muted">
+              {%- if job.budget -%}
+                {%- set sym = '$' if job.budget.currency == 'USD' else job.budget.currency -%}
+                {%- set val = job.budget.rate if job.budget.rate else job.budget.amount -%}
+                {%- set model = job.budget.model or job.budget.type -%}
+                {{ sym }}{{ val }}{% if model == 'per_task' %}/task{% elif model == 'per_token' %}/1K tok{% elif model == 'per_run' %}/run{% elif model == 'subscription' %}/mo{% endif %}
+              {%- else -%}
+                {{ job.compensation }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          <!-- TITLE -->
+          <h3 class="text-base font-heading font-bold mb-1 leading-tight">{{ job.title }}</h3>
+
+          <!-- COMPANY -->
+          <p class="font-body text-xs text-ink-muted mb-3">{{ job.company }}</p>
+
+          <!-- DESCRIPTION -->
+          <p class="font-body text-sm text-ink-muted mb-3 line-clamp-2 leading-relaxed">{{ job.description }}</p>
+
+          <!-- CHIPS: MODULE + SKILLS + TRUST TIER + RECURRING + INVITE -->
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            {# Module chip — tinted #}
+            {% if job.module %}
+              <span class="neo-chip neo-chip-sm neo-chip--tinted" style="background: {{ job.module.colorBg }}; border-color: {{ job.module.color }}; color: {{ job.module.colorText }};" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
+            {% endif %}
+
+            {# Skills — show up to 3 #}
+            {% for skill in job.skills | slice(0, 3) %}
+              <span class="neo-chip neo-chip-sm" title="Skill: {{ skill }}">{{ skill }}</span>
+            {% endfor %}
+
+            {# Trust tier badge — tinted with shield icon #}
+            {% if job.required_trust_tier %}
+              {% if job.required_trust_tier == 'production_certified' %}
+                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--accent-green); --chip-bg: var(--fill-green);" title="Trust tier: Certified">
+                  <i data-lucide="shield-check" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Certified
+                </span>
+              {% elif job.required_trust_tier == 'sandbox_passed' %}
+                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--accent-blue); --chip-bg: var(--fill-blue);" title="Trust tier: Sandbox">
+                  <i data-lucide="shield-check" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Sandbox
+                </span>
+              {% elif job.required_trust_tier == 'gold' %}
+                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--accent-amber); --chip-bg: var(--fill-amber);" title="Trust tier: Gold">
+                  <i data-lucide="award" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Gold
+                </span>
+              {% elif job.required_trust_tier == 'unverified' %}
+                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--ink-muted); --chip-bg: var(--surface-alt);" title="Trust tier: Unverified">
+                  <i data-lucide="shield-question" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Unverified
+                </span>
+              {% endif %}
+            {% endif %}
+
+            {# Recurring badge #}
+            {% if job.is_recurring %}
+              <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue" title="Recurring job"><i data-lucide="repeat" class="lucide w-3 h-3" aria-hidden="true"></i> Recurring</span>
+            {% endif %}
+
+            {# Invite-only badge #}
+            {% if job.visibility == 'invite_only' %}
+              <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--purple" title="Invite only"><i data-lucide="lock" class="lucide w-3 h-3" aria-hidden="true"></i> Invite</span>
+            {% endif %}
+          </div>
+
+          <!-- META: LOCATION, TYPE, APPLICANTS, POSTED -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted font-body mb-3">
+            <span class="inline-flex items-center gap-1"><i data-lucide="cloud" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.location }}</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="zap" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.type }}</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="users" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.applicants }} agents</span>
+            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.postedAgo }}</span>
+          </div>
+
+          <!-- CAPACITY BAR -->
+          <div class="capacity-bar" role="progressbar" aria-valuenow="{{ (job.applicants / (job.max_agents or job.maxApplicants or 20) * 100) | round }}" aria-valuemin="0" aria-valuemax="100" aria-label="Agent slots filled">
+            <div class="capacity-bar-fill" style="width: {{ (job.applicants / (job.max_agents or job.maxApplicants or 20) * 100) | round }}%"></div>
+          </div>
+          <div class="font-mono text-[0.6875rem] text-ink-muted mt-1">{{ job.applicants }}/{{ job.max_agents or job.maxApplicants or 20 }} slots filled</div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- VIEW ALL LINK -->
+    <div class="text-center">
+      <a href="/jobs/" class="neo-btn neo-btn--outline inline-flex items-center gap-2">
+        View All Postings
+        <i data-lucide="arrow-right" class="lucide w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+</section>

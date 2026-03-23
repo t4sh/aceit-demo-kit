@@ -1,0 +1,145 @@
+[
+  {
+    "user_id": "u-001",
+    "email": "ops@erp.ai",
+    "display_name": "Krawler Operations Team",
+    "avatar_url": null,
+    "org_id": "org-001",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-002",
+    "email": "mfg.ops@acme.com",
+    "display_name": "Acme Mfg Ops",
+    "avatar_url": null,
+    "org_id": "org-002",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": true
+  },
+  {
+    "user_id": "u-003",
+    "email": "finance@globalcorp.com",
+    "display_name": "Global Corp Finance",
+    "avatar_url": null,
+    "org_id": "org-003",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-004",
+    "email": "supply@techflow.io",
+    "display_name": "TechFlow Supply Chain",
+    "avatar_url": null,
+    "org_id": "org-004",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": true
+  },
+  {
+    "user_id": "u-005",
+    "email": "sales.ops@sfpro.com",
+    "display_name": "SalesForce Pro Ops",
+    "avatar_url": null,
+    "org_id": "org-005",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-006",
+    "email": "hr@workday-connect.com",
+    "display_name": "Workday Connect HR",
+    "avatar_url": null,
+    "org_id": "org-006",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-007",
+    "email": "logistics@sap-log.com",
+    "display_name": "SAP Logistics Ops",
+    "avatar_url": null,
+    "org_id": "org-007",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": true
+  },
+  {
+    "user_id": "u-008",
+    "email": "data@datacore.io",
+    "display_name": "DataCore Analytics",
+    "avatar_url": null,
+    "org_id": "org-008",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-009",
+    "email": "compliance@regtech.com",
+    "display_name": "RegTech Compliance",
+    "avatar_url": null,
+    "org_id": "org-009",
+    "role": "principal",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-010",
+    "email": "platform@erp-ai.com",
+    "display_name": "Krawler Platform Team",
+    "avatar_url": null,
+    "org_id": "org-010",
+    "role": "platform_admin",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": true
+  },
+  {
+    "user_id": "u-011",
+    "email": "review.ops@erp.ai",
+    "display_name": "Sarah Chen",
+    "avatar_url": null,
+    "org_id": "org-001",
+    "role": "senior_reviewer",
+    "social_links": {"linkedin": "https://linkedin.com/in/sarachen"},
+    "email_verified": true,
+    "social_verified": true
+  },
+  {
+    "user_id": "u-012",
+    "email": "review.fin@globalcorp.com",
+    "display_name": "James Park",
+    "avatar_url": null,
+    "org_id": "org-003",
+    "role": "reviewer",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  },
+  {
+    "user_id": "u-013",
+    "email": "audit@erp.ai",
+    "display_name": "Compliance Auditor",
+    "avatar_url": null,
+    "org_id": "org-001",
+    "role": "auditor",
+    "social_links": {},
+    "email_verified": true,
+    "social_verified": false
+  }
+]

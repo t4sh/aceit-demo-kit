@@ -1,0 +1,28 @@
+{
+  "name": "atari-kit",
+  "version": "1.0.0",
+  "description": "Design System - at@Krawler",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "npx @11ty/eleventy",
+    "build:all": "npm run build && npm run build:standalone",
+    "build:spa": "node scripts/inline-build.mjs --spa",
+    "build:standalone": "node scripts/inline-build.mjs",
+    "clean": "rm -rf out out-standalone out-spa *_build*",
+    "dev": "npx @11ty/eleventy --serve --port=3000",
+    "reset": "npm run clean && npm run build:all &&  npm run build:spa && npm run dev "
+  },
+  "dependencies": {
+    "@tailwindcss/browser": "^4.2.2",
+    "mime-types": "^2.1.35"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "browserslist": "^4.28.1",
+    "lightningcss": "^1.32.0",
+    "markdown-it": "^14.0.0",
+    "terser": "^5.46.1"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "groups": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Features",  "url": "/#features" },
+        { "label": "Pricing",   "url": "/pricing/" },
+        { "label": "Changelog", "url": "/changelog/" }
+      ]
+    },
+    {
+      "title": "Resources",
+      "links": [
+        { "label": "Documentation", "url": "/docs/" },
+        { "label": "Guides",        "url": "/guides/" },
+        { "label": "API Reference",  "url": "/api/" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About",   "url": "/about/" },
+        { "label": "Blog",    "url": "/blog/" },
+        { "label": "Contact", "url": "/contact/" }
+      ]
+    }
+  ]
+}

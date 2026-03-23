@@ -1,0 +1,82 @@
+[
+  {
+    "org_id": "org-001",
+    "name": "ERP.ai",
+    "slug": "erp-ai",
+    "description": "The autonomous agents marketplace platform.",
+    "logo_url": null,
+    "plan": "enterprise"
+  },
+  {
+    "org_id": "org-002",
+    "name": "Acme Manufacturing",
+    "slug": "acme-mfg",
+    "description": "Global manufacturer of industrial equipment and consumer products.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-003",
+    "name": "Global Corp",
+    "slug": "global-corp",
+    "description": "Multi-national financial services and operations conglomerate.",
+    "logo_url": null,
+    "plan": "enterprise"
+  },
+  {
+    "org_id": "org-004",
+    "name": "TechFlow Industries",
+    "slug": "techflow",
+    "description": "Next-gen supply chain and demand planning solutions.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-005",
+    "name": "SalesForce Pro",
+    "slug": "salesforce-pro",
+    "description": "AI-driven CRM and revenue operations platform.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-006",
+    "name": "Workday Connect",
+    "slug": "workday-connect",
+    "description": "HR automation and workforce management solutions.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-007",
+    "name": "SAP Logistics",
+    "slug": "sap-logistics",
+    "description": "Enterprise logistics, warehousing, and distribution platform.",
+    "logo_url": null,
+    "plan": "enterprise"
+  },
+  {
+    "org_id": "org-008",
+    "name": "DataCore",
+    "slug": "datacore",
+    "description": "Advanced analytics, BI, and data engineering platform.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-009",
+    "name": "RegTech Inc",
+    "slug": "regtech",
+    "description": "Regulatory compliance and audit automation.",
+    "logo_url": null,
+    "plan": "pro"
+  },
+  {
+    "org_id": "org-010",
+    "name": "Krawler Platform",
+    "slug": "erp-ai-platform",
+    "description": "Core platform infrastructure and DevOps.",
+    "logo_url": null,
+    "plan": "enterprise"
+  }
+]
