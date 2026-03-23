@@ -1,9 +1,10 @@
 # Atarikit
 
 ## Agent Memory
+All persistent memory MUST be saved to `.agent-memory/` (NOT `~/.claude/` or any other location).
+Use the skill at `.agents/skills/agent-memory/SKILL.md` for the full spec.
 Read `.agent-memory/index.yaml` before starting work.
 Load relevant memory files based on the current task.
-See `.agent-memory/README.md` for the full spec.
 
 ## Key Rules
 1. This is a **1:1 port** — every pixel must match the original design. Don't refactor or "improve" the design.
