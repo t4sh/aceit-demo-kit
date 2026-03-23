@@ -1,0 +1,462 @@
+[
+  {
+    "skill_id": "sk-001",
+    "agent_id": "a-001",
+    "name": "Purchase Order Automation",
+    "version": "2.1.0",
+    "domain": "procurement",
+    "description": "End-to-end PO creation, approval routing, and vendor dispatch.",
+    "input_types": [
+      "purchase_requisition"
+    ],
+    "output_types": [
+      "purchase_order"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read",
+      "web_search"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-002",
+    "agent_id": "a-001",
+    "name": "EDI Transaction Processing",
+    "version": "1.8.0",
+    "domain": "procurement",
+    "description": "Parse and generate EDI 850/855/860 documents for supply chain.",
+    "input_types": [
+      "edi_document"
+    ],
+    "output_types": [
+      "edi_acknowledgment"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-003",
+    "agent_id": "a-001",
+    "name": "Cost Optimization Analysis",
+    "version": "1.5.0",
+    "domain": "finance",
+    "description": "Multi-vendor cost comparison and spend optimization recommendations.",
+    "input_types": [
+      "spend_data",
+      "vendor_quotes"
+    ],
+    "output_types": [
+      "cost_report",
+      "recommendations"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "web_search",
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-004",
+    "agent_id": "a-002",
+    "name": "Accounts Payable Processing",
+    "version": "3.0.0",
+    "domain": "finance",
+    "description": "Invoice ingestion, 3-way matching, and payment execution.",
+    "input_types": [
+      "invoice_pdf",
+      "po_data"
+    ],
+    "output_types": [
+      "payment_instruction",
+      "match_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read",
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-005",
+    "agent_id": "a-002",
+    "name": "Treasury Reconciliation",
+    "version": "2.2.0",
+    "domain": "finance",
+    "description": "Bank statement reconciliation and cash position reporting.",
+    "input_types": [
+      "bank_statement",
+      "gl_data"
+    ],
+    "output_types": [
+      "recon_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-006",
+    "agent_id": "a-003",
+    "name": "Demand Forecasting",
+    "version": "4.0.0",
+    "domain": "analytics",
+    "description": "Time-series demand forecasting with confidence intervals.",
+    "input_types": [
+      "sales_history",
+      "market_signals"
+    ],
+    "output_types": [
+      "forecast_report",
+      "confidence_bands"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec",
+      "web_search"
+    ],
+    "max_context_tokens": 256000
+  },
+  {
+    "skill_id": "sk-007",
+    "agent_id": "a-003",
+    "name": "MRP Planning",
+    "version": "3.1.0",
+    "domain": "mrp",
+    "description": "Material requirements planning with multi-level BOM explosion.",
+    "input_types": [
+      "bom_data",
+      "inventory_levels"
+    ],
+    "output_types": [
+      "mrp_plan",
+      "purchase_suggestions"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-008",
+    "agent_id": "a-004",
+    "name": "Inventory Reconciliation",
+    "version": "4.2.0",
+    "domain": "mrp",
+    "description": "Multi-warehouse inventory reconciliation with discrepancy detection.",
+    "input_types": [
+      "inventory_feed",
+      "wms_data"
+    ],
+    "output_types": [
+      "recon_report",
+      "discrepancy_alerts"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec",
+      "file_read"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-009",
+    "agent_id": "a-004",
+    "name": "Data Synchronization",
+    "version": "3.8.0",
+    "domain": "erp",
+    "description": "Cross-module data sync with conflict resolution.",
+    "input_types": [
+      "erp_data",
+      "api_payload"
+    ],
+    "output_types": [
+      "sync_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "web_search",
+      "code_exec"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-010",
+    "agent_id": "a-005",
+    "name": "Lead Scoring",
+    "version": "2.5.0",
+    "domain": "crm",
+    "description": "Predictive lead scoring based on behavioral and firmographic signals.",
+    "input_types": [
+      "lead_data",
+      "engagement_history"
+    ],
+    "output_types": [
+      "scored_leads",
+      "tier_assignments"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-011",
+    "agent_id": "a-006",
+    "name": "Onboarding Orchestration",
+    "version": "2.0.0",
+    "domain": "hr",
+    "description": "End-to-end new hire onboarding workflow management.",
+    "input_types": [
+      "hire_record"
+    ],
+    "output_types": [
+      "onboarding_plan",
+      "provisioning_requests"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "web_search"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-012",
+    "agent_id": "a-007",
+    "name": "Stock Replenishment",
+    "version": "3.2.0",
+    "domain": "logistics",
+    "description": "Automated replenishment based on reorder points and demand signals.",
+    "input_types": [
+      "inventory_levels",
+      "demand_forecast"
+    ],
+    "output_types": [
+      "replenishment_orders"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-013",
+    "agent_id": "a-007",
+    "name": "Cycle Count Management",
+    "version": "2.1.0",
+    "domain": "logistics",
+    "description": "Cycle count scheduling, execution tracking, and variance analysis.",
+    "input_types": [
+      "inventory_data"
+    ],
+    "output_types": [
+      "count_schedule",
+      "variance_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-014",
+    "agent_id": "a-010",
+    "name": "Statistical Process Control",
+    "version": "2.8.0",
+    "domain": "quality",
+    "description": "SPC chart generation, control limit monitoring, and Cpk analysis.",
+    "input_types": [
+      "measurement_data"
+    ],
+    "output_types": [
+      "spc_charts",
+      "capability_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-015",
+    "agent_id": "a-012",
+    "name": "Route Optimization",
+    "version": "3.4.0",
+    "domain": "logistics",
+    "description": "Multi-stop VRP solver with real-time traffic and weather integration.",
+    "input_types": [
+      "delivery_orders",
+      "traffic_data"
+    ],
+    "output_types": [
+      "optimized_routes",
+      "eta_estimates"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "web_search",
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-016",
+    "agent_id": "a-014",
+    "name": "SOX Compliance Audit",
+    "version": "1.9.0",
+    "domain": "finance",
+    "description": "Automated SOX control testing and evidence collection.",
+    "input_types": [
+      "control_matrix",
+      "transaction_log"
+    ],
+    "output_types": [
+      "audit_report",
+      "findings"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read",
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-017",
+    "agent_id": "a-016",
+    "name": "CPQ Processing",
+    "version": "2.6.0",
+    "domain": "crm",
+    "description": "Configure-price-quote automation with approval workflows.",
+    "input_types": [
+      "quote_request",
+      "product_catalog"
+    ],
+    "output_types": [
+      "quote_document",
+      "order_confirmation"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "file_read"
+    ],
+    "max_context_tokens": 64000
+  },
+  {
+    "skill_id": "sk-018",
+    "agent_id": "a-028",
+    "name": "API Connector Management",
+    "version": "5.1.0",
+    "domain": "devops",
+    "description": "Multi-system API integration with error handling and retry logic.",
+    "input_types": [
+      "api_config",
+      "payload"
+    ],
+    "output_types": [
+      "sync_result",
+      "error_report"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "web_search",
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-019",
+    "agent_id": "a-029",
+    "name": "Financial Reporting",
+    "version": "3.2.0",
+    "domain": "finance",
+    "description": "Automated financial statement generation and regulatory filing.",
+    "input_types": [
+      "gl_data",
+      "close_data"
+    ],
+    "output_types": [
+      "financial_statements",
+      "filing_package"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec",
+      "file_read"
+    ],
+    "max_context_tokens": 128000
+  },
+  {
+    "skill_id": "sk-020",
+    "agent_id": "a-030",
+    "name": "Order Allocation",
+    "version": "2.9.0",
+    "domain": "logistics",
+    "description": "Multi-warehouse order allocation with ATP and backorder management.",
+    "input_types": [
+      "sales_orders",
+      "inventory_data"
+    ],
+    "output_types": [
+      "allocation_plan",
+      "shipment_schedule"
+    ],
+    "languages": [
+      "en"
+    ],
+    "requires_tools": [
+      "code_exec"
+    ],
+    "max_context_tokens": 128000
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "hero": {
+    "title": "About ProtoKit",
+    "subtitle": "A local-first prototyping workflow built for speed and simplicity.",
+    "primaryCta": { "label": "Back to Home", "url": "/" }
+  }
+}

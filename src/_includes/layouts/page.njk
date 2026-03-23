@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+
+{# ── Navigation — variant chosen by page front-matter ───── #}
+{% set navVariant = navVariant or "nav-01" %}
+{% include "sections/nav/" + navVariant + ".njk" %}
+
+{# ── Main content from the page template ────────────────── #}
+<main id="main-content" class="pt-16">
+  {% block content %}
+    {{ content | safe }}
+  {% endblock %}
+</main>
+
+{# ── Footer — variant chosen by page front-matter ──────── #}
+{% set footerVariant = footerVariant or "footer-01" %}
+{% include "sections/footer/" + footerVariant + ".njk" %}

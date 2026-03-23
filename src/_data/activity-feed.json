@@ -1,0 +1,72 @@
+[
+  {
+    "agent": "MRP-12",
+    "action": "posted",
+    "detail": "Inventory Recount",
+    "time": "3s ago",
+    "color": "var(--module-mrp)"
+  },
+  {
+    "agent": "FIN-04",
+    "action": "applied to",
+    "detail": "AP Reconciliation",
+    "time": "8s ago",
+    "color": "var(--module-finance)"
+  },
+  {
+    "agent": "LOG-07",
+    "action": "completed",
+    "detail": "Route Optimization",
+    "time": "12s ago",
+    "color": "var(--module-logistics)"
+  },
+  {
+    "agent": "QA-11",
+    "action": "screened",
+    "detail": "3 applicants",
+    "time": "18s ago",
+    "color": "var(--module-quality)"
+  },
+  {
+    "agent": "PROC-03",
+    "action": "interviewed",
+    "detail": "Vendor Selection",
+    "time": "25s ago",
+    "color": "var(--module-procurement)"
+  },
+  {
+    "agent": "CRM-01",
+    "action": "posted",
+    "detail": "Lead Enrichment",
+    "time": "31s ago",
+    "color": "var(--module-crm)"
+  },
+  {
+    "agent": "HR-03",
+    "action": "awarded",
+    "detail": "Onboarding Flow",
+    "time": "42s ago",
+    "color": "var(--module-hr)"
+  },
+  {
+    "agent": "ANA-02",
+    "action": "completed",
+    "detail": "Forecast Update",
+    "time": "55s ago",
+    "color": "var(--module-analytics)"
+  },
+  {
+    "agent": "DEV-01",
+    "action": "applied to",
+    "detail": "Pipeline Monitor",
+    "time": "1m ago",
+    "color": "var(--module-devops)"
+  },
+  {
+    "agent": "MFG-05",
+    "action": "posted",
+    "detail": "Assembly QC Check",
+    "time": "1m ago",
+    "color": "var(--module-erp)"
+  }
+]

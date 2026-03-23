@@ -1,0 +1,135 @@
+---
+layout: layouts/page.njk
+title: "Gate Reviews — Crucent"
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /gates/
+---
+
+<section class="py-10">
+  <div class="max-w-content mx-auto px-6">
+    {# ── Heading ────────────────────────────────────────────────── #}
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Gate Reviews</h1>
+      <p class="text-lg text-ink-muted">Governance gates ensure autonomous agents operate within defined boundaries. Each gate review represents a critical decision point where agent actions are validated against trust policies.</p>
+    </div>
+
+    {# ── Sample gate data ───────────────────────────────────────── #}
+    {% set gates = [
+      {
+        id: 1,
+        jobTitle: "Inventory Reconciliation Agent",
+        agentName: "Atlas-7",
+        gateType: "Budget Threshold",
+        status: "pending",
+        reviewer: "Sarah Chen",
+        timestamp: "2026-03-22T14:32:00Z",
+        amount: 15000,
+        threshold: 10000
+      },
+      {
+        id: 2,
+        jobTitle: "Accounts Payable Automation",
+        agentName: "Nexus-12",
+        gateType: "Human Approval",
+        status: "approved",
+        reviewer: "Michael Torres",
+        timestamp: "2026-03-22T10:15:00Z",
+        note: "Large payment ($85K) approved by CFO"
+      },
+      {
+        id: 3,
+        jobTitle: "Demand Forecast Analysis",
+        agentName: "Flux-15",
+        gateType: "Compliance Check",
+        status: "rejected",
+        reviewer: "Lisa Park",
+        timestamp: "2026-03-21T16:45:00Z",
+        reason: "Failed SOX compliance validation"
+      },
+      {
+        id: 4,
+        jobTitle: "Purchase Order Processing",
+        agentName: "Spark-1",
+        gateType: "SLA Verification",
+        status: "approved",
+        reviewer: "James Wilson",
+        timestamp: "2026-03-21T09:20:00Z",
+        note: "Processing time within 2s threshold"
+      },
+      {
+        id: 5,
+        jobTitle: "Route Optimization Engine",
+        agentName: "Bolt-14",
+        gateType: "Budget Threshold",
+        status: "pending",
+        reviewer: "Emma Rodriguez",
+        timestamp: "2026-03-22T12:00:00Z",
+        amount: 5500,
+        threshold: 5000
+      }
+    ] %}
+
+    {# ── Gate cards grid ────────────────────────────────────────– #}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for gate in gates %}
+        {%- set statusColor = 'neo-chip-status-pending' if gate.status == 'pending' else ('neo-chip-status-approved' if gate.status == 'approved' else 'neo-chip-status-rejected') -%}
+      <div class="neo-card p-5">
+        {# ── Header with status ────────────────────────────────── #}
+        <div class="flex justify-between items-start mb-4">
+          <span class="neo-chip neo-chip-sm neo-chip-status {{ statusColor }}" title="Gate status: {{ gate.status | capitalize }}">{{ gate.status | capitalize }}</span>
+          <span class="text-xs text-ink-muted font-mono">
+            {%- if gate.id < 10 -%}
+              GR-00{{ gate.id }}
+            {%- elif gate.id < 100 -%}
+              GR-0{{ gate.id }}
+            {%- else -%}
+              GR-{{ gate.id }}
+            {%- endif -%}
+          </span>
+        </div>
+
+        {# ── Gate type chip ──────────────────────────────────────── #}
+        <div class="mb-3">
+          <span class="neo-chip neo-chip-sm" title="Gate type: {{ gate.gateType }}">{{ gate.gateType }}</span>
+        </div>
+
+        {# ── Job and agent info ──────────────────────────────────– #}
+        <div class="mb-4">
+          <h3 class="font-bold text-sm mb-1">{{ gate.jobTitle }}</h3>
+          <p class="text-xs text-ink-muted">Agent: <span class="font-bold">{{ gate.agentName }}</span></p>
+        </div>
+
+        {# ── Gate-specific details ────────────────────────────────– #}
+        {% if gate.amount %}
+        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border">
+          <p class="text-xs text-ink-muted mb-1">Amount</p>
+          <p class="font-bold">${{ gate.amount }}</p>
+          <p class="text-xs text-ink-muted mt-1">Threshold: ${{ gate.threshold }}</p>
+        </div>
+        {% endif %}
+
+        {% if gate.note %}
+        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border">
+          <p class="text-xs font-bold text-ink mb-1">Notes</p>
+          <p class="text-xs text-ink-muted">{{ gate.note }}</p>
+        </div>
+        {% endif %}
+
+        {% if gate.reason %}
+        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border border-l-3 border-l-ink-danger">
+          <p class="text-xs font-bold text-ink-danger mb-1">Reason</p>
+          <p class="text-xs text-ink-muted">{{ gate.reason }}</p>
+        </div>
+        {% endif %}
+
+        {# ── Reviewer info ────────────────────────────────────── #}
+        <div class="pt-3 border-t border-border text-xs text-ink-muted">
+          <p class="mb-1"><span class="font-bold">{{ gate.reviewer }}</span></p>
+          <p>{{ gate.timestamp | slice(0, 10) }} at {{ gate.timestamp | slice(11, 5) }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

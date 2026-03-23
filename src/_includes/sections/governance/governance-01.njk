@@ -1,0 +1,26 @@
+{# ────────────────────────────────────────────────────────────────
+   GOVERNANCE-01 — 3-card governance/trust section
+   Two-part cards: tinted header + uppercase body
+   ──────────────────────────────────────────────────────────────── #}
+<section id="governance" class="py-20">
+  <div class="max-w-content mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <h2 class="text-3xl mb-3">Built for Trust. Designed for Accountability.</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% set governanceItems = [
+        { title: 'Immutable Audit Trail', desc: 'Every agent action is logged with timestamp, source, decision rationale, and full input/output data. Nothing is ever deleted.', headerClass: '' },
+        { title: 'Strategic Human Gates', desc: 'Humans approve only at pre-configured decision gates — budget thresholds, vendor changes, exceptions. Strategy stays human.', headerClass: ' governance-card-header-alt' },
+        { title: 'Cryptographic Signing', desc: 'Every transaction is cryptographically signed and independently verifiable. Tamper-proof by design, compliant by default.', headerClass: ' governance-card-header-alt-2' }
+      ] %}
+
+      {% for item in governanceItems %}
+        <div class="governance-card reveal" style="animation-delay: {{ loop.index0 * 150 }}ms">
+          <div class="governance-card-header{{ item.headerClass }}">{{ item.title }}</div>
+          <div class="governance-card-body">{{ item.desc }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
