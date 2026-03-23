@@ -16,6 +16,7 @@
   --font-stack-heading: 'Inter Tight', sans-serif;
   --font-stack-body: 'Hubot Sans', 'Inter Tight', sans-serif;
   --font-stack-mono: 'JetBrains Mono', monospace;
+  --font-stack-serif: 'Instrument Serif', Georgia, Cambria, "Times New Roman", Times, serif;
   --font-heading: var(--font-stack-heading);
   --font-body: var(--font-stack-body);
   --font-mono: var(--font-stack-mono);
@@ -141,6 +142,19 @@
   --selection-card-bg: oklch(0.90 0.12 90);
   --selection-stats-bg: oklch(0.88 0.10 90);
 
+  /* ── Hero-04 hardcoded palette (Krawler design — no theme dependency) ─── */
+  --h-bg: oklch(0.96 0.008 75);
+  --h-sidebar: oklch(0.93 0.01 75);
+  --h-text: oklch(0.20 0 0);
+  --h-gold: oklch(0.55 0.06 55);
+  --h-gold-50: oklch(0.55 0.06 55 / 0.5);
+  --h-text-muted: oklch(0.40 0 0);
+  --h-border: oklch(0.88 0.012 75);
+  --h-ghost: oklch(0 0 0 / 0.08);
+  --h-panel-text: oklch(0.20 0 0);
+  --h-backdrop-left: oklch(0.88 0.015 75);
+  --h-backdrop-right: oklch(0.45 0.20 25);
+
   /* ── Hero / decorative ───────────────────────────────────────────────── */
   --hero-flip-a: oklch(0.38 0.15 264);
   --hero-flip-b: oklch(0.52 0.16 55);
@@ -257,7 +271,7 @@
 
   /* ── Fonts (Basecoat expects these at :root) ── */
   --font-sans: var(--font-stack-sans);
-  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: var(--font-stack-serif);
   --font-mono: var(--font-stack-mono);
 
   /* ── Shadow scale (Basecoat / Tailwind v4 compatible) ── */
@@ -331,6 +345,19 @@ html.dark {
   --module-quality: oklch(0.58 0.24 350);      --module-quality-text: oklch(0.85 0.14 350);
   --module-analytics: oklch(0.5 0.18 264);     --module-analytics-text: oklch(0.85 0.1 264);
   --module-devops: oklch(0.58 0.04 240);       --module-devops-text: oklch(0.82 0.03 240);
+
+  /* ── Hero-04 dark palette ── */
+  --h-bg: oklch(0.13 0 0);
+  --h-sidebar: oklch(0.16 0 0);
+  --h-text: oklch(0.95 0 0);
+  --h-gold: oklch(0.72 0.06 55);
+  --h-gold-50: oklch(0.72 0.06 55 / 0.5);
+  --h-text-muted: oklch(0.65 0 0);
+  --h-border: oklch(0.22 0 0);
+  --h-ghost: oklch(0 0 0 / 0.15);
+  --h-panel-text: oklch(0.13 0 0);
+  --h-backdrop-left: oklch(0.09 0 0);
+  --h-backdrop-right: oklch(0.40 0.20 25);
 
   --hero-flip-a: oklch(0.75 0.12 264);
   --hero-flip-b: oklch(0.82 0.12 55);
