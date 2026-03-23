@@ -3,10 +3,10 @@ id: reference/architecture
 type: reference
 title: Atarikit Architecture Reference
 description: >-
-  11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 28 pages, 21 sections, 15 JS modules.
+  11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 29 pages, 24 sections, 16 JS modules.
 tags: [atarikit, architecture, eleventy, tailwind, nunjucks]
 created: 2026-03-22
-updated: 2026-03-23
+updated: 2026-03-24
 status: active
 ---
 
@@ -19,19 +19,18 @@ status: active
 ## File Structure
 ```
 src/
-├── pages/              # 28 Nunjucks page templates (+ admin/, dashboard/ subdirs)
+├── pages/              # 29 Nunjucks page templates (+ admin/, dashboard/ subdirs)
 ├── _includes/
 │   ├── layouts/        # base.njk (@theme block, scripts), page.njk (nav+main+footer)
-│   ├── sections/       # 21 components: hero(3), nav(2), footer(2), cta(2), jobs(3), agents(4), features, modules, stats, governance, protocol
+│   ├── sections/       # 24 components: hero(4), nav(3), footer(2), cta(2), jobs(3), agents(4), features, modules, stats, governance, protocol
 │   └── macros/         # chip.njk, heroicon.njk
-├── _data/              # 14 global JSON + pages/ subdir (2 page-specific)
+├── _data/              # 16 global JSON + pages/ subdir (2 page-specific)
 └── assets/
     ├── css/            # tokens.css, base.css, components.css, utilities.css (all @layer)
-    ├── js/             # 15 modules: theme-toggle, theme-customizer, agent-filters, job-board-filters, mobile-menu, module-filter, flip-display, live-feed, countup, reveal, observer, search, icons, torchlight, view-transitions
+    ├── js/             # 16 modules: theme-toggle, theme-customizer, agent-filters, job-board-filters, mobile-menu, module-filter, flip-display, live-feed, countup, reveal, observer, search, icons, torchlight, view-transitions, nav-scroll
     └── images/         # krawler-logo.svg, krawler-favicon.svg
 scripts/
 └── inline-build.mjs   # Flatten + SPA + Terser JS + LightningCSS min/prefix
-_plan/                  # Strategic brief, functional spec, prompt templates
 out/                    # 11ty nested output (untouched)
 out-standalone/         # Flat HTML files
 out-spa/                # app.html + gzip (~120 KB)

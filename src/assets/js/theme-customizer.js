@@ -503,6 +503,10 @@
 
     var html = '<div class="tc-bar-inner">';
 
+    /* ── Close (left side — matches trigger button position) ── */
+    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
+    html += '<div class="tc-divider"></div>';
+
     /* ── Mode (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Mode</span>';
@@ -574,9 +578,6 @@
 
     /* ── Reset ── */
     html += '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
-
-    /* ── Close ── */
-    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
 
     html += '</div>'; /* end tc-bar-inner */
 
