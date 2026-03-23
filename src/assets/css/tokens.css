@@ -154,6 +154,10 @@
   --h-panel-text: oklch(0.20 0 0);
   --h-backdrop-left: oklch(0.88 0.015 75);
   --h-backdrop-right: oklch(0.45 0.20 25);
+  --h-hatch-left: oklch(0.80 0.025 75 / 0.45);
+  --h-hatch-right: oklch(0.35 0.18 25 / 0.35);
+  --h-hatch-spacing: 10px;
+  --h-hatch-width: 1px;
 
   /* ── Hero / decorative ───────────────────────────────────────────────── */
   --hero-flip-a: oklch(0.38 0.15 264);
@@ -358,6 +362,8 @@ html.dark {
   --h-panel-text: oklch(0.13 0 0);
   --h-backdrop-left: oklch(0.09 0 0);
   --h-backdrop-right: oklch(0.40 0.20 25);
+  --h-hatch-left: oklch(0.35 0.03 75 / 0.55);
+  --h-hatch-right: oklch(0.28 0.16 25 / 0.35);
 
   --hero-flip-a: oklch(0.75 0.12 264);
   --hero-flip-b: oklch(0.82 0.12 55);

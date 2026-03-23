@@ -22,9 +22,8 @@
     transition-[background] duration-300
   " style="background-color: var(--h-bg); min-height: min(100dvh - 4rem, 900px);">
 
-    {# ── Decorative fills — absolute inside container, extend to viewport edges via 50vw width ── #}
-    <div class="absolute top-0 bottom-0 right-full w-[50vw] max-lg:hidden transition-[background] duration-300" style="background-color: var(--h-backdrop-left);" aria-hidden="true"></div>
-    <div class="absolute top-0 bottom-0 left-full w-[50vw] max-lg:hidden transition-[background] duration-300" style="background-color: var(--h-backdrop-right);" aria-hidden="true"></div>
+    {# ── Decorative fills handled by CSS pseudo-elements on .hero-col-left::before
+         and .hero-col-right::after in components.css — no inline divs needed ── #}
 
     {# ── Left spacer column ──────────────────────────────────── #}
     <div class="
@@ -47,7 +46,7 @@
 
     {# ── Hero main content — flex-1 fills remaining ──────────── #}
     <div class="
-      flex-1
+      flex-1 min-w-0
       py-10 px-8 lg:px-12 xl:pr-14 xl:pl-12
       flex flex-col justify-between
       transition-[background] duration-300
@@ -119,13 +118,16 @@
     </div>
 
     {# ── Accent panel (right) ───────────────────────────────── #}
-    <div class="hero-col-right relative overflow-hidden flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 max-lg:hidden" style="background-color: oklch(0.55 0.22 25);">
-      {# Ghost text #}
-      <div class="
-        absolute -top-8 -right-10
-        font-heading text-[320px] font-black -tracking-[15px] leading-[0.85]
-        pointer-events-none select-none
-      " style="color: var(--h-ghost);">{{ h.ghostText or "KR" }}</div>
+    <div class="hero-col-right relative flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 max-lg:hidden" style="background-color: oklch(0.55 0.22 25);">
+      {# Ghost text — wrapped in overflow-hidden container so it clips
+           without blocking the ::after pseudo that bleeds to viewport edge #}
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="
+          absolute -top-8 -right-10
+          font-heading text-[320px] font-black -tracking-[15px] leading-[0.85]
+          select-none
+        " style="color: var(--h-ghost);">{{ h.ghostText or "KR" }}</div>
+      </div>
 
       {# Dot grid #}
       <div class="grid grid-cols-6 gap-3.5 w-fit relative z-[1] mt-40">
