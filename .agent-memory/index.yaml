@@ -28,6 +28,12 @@ memories:
     path: project/build-status.md
     description: "Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip."
 
+  - id: project/hero-v2-krawler
+    type: project
+    path: project/hero-v2-krawler.md
+    description: "Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, backdrop fills. Band alignment WIP."
+    status: in-progress
+
   - id: project/theme-customizer
     type: project
     path: project/theme-customizer.md
