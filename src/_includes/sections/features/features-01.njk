@@ -1,0 +1,27 @@
+{# ────────────────────────────────────────────────────────────────
+   FEATURES-01 — 3-column feature cards with icons
+   Data: uses `features` array from page data or _data
+   ──────────────────────────────────────────────────────────────── #}
+{% set featureItems = features or [] %}
+<section class="features" data-observe>
+  <div class="max-w-content mx-auto px-6">
+    {% if featuresTitle %}
+      <h2 class="text-center mb-12">{{ featuresTitle }}</h2>
+    {% endif %}
+    <div class="features__grid">
+      {% for feat in featureItems %}
+        <div class="card" data-observe data-observe-delay="{{ loop.index0 * 100 }}">
+          <div class="features__icon">
+            {% if feat.icon %}
+              <i class="{{ feat.icon }}"></i>
+            {% else %}
+              <i class="ph ph-star"></i>
+            {% endif %}
+          </div>
+          <h3 class="card__title">{{ feat.title }}</h3>
+          <p class="card__text">{{ feat.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

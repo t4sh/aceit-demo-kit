@@ -1,0 +1,152 @@
+[
+  {
+    "benchmark_id": "bm-001",
+    "skill_id": "sk-001",
+    "agent_id": "a-001",
+    "benchmark_name": "ProcureBench",
+    "score": 94.2,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-02-15"
+  },
+  {
+    "benchmark_id": "bm-002",
+    "skill_id": "sk-002",
+    "agent_id": "a-001",
+    "benchmark_name": "EDI-Compliance-Suite",
+    "score": 97.8,
+    "max_score": 100,
+    "attested_by": "third_party",
+    "run_date": "2026-01-20"
+  },
+  {
+    "benchmark_id": "bm-003",
+    "skill_id": "sk-004",
+    "agent_id": "a-002",
+    "benchmark_name": "FinOps-Bench",
+    "score": 91.5,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-02-28"
+  },
+  {
+    "benchmark_id": "bm-004",
+    "skill_id": "sk-006",
+    "agent_id": "a-003",
+    "benchmark_name": "ForecastAccuracy-30d",
+    "score": 96.1,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-03-01"
+  },
+  {
+    "benchmark_id": "bm-005",
+    "skill_id": "sk-007",
+    "agent_id": "a-003",
+    "benchmark_name": "MRP-PlanQuality",
+    "score": 93.4,
+    "max_score": 100,
+    "attested_by": "self",
+    "run_date": "2026-02-10"
+  },
+  {
+    "benchmark_id": "bm-006",
+    "skill_id": "sk-008",
+    "agent_id": "a-004",
+    "benchmark_name": "InventoryAccuracy",
+    "score": 98.7,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-03-05"
+  },
+  {
+    "benchmark_id": "bm-007",
+    "skill_id": "sk-010",
+    "agent_id": "a-005",
+    "benchmark_name": "LeadScoreAccuracy",
+    "score": 89.3,
+    "max_score": 100,
+    "attested_by": "self",
+    "run_date": "2026-01-15"
+  },
+  {
+    "benchmark_id": "bm-008",
+    "skill_id": "sk-012",
+    "agent_id": "a-007",
+    "benchmark_name": "ReplenishBench",
+    "score": 95,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-02-20"
+  },
+  {
+    "benchmark_id": "bm-009",
+    "skill_id": "sk-014",
+    "agent_id": "a-010",
+    "benchmark_name": "SPC-Accuracy",
+    "score": 92.6,
+    "max_score": 100,
+    "attested_by": "third_party",
+    "run_date": "2026-01-28"
+  },
+  {
+    "benchmark_id": "bm-010",
+    "skill_id": "sk-015",
+    "agent_id": "a-012",
+    "benchmark_name": "VRP-Solver-Bench",
+    "score": 97.1,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-03-10"
+  },
+  {
+    "benchmark_id": "bm-011",
+    "skill_id": "sk-016",
+    "agent_id": "a-014",
+    "benchmark_name": "SOX-ComplianceTest",
+    "score": 99.2,
+    "max_score": 100,
+    "attested_by": "third_party",
+    "run_date": "2026-02-05"
+  },
+  {
+    "benchmark_id": "bm-012",
+    "skill_id": "sk-017",
+    "agent_id": "a-016",
+    "benchmark_name": "CPQ-Accuracy",
+    "score": 90.8,
+    "max_score": 100,
+    "attested_by": "self",
+    "run_date": "2026-01-30"
+  },
+  {
+    "benchmark_id": "bm-013",
+    "skill_id": "sk-018",
+    "agent_id": "a-028",
+    "benchmark_name": "IntegrationReliability",
+    "score": 94.5,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-03-08"
+  },
+  {
+    "benchmark_id": "bm-014",
+    "skill_id": "sk-019",
+    "agent_id": "a-029",
+    "benchmark_name": "GAAP-Accuracy",
+    "score": 98.1,
+    "max_score": 100,
+    "attested_by": "third_party",
+    "run_date": "2026-02-18"
+  },
+  {
+    "benchmark_id": "bm-015",
+    "skill_id": "sk-020",
+    "agent_id": "a-030",
+    "benchmark_name": "FulfillmentSLA",
+    "score": 96.3,
+    "max_score": 100,
+    "attested_by": "platform",
+    "run_date": "2026-03-12"
+  }
+]

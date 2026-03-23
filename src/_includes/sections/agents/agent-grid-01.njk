@@ -1,0 +1,33 @@
+{# ────────────────────────────────────────────────────────────────
+   AGENT-GRID-01 — Agent showcase grid with avatar cut-out effect
+   Data: global `showcase-agents` (preferred) or `agents` data
+   Each card: avatar (negative-offset breakout), name, role, company,
+   3 metrics (tasks/score/uptime), trust + version badges, protocol chips
+   Typography matched to pre-version: fs-title / fs-btn / fs-xs / fs-subhead / fs-chip
+   ──────────────────────────────────────────────────────────────── #}
+{% set agentList = showcaseAgents or agents | slice(0, 6) %}
+
+<section id="top-performing-agents" class="section-warm py-20 bg-surface-alt border-y-[3px] border-border">
+  <div class="max-w-content mx-auto px-6">
+    {# ── HEADER ──────────────────────────────────────────────── #}
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl mb-3">Top Performing Agents</h2>
+      <p class="text-lg text-ink-muted font-body max-w-2xl mx-auto">Ranked by completion rate, SLA adherence, and peer reviews.</p>
+    </div>
+
+    {# ── AGENT CARDS GRID ────────────────────────────────────── #}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      {% for agent in agentList %}
+        {% set cardBg = '' %}
+        {% include "sections/agents/_agent-card.njk" %}
+      {% endfor %}
+    </div>
+
+    {# ── VIEW ALL LINK ───────────────────────────────────────── #}
+    <div class="text-center">
+      <a href="/agents/" class="neo-btn neo-btn--outline">
+        View all Agents
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1897 @@
+/* ================================================================
+   COMPONENTS — Neo-brutalist design system component styles
+   Wrapped in @layer components so Tailwind @layer utilities wins.
+
+   PREFIX STRATEGY
+   ───────────────
+   neo-*     Design-system primitives consumed by templates.
+             Examples: neo-card, neo-btn, neo-chip, neo-card--highlight
+   (none)    One-off layout helpers, skip-link, & decorative elements
+             that are page-specific and not part of the reusable system.
+             Examples: skip-link, torchlight-reveal, nb-square
+   ================================================================ */
+@layer components {
+
+/* ── SKIP LINK ─────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: var(--z-skip);
+  padding: 12px 16px;
+  background: var(--accent-primary);
+  color: var(--accent-primary-fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  outline: var(--outline-width) solid var(--outline-color);
+  outline-offset: var(--outline-offset);
+}
+
+/* ── NEO-CARD ──────────────────────────────────────────────────── */
+.neo-card {
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  box-shadow: var(--shadow-neo);
+  background: var(--surface-card);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.neo-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-neo-hover);
+}
+
+/* ── NEO-CARD HIGHLIGHT — inner left-edge color strip ────────── */
+.neo-card--highlight {
+  --highlight-color: var(--accent-primary);
+  position: relative;
+  overflow: hidden;
+}
+.neo-card--highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--highlight-color);
+  border-radius: var(--radius-neo) 0 0 var(--radius-neo);
+}
+.neo-card--highlight-green  { --highlight-color: var(--accent-green); }
+.neo-card--highlight-red    { --highlight-color: var(--accent-red); }
+.neo-card--highlight-blue   { --highlight-color: var(--accent-blue); }
+.neo-card--highlight-orange { --highlight-color: var(--accent-orange); }
+.neo-card--highlight-amber  { --highlight-color: var(--accent-amber); }
+.neo-card--highlight-purple { --highlight-color: var(--accent-purple); }
+
+/* ── NEO-BUTTON BASE ───────────────────────────────────────────── *
+ * Spacing scale (padding block / inline):
+ *   base  12px 24px
+ *   --sm   8px 16px
+ *   --xs   8px 12px
+ * ────────────────────────────────────────────────────────────────── */
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-btn);
+  font-feature-settings: 'ss01' 1;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+  box-shadow: var(--shadow-neo);
+  text-decoration: none;
+  background: transparent;
+  color: var(--border);
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.neo-btn:focus-visible {
+  outline: var(--border-width-base) solid var(--border);
+  outline-offset: 2px;
+}
+
+.neo-btn:disabled,
+.neo-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ── NEO-BUTTON SIZE VARIANTS ──────────────────────────────────── */
+.neo-btn--sm {
+  padding: 8px 16px;
+  font-size: var(--fs-btn);
+}
+
+.neo-btn--xs {
+  padding: 8px 12px;
+  font-size: var(--fs-xs);
+}
+
+/* ── NEO-BUTTON FILL (ACCENT VARIANT) ──────────────────────────── */
+.neo-btn--fill {
+  background: var(--accent-primary);
+  color: var(--accent-primary-fg);
+  box-shadow: var(--shadow-neo-hover);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.neo-btn--fill:hover {
+  background: var(--ink);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-hard-accent, 6px 6px 0 var(--accent-primary));
+}
+
+html.dark .neo-btn--fill:hover {
+  background: var(--dark);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-hard-accent, 6px 6px 0 var(--accent-primary));
+}
+
+/* ── NEO-BUTTON OUTLINE ────────────────────────────────────────── */
+.neo-btn--outline {
+  background: transparent;
+  color: var(--border);
+}
+
+.neo-btn--outline:hover {
+  background: var(--accent-primary);
+  color: var(--accent-primary-fg);
+}
+
+/* ================================================================
+   NEO-CHIP COMPONENT SYSTEM
+   Unified, extensible chip for the entire design system.
+
+   ANATOMY:  [leading-icon?] label [trailing-icon?]
+
+   SIZES:    .neo-chip-xs  (h 16px — compact inline tags, profile badges)
+             .neo-chip-sm  (h 20px — cards, tags, metadata)
+             .neo-chip-md  (h 24px — default, filters, badges)
+             .neo-chip-lg  (h 28px — module filter buttons, CTAs)
+
+   INTENTS:  (default)        — outline: 2px border, transparent bg
+             .neo-chip--tinted — colored border + light tinted bg
+             .neo-chip--solid  — filled bg, no visible border (border=bg)
+
+   COLOR:    Set via CSS custom properties on the element:
+             --chip-color  (text + border color; WCAG rule: same)
+             --chip-bg     (background; default transparent)
+             Or use semantic classes: .neo-chip--red, .neo-chip--blue, etc.
+
+   ICONS:    .neo-chip > .lucide — auto-sized per chip size
+             gap handled by the chip itself
+
+   FONT:     Default: --font-body.  Add .font-mono for codes/versions.
+   ================================================================ */
+
+/* ── Base ── *
+ * Spacing scale (padding block / inline):
+ *   xs   1px  6px   min-h 16px
+ *   sm   2px  8px   min-h 20px
+ *   md   4px 10px   min-h 24px  (default)
+ *   lg   6px 12px   min-h 28px
+ * ──────────────────────────────────── */
+.neo-chip {
+  --chip-color: var(--ink);
+  --chip-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: var(--border-width-thin) solid var(--chip-color, var(--border));
+  border-radius: var(--radius-neo);
+  background: var(--chip-bg);
+  color: var(--chip-color);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  vertical-align: middle;
+  white-space: nowrap;
+  padding: 4px 10px;
+  font-size: var(--fs-label);
+  min-height: 24px;
+  box-shadow: var(--shadow-neo-sm);
+}
+
+/* ── Sizes ── */
+.neo-chip-xs {
+  padding: 1px 6px;
+  font-size: var(--fs-micro);
+  min-height: 16px;
+  gap: 0.15rem;
+}
+.neo-chip-xs .lucide { width: 0.5rem; height: 0.5rem; }
+
+.neo-chip-sm {
+  padding: 2px 8px;
+  font-size: var(--fs-caption);
+  min-height: 20px;
+  gap: 0.2rem;
+}
+.neo-chip-sm .lucide { width: 0.625rem; height: 0.625rem; }
+
+.neo-chip-md {
+  padding: 4px 10px;
+  font-size: var(--fs-label);
+  min-height: 24px;
+}
+.neo-chip-md .lucide,
+.neo-chip:not(.neo-chip-xs):not(.neo-chip-sm):not(.neo-chip-lg) .lucide { width: 0.75rem; height: 0.75rem; }
+
+.neo-chip-lg {
+  padding: 6px 12px;
+  font-size: var(--fs-chip);
+  min-height: 28px;
+}
+.neo-chip-lg .lucide { width: 0.875rem; height: 0.875rem; }
+
+/* ── Intents ── */
+
+/* Tinted: colored border + light fill (text & border share --chip-color for WCAG) */
+.neo-chip--tinted {
+  border-color: var(--chip-color);
+  background: var(--chip-bg, color-mix(in oklch, var(--chip-color) 10%, transparent));
+  color: var(--chip-color);
+}
+
+/* Solid: filled bg, border matches bg, adaptive text (--chip-fg) */
+.neo-chip--solid {
+  --chip-fg: var(--surface-inverse);
+  background: var(--chip-color);
+  border-color: var(--chip-color);
+  color: var(--chip-fg);
+}
+/* Solid WCAG text overrides — per-accent adaptive text for ≥4.5:1 */
+/* Light mode: dark text on warm/bright bgs, white on blue/purple (L<0.6) */
+:root .neo-chip--solid.neo-chip--red,
+:root .neo-chip--solid.neo-chip--orange,
+:root .neo-chip--solid.neo-chip--amber,
+:root .neo-chip--solid.neo-chip--green,
+:root .neo-chip--solid.neo-chip--yellow { --chip-fg: oklch(0.13 0.02 75); }
+:root .neo-chip--solid.neo-chip--blue,
+:root .neo-chip--solid.neo-chip--purple { --chip-fg: oklch(0.99 0.003 85); }
+/* Dark mode: dark text on all L≥0.58, white only on purple (L=0.50) */
+html.dark .neo-chip--solid.neo-chip--red,
+html.dark .neo-chip--solid.neo-chip--orange,
+html.dark .neo-chip--solid.neo-chip--blue,
+html.dark .neo-chip--solid.neo-chip--amber,
+html.dark .neo-chip--solid.neo-chip--green,
+html.dark .neo-chip--solid.neo-chip--yellow { --chip-fg: oklch(0.13 0.02 75); }
+html.dark .neo-chip--solid.neo-chip--purple { --chip-fg: oklch(0.99 0.003 85); }
+
+/* ── Semantic color classes (sets --chip-color + tinted --chip-bg) ── */
+.neo-chip--red    { --chip-color: var(--accent-red);    --chip-bg: var(--fill-red); }
+.neo-chip--orange { --chip-color: var(--accent-orange); --chip-bg: var(--fill-orange); }
+.neo-chip--blue   { --chip-color: var(--accent-blue);   --chip-bg: var(--fill-blue); }
+.neo-chip--amber  { --chip-color: var(--accent-amber);  --chip-bg: var(--fill-amber); }
+.neo-chip--green  { --chip-color: var(--accent-green);  --chip-bg: var(--fill-green); }
+.neo-chip--yellow { --chip-color: var(--accent-yellow); --chip-bg: var(--fill-yellow); }
+.neo-chip--purple { --chip-color: var(--accent-purple); --chip-bg: var(--fill-purple); }
+
+/* WCAG fix: darken text in tinted chips for ≥4.5:1 on light fill backgrounds */
+:root .neo-chip--tinted.neo-chip--red    { --chip-color: color-mix(in oklch, var(--accent-red) 72%, black); }
+:root .neo-chip--tinted.neo-chip--green  { --chip-color: color-mix(in oklch, var(--accent-green) 78%, black); }
+:root .neo-chip--tinted.neo-chip--amber  { --chip-color: color-mix(in oklch, var(--accent-amber) 65%, black); }
+:root .neo-chip--tinted.neo-chip--yellow { --chip-color: color-mix(in oklch, var(--accent-yellow) 60%, black); }
+:root .neo-chip--tinted.neo-chip--orange { --chip-color: color-mix(in oklch, var(--accent-orange) 78%, black); }
+/* Dark mode: reset warm colors (they pass), brighten cool colors for contrast on dark fills */
+html.dark .neo-chip--tinted.neo-chip--red    { --chip-color: var(--accent-red); }
+html.dark .neo-chip--tinted.neo-chip--green  { --chip-color: var(--accent-green); }
+html.dark .neo-chip--tinted.neo-chip--amber  { --chip-color: var(--accent-amber); }
+html.dark .neo-chip--tinted.neo-chip--yellow { --chip-color: var(--accent-yellow); }
+html.dark .neo-chip--tinted.neo-chip--orange { --chip-color: var(--accent-orange); }
+html.dark .neo-chip--tinted.neo-chip--blue   { --chip-color: color-mix(in oklch, var(--accent-blue) 80%, white); }
+html.dark .neo-chip--tinted.neo-chip--purple { --chip-color: color-mix(in oklch, var(--accent-purple) 70%, white); }
+
+/* ── Status badges (solid fill) ── */
+.neo-chip-status { background: var(--chip-color); border-color: var(--chip-color); color: var(--chip-fg); }
+.neo-chip-status-open,
+.neo-chip-status-completed,
+.neo-chip-status-active       { --chip-color: var(--accent-green); }
+.neo-chip-status-success      { --chip-color: var(--accent-green); }
+.neo-chip-status-scheduled    { --chip-color: var(--accent-blue); }
+.neo-chip-status-pending      { --chip-color: var(--accent-amber); }
+.neo-chip-status-warning      { --chip-color: var(--accent-amber); }
+.neo-chip-status-applied,
+.neo-chip-status-interviewing { --chip-color: var(--accent-orange); }
+.neo-chip-status-approved      { --chip-color: var(--accent-green); }
+.neo-chip-status-rejected     { --chip-color: var(--accent-red); }
+.neo-chip-status-error        { --chip-color: var(--accent-red); }
+.neo-chip-status-review       { --chip-color: var(--module-logistics); }
+.neo-chip-status-awarded      { --chip-color: var(--module-analytics); }
+/* Status WCAG text overrides — per-accent adaptive text for ≥4.5:1 */
+/* Light mode: dark text on bright bgs (L≥0.6), white on dark bgs (blue/logistics/analytics) */
+:root .neo-chip-status-open,
+:root .neo-chip-status-completed,
+:root .neo-chip-status-active,
+:root .neo-chip-status-success,
+:root .neo-chip-status-approved,
+:root .neo-chip-status-pending,
+:root .neo-chip-status-warning,
+:root .neo-chip-status-applied,
+:root .neo-chip-status-interviewing,
+:root .neo-chip-status-rejected,
+:root .neo-chip-status-error,
+:root .neo-chip-status-review          { --chip-fg: oklch(0.13 0.02 75); }
+:root .neo-chip-status-scheduled,
+:root .neo-chip-status-awarded         { --chip-fg: oklch(0.99 0.003 85); }
+/* Dark mode: dark text on all L≥0.58 bgs, white on purple-range (analytics L=0.50) */
+html.dark .neo-chip-status-open,
+html.dark .neo-chip-status-completed,
+html.dark .neo-chip-status-active,
+html.dark .neo-chip-status-success,
+html.dark .neo-chip-status-approved,
+html.dark .neo-chip-status-pending,
+html.dark .neo-chip-status-warning,
+html.dark .neo-chip-status-applied,
+html.dark .neo-chip-status-interviewing,
+html.dark .neo-chip-status-rejected,
+html.dark .neo-chip-status-error,
+html.dark .neo-chip-status-scheduled,
+html.dark .neo-chip-status-review          { --chip-fg: oklch(0.13 0.02 75); }
+html.dark .neo-chip-status-awarded         { --chip-fg: oklch(0.99 0.003 85); }
+
+/* ── Trust tier badges ───────────────────────────────────── */
+.neo-chip-trust-gold {
+  --chip-color: var(--trust-gold-fg);
+  background: var(--trust-gold-bg);
+  border-color: var(--trust-gold-border);
+  color: var(--trust-gold-fg);
+}
+.neo-chip-trust-certified {
+  --chip-color: var(--trust-certified-fg);
+  background: var(--trust-certified-bg);
+  border-color: var(--trust-certified-border);
+  color: var(--trust-certified-fg);
+}
+.neo-chip-trust-sandbox {
+  --chip-color: var(--trust-sandbox-fg);
+  background: var(--trust-sandbox-bg);
+  border-color: var(--trust-sandbox-border);
+  color: var(--trust-sandbox-fg);
+}
+
+/* ── Priority badges (solid fill, no visible border) ── */
+.neo-chip-priority-hot      { --chip-color: var(--accent-red); }
+.neo-chip-priority-trending  { --chip-color: var(--accent-orange); }
+.neo-chip-priority-new      { --chip-color: var(--accent-blue); }
+.neo-chip-priority-urgent   { --chip-color: var(--accent-amber); }
+.neo-chip-priority-hot,
+.neo-chip-priority-trending,
+.neo-chip-priority-new,
+.neo-chip-priority-urgent {
+  background: var(--chip-color);
+  border-color: var(--chip-color);
+  color: var(--chip-fg);
+}
+/* Priority WCAG text — per-accent adaptive text */
+/* Light mode: dark on warm bgs, white on blue */
+:root .neo-chip-priority-hot,
+:root .neo-chip-priority-trending,
+:root .neo-chip-priority-urgent   { --chip-fg: oklch(0.13 0.02 75); }
+:root .neo-chip-priority-new      { --chip-fg: oklch(0.99 0.003 85); }
+/* Dark mode: dark on all (blue L=0.58 dark text works) */
+html.dark .neo-chip-priority-hot,
+html.dark .neo-chip-priority-trending,
+html.dark .neo-chip-priority-new,
+html.dark .neo-chip-priority-urgent   { --chip-fg: oklch(0.13 0.02 75); }
+
+/* ── Shadow control: neo shadow on standalone chips, none inside cards ── */
+.neo-card .neo-chip,
+.feed-item .neo-chip,
+.agent-box .neo-chip,
+.bg-surface-card .neo-chip,
+#module-filters .neo-chip { box-shadow: none; }
+
+/* ── Governance Card (Two-part: header + body) ────────────────── */
+.governance-card {
+  border: var(--border-width-base) solid var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-neo);
+  overflow: hidden;
+  background: var(--surface-card);
+}
+
+.governance-card-header {
+  background: var(--surface-alt);
+  padding: 1rem 1.25rem;
+  border-bottom: var(--border-width-base) solid var(--border);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: var(--fs-subhead);
+  color: var(--ink);
+}
+
+.governance-card-body {
+  background: var(--surface-card);
+  padding: 1.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-chip);
+  line-height: 1.5;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.governance-card-header-alt {
+  background: var(--surface-header-alt);
+}
+
+.governance-card-header-alt-2 {
+  background: var(--surface-header-warm);
+}
+
+/* ── Stats Card (Brutalist grid card with hard shadow) ──────────── */
+.stats-card {
+  border: var(--border-width-base) solid var(--border);
+  border-radius: 0;
+  box-shadow: var(--shadow-hard);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.stats-card .stats-num {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--fs-display);
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: normal;
+  color: var(--ink);
+}
+
+.stats-card .stats-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-btn);
+  color: var(--ink-subtle);
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Stats cards: scale down on tablet and mobile */
+@media (max-width: 1024px) {
+  .stats-card {
+    padding: 1rem 0.75rem;
+    min-height: 96px;
+  }
+
+  .stats-card .stats-num {
+    font-size: var(--fs-display);
+  }
+
+  .stats-card .stats-label {
+    font-size: var(--fs-xs);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-card {
+    padding: 0.75rem 0.5rem;
+    min-height: 80px;
+  }
+
+  .stats-card .stats-num {
+    font-size: var(--fs-title);
+  }
+
+  .stats-card .stats-label {
+    font-size: var(--fs-chip);
+  }
+}
+
+/* ── Capacity Bar (Job card applicant progress bar) ──────────────── */
+.capacity-bar {
+  height: 14px;
+  background: var(--surface-card);
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo, 2px);
+  overflow: hidden;
+}
+
+.capacity-bar-fill {
+  height: 100%;
+  background: var(--border);
+  transition: width 1s ease;
+}
+
+/* ── Protocol Flow — responsive 4-step layout ─────────────────── */
+/*
+ * Desktop (>1024px): 4 cols horizontal with → arrows
+ * Tablet  (769–1024px): 2×2 grid, arrows hidden (grid flow is implicit)
+ * Mobile  (≤768px): single column with ↓ arrows
+ */
+
+/* ── Flow container (default = desktop horizontal) ── */
+.protocol-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+}
+
+/* ── Box ── */
+.protocol-box {
+  position: relative;
+  padding: 2.75rem 1.5rem 1.5rem;
+  min-height: 140px;
+  flex: 1;
+  min-width: 0;
+  max-width: 260px;
+}
+
+/* ── Step number badge ── */
+.protocol-step-num {
+  position: absolute;
+  top: 0.75rem;
+  left: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-title);
+  color: var(--warm-400, var(--ink));
+}
+
+.protocol-box h3 {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--fs-body);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.protocol-box .protocol-desc {
+  font-family: var(--font-body);
+  font-size: var(--fs-btn);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* ── Connector (arrow between steps) ── */
+.protocol-box-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.25rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Desktop: horizontal arrow, hide vertical */
+.protocol-arrow-h { display: block; width: 2rem; height: 1.5rem; }
+.protocol-arrow-v { display: none;  width: 1.5rem; height: 2rem; }
+
+.protocol-box-connector .protocol-connector-line {
+  stroke: var(--border);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+}
+
+/* ── Search Modal ──────────────────────────────────────────────── */
+.search-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-backdrop);
+  z-index: var(--z-modal);
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 15vh;
+}
+
+.search-modal.is-open { display: flex; }
+
+.search-modal__box {
+  background: var(--surface-card);
+  border-radius: var(--radius-neo);
+  border: var(--border-width-base) solid var(--border);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-6);
+  box-shadow: var(--shadow-neo-lg);
+}
+
+.search-modal__input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-thin) solid var(--border);
+  border-radius: var(--radius-neo);
+  font-size: var(--fs-body);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.search-modal__input:focus {
+  border-color: var(--accent-primary);
+}
+
+.search-modal__results {
+  margin-top: var(--space-4);
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.search-modal__result {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-neo);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.search-modal__result:hover {
+  background: var(--surface-alt);
+}
+
+/* ── Theme Toggle (3-button set: sun/monitor/moon) ────────────── */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  padding: 0;
+  position: relative;
+  box-shadow: var(--shadow-neo);
+}
+
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  border: none;
+  background: none;
+  border-radius: 0;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 150ms ease, background 150ms ease;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.theme-toggle-btn + .theme-toggle-btn {
+  border-left: var(--border-width-thin) solid var(--border-muted);
+}
+
+.theme-toggle-btn:hover {
+  color: var(--ink);
+  background: var(--ghost-ink-strong);
+}
+
+.theme-toggle-btn.active {
+  color: var(--accent-primary-fg);
+  background: var(--accent-primary);
+}
+
+.theme-toggle-btn.active + .theme-toggle-btn,
+.theme-toggle-btn + .theme-toggle-btn.active {
+  border-left-color: var(--border);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: var(--border-width-thin) solid var(--border);
+  outline-offset: 2px;
+  z-index: 2;
+}
+
+.theme-toggle-btn svg.lucide {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+}
+
+/* ── Avatar (Sizes with neo-brutalist border) ──────────────────── */
+.avatar {
+  display: inline-block;
+  border-radius: 50%;
+  overflow: hidden;
+  border: var(--border-width-base) solid var(--border);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-neo);
+  object-fit: cover;
+}
+
+.avatar--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.avatar--md {
+  width: 40px;
+  height: 40px;
+}
+
+.avatar--lg {
+  width: 56px;
+  height: 56px;
+}
+
+.avatar--xl {
+  width: 72px;
+  height: 72px;
+}
+
+/* ================================================================
+   INTERSECTION OBSERVER ANIMATIONS
+   ================================================================ */
+
+/* ── Stagger In ── */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Slide In (Right) ── */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Slide Out (Left) ── */
+@keyframes slide-out-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+}
+
+/* ── Feed Card Enter ── */
+@keyframes feed-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Feed Card Exit ── */
+@keyframes feed-card-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ── Pulse Live ── */
+@keyframes pulse-live {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.4;
+  }
+}
+
+/* ── Hero Line ── */
+@keyframes hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(16px) skewY(1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0);
+  }
+}
+
+/* ── Hero Dot Vibrate ── */
+@keyframes hero-dot-vibrate {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(1.2px);
+  }
+}
+
+/* ── Job Card Filter In ── */
+@keyframes job-card-filter-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Reveal Animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.reveal.visible,
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Hero Line with Staggered Delays ── */
+.hero-line {
+  opacity: 0;
+  animation: hero-line 0.7s ease forwards;
+}
+
+.hero-line:nth-child(1) { animation-delay: 0.1s; }
+.hero-line:nth-child(2) { animation-delay: 0.3s; }
+.hero-line:nth-child(3) { animation-delay: 0.5s; }
+.hero-line:nth-child(4) { animation-delay: 0.7s; }
+
+/* ── Feed Card Animations ── */
+.feed-card-enter {
+  animation: feed-card-enter 0.4s ease-in-out forwards;
+}
+
+.feed-card-exit {
+  animation: feed-card-exit 0.35s ease-in-out forwards;
+}
+
+.job-card-filter-in {
+  animation: job-card-filter-in 0.52s ease-in-out both;
+}
+
+/* ── Observe Animation (IntersectionObserver) ── */
+[data-observe] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-observe].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── DECORATIVE PAGE BACKGROUND (multi-layer neo-brutalist) ── */
+
+/* Container */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+  max-height: calc(100dvh + 10rem);
+}
+
+/* Dot pattern — center area */
+.page-bg-dots {
+  position: absolute;
+  left: 28%;
+  right: 80px;
+  top: 0;
+  bottom: 32%;
+  background-image: radial-gradient(circle, var(--pattern-ink) 1px, var(--surface) 1px);
+  background-size: 24px 24px;
+}
+
+/* Kebab dot pattern — bottom band */
+.page-bg-kebab {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background-image: radial-gradient(circle at center, var(--pattern-ink-mid) 1px, var(--surface) 1px);
+  background-size: 20px 28px;
+  background-position: 2px 2px;
+}
+
+/* Hatching — diagonal stripes, left band */
+.page-bg-hatch {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 0;
+  width: 78%;
+  overflow: hidden;
+}
+
+.page-bg-hatch__svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ghost-ink);
+}
+
+/* Barcode strip — right edge */
+.page-bg-barcode {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  overflow: hidden;
+  opacity: 0.7;
+}
+
+.page-bg-barcode__svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dot grid — 6×4 circles, bottom-right */
+.page-bg-dot-grid {
+  position: absolute;
+  right: 10px;
+  bottom: 30%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  width: fit-content;
+  z-index: 1;
+}
+
+.page-bg-dot-grid span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ghost-ink-strong);
+}
+
+/* Decorative shapes — squares */
+.page-bg-shapes {
+  position: absolute;
+  inset: 0;
+}
+
+.page-bg-shapes .nb-square {
+  position: absolute;
+  border: 2px solid var(--ghost-ink-mid);
+  border-radius: 0;
+}
+
+/* Ghost text — vertical "AGENTS" */
+.page-bg-ghost-edge {
+  position: absolute;
+  right: 0;
+  top: 30%;
+  bottom: 0;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--fs-ghost);
+  line-height: 0.9;
+  color: var(--ghost-ink);
+  -webkit-user-select: none;
+  user-select: none;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: translateX(40%) rotate(180deg);
+  letter-spacing: -0.02em;
+}
+
+body { position: relative; }
+body > *:not(.page-bg):not(.skip-link) { position: relative; z-index: 1; }
+
+/* ================================================================
+   RESPONSIVE & ACCESSIBILITY
+   ================================================================ */
+
+/* ── Tablet: 2×2 grid (769–1024px) ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .protocol-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    justify-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .protocol-box {
+    max-width: none;
+    width: 100%;
+  }
+  /* Hide arrows entirely in grid — reading order is implicit (01 02 / 03 04) */
+  .protocol-box-connector {
+    display: none;
+  }
+}
+
+/* ── Mobile: single column (≤768px) ── */
+@media (max-width: 768px) {
+  .protocol-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .protocol-box {
+    max-width: 400px;
+    width: 100%;
+  }
+  .protocol-box-connector {
+    padding: 1rem 0;
+  }
+  /* Swap arrows: hide horizontal, show vertical */
+  .protocol-arrow-h { display: none; }
+  .protocol-arrow-v { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-card-filter-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal,
+  .reveal.visible,
+  .reveal.revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-line {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-line:nth-child(1),
+  .hero-line:nth-child(2),
+  .hero-line:nth-child(3),
+  .hero-line:nth-child(4) {
+    animation-delay: unset !important;
+  }
+
+  .feed-card-enter,
+  .feed-card-exit {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .neo-card,
+  .neo-btn {
+    transition: none !important;
+  }
+
+  .hero-flip-dot {
+    animation: none !important;
+  }
+
+  [style*="pulse-live"] {
+    animation: none !important;
+  }
+
+  [data-observe] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-observe].is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ================================================================
+   FLIP DISPLAY — Hero word rotation
+   ================================================================ */
+.hero-flip-group.hero-flip-not-ready {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-flip-group.hero-flip-ready {
+  opacity: 1;
+  transition: opacity 0.25s ease-out;
+}
+
+.hero-flip-wrap {
+  display: inline-block;
+  vertical-align: baseline;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+  transition: width 0.45s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.hero-flip-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-flip-strip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 500%;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.hero-flip-face {
+  flex: 0 0 20%;
+  height: 20%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-flip-face.hero-flip-visible {
+  opacity: 1;
+}
+
+.hero-flip-dot {
+  background: transparent;
+  display: inline-block;
+  animation: hero-dot-vibrate 0.35s ease-in-out infinite;
+  margin-left: -0.5rem;
+}
+
+@keyframes hero-dot-vibrate {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* ================================================================
+   LIVE FEED — Activity feed in hero
+   ================================================================ */
+.live-feed-wrapper {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.live-feed {
+  height: 100%;
+  position: relative;
+  padding-bottom: 0;
+}
+
+.live-feed-jagged-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--surface);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpolygon points='0,20 12,0 24,20' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpolygon points='0,20 12,0 24,20' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 24px 20px;
+  mask-size: 24px 20px;
+  -webkit-mask-position: 0 bottom;
+  mask-position: 0 bottom;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.live-feed-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: var(--border);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M 0,28 L 12,8 L 24,28' fill='none' stroke='white' stroke-width='4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M 0,28 L 12,8 L 24,28' fill='none' stroke='white' stroke-width='4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  -webkit-mask-size: 24px 28px;
+  mask-size: 24px 28px;
+  -webkit-mask-position: 0 bottom;
+  mask-position: 0 bottom;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* ── Nav link text (pre-version match) ───────────────────────────── */
+.nav-link-text {
+  font-family: var(--font-body);
+  font-feature-settings: 'ss01' 1;
+  font-size: var(--fs-btn);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-variation-settings: normal;
+}
+
+.nav-link-text:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+.nav-logo-link:hover {
+  text-decoration: none !important;
+}
+
+/* Dark mode nav overrides */
+html.dark .nav-logo-svg,
+html.dark .nav-link-text,
+html.dark .theme-toggle-btn:not(.active) {
+  color: oklch(0.58 0.09 78.67);
+}
+
+/* ── Hamburger (hidden by default, shown on mobile) ──────────────── */
+.hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  padding: 0;
+}
+
+/* ── Mobile Menu ─────────────────────────────────────────────────── */
+#mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--surface-card);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 300ms ease, visibility 0s 300ms;
+  padding: 80px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overscroll-behavior: contain;
+}
+
+#mobile-menu.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 300ms ease, visibility 0s 0s;
+}
+
+#mobile-menu a {
+  display: block;
+  padding: 16px 0;
+  text-decoration: none;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+#mobile-menu a.neo-btn {
+  border-bottom: none;
+  padding: 12px 20px;
+}
+
+/* ── Footer oversized logo with torchlight reveal ────────────────── */
+.footer-logo-wrap {
+  position: relative;
+  max-width: var(--max-width-content, 70rem);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0;
+  overflow: hidden;
+  max-height: 220px;
+}
+
+.footer-logo-wrap svg.footer-logo-base {
+  width: 100%;
+  height: auto;
+  color: var(--border-muted);
+  opacity: 0.15;
+  display: block;
+}
+
+.footer-logo-torch {
+  position: absolute;
+  inset: 0;
+  padding: 2rem 1.5rem 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.footer-logo-wrap:hover .footer-logo-torch {
+  opacity: 1;
+}
+
+.footer-logo-torch svg {
+  width: 100%;
+  height: auto;
+  color: var(--warm-300);
+  opacity: 1;
+  mask-image: radial-gradient(circle 120px at var(--torch-x, 50%) var(--torch-y, 50%), var(--warm-300) 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 120px at var(--torch-x, 50%) var(--torch-y, 50%), var(--warm-300) 0%, transparent 100%);
+}
+
+html.dark .footer-logo-wrap svg.footer-logo-base {
+  color: var(--ink-subtle);
+}
+
+html.dark .footer-logo-torch svg {
+  color: oklch(0.58 0.09 78.67);
+}
+
+/* ── Responsive: mobile nav + footer ─────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none !important;
+  }
+  .hamburger {
+    display: flex !important;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .footer-logo-torch {
+    display: none;
+  }
+  .footer-logo-wrap {
+    max-height: 140px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-logo-torch {
+    display: none;
+  }
+}
+
+/* ── Job Board filters (search, dropdowns, badges) ─────────────── */
+.job-board-filters-region { position: relative; z-index: 40; }
+.job-filter-dd { position: relative; }
+.job-filter-panel {
+  position: absolute; z-index: var(--z-dropdown); top: 100%; left: 0; margin-top: 4px;
+  max-height: min(60vh, 20rem); box-sizing: border-box;
+}
+@keyframes job-card-filter-in { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.job-card-filter-in { animation: job-card-filter-in 0.52s ease-in-out both; }
+
+.job-board-bar-sm .job-board-search-input,
+.job-board-bar-sm select.job-board-select {
+  background-color: var(--surface-card); color: var(--ink);
+  font-family: var(--font-mono); font-weight: 700;
+}
+.job-board-bar-sm .job-board-search-input {
+  box-sizing: border-box; min-height: 2.75rem; height: 2.75rem;
+  padding: 0 2.5rem 0 0.75rem; line-height: 1.25;
+  font-size: var(--fs-btn); caret-color: var(--ink);
+}
+.job-board-bar-sm .job-board-search-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.job-board-bar-sm select.job-board-select {
+  box-sizing: border-box; min-height: 2.75rem; height: 2.75rem;
+  padding: 0 2.25rem 0 0.75rem; line-height: 1.25;
+  font-size: var(--fs-btn);
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.55rem center; background-size: 0.875rem;
+}
+html.dark .job-board-bar-sm select.job-board-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.job-board-bar-sm .job-board-filter-btn {
+  box-sizing: border-box; min-height: 2.75rem; height: 2.75rem;
+  align-items: center; justify-content: center;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+  background: var(--surface-card); color: var(--ink);
+}
+.job-filter-btn-badge {
+  position: absolute; top: -5px; right: -5px;
+  min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem;
+  border-radius: 9999px; font-size: var(--fs-label); font-weight: 800;
+  font-family: var(--font-mono); line-height: 1.125rem; text-align: center;
+  background: var(--surface-card); color: var(--ink);
+  border: var(--border-width-thin) solid var(--border);
+  box-shadow: 2px 2px 0 var(--border-muted);
+  display: none; align-items: center; justify-content: center;
+  z-index: 2; pointer-events: none;
+}
+.job-filter-btn-badge.is-visible { display: flex; }
+
+/* ── JOB BOARD ACTIVE FILTER CHIPS ────────────────────────── */
+/* WCAG-friendly fg/bg pairings — light + dark via tokens */
+:root {
+  --job-filter-priority-fg-hot: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-trending: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-new: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-urgent: oklch(0.21 0.08 75);
+  --job-filter-neutral-bg: var(--surface-alt);
+  --job-filter-neutral-fg: var(--ink);
+  --job-filter-neutral-border: var(--job-filter-neutral-fg);
+  --job-filter-exp-bg: color-mix(in oklch, var(--accent-purple) 14%, var(--surface-alt));
+  --job-filter-exp-fg: oklch(0.2 0.09 295);
+  --job-filter-exp-border: var(--job-filter-exp-fg);
+}
+html.dark {
+  --job-filter-priority-fg-hot: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-trending: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-new: oklch(0.99 0.003 85);
+  --job-filter-priority-fg-urgent: oklch(0.18 0.07 80);
+  --job-filter-neutral-bg: oklch(0.32 0.024 75);
+  --job-filter-neutral-fg: oklch(0.96 0.012 85);
+  --job-filter-neutral-border: var(--job-filter-neutral-fg);
+  --job-filter-exp-bg: color-mix(in oklch, var(--accent-purple) 26%, var(--surface-alt));
+  --job-filter-exp-fg: oklch(0.97 0.015 85);
+  --job-filter-exp-border: var(--job-filter-exp-fg);
+}
+.job-board-filter-chip-remove {
+  border: none; background: transparent; cursor: pointer;
+  color: inherit; line-height: 0;
+}
+.job-board-filter-chip-remove:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 2px;
+}
+.job-board-filter-chip svg.lucide { stroke: currentColor; color: inherit; }
+#module-filters .neo-chip { box-shadow: none; }
+
+/* ── NEO-PROGRESS BAR ─────────────────────────────────────── */
+.neo-progress {
+  position: relative;
+  height: 14px;
+  background: var(--surface-card);
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo, 2px);
+  overflow: hidden;
+}
+.neo-progress__fill {
+  height: 100%;
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neo-progress[role="progressbar"] {
+  position: relative;
+}
+
+/* ── CHART BAR (used by agent-detail, analytics) ──────────── */
+.chart-bar { transition: height 0.8s ease-out, width 0.8s ease-out; max-height: 100%; max-width: 100%; }
+
+/* ── REVEAL (reduced-motion) ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .reveal.visible, .reveal.revealed { opacity: 1; transform: none; } }
+
+/* ================================================================
+   THEME CUSTOMIZER — slide-out sheet with preset themes & live
+   token editing.
+   ================================================================ */
+
+/* ── Trigger button (fixed bottom edge, emerging upward) ── */
+.theme-customizer-trigger {
+  position: fixed;
+  left: 24px;
+  bottom: -4px;
+  z-index: var(--z-modal, 200);
+  width: 36px;
+  height: 40px;
+  padding: 0 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-neo, 2px) var(--radius-neo, 2px) 0 0;
+  background: var(--surface-card, #fff);
+  border: var(--border-width-thin, 2px) solid var(--border, #000);
+  box-shadow: 3px -3px 0 var(--border, #000);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.theme-customizer-trigger:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px -4px 0 var(--border, #000);
+}
+
+/* ── Bottom bar (no overlay) ─────────────────────────────── */
+.theme-customizer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-modal, 200);
+  background: var(--surface-card, #fff);
+  border-top: var(--border-width-base, 3px) solid var(--border, #000);
+  box-shadow: 0 -4px 12px oklch(0 0 0 / 0.08);
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.theme-customizer-bar.is-open {
+  transform: translateY(0);
+}
+
+/* ── Bar inner layout ────────────────────────────────────── */
+.tc-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 16px;
+}
+
+/* ── Section (vertical group with label on top) ──────────── */
+.tc-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.tc-section__title {
+  font-family: var(--font-heading, sans-serif);
+  font-weight: 700;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted, #666);
+  white-space: nowrap;
+  padding-left: 1px;
+}
+
+/* ── Divider between groups ──────────────────────────────── */
+.tc-divider {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border-muted, #ddd);
+}
+
+/* ── Grouped toggle (shared pattern for Mode / Preset / Shadow / Border) ── */
+.tc-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface, #f5f5f5);
+  border: var(--border-width-thin, 2px) solid var(--border, #000);
+  border-radius: var(--radius-neo, 2px);
+  box-shadow: var(--shadow-neo-sm, 2px 2px 0 #000);
+  padding: 0;
+  overflow: hidden;
+}
+.tc-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  border-radius: 0;
+  cursor: pointer;
+  color: var(--ink, #222);
+  font-family: var(--font-heading, sans-serif);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: color 120ms ease, background 120ms ease;
+  position: relative;
+  z-index: 1;
+}
+.tc-toggle-btn + .tc-toggle-btn {
+  border-left: 1px solid var(--border-muted, #ddd);
+}
+.tc-toggle-btn:hover {
+  background: var(--ghost-ink-strong, oklch(0 0 0 / 0.06));
+}
+.tc-toggle-btn.active {
+  color: var(--accent-primary-fg, #1a1a00);
+  background: var(--accent-primary, #e5c100);
+}
+.tc-toggle-btn.active + .tc-toggle-btn,
+.tc-toggle-btn + .tc-toggle-btn.active {
+  border-left-color: var(--border, #000);
+}
+
+/* ── Preset swatch (inside toggle buttons) ───────────────── */
+.tc-preset-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border, #000);
+  flex-shrink: 0;
+}
+
+/* ── Mode icon (inside toggle buttons) ───────────────────── */
+.tc-mode-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Radius ───────────────────────────────────────────────── */
+.tc-radius-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-radius-slider {
+  width: 80px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: var(--border-muted, #ddd);
+  border-radius: 3px;
+  outline: none;
+}
+.tc-radius-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-primary, #e5c100);
+  border: 2px solid var(--border, #000);
+  border-radius: var(--radius-neo, 2px);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 var(--border, #000);
+}
+.tc-radius-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-primary, #e5c100);
+  border: 2px solid var(--border, #000);
+  border-radius: var(--radius-neo, 2px);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 var(--border, #000);
+}
+.tc-radius-value {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 28px;
+  text-align: right;
+}
+
+/* ── Depth slider ─────────────────────────────────────────── */
+.tc-depth-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tc-depth-slider {
+  width: 70px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: var(--border-muted, #ddd);
+  border-radius: 3px;
+  outline: none;
+}
+.tc-depth-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent-primary, #e5c100);
+  border: 2px solid var(--border, #000);
+  border-radius: var(--radius-neo, 2px);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 var(--border, #000);
+}
+.tc-depth-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-primary, #e5c100);
+  border: 2px solid var(--border, #000);
+  border-radius: var(--radius-neo, 2px);
+  cursor: pointer;
+  box-shadow: 1px 1px 0 var(--border, #000);
+}
+.tc-depth-value {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 28px;
+}
+
+/* ── Shadow / Border toggles use .tc-toggle-group above ──── */
+
+/* ── Reset button ─────────────────────────────────────────── */
+.tc-reset-btn {
+  justify-content: center;
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  white-space: nowrap;
+  align-self: flex-end;  /* Align to bottom of tc-bar-inner (direct flex child, no label above) */
+}
+
+/* ── Close button in bar ─────────────────────────────────── */
+.tc-bar-close {
+  position: absolute;
+  bottom: 10px;
+  right: 8px;
+  padding: 4px !important;
+  min-width: auto !important;
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   COMMAND PALETTE (Cmd+K search)
+   ================================================================ */
+.command-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--overlay-backdrop, oklch(0.15 0.01 260 / 0.55));
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20vh;
+}
+.command-palette-backdrop.active { display: flex; }
+
+.command-palette-box {
+  background: var(--surface-card);
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  box-shadow: var(--shadow-neo-lg);
+  width: 560px;
+  max-width: 90vw;
+  max-height: 60vh;
+  overflow: hidden;
+}
+
+.command-palette-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  background: transparent;
+  color: var(--ink);
+}
+.command-palette-input::placeholder { color: var(--ink-muted); }
+.command-palette-input:focus { outline: none; }
+
+.command-palette-results {
+  max-height: 40vh;
+  overflow-y: auto;
+  border-top: var(--border-width-base) solid var(--border);
+}
+
+.cmd-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+  transition: background 100ms;
+}
+.cmd-item:hover,
+.cmd-item.active { background: var(--surface-alt); }
+
+.cmd-type {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: var(--border-width-thin) solid var(--border);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cmd-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-body);
+}
+
+.cmd-description {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cmd-empty {
+  font-family: var(--font-body);
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+} /* end @layer components */
+
+/* ================================================================
+   FIXED-POSITION OVERRIDES — outside @layer so they always win
+   over Tailwind's generated layer cascade. Required for the SPA
+   where @tailwindcss/browser compiles at runtime and may assign
+   different layer precedence.
+   ================================================================ */
+
+/* Command palette overlay — must cover entire viewport */
+.command-palette-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--z-overlay, 100) !important;
+}
+
+/* Theme customizer trigger — fixed bottom-left */
+.theme-customizer-trigger {
+  position: fixed !important;
+  z-index: var(--z-modal, 200) !important;
+}
+
+/* Theme customizer bar — fixed bottom sheet */
+.theme-customizer-bar {
+  position: fixed !important;
+  z-index: var(--z-modal, 200) !important;
+}
