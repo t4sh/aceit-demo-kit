@@ -101,6 +101,11 @@ memories:
     status: active
 
   # ── conventions ──
+  - id: conventions/git-lock-fix
+    type: convention
+    path: conventions/git-lock-fix.md
+    description: "Clear git lock files in FUSE-mounted repos: use mv (rename) instead of rm. Also .fuse_hidden* gitignore pattern."
+
   - id: conventions/browser-verification
     type: convention
     path: conventions/browser-verification.md
