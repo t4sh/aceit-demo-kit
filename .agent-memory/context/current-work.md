@@ -3,78 +3,84 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Dashboard feed fully polished. Dylan avatars live. Sticky sidebar. Full-width strips.
-  Lucide icons throughout. Token mapping and SPA testing pending.
-tags: [current, priorities, dashboard, avatars, icons, tokens, remaining]
+  Full project audit complete. Footer reorg planned. SPA fixes done.
+  Dashboard polished. Placeholder stubs identified. Dead data flagged.
+tags: [current, priorities, footer, audit, cleanup, remaining]
 source: claude-app
 created: 2026-03-24
-updated: 2026-03-24
+updated: 2026-03-25
 status: active
-expires: 2026-04-07
+expires: 2026-04-08
 ---
 
-## Active Work
+## Project Snapshot (25 Mar 2026)
 
-### Dashboard — Fully Polished (COMPLETE)
+- **41 page templates** → 39 unique routes + search-index JSON
+- **17 real pages** with section compositions
+- **13 coming-soon stubs** (placeholder pages)
+- **11 custom data pages** (gates, reputation, templates, audit, webhooks, agent-guide, 7 CDS pages)
+- **177 total built pages** (includes paginated agent/job/user detail pages)
+- **Audit score:** 93/100
+- **SPA:** ~120 KB gzip, 4-bug fix applied (25 Mar)
+- **Theme customizer:** 4 presets operational
 
-Dashboard now has 5 sections below hero-05:
-1. **Metrics cards** — 4 stat cards matching home page stats-01 format, "Platform Metrics as on 24 Mar 2026" label
-2. **3-column feed** — data-driven human leaderboard, Dylan avatars, Lucide icons, sticky Trending Skills sidebar
-3. **Audit trail** — 6 governance events with timeline layout, status chips
-4. **Notifications** — 5 items (3 unread with highlight borders, 2 read)
+## Recently Completed (25 Mar)
 
-Feed polish: full-width engagement/reaction strips (edge-to-edge), offset avatars (absolute positioned), tinted reply surfaces, Lucide reaction icons (flame/rocket/bar-chart-3/star/brain/coins).
+- SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex)
+- Nav profile badge: design token colors
+- Chrome MCP-first debugging convention
+- npm platform-binary guard rule
+- Full project structure audit (this session)
+- Footer reorganization plan drafted
 
-### Avatar System (UPDATED)
+## Gaps & Issues Found
 
-**Humans: DiceBear `dylan`** (happy faces, colorful). Mood restricted: `happy,hopeful,neutral,superHappy`.
-**Agents: DiceBear `bottts`** (robots).
-All references updated across 4 files. Zero `fun-emoji` remaining.
+### Dead Data / Orphaned Files
+1. **`footer.json`** — 3-group structure (Product/Resources/Company) with 4 broken links (/pricing/, /changelog/, /guides/, /blog/). Template `footer-01.njk` ignores this file entirely and hardcodes all links. Must update or remove.
+2. **`all-agents.json`** — Near-identical copy of `agents.json` (1 byte difference). Not referenced by any template. Safe to delete.
+3. **`reveal.js`** — Gutted placeholder ("REMOVED — observer.js is a strict superset"). Safe to delete from version control.
 
-### Nav Auth State (COMPLETE)
+### Unused Section Templates
+4. **`features-01.njk`** — Not used by any page
+5. **`footer-02.njk`** — Minimal footer variant, never included
+6. **`hero-01.njk`** — Original hero, superseded by hero-02/03/04/05
+7. **`nav-02.njk`** — Centered logo variant, never included
 
-After sign-in, MY DASHBOARD button becomes avatar badge + dropdown:
-My Dashboard → View Profile → Settings → Notifications → Saved Items → Sign Out.
-Dropdown appended to `document.body` (position: fixed) due to nav `overflow-clip`.
-Scroll state: badge adapts colors for dark hero vs light scrolled nav.
+### Footer Issues (Detailed in footer-reorg-plan.md)
+8. **Hardcoded footer** — footer-01.njk has 5 columns with randomly grouped links
+9. **Missing from footer:** /bookmarks/, /messages/, /notifications/, /settings/
+10. **"Register" link** is a dupe of Dashboard
+11. **No filler/corporate links** (Blog, Press, Partners, Status) for realism
 
-### Token Mapping Analysis (LIVING DOCUMENT)
+### Build / Deploy
+12. **Uncommitted changes** — All work from recent sessions needs git commit
+13. **FUSE passthrough copy errors** persist (templates compile fine)
+14. **package-lock.json** — Has ARM64 binaries from Cowork VM; must regenerate on local machine before deploy
 
-CDS page at `/cds/token-map/` — unchanged from previous sessions. Next steps: refine redistribution plan, create Fubatalist preset, add Mermaid diagram.
+### Missing Pages for Footer Plan
+15. **4 new stub pages needed:** /blog/, /press/, /partners/, /status/
 
-## Recently Completed (25 Mar session)
+## Remaining To-Dos
 
-- **SPA 4-bug fix:** nested `<main>` extraction, nav-scroll re-init, auth hash redirect, convertLinksToHash regex (mismatched quotes corrupting JS)
-- Nav profile badge: design token colors (`--surface`, `--border`, `--foreground`)
-- Chrome MCP-first debugging convention (CLAUDE.md rule #7, skill file, agent memory)
-- npm platform-binary guard rule (never `npm install` arch-specific native packages)
-- `.npmrc` created with `engine-strict=true`
-- localhost-screenshots skill updated with Chrome MCP-first approach
+### P0 — Blocking
+1. Git commit all outstanding changes
+2. Footer reorganization (rewrite footer-01.njk, create 4 stubs, clean footer.json)
+3. Build:all + SPA verification (all 3 outputs clean)
 
-## Project Health
+### P1 — Cleanup
+4. Delete dead files: all-agents.json, reveal.js
+5. Decide on unused sections: archive or delete features-01, footer-02, hero-01, nav-02
+6. Regenerate package-lock.json on local machine
 
-- Build: 177 pages. FUSE passthrough copy errors persist but templates compile fine.
-- Audit score: 93/100 (unchanged)
-- Theme customizer: fully operational with 4 presets
-- All icons in feed now Lucide (no emoji)
-- All human avatars now Dylan style (no fun-emoji)
+### P2 — Enhancements
+7. Token redistribution plan (Fubatalist preset for CDS)
+8. Mermaid diagram for /cds/token-map/
+9. Messages page — implementation beyond placeholder
+10. Extract hardcoded human leaderboard data to users.json (partially done)
+11. Mobile responsiveness audit on dashboard feed
 
-## Remaining Items / Next Up
-
-### High Priority
-1. **Git commit** — all changes from recent sessions are uncommitted
-2. **SPA build + verify** — `npm run build:spa` then Chrome MCP to verify all 4 fixes end-to-end
-3. **Build:all verification** — ensure all 3 outputs (out/, out-standalone/, out-spa/) are clean
-4. **Regenerate package-lock.json** on local machine before deploy (Cowork lockfile has ARM64 binaries)
-
-### Medium Priority
-4. **Token redistribution plan** — Fubatalist preset for CDS
-5. **Mermaid diagram** for `/cds/token-map/`
-6. **Messages page** — implementation beyond placeholder
-7. **Mobile responsiveness audit** — verify dashboard feed on small viewports
-
-### Low Priority / Future
-8. **Agent memory** — extract hardcoded human leaderboard to data file
-9. **Performance** — lazy load DiceBear avatars below fold
-10. **Accessibility** — WCAG audit on new dashboard sections
-11. **Theme customizer** — test presets against dashboard sections
+### P3 — Future
+12. Lazy load DiceBear avatars below fold
+13. WCAG audit on new dashboard sections
+14. Theme customizer testing against dashboard
+15. Agent-guide page — real content beyond stub

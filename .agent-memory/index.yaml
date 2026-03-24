@@ -75,7 +75,13 @@ memories:
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: "SPA 4-bug fix complete, Chrome MCP convention set, npm guard added. Remaining: git commit, SPA verify in browser, regenerate lockfile on local, token redistribution."
+    description: "Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify."
+    expires: 2026-04-08
+
+  - id: context/footer-reorg-plan
+    type: context
+    path: footer-reorg-plan.md
+    description: "Footer reorg: 5 balanced columns (Platform, Resources, Explore, Admin, Company). 4 new stub pages needed. footer.json is dead data with 4 broken links."
     expires: 2026-04-08
 
   # ── reference ──
