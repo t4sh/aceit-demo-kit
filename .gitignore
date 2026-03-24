@@ -1,7 +1,9 @@
 # ── Build outputs ─────────────────────────────────────────────
 out/
+out_*/
 out-standalone/
 out-spa/
+out*_old*/
 _dev/
 
 # ── 11ty / Eleventy ──────────────────────────────────────────
