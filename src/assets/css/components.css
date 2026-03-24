@@ -228,13 +228,11 @@
 
    ANATOMY:  [leading-icon?] label [trailing-icon?]
 
-   SIZES:    .neo-chip-xs  (h 16px — compact inline tags, profile badges)
-             .neo-chip-sm  (h 20px — cards, tags, metadata)
-             .neo-chip-md  (h 24px — default, filters, badges)
-             .neo-chip-lg  (h 28px — module filter buttons, CTAs)
-             NOTE: Sizes use single-hyphen (neo-chip-xs) — legacy convention.
-                   Modifiers use BEM double-hyphen (neo-chip--tinted).
-                   Planned migration to neo-chip--xs in next major version.
+   SIZES:    .neo-chip--xs  (h 16px — compact inline tags, profile badges)
+             .neo-chip--sm  (h 20px — cards, tags, metadata)
+             .neo-chip--md  (h 24px — default, filters, badges)
+             .neo-chip--lg  (h 28px — module filter buttons, CTAs)
+             All use BEM double-hyphen notation.
 
    INTENTS:  (default)        — outline: 2px border, transparent bg
              .neo-chip--tinted — colored border + light tinted bg
@@ -283,24 +281,24 @@
   }
 
   /* ── Sizes ── */
-  .neo-chip-xs {
+  .neo-chip--xs {
     padding: 1px 6px;
     font-size: var(--fs-micro);
     min-height: 16px;
     gap: 0.15rem;
   }
-  .neo-chip-xs .lucide {
+  .neo-chip--xs .lucide {
     width: 0.5rem;
     height: 0.5rem;
   }
 
-  .neo-chip-sm {
+  .neo-chip--sm {
     padding: 2px 8px;
     font-size: var(--fs-caption);
     min-height: 20px;
     gap: 0.2rem;
   }
-  .neo-chip-sm .lucide {
+  .neo-chip--sm .lucide {
     width: 0.625rem;
     height: 0.625rem;
   }
@@ -311,17 +309,17 @@
     min-height: 24px;
   }
   .neo-chip-md .lucide,
-  .neo-chip:not(.neo-chip-xs):not(.neo-chip-sm):not(.neo-chip-lg) .lucide {
+  .neo-chip:not(.neo-chip--xs):not(.neo-chip--sm):not(.neo-chip--lg) .lucide {
     width: 0.75rem;
     height: 0.75rem;
   }
 
-  .neo-chip-lg {
+  .neo-chip--lg {
     padding: 6px 12px;
     font-size: var(--fs-chip);
     min-height: 28px;
   }
-  .neo-chip-lg .lucide {
+  .neo-chip--lg .lucide {
     width: 0.875rem;
     height: 0.875rem;
   }
@@ -466,101 +464,101 @@
   }
 
   /* ── Status badges (solid fill) ── */
-  .neo-chip-status {
+  .neo-chip--status {
     background: var(--chip-color);
     border-color: var(--chip-color);
     color: var(--chip-fg);
   }
-  .neo-chip-status-open,
-  .neo-chip-status-completed,
-  .neo-chip-status-active {
+  .neo-chip--status-open,
+  .neo-chip--status-completed,
+  .neo-chip--status-active {
     --chip-color: var(--accent-green);
   }
-  .neo-chip-status-success {
+  .neo-chip--status-success {
     --chip-color: var(--accent-green);
   }
-  .neo-chip-status-scheduled {
+  .neo-chip--status-scheduled {
     --chip-color: var(--accent-blue);
   }
-  .neo-chip-status-pending {
+  .neo-chip--status-pending {
     --chip-color: var(--accent-amber);
   }
-  .neo-chip-status-warning {
+  .neo-chip--status-warning {
     --chip-color: var(--accent-amber);
   }
-  .neo-chip-status-applied,
-  .neo-chip-status-interviewing {
+  .neo-chip--status-applied,
+  .neo-chip--status-interviewing {
     --chip-color: var(--accent-orange);
   }
-  .neo-chip-status-approved {
+  .neo-chip--status-approved {
     --chip-color: var(--accent-green);
   }
-  .neo-chip-status-rejected {
+  .neo-chip--status-rejected {
     --chip-color: var(--destructive);
   }
-  .neo-chip-status-error {
+  .neo-chip--status-error {
     --chip-color: var(--destructive);
   }
-  .neo-chip-status-review {
+  .neo-chip--status-review {
     --chip-color: var(--module-logistics);
   }
-  .neo-chip-status-awarded {
+  .neo-chip--status-awarded {
     --chip-color: var(--module-analytics);
   }
   /* Status WCAG text overrides — per-accent adaptive text for ≥4.5:1 */
   /* Light mode: dark text on bright bgs (L≥0.6), white on dark bgs (blue/logistics/analytics) */
-  :root .neo-chip-status-open,
-  :root .neo-chip-status-completed,
-  :root .neo-chip-status-active,
-  :root .neo-chip-status-success,
-  :root .neo-chip-status-approved,
-  :root .neo-chip-status-pending,
-  :root .neo-chip-status-warning,
-  :root .neo-chip-status-applied,
-  :root .neo-chip-status-interviewing,
-  :root .neo-chip-status-rejected,
-  :root .neo-chip-status-error,
-  :root .neo-chip-status-review {
+  :root .neo-chip--status-open,
+  :root .neo-chip--status-completed,
+  :root .neo-chip--status-active,
+  :root .neo-chip--status-success,
+  :root .neo-chip--status-approved,
+  :root .neo-chip--status-pending,
+  :root .neo-chip--status-warning,
+  :root .neo-chip--status-applied,
+  :root .neo-chip--status-interviewing,
+  :root .neo-chip--status-rejected,
+  :root .neo-chip--status-error,
+  :root .neo-chip--status-review {
     --chip-fg: var(--chip-fg-on-light);
   }
-  :root .neo-chip-status-scheduled,
-  :root .neo-chip-status-awarded {
+  :root .neo-chip--status-scheduled,
+  :root .neo-chip--status-awarded {
     --chip-fg: var(--chip-fg-on-dark);
   }
   /* Dark mode: dark text on all L≥0.58 bgs, white on purple-range (analytics L=0.50) */
-  html.dark .neo-chip-status-open,
-  html.dark .neo-chip-status-completed,
-  html.dark .neo-chip-status-active,
-  html.dark .neo-chip-status-success,
-  html.dark .neo-chip-status-approved,
-  html.dark .neo-chip-status-pending,
-  html.dark .neo-chip-status-warning,
-  html.dark .neo-chip-status-applied,
-  html.dark .neo-chip-status-interviewing,
-  html.dark .neo-chip-status-rejected,
-  html.dark .neo-chip-status-error,
-  html.dark .neo-chip-status-scheduled,
-  html.dark .neo-chip-status-review {
+  html.dark .neo-chip--status-open,
+  html.dark .neo-chip--status-completed,
+  html.dark .neo-chip--status-active,
+  html.dark .neo-chip--status-success,
+  html.dark .neo-chip--status-approved,
+  html.dark .neo-chip--status-pending,
+  html.dark .neo-chip--status-warning,
+  html.dark .neo-chip--status-applied,
+  html.dark .neo-chip--status-interviewing,
+  html.dark .neo-chip--status-rejected,
+  html.dark .neo-chip--status-error,
+  html.dark .neo-chip--status-scheduled,
+  html.dark .neo-chip--status-review {
     --chip-fg: var(--chip-fg-on-light);
   }
-  html.dark .neo-chip-status-awarded {
+  html.dark .neo-chip--status-awarded {
     --chip-fg: var(--chip-fg-on-dark);
   }
 
   /* ── Trust tier badges ───────────────────────────────────── */
-  .neo-chip-trust-gold {
+  .neo-chip--trust-gold {
     --chip-color: var(--trust-gold-fg);
     background: var(--trust-gold-bg);
     border-color: var(--trust-gold-border);
     color: var(--trust-gold-fg);
   }
-  .neo-chip-trust-certified {
+  .neo-chip--trust-certified {
     --chip-color: var(--trust-certified-fg);
     background: var(--trust-certified-bg);
     border-color: var(--trust-certified-border);
     color: var(--trust-certified-fg);
   }
-  .neo-chip-trust-sandbox {
+  .neo-chip--trust-sandbox {
     --chip-color: var(--trust-sandbox-fg);
     background: var(--trust-sandbox-bg);
     border-color: var(--trust-sandbox-border);
@@ -568,41 +566,41 @@
   }
 
   /* ── Priority badges (solid fill, no visible border) ── */
-  .neo-chip-priority-hot {
+  .neo-chip--priority-hot {
     --chip-color: var(--destructive);
   }
-  .neo-chip-priority-trending {
+  .neo-chip--priority-trending {
     --chip-color: var(--accent-orange);
   }
-  .neo-chip-priority-new {
+  .neo-chip--priority-new {
     --chip-color: var(--accent-blue);
   }
-  .neo-chip-priority-urgent {
+  .neo-chip--priority-urgent {
     --chip-color: var(--accent-amber);
   }
-  .neo-chip-priority-hot,
-  .neo-chip-priority-trending,
-  .neo-chip-priority-new,
-  .neo-chip-priority-urgent {
+  .neo-chip--priority-hot,
+  .neo-chip--priority-trending,
+  .neo-chip--priority-new,
+  .neo-chip--priority-urgent {
     background: var(--chip-color);
     border-color: var(--chip-color);
     color: var(--chip-fg);
   }
   /* Priority WCAG text — per-accent adaptive text */
   /* Light mode: dark on warm bgs, white on blue */
-  :root .neo-chip-priority-hot,
-  :root .neo-chip-priority-trending,
-  :root .neo-chip-priority-urgent {
+  :root .neo-chip--priority-hot,
+  :root .neo-chip--priority-trending,
+  :root .neo-chip--priority-urgent {
     --chip-fg: var(--chip-fg-on-light);
   }
-  :root .neo-chip-priority-new {
+  :root .neo-chip--priority-new {
     --chip-fg: var(--chip-fg-on-dark);
   }
   /* Dark mode: dark on all (blue L=0.58 dark text works) */
-  html.dark .neo-chip-priority-hot,
-  html.dark .neo-chip-priority-trending,
-  html.dark .neo-chip-priority-new,
-  html.dark .neo-chip-priority-urgent {
+  html.dark .neo-chip--priority-hot,
+  html.dark .neo-chip--priority-trending,
+  html.dark .neo-chip--priority-new,
+  html.dark .neo-chip--priority-urgent {
     --chip-fg: var(--chip-fg-on-light);
   }
 
@@ -724,7 +722,7 @@
     height: 14px;
     background: var(--card);
     border: var(--border-width-base) solid var(--border);
-    border-radius: var(--radius-neo, 2px);
+    border-radius: var(--radius-neo);
     overflow: hidden;
   }
 
@@ -910,7 +908,7 @@
       background 150ms ease;
     padding: 0;
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   .theme-toggle-btn + .theme-toggle-btn {
@@ -935,7 +933,7 @@
   .theme-toggle-btn:focus-visible {
     outline: var(--border-width-thin) solid var(--border);
     outline-offset: 2px;
-    z-index: 2;
+    z-index: var(--z-above);
   }
 
   .theme-toggle-btn svg.lucide {
@@ -1236,7 +1234,7 @@
     grid-template-columns: repeat(6, 1fr);
     gap: 14px;
     width: fit-content;
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   .page-bg-dot-grid span {
@@ -1286,7 +1284,7 @@
   }
   body > *:not(.page-bg):not(.skip-link) {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
   }
 
   /* ================================================================
@@ -1492,7 +1490,7 @@
     left: 0;
     right: 0;
     height: 28px;
-    z-index: 10;
+    z-index: var(--z-local);
     pointer-events: none;
     background: var(--background);
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpolygon points='0,20 12,0 24,20' fill='white'/%3E%3C/svg%3E");
@@ -1521,7 +1519,7 @@
     mask-position: 0 bottom;
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
-    z-index: 11;
+    z-index: var(--z-raised);
     pointer-events: none;
   }
 
@@ -1790,12 +1788,12 @@
 
   /* Link hover in transparent state */
   .nav-03-link:hover {
-    color: oklch(0.55 0.22 25) !important;
+    color: var(--destructive) !important;
     text-decoration: none !important;
   }
   /* Logo hover in transparent state — match link hover */
   .nav-logo-link:hover .nav-logo-svg {
-    color: oklch(0.55 0.22 25) !important;
+    color: var(--destructive) !important;
   }
 
   /* ── Nav link text (pre-version match) ───────────────────────────── */
@@ -1917,6 +1915,27 @@
     .nav-04-layout > footer {
       padding-left: calc(var(--nav-w) + var(--nav-gap));
     }
+    /* Full-viewport background filler behind footer in sidebar layouts */
+    .nav-04-layout > footer {
+      position: relative;
+    }
+    .nav-04-layout > footer::before {
+      content: '';
+      position: absolute;
+      top: -3px;                       /* cover the border-top */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: calc(100% + 3px);
+      background-color: var(--card);
+      border-top: 3px solid var(--border);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .nav-04-layout > footer > * {
+      position: relative;
+      z-index: 1;
+    }
     /* Hero wrapper: strip the -mt-16/pt-16 (no top nav to clear) */
     .nav-04-layout main > .relative.-mt-16 {
       margin-top: 0;
@@ -1963,11 +1982,13 @@
   /* ── Footer oversized logo with torchlight reveal ────────────────── */
   .footer-logo-wrap {
     position: relative;
-    max-width: var(--max-width-content, 70rem);
-    margin: 0 auto;
-    padding: 2rem 1.5rem 0;
+    /* Break out of container px-6 to fill full width */
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding: 2rem 0 0;
     overflow: hidden;
-    max-height: 220px;
+    /* Clip bottom ~20px of the logo for a tighter fit */
+    margin-bottom: -20px;
   }
 
   .footer-logo-wrap svg.footer-logo-base {
@@ -1981,7 +2002,7 @@
   .footer-logo-torch {
     position: absolute;
     inset: 0;
-    padding: 2rem 1.5rem 0;
+    padding: 2rem 0 0;
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -2031,7 +2052,7 @@
       display: none;
     }
     .footer-logo-wrap {
-      max-height: 140px;
+      margin-bottom: -10px;
     }
   }
 
@@ -2050,7 +2071,7 @@
   /* ── Job Board filters (search, dropdowns, badges) ─────────────── */
   .job-board-filters-region {
     position: relative;
-    z-index: 40;
+    z-index: var(--z-component);
   }
   .job-filter-dd {
     position: relative;
@@ -2146,7 +2167,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    z-index: 2;
+    z-index: var(--z-above);
     pointer-events: none;
   }
   .job-filter-btn-badge.is-visible {
@@ -2204,7 +2225,7 @@
     height: 14px;
     background: var(--card);
     border: var(--border-width-base) solid var(--border);
-    border-radius: var(--radius-neo, 2px);
+    border-radius: var(--radius-neo);
     overflow: hidden;
   }
   .neo-progress__fill {
@@ -2249,17 +2270,17 @@
     position: fixed;
     left: 24px;
     bottom: -4px;
-    z-index: var(--z-modal, 200);
+    z-index: var(--z-modal);
     width: 36px;
     height: 40px;
     padding: 0 0 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-neo, 2px) var(--radius-neo, 2px) 0 0;
-    background: var(--card, #fff);
-    border: var(--border-width-thin, 2px) solid var(--border, #000);
-    box-shadow: 3px -3px 0 var(--border, #000);
+    border-radius: var(--radius-neo) var(--radius-neo) 0 0;
+    background: var(--card);
+    border: var(--border-width-thin) solid var(--border);
+    box-shadow: 3px -3px 0 var(--border);
     cursor: pointer;
     transition:
       transform 150ms ease,
@@ -2267,7 +2288,7 @@
   }
   .theme-customizer-trigger:hover {
     transform: translateY(-2px);
-    box-shadow: 3px -4px 0 var(--border, #000);
+    box-shadow: 3px -4px 0 var(--border);
   }
 
   /* ── Bottom sheet (full-width bar) ──────────────────────── */
@@ -2276,9 +2297,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: var(--z-modal, 200);
-    background: var(--card, #fff);
-    border-top: var(--border-width-base, 3px) solid var(--border, #000);
+    z-index: var(--z-modal);
+    background: var(--card);
+    border-top: var(--border-width-base) solid var(--border);
     transform: translateY(100%);
     transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
@@ -2336,7 +2357,7 @@
     font-size: var(--fs-caption);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--muted-foreground, #666);
+    color: var(--muted-foreground);
     white-space: nowrap;
     padding-left: 1px;
   }
@@ -2345,17 +2366,17 @@
   .tc-divider {
     width: 1px;
     align-self: stretch;
-    background: var(--input, #ddd);
+    background: var(--input);
   }
 
   /* ── Grouped toggle (shared pattern for Mode / Preset / Shadow / Border) ── */
   .tc-toggle-group {
     display: inline-flex;
     align-items: center;
-    background: var(--background, #f5f5f5);
-    border: var(--border-width-thin, 2px) solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
-    box-shadow: var(--shadow-neo-sm, 2px 2px 0 #000);
+    background: var(--background);
+    border: var(--border-width-thin) solid var(--border);
+    border-radius: var(--radius-neo);
+    box-shadow: var(--shadow-neo-sm);
     padding: 0;
     overflow: hidden;
   }
@@ -2368,7 +2389,7 @@
     background: none;
     border-radius: 0;
     cursor: pointer;
-    color: var(--foreground, #222);
+    color: var(--foreground);
     font-family: var(--font-heading, sans-serif);
     font-weight: 600;
     font-size: var(--fs-chip);
@@ -2377,21 +2398,21 @@
       color 120ms ease,
       background 120ms ease;
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
   }
   .tc-toggle-btn + .tc-toggle-btn {
-    border-left: 1px solid var(--input, #ddd);
+    border-left: 1px solid var(--input);
   }
   .tc-toggle-btn:hover {
-    background: var(--ghost-ink-strong, oklch(0 0 0 / 0.06));
+    background: var(--ghost-ink-strong);
   }
   .tc-toggle-btn.active {
-    color: var(--primary-foreground, #1a1a00);
-    background: var(--primary, #e5c100);
+    color: var(--primary-foreground);
+    background: var(--primary);
   }
   .tc-toggle-btn.active + .tc-toggle-btn,
   .tc-toggle-btn + .tc-toggle-btn.active {
-    border-left-color: var(--border, #000);
+    border-left-color: var(--border);
   }
 
   /* ── Preset swatch (inside toggle buttons) ───────────────── */
@@ -2399,7 +2420,7 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    border: 2px solid var(--border, #000);
+    border: 2px solid var(--border);
     flex-shrink: 0;
   }
 
@@ -2422,7 +2443,7 @@
     -webkit-appearance: none;
     appearance: none;
     height: 5px;
-    background: var(--input, #ddd);
+    background: var(--input);
     border-radius: 3px;
     outline: none;
   }
@@ -2430,20 +2451,20 @@
     -webkit-appearance: none;
     width: 14px;
     height: 14px;
-    background: var(--primary, #e5c100);
-    border: 2px solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
+    background: var(--primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-neo);
     cursor: pointer;
-    box-shadow: 1px 1px 0 var(--border, #000);
+    box-shadow: 1px 1px 0 var(--border);
   }
   .tc-radius-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
-    background: var(--primary, #e5c100);
-    border: 2px solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
+    background: var(--primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-neo);
     cursor: pointer;
-    box-shadow: 1px 1px 0 var(--border, #000);
+    box-shadow: 1px 1px 0 var(--border);
   }
   .tc-radius-value {
     font-family: var(--font-mono, monospace);
@@ -2464,7 +2485,7 @@
     -webkit-appearance: none;
     appearance: none;
     height: 5px;
-    background: var(--input, #ddd);
+    background: var(--input);
     border-radius: 3px;
     outline: none;
   }
@@ -2472,20 +2493,20 @@
     -webkit-appearance: none;
     width: 14px;
     height: 14px;
-    background: var(--primary, #e5c100);
-    border: 2px solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
+    background: var(--primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-neo);
     cursor: pointer;
-    box-shadow: 1px 1px 0 var(--border, #000);
+    box-shadow: 1px 1px 0 var(--border);
   }
   .tc-depth-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
-    background: var(--primary, #e5c100);
-    border: 2px solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
+    background: var(--primary);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-neo);
     cursor: pointer;
-    box-shadow: 1px 1px 0 var(--border, #000);
+    box-shadow: 1px 1px 0 var(--border);
   }
   .tc-depth-value {
     font-family: var(--font-mono, monospace);
@@ -2517,10 +2538,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--background, #f5f5f5);
-    border: var(--border-width-thin, 2px) solid var(--border, #000);
-    border-radius: var(--radius-neo, 2px);
-    box-shadow: var(--shadow-neo-sm, 2px 2px 0 #000);
+    background: var(--background);
+    border: var(--border-width-thin) solid var(--border);
+    border-radius: var(--radius-neo);
+    box-shadow: var(--shadow-neo-sm);
     cursor: pointer;
     transition:
       transform 100ms ease,
@@ -2528,7 +2549,7 @@
   }
   .tc-bar-close:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 3px 3px 0 var(--border, #000);
+    box-shadow: 3px 3px 0 var(--border);
   }
 
   /* ================================================================
@@ -2538,7 +2559,7 @@
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
-    background: var(--overlay-backdrop, oklch(0.15 0.01 260 / 0.55));
+    background: var(--overlay-backdrop);
     backdrop-filter: blur(4px);
     display: none;
     align-items: flex-start;
@@ -2638,7 +2659,7 @@
     position: fixed;
     inset: 0;
     z-index: var(--z-overlay);
-    background: var(--overlay-backdrop, oklch(0.15 0.01 260 / 0.55));
+    background: var(--overlay-backdrop);
     backdrop-filter: blur(6px);
     display: none;
     align-items: flex-start;
@@ -2781,7 +2802,7 @@
     border-radius: var(--radius-neo);
   }
   .auth-modal-terms--error {
-    outline: 2px solid var(--destructive, oklch(0.62 0.22 25));
+    outline: 2px solid var(--destructive);
     outline-offset: 2px;
   }
 
@@ -2912,7 +2933,7 @@
 
   .dash-post-avatar {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
     width: 48px;
     height: 48px;
     flex-shrink: 0;
@@ -2934,7 +2955,7 @@
     position: absolute;
     bottom: -4px;
     left: -4px;
-    z-index: 2;
+    z-index: var(--z-above);
     width: 20px;
     height: 20px;
     border-radius: var(--radius-neo);
@@ -3085,7 +3106,7 @@
   /* Rank box — sits to the LEFT of avatar, 50% overlap behind it */
   .dash-lb-rank {
     position: relative;
-    z-index: 0;
+    z-index: 0; /* intentional: behind z-base avatar */
     width: 24px;
     height: 28px;
     margin-right: -4px; /* overlap 50% behind avatar */
@@ -3108,7 +3129,7 @@
    Sits in flow inside the avatar-group container. */
   .dash-lb-avatar {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-base);
     width: 48px;
     height: 48px;
     flex-shrink: 0;
@@ -3139,7 +3160,7 @@
     position: absolute;
     bottom: -3px;
     left: 14px; /* avatar left edge (12px) + 2px */
-    z-index: 2;
+    z-index: var(--z-above);
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -3335,11 +3356,11 @@
 /* Theme customizer trigger — fixed bottom-left */
 .theme-customizer-trigger {
   position: fixed !important;
-  z-index: var(--z-modal, 200) !important;
+  z-index: var(--z-modal) !important;
 }
 
 /* Theme customizer bar — fixed bottom sheet */
 .theme-customizer-bar {
   position: fixed !important;
-  z-index: var(--z-modal, 200) !important;
+  z-index: var(--z-modal) !important;
 }

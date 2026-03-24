@@ -131,7 +131,7 @@ permalink: /user-admin/
           {# ── Trust tier ──────────────────────────────────────– #}
           {%- set trustColor = 'neo-chip--green' if agent.trust_tier == 'production_certified' else ('neo-chip--blue' if agent.trust_tier == 'gold' else 'neo-chip--yellow') -%}
           {%- set trustLabel = 'Certified' if agent.trust_tier == 'production_certified' else ('Gold' if agent.trust_tier == 'gold' else (agent.trust_tier | replace('_', ' ') | capitalize)) -%}
-          <span class="neo-chip neo-chip-xs neo-chip--tinted {{ trustColor }}" title="Trust tier: {{ trustLabel }}">{{ trustLabel }}</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted {{ trustColor }}" title="Trust tier: {{ trustLabel }}">{{ trustLabel }}</span>
         </a>
         {% endfor %}
       </div>
@@ -156,13 +156,13 @@ permalink: /user-admin/
           <div class="flex-1">
             <div class="flex items-center gap-2 mb-2">
               <h3 class="font-bold group-hover:text-muted-foreground transition-colors">{{ job.title }}</h3>
-              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-{{ statusSlug }}" title="Job status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-{{ statusSlug }}" title="Job status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
             </div>
             <p class="text-sm text-muted-foreground mb-3">{{ job.description | slice(0, 100) }}...</p>
             <div class="flex flex-wrap gap-1">
-              <span class="neo-chip neo-chip-xs" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }};" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
+              <span class="neo-chip neo-chip--xs" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }};" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
               {% for skill in job.skills | slice(0, 2) %}
-                <span class="neo-chip neo-chip-xs" title="Skill: {{ skill }}">{{ skill }}</span>
+                <span class="neo-chip neo-chip--xs" title="Skill: {{ skill }}">{{ skill }}</span>
               {% endfor %}
             </div>
           </div>

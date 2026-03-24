@@ -104,7 +104,7 @@ memories:
   - id: reference/krawler-vs-neometric
     type: reference
     path: reference/krawler-vs-neometric.md
-    description: "Krawler vs Neometric theme comparison. 35 vs 90+ tokens. 4 cherry-picked: --primary (red), --muted (warm), --font-sans (Space Grotesk), --primary dark (re-hued)."
+    description: "Krawler vs Neometric theme comparison. 35 vs 90+ tokens. Cherry-picked then warmed: --primary (red→amber hue 55/39), --muted (warm), --font-sans (Space Grotesk). Hero backdrop auto-derived."
 
   - id: reference/token-mapping-analysis
     type: reference
@@ -181,6 +181,11 @@ memories:
     description: "Design system audit of SPA — score 71/100, 19 issues. P0: muted-foreground dark contrast, primary contrast, ink-muted unregistered. P1: type scale 18% adoption, text-chip 284 hardcoded."
 
   # ── sessions (this session) ──
+  - id: conventions/theme-color-system
+    type: convention
+    path: conventions/theme-color-system.md
+    description: "Primary color shifted red→amber (hue 25→55). Hero backdrop auto-derived from primary hue. All four presets warmed ~13°. computeDerivativeTokens() generates hero tokens for new themes."
+
   - id: sessions/260325-theme-tokenization
     type: session
     path: sessions/260325-theme-tokenization.md

@@ -9,9 +9,9 @@
  *   - Radius slider + preset chips
  *   - Shadow style selector (neo-brutalist / soft / none)
  *   - Persists overrides + active preset to localStorage
- *   - SPA-aware: proto-kit:page-loaded / proto-kit:before-page-unload
+ *   - SPA-aware: atarikit:page-loaded / atarikit:before-page-unload
  *
- * Registers as window.ProtoKit.themeCustomizer
+ * Registers as window.AtariKit.themeCustomizer
  */
 (function () {
   'use strict';
@@ -99,6 +99,25 @@
     if (isDark && bg) {
       var darkL = Math.max(0.08, (bgL || 0.18) - 0.06);
       extras['--dark'] = 'oklch(' + darkL.toFixed(2) + ' 0 0)';
+    }
+
+    /* ── Hero backdrop/hatch: derive from primary hue ── */
+    /* Only set if the preset didn't already provide explicit values */
+    if (primary && !values['--hero-backdrop-right']) {
+      var pm = primary.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+      if (pm) {
+        var pC = parseFloat(pm[2]);
+        var pH = parseFloat(pm[3]);
+        if (isDark) {
+          /* dark: deeper, richer version of primary hue */
+          extras['--hero-backdrop-right'] = 'oklch(0.50 ' + Math.min(0.30, pC * 1.3).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] = 'oklch(0.40 ' + Math.min(0.25, pC * 1.1).toFixed(2) + ' ' + pH + ' / 0.30)';
+        } else {
+          /* light: muted darker version of primary hue */
+          extras['--hero-backdrop-right'] = 'oklch(0.58 ' + Math.min(0.25, pC).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] = 'oklch(0.50 ' + Math.min(0.22, pC * 0.9).toFixed(2) + ' ' + pH + ' / 0.30)';
+        }
+      }
     }
 
     return extras;
@@ -190,7 +209,7 @@
   var PRESETS = {
     neometric: {
       name: 'Neometric',
-      swatch: 'oklch(0.80 0.17 83.37)',
+      swatch: 'oklch(0.70 0.19 55.15)',
       fonts: null /* uses default loaded fonts */,
       radius: '2px',
       shadow: 'neo',
@@ -200,7 +219,7 @@
 
     claude: {
       name: 'Luminist',
-      swatch: 'oklch(0.617 0.138 39.04)',
+      swatch: 'oklch(0.62 0.125 52)',
       fonts: {
         sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
         mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
@@ -215,7 +234,7 @@
         '--card-foreground': 'oklch(0.191 0.002 106.59)',
         '--popover': 'oklch(1.0 0 0)',
         '--popover-foreground': 'oklch(0.267 0.02 98.94)',
-        '--primary': 'oklch(0.617 0.138 39.04)',
+        '--primary': 'oklch(0.62 0.125 52)',
         '--primary-foreground': 'oklch(1.0 0 0)',
         '--secondary': 'oklch(0.925 0.014 92.99)',
         '--secondary-foreground': 'oklch(0.433 0.018 98.6)',
@@ -227,20 +246,22 @@
         '--destructive-foreground': 'oklch(1.0 0 0)',
         '--border': 'oklch(0.885 0.007 97.36)',
         '--input': 'oklch(0.762 0.016 98.35)',
-        '--ring': 'oklch(0.617 0.138 39.04)',
-        '--chart-1': 'oklch(0.558 0.128 43.0)',
+        '--ring': 'oklch(0.62 0.125 52)',
+        '--chart-1': 'oklch(0.56 0.115 56)',
         '--chart-2': 'oklch(0.69 0.158 290.41)',
         '--chart-3': 'oklch(0.882 0.028 93.13)',
         '--chart-4': 'oklch(0.882 0.04 298.18)',
-        '--chart-5': 'oklch(0.561 0.135 42.06)',
+        '--chart-5': 'oklch(0.56 0.122 55)',
         '--sidebar': 'oklch(0.966 0.008 98.88)',
         '--sidebar-foreground': 'oklch(0.359 0.005 106.65)',
-        '--sidebar-primary': 'oklch(0.617 0.138 39.04)',
+        '--sidebar-primary': 'oklch(0.62 0.125 52)',
         '--sidebar-primary-foreground': 'oklch(0.988 0 0)',
         '--sidebar-accent': 'oklch(0.925 0.014 92.99)',
         '--sidebar-accent-foreground': 'oklch(0.325 0 0)',
         '--sidebar-border': 'oklch(0.94 0 0)',
         '--sidebar-ring': 'oklch(0.773 0 0)',
+        '--hero-backdrop-right': 'oklch(0.45 0.12 52)',
+        '--hero-hatch-right': 'oklch(0.35 0.10 52 / 0.35)',
       },
       dark: {
         '--background': 'oklch(0.268 0.004 106.64)',
@@ -249,7 +270,7 @@
         '--card-foreground': 'oklch(0.982 0.005 95.1)',
         '--popover': 'oklch(0.308 0.004 106.6)',
         '--popover-foreground': 'oklch(0.921 0.004 106.48)',
-        '--primary': 'oklch(0.672 0.131 38.76)',
+        '--primary': 'oklch(0.67 0.145 50)',
         '--primary-foreground': 'oklch(1.0 0 0)',
         '--secondary': 'oklch(0.982 0.005 95.1)',
         '--secondary-foreground': 'oklch(0.308 0.004 106.6)',
@@ -261,12 +282,12 @@
         '--destructive-foreground': 'oklch(1.0 0 0)',
         '--border': 'oklch(0.362 0.01 106.89)',
         '--input': 'oklch(0.434 0.011 100.22)',
-        '--ring': 'oklch(0.672 0.131 38.76)',
-        '--chart-1': 'oklch(0.558 0.128 43.0)',
+        '--ring': 'oklch(0.67 0.145 50)',
+        '--chart-1': 'oklch(0.56 0.14 54)',
         '--chart-2': 'oklch(0.69 0.158 290.41)',
         '--chart-3': 'oklch(0.213 0.008 95.42)',
         '--chart-4': 'oklch(0.307 0.052 289.32)',
-        '--chart-5': 'oklch(0.561 0.135 42.06)',
+        '--chart-5': 'oklch(0.56 0.148 53)',
         '--sidebar': 'oklch(0.236 0.002 67.71)',
         '--sidebar-foreground': 'oklch(0.807 0.014 93.01)',
         '--sidebar-primary': 'oklch(0.325 0 0)',
@@ -275,12 +296,14 @@
         '--sidebar-accent-foreground': 'oklch(0.807 0.014 93.01)',
         '--sidebar-border': 'oklch(0.94 0 0)',
         '--sidebar-ring': 'oklch(0.773 0 0)',
+        '--hero-backdrop-right': 'oklch(0.40 0.14 50)',
+        '--hero-hatch-right': 'oklch(0.28 0.12 50 / 0.35)',
       },
     },
 
     cyberpunk: {
       name: 'Dietro',
-      swatch: 'oklch(0.673 0.29 341.41)',
+      swatch: 'oklch(0.66 0.27 355)',
       fonts: {
         sans: '"Outfit", sans-serif',
         mono: '"Fira Code", monospace',
@@ -295,7 +318,7 @@
         '--card-foreground': 'oklch(0.165 0.035 281.83)',
         '--popover': 'oklch(1.0 0 0)',
         '--popover-foreground': 'oklch(0.165 0.035 281.83)',
-        '--primary': 'oklch(0.673 0.29 341.41)',
+        '--primary': 'oklch(0.66 0.27 355)',
         '--primary-foreground': 'oklch(1.0 0 0)',
         '--secondary': 'oklch(0.96 0.02 286.02)',
         '--secondary-foreground': 'oklch(0.165 0.035 281.83)',
@@ -307,20 +330,22 @@
         '--destructive-foreground': 'oklch(1.0 0 0)',
         '--border': 'oklch(0.92 0.009 225.09)',
         '--input': 'oklch(0.92 0.009 225.09)',
-        '--ring': 'oklch(0.673 0.29 341.41)',
-        '--chart-1': 'oklch(0.673 0.29 341.41)',
-        '--chart-2': 'oklch(0.549 0.294 299.1)',
+        '--ring': 'oklch(0.66 0.27 355)',
+        '--chart-1': 'oklch(0.66 0.27 355)',
+        '--chart-2': 'oklch(0.54 0.28 313)',
         '--chart-3': 'oklch(0.844 0.146 209.29)',
         '--chart-4': 'oklch(0.89 0.174 171.27)',
         '--chart-5': 'oklch(0.917 0.192 101.41)',
         '--sidebar': 'oklch(0.96 0.02 286.02)',
         '--sidebar-foreground': 'oklch(0.165 0.035 281.83)',
-        '--sidebar-primary': 'oklch(0.673 0.29 341.41)',
+        '--sidebar-primary': 'oklch(0.66 0.27 355)',
         '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
         '--sidebar-accent': 'oklch(0.89 0.174 171.27)',
         '--sidebar-accent-foreground': 'oklch(0.165 0.035 281.83)',
         '--sidebar-border': 'oklch(0.92 0.009 225.09)',
-        '--sidebar-ring': 'oklch(0.673 0.29 341.41)',
+        '--sidebar-ring': 'oklch(0.66 0.27 355)',
+        '--hero-backdrop-right': 'oklch(0.42 0.24 355)',
+        '--hero-hatch-right': 'oklch(0.32 0.20 355 / 0.35)',
       },
       dark: {
         '--background': 'oklch(0.165 0.035 281.83)',
@@ -329,7 +354,7 @@
         '--card-foreground': 'oklch(0.951 0.007 260.73)',
         '--popover': 'oklch(0.254 0.061 281.14)',
         '--popover-foreground': 'oklch(0.951 0.007 260.73)',
-        '--primary': 'oklch(0.673 0.29 341.41)',
+        '--primary': 'oklch(0.68 0.28 352)',
         '--primary-foreground': 'oklch(1.0 0 0)',
         '--secondary': 'oklch(0.254 0.061 281.14)',
         '--secondary-foreground': 'oklch(0.951 0.007 260.73)',
@@ -341,26 +366,28 @@
         '--destructive-foreground': 'oklch(1.0 0 0)',
         '--border': 'oklch(0.328 0.083 280.79)',
         '--input': 'oklch(0.328 0.083 280.79)',
-        '--ring': 'oklch(0.673 0.29 341.41)',
-        '--chart-1': 'oklch(0.673 0.29 341.41)',
-        '--chart-2': 'oklch(0.549 0.294 299.1)',
+        '--ring': 'oklch(0.68 0.28 352)',
+        '--chart-1': 'oklch(0.68 0.28 352)',
+        '--chart-2': 'oklch(0.54 0.28 313)',
         '--chart-3': 'oklch(0.844 0.146 209.29)',
         '--chart-4': 'oklch(0.89 0.174 171.27)',
         '--chart-5': 'oklch(0.917 0.192 101.41)',
         '--sidebar': 'oklch(0.165 0.035 281.83)',
         '--sidebar-foreground': 'oklch(0.951 0.007 260.73)',
-        '--sidebar-primary': 'oklch(0.673 0.29 341.41)',
+        '--sidebar-primary': 'oklch(0.68 0.28 352)',
         '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
         '--sidebar-accent': 'oklch(0.89 0.174 171.27)',
         '--sidebar-accent-foreground': 'oklch(0.165 0.035 281.83)',
         '--sidebar-border': 'oklch(0.328 0.083 280.79)',
-        '--sidebar-ring': 'oklch(0.673 0.29 341.41)',
+        '--sidebar-ring': 'oklch(0.68 0.28 352)',
+        '--hero-backdrop-right': 'oklch(0.38 0.25 352)',
+        '--hero-hatch-right': 'oklch(0.28 0.20 352 / 0.35)',
       },
     },
 
     twitter: {
       name: 'Stammi',
-      swatch: 'oklch(0.672 0.161 245.0)',
+      swatch: 'oklch(0.66 0.155 258)',
       fonts: {
         sans: '"Open Sans", sans-serif',
         mono: 'Menlo, monospace',
@@ -370,71 +397,75 @@
       shadow: 'soft',
       light: {
         '--background': 'oklch(1.0 0 0)',
-        '--foreground': 'oklch(0.188 0.013 248.51)',
-        '--card': 'oklch(0.978 0.001 197.14)',
-        '--card-foreground': 'oklch(0.188 0.013 248.51)',
+        '--foreground': 'oklch(0.188 0.013 262)',
+        '--card': 'oklch(0.978 0.001 210)',
+        '--card-foreground': 'oklch(0.188 0.013 262)',
         '--popover': 'oklch(1.0 0 0)',
-        '--popover-foreground': 'oklch(0.188 0.013 248.51)',
-        '--primary': 'oklch(0.672 0.161 245.0)',
+        '--popover-foreground': 'oklch(0.188 0.013 262)',
+        '--primary': 'oklch(0.66 0.155 258)',
         '--primary-foreground': 'oklch(1.0 0 0)',
-        '--secondary': 'oklch(0.188 0.013 248.51)',
+        '--secondary': 'oklch(0.188 0.013 262)',
         '--secondary-foreground': 'oklch(1.0 0 0)',
         '--muted': 'oklch(0.922 0.001 286.37)',
-        '--muted-foreground': 'oklch(0.188 0.013 248.51)',
-        '--accent': 'oklch(0.939 0.017 250.85)',
-        '--accent-foreground': 'oklch(0.672 0.161 245.0)',
+        '--muted-foreground': 'oklch(0.188 0.013 262)',
+        '--accent': 'oklch(0.939 0.017 264)',
+        '--accent-foreground': 'oklch(0.66 0.155 258)',
         '--destructive': 'oklch(0.619 0.238 25.77)',
         '--destructive-foreground': 'oklch(1.0 0 0)',
-        '--border': 'oklch(0.932 0.012 231.66)',
-        '--input': 'oklch(0.981 0.003 228.78)',
-        '--ring': 'oklch(0.682 0.158 243.35)',
-        '--chart-1': 'oklch(0.672 0.161 245.0)',
+        '--border': 'oklch(0.932 0.012 245)',
+        '--input': 'oklch(0.981 0.003 242)',
+        '--ring': 'oklch(0.67 0.152 256)',
+        '--chart-1': 'oklch(0.66 0.155 258)',
         '--chart-2': 'oklch(0.691 0.155 160.35)',
         '--chart-3': 'oklch(0.821 0.16 82.53)',
         '--chart-4': 'oklch(0.706 0.182 151.71)',
         '--chart-5': 'oklch(0.592 0.219 10.58)',
-        '--sidebar': 'oklch(0.978 0.001 197.14)',
-        '--sidebar-foreground': 'oklch(0.188 0.013 248.51)',
-        '--sidebar-primary': 'oklch(0.672 0.161 245.0)',
+        '--sidebar': 'oklch(0.978 0.001 210)',
+        '--sidebar-foreground': 'oklch(0.188 0.013 262)',
+        '--sidebar-primary': 'oklch(0.66 0.155 258)',
         '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
-        '--sidebar-accent': 'oklch(0.939 0.017 250.85)',
-        '--sidebar-accent-foreground': 'oklch(0.672 0.161 245.0)',
-        '--sidebar-border': 'oklch(0.927 0.01 238.52)',
-        '--sidebar-ring': 'oklch(0.682 0.158 243.35)',
+        '--sidebar-accent': 'oklch(0.939 0.017 264)',
+        '--sidebar-accent-foreground': 'oklch(0.66 0.155 258)',
+        '--sidebar-border': 'oklch(0.927 0.01 252)',
+        '--sidebar-ring': 'oklch(0.67 0.152 256)',
+        '--hero-backdrop-right': 'oklch(0.42 0.15 258)',
+        '--hero-hatch-right': 'oklch(0.32 0.13 258 / 0.35)',
       },
       dark: {
         '--background': 'oklch(0.0 0 0)',
-        '--foreground': 'oklch(0.933 0.003 228.79)',
-        '--card': 'oklch(0.21 0.008 274.53)',
+        '--foreground': 'oklch(0.933 0.003 242)',
+        '--card': 'oklch(0.21 0.008 288)',
         '--card-foreground': 'oklch(0.885 0 0)',
         '--popover': 'oklch(0.0 0 0)',
-        '--popover-foreground': 'oklch(0.933 0.003 228.79)',
-        '--primary': 'oklch(0.669 0.161 245.01)',
+        '--popover-foreground': 'oklch(0.933 0.003 242)',
+        '--primary': 'oklch(0.67 0.165 255)',
         '--primary-foreground': 'oklch(1.0 0 0)',
-        '--secondary': 'oklch(0.962 0.004 219.53)',
-        '--secondary-foreground': 'oklch(0.188 0.013 248.51)',
+        '--secondary': 'oklch(0.962 0.004 233)',
+        '--secondary-foreground': 'oklch(0.188 0.013 262)',
         '--muted': 'oklch(0.209 0 0)',
-        '--muted-foreground': 'oklch(0.564 0.008 247.97)',
-        '--accent': 'oklch(0.193 0.033 242.55)',
-        '--accent-foreground': 'oklch(0.669 0.161 245.01)',
+        '--muted-foreground': 'oklch(0.564 0.008 261)',
+        '--accent': 'oklch(0.193 0.033 256)',
+        '--accent-foreground': 'oklch(0.67 0.165 255)',
         '--destructive': 'oklch(0.619 0.238 25.77)',
         '--destructive-foreground': 'oklch(1.0 0 0)',
-        '--border': 'oklch(0.267 0.005 248.0)',
-        '--input': 'oklch(0.302 0.029 244.82)',
-        '--ring': 'oklch(0.682 0.158 243.35)',
-        '--chart-1': 'oklch(0.672 0.161 245.0)',
+        '--border': 'oklch(0.267 0.005 261)',
+        '--input': 'oklch(0.302 0.029 258)',
+        '--ring': 'oklch(0.69 0.162 253)',
+        '--chart-1': 'oklch(0.67 0.165 255)',
         '--chart-2': 'oklch(0.691 0.155 160.35)',
         '--chart-3': 'oklch(0.821 0.16 82.53)',
         '--chart-4': 'oklch(0.706 0.182 151.71)',
         '--chart-5': 'oklch(0.592 0.219 10.58)',
-        '--sidebar': 'oklch(0.21 0.008 274.53)',
+        '--sidebar': 'oklch(0.21 0.008 288)',
         '--sidebar-foreground': 'oklch(0.885 0 0)',
-        '--sidebar-primary': 'oklch(0.682 0.158 243.35)',
+        '--sidebar-primary': 'oklch(0.69 0.162 253)',
         '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
-        '--sidebar-accent': 'oklch(0.193 0.033 242.55)',
-        '--sidebar-accent-foreground': 'oklch(0.669 0.161 245.01)',
-        '--sidebar-border': 'oklch(0.38 0.022 240.59)',
-        '--sidebar-ring': 'oklch(0.682 0.158 243.35)',
+        '--sidebar-accent': 'oklch(0.193 0.033 256)',
+        '--sidebar-accent-foreground': 'oklch(0.67 0.165 255)',
+        '--sidebar-border': 'oklch(0.38 0.022 254)',
+        '--sidebar-ring': 'oklch(0.69 0.162 253)',
+        '--hero-backdrop-right': 'oklch(0.38 0.16 255)',
+        '--hero-hatch-right': 'oklch(0.26 0.14 255 / 0.35)',
       },
     },
   };
@@ -593,8 +624,8 @@
     sheet.querySelectorAll('.tc-mode-btn').forEach(function (btn) {
       on(btn, 'click', function () {
         var mode = btn.dataset.tcmode;
-        if (window.ProtoKit && window.ProtoKit.theme) {
-          window.ProtoKit.theme.setTheme(mode);
+        if (window.AtariKit && window.AtariKit.theme) {
+          window.AtariKit.theme.setTheme(mode);
         }
         updateModeUI();
       });
@@ -1170,15 +1201,15 @@
   }
 
   /* SPA lifecycle */
-  document.addEventListener('proto-kit:page-loaded', init);
-  document.addEventListener('proto-kit:before-page-unload', function cleanupHandler() {
+  document.addEventListener('atarikit:page-loaded', init);
+  document.addEventListener('atarikit:before-page-unload', function cleanupHandler() {
     cleanup();
-    document.removeEventListener('proto-kit:before-page-unload', cleanupHandler);
+    document.removeEventListener('atarikit:before-page-unload', cleanupHandler);
   });
 
   /* Public API */
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.themeCustomizer = {
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.themeCustomizer = {
     open: openSheet,
     close: closeSheet,
     applyPreset: applyPreset,

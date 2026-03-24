@@ -3,7 +3,7 @@
  * Stagger-in animation (150ms delay per child index).
  * Adds .visible class on intersection.
  * One-shot by default.
- * Re-inits on `proto-kit:page-loaded` event.
+ * Re-inits on `atarikit:page-loaded` event.
  */
 (function () {
   if (!('IntersectionObserver' in window)) {
@@ -73,14 +73,14 @@
   }
 
   // Re-init after view transitions (new content may have .reveal elements)
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // Cleanup on page unload
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (_observer) { _observer.disconnect(); _observer = null; }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.observer = { init };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.observer = { init };
 })();

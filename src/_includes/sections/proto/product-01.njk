@@ -1,0 +1,105 @@
+{# ── Product — Self-Designing Protocol ─────────────────
+   3-column layout: sidebar items left, main content center,
+   decorative shapes right. bg-secondary base.
+   ──────────────────────────────────────────────────────── #}
+<section class="section-clear bg-secondary transition-[background] duration-300">
+  <div class="grid grid-cols-12 max-lg:grid-cols-1">
+
+    {# ── Left Column — sidebar items ──────────────────── #}
+    <div class="col-span-3 max-lg:col-span-full border-r border-border/10 py-10 px-6 flex flex-col gap-6 transition-colors duration-300">
+
+      {# Sidebar text items #}
+      <div class="space-y-4">
+        {% for item in [
+          { num: "01", label: "Self-Generating Topology" },
+          { num: "02", label: "Runtime Tool Synthesis" },
+          { num: "03", label: "Knowledge Graph Memory" },
+          { num: "04", label: "Multi-Agent Coordination" }
+        ] %}
+        <div class="flex items-baseline gap-2">
+          <span class="font-mono text-[9px] font-medium text-gold tracking-wide">{{ item.num }}</span>
+          <span class="font-mono text-[10px] font-medium text-muted-foreground uppercase tracking-wide transition-colors duration-300">{{ item.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      {# Italic label #}
+      <div class="mt-4">
+        <span class="font-serif text-xl italic text-foreground/40 transition-colors duration-300">Autonomous</span>
+      </div>
+
+      {# P emblem circle #}
+      <div class="w-16 h-16 rounded-full border-2 border-border/20 flex items-center justify-center mt-2 transition-colors duration-300">
+        <span class="font-display text-2xl font-black text-foreground/15 transition-colors duration-300">P</span>
+      </div>
+
+      {# BUILT FOR AGENTS box #}
+      <div class="mt-auto border border-border/15 px-3 py-2 transition-colors duration-300">
+        <span class="font-mono text-[9px] font-bold text-muted-foreground uppercase tracking-[0.15em] transition-colors duration-300">Built for Agents</span>
+      </div>
+    </div>
+
+    {# ── Center Column — main content ─────────────────── #}
+    <div class="col-span-6 max-lg:col-span-full py-10 px-8 lg:px-12 flex flex-col transition-colors duration-300">
+
+      {# Huge headline #}
+      <h2 class="font-display text-[clamp(2.5rem,5vw,4rem)] font-black uppercase leading-[0.92] -tracking-tight text-foreground transition-colors duration-300">
+        Self-Designing<br>Protocol
+      </h2>
+
+      {# Subtitle #}
+      <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mt-3 transition-colors duration-300">
+        Proto Engine V1
+      </div>
+
+      {# Paragraph #}
+      <p class="font-mono text-[11px] leading-relaxed text-muted-foreground mt-5 max-w-md transition-colors duration-300">
+        Proto agents observe your business data, reason about the best course of action, execute multi-step workflows across 720+ apps, and iterate with updated state &mdash; all autonomously, all sandboxed, all auditable.
+      </p>
+
+      {# App line #}
+      <div class="font-mono text-[10px] font-medium text-foreground/50 uppercase tracking-wide mt-6 transition-colors duration-300">
+        Deskera Proto / 720+ Business Apps
+      </div>
+
+      {# Thick divider #}
+      <div class="w-full h-[3px] bg-border/20 mt-6 transition-colors duration-300"></div>
+
+      {# P-100 + barcode stripes #}
+      <div class="flex items-center gap-4 mt-5">
+        <span class="font-display text-sm font-black text-foreground/30 uppercase tracking-wide transition-colors duration-300">P-100</span>
+        <div class="flex gap-[2px]">
+          <div class="w-[2px] h-4 bg-border/20"></div>
+          <div class="w-[1px] h-4 bg-border/15"></div>
+          <div class="w-[3px] h-4 bg-border/20"></div>
+          <div class="w-[1px] h-4 bg-border/10"></div>
+          <div class="w-[2px] h-4 bg-border/20"></div>
+          <div class="w-[1px] h-4 bg-border/15"></div>
+          <div class="w-[2px] h-4 bg-border/20"></div>
+          <div class="w-[3px] h-4 bg-border/10"></div>
+          <div class="w-[1px] h-4 bg-border/20"></div>
+          <div class="w-[2px] h-4 bg-border/15"></div>
+        </div>
+      </div>
+    </div>
+
+    {# ── Right Column — decorative shapes ─────────────── #}
+    <div class="col-span-3 max-lg:col-span-full py-10 px-6 flex flex-col items-end gap-6 overflow-hidden transition-colors duration-300">
+
+      {# Vertical stripes #}
+      <div class="flex gap-[3px] self-end">
+        <div class="w-[2px] h-24 bg-border/10"></div>
+        <div class="w-[2px] h-24 bg-border/15"></div>
+        <div class="w-[2px] h-24 bg-border/10"></div>
+        <div class="w-[2px] h-24 bg-border/20"></div>
+        <div class="w-[2px] h-24 bg-border/10"></div>
+      </div>
+
+      {# Quarter-circle in primary #}
+      <div class="w-24 h-24 bg-primary rounded-tl-full self-end transition-[background] duration-300"></div>
+
+      {# Large donut shape #}
+      <div class="w-32 h-32 rounded-full border-[6px] border-border/10 self-end mt-auto transition-colors duration-300"></div>
+    </div>
+  </div>
+</section>

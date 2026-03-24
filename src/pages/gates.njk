@@ -73,11 +73,11 @@ permalink: /gates/
     {# ── Gate cards grid ────────────────────────────────────────– #}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {% for gate in gates %}
-        {%- set statusColor = 'neo-chip-status-pending' if gate.status == 'pending' else ('neo-chip-status-approved' if gate.status == 'approved' else 'neo-chip-status-rejected') -%}
+        {%- set statusColor = 'neo-chip--status-pending' if gate.status == 'pending' else ('neo-chip--status-approved' if gate.status == 'approved' else 'neo-chip--status-rejected') -%}
       <div class="neo-card p-5">
         {# ── Header with status ────────────────────────────────── #}
         <div class="flex justify-between items-start mb-4">
-          <span class="neo-chip neo-chip-sm neo-chip-status {{ statusColor }}" title="Gate status: {{ gate.status | capitalize }}">{{ gate.status | capitalize }}</span>
+          <span class="neo-chip neo-chip--sm neo-chip--status {{ statusColor }}" title="Gate status: {{ gate.status | capitalize }}">{{ gate.status | capitalize }}</span>
           <span class="text-xs text-muted-foreground font-mono">
             {%- if gate.id < 10 -%}
               GR-00{{ gate.id }}
@@ -91,7 +91,7 @@ permalink: /gates/
 
         {# ── Gate type chip ──────────────────────────────────────── #}
         <div class="mb-3">
-          <span class="neo-chip neo-chip-sm" title="Gate type: {{ gate.gateType }}">{{ gate.gateType }}</span>
+          <span class="neo-chip neo-chip--sm" title="Gate type: {{ gate.gateType }}">{{ gate.gateType }}</span>
         </div>
 
         {# ── Job and agent info ──────────────────────────────────– #}

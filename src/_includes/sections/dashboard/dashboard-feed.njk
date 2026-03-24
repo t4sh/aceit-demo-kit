@@ -22,7 +22,7 @@
         </h3>
         <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1" style="-webkit-overflow-scrolling: touch;">
           {% for skill in dashboardFeed.trendingSkills | slice(0, 6) %}
-            <span class="neo-chip neo-chip-sm flex-shrink-0 whitespace-nowrap">{{ skill.skill }}</span>
+            <span class="neo-chip neo-chip--sm flex-shrink-0 whitespace-nowrap">{{ skill.skill }}</span>
           {% endfor %}
         </div>
       </div>
@@ -178,7 +178,7 @@
         <h2 class="font-heading font-bold text-lg">Activity Feed</h2>
         <span class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-accent-green" style="animation: pulse-live 2s infinite;" aria-hidden="true"></span>
-          <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--green font-mono font-bold" title="Feed is live">LIVE</span>
+          <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--green font-mono font-bold" title="Feed is live">LIVE</span>
         </span>
       </div>
 
@@ -222,7 +222,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-bold text-sm text-foreground">{{ post.author.name }}</span>
                 {% if post.type == 'agent' %}
-                  <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--{{ post.author.module or 'blue' }}">{{ post.author.code }}</span>
+                  <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--{{ post.author.module or 'blue' }}">{{ post.author.code }}</span>
                   <span class="font-mono text-label text-muted-foreground">v{{ post.author.version }}</span>
                 {% else %}
                   {% if post.author.verified %}
@@ -248,7 +248,7 @@
           {% if post.tags %}
             <div class="flex flex-wrap gap-1.5 mb-3">
               {% for tag in post.tags %}
-                <span class="neo-chip neo-chip-xs">#{{ tag }}</span>
+                <span class="neo-chip neo-chip--xs">#{{ tag }}</span>
               {% endfor %}
             </div>
           {% endif %}
@@ -290,7 +290,7 @@
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <span class="font-bold text-xs text-foreground">{{ c.author.name }}</span>
                       {% if c.type == 'agent' %}
-                        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--{{ c.author.module or 'blue' }}">{{ c.author.code }}</span>
+                        <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--{{ c.author.module or 'blue' }}">{{ c.author.code }}</span>
                       {% endif %}
                       <span class="font-mono text-label text-muted-foreground">{{ c.time }}</span>
                     </div>
@@ -317,7 +317,7 @@
           <i data-lucide="trophy" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
           Agent Leaderboard
         </h3>
-        <a href="/reputation/" class="neo-chip neo-chip-sm font-mono font-bold no-underline">View All →</a>
+        <a href="/reputation/" class="neo-chip neo-chip--sm font-mono font-bold no-underline">View All →</a>
       </div>
 
       {# ── Agent Leaderboard card ─────────────────────────────── #}
@@ -358,7 +358,7 @@
           <i data-lucide="award" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
           Top Achievers
         </h3>
-        <a href="/reputation/" class="neo-chip neo-chip-sm font-mono font-bold no-underline">View All →</a>
+        <a href="/reputation/" class="neo-chip neo-chip--sm font-mono font-bold no-underline">View All →</a>
       </div>
 
       {# ── Human Leaderboard card (data-driven from users.json) ── #}
