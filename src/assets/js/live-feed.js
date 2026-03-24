@@ -11,6 +11,7 @@
   let feedAddCard = null;
   let feedIntervalMs = 4000; // updated by init() from data-feed-interval
   let _toggleHandler = null;
+  let prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** HTML-escape for defense-in-depth */
   function escHtml(str) {
@@ -55,8 +56,8 @@
     }
 
     // Refresh lucide icons if available
-    if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-      window.ProtoKit.icons.refreshIcons();
+    if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
+      window.AtariKit.icons.refreshIcons();
     }
   }
 
@@ -69,9 +70,14 @@
     feedPaused = false;
 
     // Configurable durations via data-* attributes on .live-feed container
-    const intervalMs = parseInt(container.dataset.feedInterval || '4000', 10);
-    const staggerMs = parseInt(container.dataset.feedStagger || '200', 10);
-    const exitMs = parseInt(container.dataset.feedExitDelay || '380', 10);
+    // Extend intervals and reduce animation times if prefers-reduced-motion
+    const baseIntervalMs = parseInt(container.dataset.feedInterval || '4000', 10);
+    const baseStaggerMs = parseInt(container.dataset.feedStagger || '200', 10);
+    const baseExitMs = parseInt(container.dataset.feedExitDelay || '380', 10);
+
+    const intervalMs = prefersReducedMotion ? baseIntervalMs * 2 : baseIntervalMs;
+    const staggerMs = prefersReducedMotion ? 0 : baseStaggerMs;
+    const exitMs = prefersReducedMotion ? 0 : baseExitMs;
 
     let idx = 0;
     const maxCards = 5;
@@ -126,8 +132,8 @@
     feedInterval = setInterval(addCard, intervalMs);
 
     // Refresh lucide icons (button icon may be raw <i> after view transition)
-    if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-      window.ProtoKit.icons.refreshIcons();
+    if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
+      window.AtariKit.icons.refreshIcons();
     }
   }
 
@@ -139,17 +145,17 @@
   }
 
   // Re-init after view transitions
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // Cleanup on page unload
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (feedInterval) {
       clearInterval(feedInterval);
       feedInterval = null;
     }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.liveFeed = { init, toggleLiveFeed };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.liveFeed = { init, toggleLiveFeed };
 })();

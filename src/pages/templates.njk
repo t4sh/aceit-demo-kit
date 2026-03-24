@@ -129,7 +129,7 @@ permalink: /templates/
         <div class="mb-4">
           {%- set tierColor = 'neo-chip--green' if template.requiredTrustTier == 'production_certified' else 'neo-chip--blue' -%}
           {%- set tierLabel = 'Certified' if template.requiredTrustTier == 'production_certified' else 'Gold' -%}
-          <span class="neo-chip neo-chip-sm neo-chip--tinted {{ tierColor }}" title="Trust tier: {{ tierLabel }}">
+          <span class="neo-chip neo-chip--sm neo-chip--tinted {{ tierColor }}" title="Trust tier: {{ tierLabel }}">
             <i data-lucide="award" class="lucide w-3 h-3"></i>
             {{ tierLabel }}
           </span>

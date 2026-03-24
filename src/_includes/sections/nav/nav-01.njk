@@ -24,7 +24,9 @@
           <i data-lucide="moon" class="lucide" aria-hidden="true"></i>
         </button>
       </div>
-      <a href="/dashboard/" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1">Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i></a>
+      <div id="nav-profile-slot">
+        <button type="button" data-action="open-auth-modal" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1">Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i></button>
+      </div>
     </div>
     <button type="button" class="hamburger hidden items-center justify-center w-10 h-10" data-action="toggle-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span id="hamburger-icon" class="inline-flex" aria-hidden="true"><i data-lucide="menu" class="lucide w-6 h-6"></i></span>
@@ -50,5 +52,5 @@
       <i data-lucide="moon" class="lucide" aria-hidden="true"></i>
     </button>
   </div>
-  <a href="/dashboard/" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1 mobile-menu-link" tabindex="-1">Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i></a>
+  <button type="button" data-action="open-auth-modal" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1 mobile-menu-link" tabindex="-1">Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i></button>
 </div>

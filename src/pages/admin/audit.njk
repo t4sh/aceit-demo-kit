@@ -123,7 +123,7 @@ permalink: /admin-audit/
         </thead>
         <tbody>
           {% for entry in auditLog %}
-            {%- set statusColor = 'neo-chip-status-success' if entry.status == 'success' else ('neo-chip-status-warning' if entry.status == 'warning' else 'neo-chip-status-error') -%}
+            {%- set statusColor = 'neo-chip--status-success' if entry.status == 'success' else ('neo-chip--status-warning' if entry.status == 'warning' else 'neo-chip--status-error') -%}
           <tr class="border-b border-border hover:bg-card transition-colors">
             {# Timestamp #}
             <td class="p-4">
@@ -152,7 +152,7 @@ permalink: /admin-audit/
 
             {# Status #}
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip-xs neo-chip-status {{ statusColor }}" title="Audit status: {{ entry.status | capitalize }}">
+              <span class="neo-chip neo-chip--xs neo-chip--status {{ statusColor }}" title="Audit status: {{ entry.status | capitalize }}">
                 {{ entry.status | capitalize }}
               </span>
             </td>
@@ -166,21 +166,21 @@ permalink: /admin-audit/
     <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-success" title="Success status">Success</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success" title="Success status">Success</span>
           Action completed successfully
         </h4>
         <p class="text-xs text-muted-foreground">Normal audit events that completed as expected.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-warning" title="Warning status">Warning</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning" title="Warning status">Warning</span>
           Action with warnings
         </h4>
         <p class="text-xs text-muted-foreground">Events that completed but triggered compliance warnings.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error" title="Error status">Error</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error" title="Error status">Error</span>
           Action failed
         </h4>
         <p class="text-xs text-muted-foreground">Critical events that failed validation or security checks.</p>

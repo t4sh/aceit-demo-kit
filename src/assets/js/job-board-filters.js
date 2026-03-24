@@ -304,7 +304,7 @@
       title = title.toLowerCase();
       var company = (card.querySelector('p') || {}).textContent || '';
       company = company.toLowerCase();
-      var chips = [].slice.call(card.querySelectorAll('.neo-chip-sm')).map(function (c) { return c.textContent.toLowerCase(); }).join(' ');
+      var chips = [].slice.call(card.querySelectorAll('.neo-chip--sm')).map(function (c) { return c.textContent.toLowerCase(); }).join(' ');
       var module = card.getAttribute('data-module') || '';
       var priority = card.getAttribute('data-priority') || '';
       var type = card.getAttribute('data-type') || '';
@@ -391,25 +391,25 @@
   }
 
   /* ── Re-init on SPA page load ──────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   /* ── Cleanup on page unload ────────────────────────────── */
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (closeClickHandler) {
       document.removeEventListener('click', closeClickHandler);
     }
     document.removeEventListener('keydown', handleEscape);
     document.removeEventListener('input', handleFilterInput);
     document.removeEventListener('change', handleFilterInput);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   /* ── Namespace ────────────────────────────────────────── */
   /* Global window.* functions are kept because dynamically generated
-     chip onclick handlers reference them by name. ProtoKit namespace
+     chip onclick handlers reference them by name. AtariKit namespace
      mirrors them for programmatic access. */
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.jobBoardFilters = {
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.jobBoardFilters = {
     init,
     filterJobs: window.filterJobs,
     removeJobFilter: window.removeJobFilter,

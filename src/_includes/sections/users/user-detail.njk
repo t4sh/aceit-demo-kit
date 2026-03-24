@@ -69,10 +69,10 @@
                 <span class="font-body text-sm text-muted-foreground">{{ user.title }}</span>
               {% endif %}
               {% if user.role %}
-                <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip--tinted neo-chip--blue">{{ user.role | upper }}</span>
+                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--tinted neo-chip--blue">{{ user.role | upper }}</span>
               {% endif %}
               {% if org %}
-                <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--purple">{{ org.name }}</span>
+                <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--purple">{{ org.name }}</span>
               {% endif %}
             </div>
 
@@ -85,7 +85,7 @@
             {% if user.skills %}
               <div class="flex flex-wrap gap-2 justify-center sm:justify-start mt-4">
                 {% for s in user.skills | slice(0, 6) %}
-                  <span class="neo-chip neo-chip-sm" title="Skill: {{ s }}">{{ s }}</span>
+                  <span class="neo-chip neo-chip--sm" title="Skill: {{ s }}">{{ s }}</span>
                 {% endfor %}
               </div>
             {% endif %}
@@ -128,7 +128,7 @@
                 <div class="font-body text-xs text-muted-foreground mt-1">{{ org.description }}</div>
               </div>
               <div class="pt-2">
-                <span class="neo-chip neo-chip-sm font-mono font-bold" style="background:var(--accent-blue);color:var(--background-inverse)">{{ org.plan | upper }}</span>
+                <span class="neo-chip neo-chip--sm font-mono font-bold" style="background:var(--accent-blue);color:var(--background-inverse)">{{ org.plan | upper }}</span>
               </div>
             </div>
           </div>
@@ -223,7 +223,7 @@
             </div>
             <div class="flex items-center justify-between py-2 border-b border-border/30">
               <div class="font-body text-xs text-muted-foreground">Verified</div>
-              <span class="neo-chip neo-chip-xs neo-chip--solid font-mono font-bold" style="background:var(--accent-green);color:var(--background-inverse)">YES</span>
+              <span class="neo-chip neo-chip--xs neo-chip--solid font-mono font-bold" style="background:var(--accent-green);color:var(--background-inverse)">YES</span>
             </div>
             <div class="flex items-center justify-between py-2">
               <div class="font-body text-xs text-muted-foreground">Status</div>

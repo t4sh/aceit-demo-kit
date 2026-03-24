@@ -77,6 +77,8 @@
     heroFlipWords = wordsAttr.split(',').map(function (w) { return w.trim(); }).filter(function (w) { return w.length > 0; });
     if (heroFlipWords.length === 0) return;
 
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     if (heroFlipInterval) clearInterval(heroFlipInterval);
     heroFlipIndex = 0;
 
@@ -94,7 +96,8 @@
     });
 
     // Cycle interval — configurable via data-flip-interval on container (default 2600ms)
-    var flipMs = parseInt(container.dataset.flipInterval || '2600', 10);
+    // If prefers-reduced-motion, use much longer interval to reduce motion frequency
+    var flipMs = prefersReducedMotion ? 10000 : parseInt(container.dataset.flipInterval || '2600', 10);
     heroFlipInterval = setInterval(function () {
       var el = document.getElementById('hero-flip-strip');
       var wrapEl = document.getElementById('hero-flip-wrap');
@@ -122,17 +125,17 @@
   }
 
   // Re-init after view transitions
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // Cleanup on page unload
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (heroFlipInterval) {
       clearInterval(heroFlipInterval);
       heroFlipInterval = null;
     }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.flipDisplay = { init: init };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.flipDisplay = { init: init };
 })();

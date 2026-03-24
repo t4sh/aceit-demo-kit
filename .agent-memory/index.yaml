@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-25T18:00:00Z
+updated: 2026-03-25T21:15:00Z
 
 memories:
 
@@ -78,6 +78,12 @@ memories:
     description: "Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify."
     expires: 2026-04-08
 
+  - id: context/hero-token-migration
+    type: context
+    path: context/hero-token-migration.md
+    description: "Hero-04 --h-* token migration to shadcn canonical. 16 scoped tokens → 5 standard + 7 extended. Hatching kept with --hero-* prefix. Gold derived from primary."
+    expires: 2026-04-08
+
   - id: context/footer-reorg-plan
     type: context
     path: footer-reorg-plan.md
@@ -94,6 +100,11 @@ memories:
     type: reference
     path: reference/basecoat-compat.md
     description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
+
+  - id: reference/krawler-vs-neometric
+    type: reference
+    path: reference/krawler-vs-neometric.md
+    description: "Krawler vs Neometric theme comparison. 35 vs 90+ tokens. Cherry-picked then warmed: --primary (red→amber hue 55/39), --muted (warm), --font-sans (Space Grotesk). Hero backdrop auto-derived."
 
   - id: reference/token-mapping-analysis
     type: reference
@@ -162,3 +173,20 @@ memories:
     type: session
     path: sessions/250325-spa-fixes.md
     description: "SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex), Chrome MCP-first convention, npm platform-binary guard, nav-profile token colors."
+
+  # ── audits ──
+  - id: audits/250325-design-system-audit
+    type: reference
+    path: audits/250325-design-system-audit.md
+    description: "Design system audit of SPA — score 71/100, 19 issues. P0: muted-foreground dark contrast, primary contrast, ink-muted unregistered. P1: type scale 18% adoption, text-chip 284 hardcoded."
+
+  # ── sessions (this session) ──
+  - id: conventions/theme-color-system
+    type: convention
+    path: conventions/theme-color-system.md
+    description: "Primary color shifted red→amber (hue 25→55). Hero backdrop auto-derived from primary hue. All four presets warmed ~13°. computeDerivativeTokens() generates hero tokens for new themes."
+
+  - id: sessions/260325-theme-tokenization
+    type: session
+    path: sessions/260325-theme-tokenization.md
+    description: "Krawler→Neometric cherry-pick: primary→red, font→Space Grotesk, muted→warm, primary-foreground→white, ring→purple. Nav-03 contrast fix. Design critique (74/100)."

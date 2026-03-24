@@ -1,0 +1,87 @@
+{# ── Architecture — How Proto Works ────────────────────
+   Diagram: 3 nodes (Mission -> Proto Engine -> Business Apps)
+   connected by arrows, with 4 output badges below.
+   ──────────────────────────────────────────────────────── #}
+<section class="section-clear bg-secondary border-t border-border/10 transition-[background] duration-300">
+  <div class="py-12 px-8 lg:px-12">
+
+    {# Section header #}
+    <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-2 transition-colors duration-300">System Architecture</div>
+    <h2 class="font-display text-[clamp(2rem,4vw,3rem)] font-black uppercase -tracking-tight text-foreground leading-none mb-10 transition-colors duration-300">
+      How Proto Works
+    </h2>
+
+    {# ── 3-node architecture diagram ──────────────────── #}
+    <div class="flex items-center justify-center gap-0 max-md:flex-col max-md:gap-0 max-w-3xl mx-auto">
+
+      {# Node 1: Mission #}
+      <div class="flex flex-col items-center">
+        <div class="w-40 bg-background border-2 border-border px-5 py-4 text-center transition-[background,color,border-color] duration-300">
+          <div class="font-mono text-[9px] font-medium text-gold tracking-wide mb-1">INPUT</div>
+          <div class="font-display text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">Mission</div>
+          <div class="font-mono text-[9px] text-muted-foreground mt-1 transition-colors duration-300">Natural language prompt</div>
+        </div>
+      </div>
+
+      {# Arrow 1 #}
+      <div class="flex items-center max-md:rotate-90 max-md:my-1" aria-hidden="true">
+        <div class="w-10 h-[2px] bg-border transition-colors duration-300"></div>
+        <div class="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-border transition-colors duration-300"></div>
+      </div>
+
+      {# Node 2: Proto Engine (primary accent) #}
+      <div class="flex flex-col items-center">
+        <div class="w-48 bg-primary border-2 border-primary px-5 py-5 text-center transition-[background,border-color] duration-300">
+          <div class="font-mono text-[9px] font-medium text-[oklch(1_0_0/0.5)] tracking-wide mb-1">CORE</div>
+          <div class="font-display text-base font-black text-primary-foreground uppercase -tracking-tight">Proto Engine</div>
+          <div class="font-mono text-[9px] text-[oklch(1_0_0/0.5)] mt-1">Observe / Reason / Act / Iterate</div>
+          <div class="flex justify-center gap-1 mt-2" aria-hidden="true">
+            <div class="w-1.5 h-1.5 rounded-full bg-[oklch(1_0_0/0.4)]"></div>
+            <div class="w-1.5 h-1.5 rounded-full bg-[oklch(1_0_0/0.6)]"></div>
+            <div class="w-1.5 h-1.5 rounded-full bg-[oklch(1_0_0/0.4)]"></div>
+          </div>
+        </div>
+      </div>
+
+      {# Arrow 2 #}
+      <div class="flex items-center max-md:rotate-90 max-md:my-1" aria-hidden="true">
+        <div class="w-10 h-[2px] bg-border transition-colors duration-300"></div>
+        <div class="w-0 h-0 border-t-[5px] border-t-transparent border-b-[5px] border-b-transparent border-l-[8px] border-l-border transition-colors duration-300"></div>
+      </div>
+
+      {# Node 3: Business Apps #}
+      <div class="flex flex-col items-center">
+        <div class="w-40 bg-background border-2 border-border px-5 py-4 text-center transition-[background,color,border-color] duration-300">
+          <div class="font-mono text-[9px] font-medium text-gold tracking-wide mb-1">OUTPUT</div>
+          <div class="font-display text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">Business Apps</div>
+          <div class="font-mono text-[9px] text-muted-foreground mt-1 transition-colors duration-300">720+ connectors</div>
+        </div>
+      </div>
+    </div>
+
+    {# ── Feedback loop indicator ──────────────────────── #}
+    <div class="flex justify-center mt-3 mb-8" aria-hidden="true">
+      <div class="font-mono text-[9px] text-muted-foreground tracking-wide transition-colors duration-300">
+        &larr; iterate with updated state &rarr;
+      </div>
+    </div>
+
+    {# ── 4 output badges ─────────────────────────────── #}
+    <div class="grid grid-cols-4 max-sm:grid-cols-2 gap-px bg-border/10 max-w-3xl mx-auto">
+      {% for badge in [
+        { icon: "layout-dashboard", label: "Dashboard",  desc: "Real-time agent activity" },
+        { icon: "database",         label: "Trace DB",   desc: "Full execution audit" },
+        { icon: "bell",             label: "Alerts",     desc: "Anomaly notifications" },
+        { icon: "shield-check",     label: "Approvals",  desc: "Human-in-the-loop gates" }
+      ] %}
+      <div class="bg-background px-4 py-4 text-center transition-[background,color] duration-300">
+        <div class="flex justify-center mb-2">
+          <i data-lucide="{{ badge.icon }}" class="w-5 h-5 text-primary transition-colors duration-300"></i>
+        </div>
+        <div class="font-display text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">{{ badge.label }}</div>
+        <div class="font-mono text-[9px] text-muted-foreground mt-0.5 transition-colors duration-300">{{ badge.desc }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

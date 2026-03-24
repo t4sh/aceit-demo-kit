@@ -1,8 +1,8 @@
 /**
  * Lucide Icon Refresh Utility
  * Auto-calls lucide.createIcons() on DOMContentLoaded.
- * Re-calls after proto-kit:page-loaded event and after site-theme-change event.
- * Exports refreshIcons() on window.ProtoKit.
+ * Re-calls after atarikit:page-loaded event and after site-theme-change event.
+ * Exports refreshIcons() on window.AtariKit.
  */
 (function () {
   function refreshIcons() {
@@ -19,7 +19,7 @@
   }
 
   // Re-call after view transitions (new content may have lucide icons)
-  document.addEventListener('proto-kit:page-loaded', refreshIcons);
+  document.addEventListener('atarikit:page-loaded', refreshIcons);
 
   // Re-call after theme change (icons may need recolor)
   document.addEventListener('site-theme-change', refreshIcons);
@@ -38,11 +38,11 @@
   document.addEventListener('click', handleCopyClick);
 
   // SPA cleanup
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     document.removeEventListener('click', handleCopyClick);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.icons = { refreshIcons };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.icons = { refreshIcons };
 })();

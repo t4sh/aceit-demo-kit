@@ -67,7 +67,7 @@ permalink: /admin-webhooks/
         {# ── Header with name and status ────────────────────────– #}
         <div class="flex justify-between items-start mb-4">
           <h3 class="text-lg font-bold">{{ webhook.name }}</h3>
-          <span class="neo-chip neo-chip-sm neo-chip--tinted {{ statusColor }}" title="Webhook status: {{ webhook.status | capitalize }}">
+          <span class="neo-chip neo-chip--sm neo-chip--tinted {{ statusColor }}" title="Webhook status: {{ webhook.status | capitalize }}">
             {{ webhook.status | capitalize }}
           </span>
         </div>
@@ -83,7 +83,7 @@ permalink: /admin-webhooks/
           <p class="text-xs text-muted-foreground mb-2 font-bold">Subscribed Events</p>
           <div class="flex flex-wrap gap-1">
             {% for event in webhook.events %}
-              <span class="neo-chip neo-chip-xs" title="Event: {{ event }}">{{ event }}</span>
+              <span class="neo-chip neo-chip--xs" title="Event: {{ event }}">{{ event }}</span>
             {% endfor %}
           </div>
         </div>
@@ -92,7 +92,7 @@ permalink: /admin-webhooks/
         <div class="mb-4 p-3 bg-card rounded-neo border border-border">
           <div class="flex items-center justify-between mb-2">
             <p class="text-xs font-bold">Delivery Status</p>
-            <span class="neo-chip neo-chip-xs neo-chip--tinted {{ deliveryColor }}" title="Delivery status: {{ webhook.deliveryStatus | replace('_', ' ') | capitalize }}">
+            <span class="neo-chip neo-chip--xs neo-chip--tinted {{ deliveryColor }}" title="Delivery status: {{ webhook.deliveryStatus | replace('_', ' ') | capitalize }}">
               {{ webhook.deliveryStatus | replace('_', ' ') | capitalize }}
             </span>
           </div>

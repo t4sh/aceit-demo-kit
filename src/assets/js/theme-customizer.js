@@ -9,9 +9,9 @@
  *   - Radius slider + preset chips
  *   - Shadow style selector (neo-brutalist / soft / none)
  *   - Persists overrides + active preset to localStorage
- *   - SPA-aware: proto-kit:page-loaded / proto-kit:before-page-unload
+ *   - SPA-aware: atarikit:page-loaded / atarikit:before-page-unload
  *
- * Registers as window.ProtoKit.themeCustomizer
+ * Registers as window.AtariKit.themeCustomizer
  */
 (function () {
   'use strict';
@@ -20,20 +20,20 @@
      CONSTANTS
      ================================================================ */
   var STORAGE_OVERRIDES = 'neo-theme-overrides';
-  var STORAGE_PRESET    = 'neo-theme-preset';
-  var STORAGE_FONTS     = 'neo-theme-fonts';
+  var STORAGE_PRESET = 'neo-theme-preset';
+  var STORAGE_FONTS = 'neo-theme-fonts';
 
   /* ── Propagation map: standard token → extended token(s) ──
      After the standard-default rename, core tokens map 1:1 so no reverse
      mapping is needed. Only remaining extended tokens that derive from
      standard tokens need entries here. */
   var SHADCN_TO_CANONICAL = {
-    '--muted-foreground':       ['--ink-subtle'],
-    '--chart-1':                ['--stats-card-1'],
-    '--chart-2':                ['--stats-card-2'],
-    '--chart-3':                ['--stats-card-3'],
-    '--chart-4':                ['--stats-card-4'],
-    '--chart-5':                ['--stats-bar'],
+    '--muted-foreground': ['--ink-subtle'],
+    '--chart-1': ['--stats-card-1'],
+    '--chart-2': ['--stats-card-2'],
+    '--chart-3': ['--stats-card-3'],
+    '--chart-4': ['--stats-card-4'],
+    '--chart-5': ['--stats-bar'],
   };
 
   /**
@@ -79,7 +79,7 @@
       var bL = parseLightness(border);
       if (bL !== null) {
         /* For light mode, subtle = lighter; for dark mode, subtle = darker */
-        var subtleL = isDark ? Math.max(0.15, bL - 0.10) : Math.min(0.95, bL + 0.45);
+        var subtleL = isDark ? Math.max(0.15, bL - 0.1) : Math.min(0.95, bL + 0.45);
         var borderParts = border.match(/oklch\([\d.]+ ([\d.]+) ([\d.]+)/);
         var bC = borderParts ? borderParts[1] : '0';
         var bH = borderParts ? borderParts[2] : '0';
@@ -101,6 +101,25 @@
       extras['--dark'] = 'oklch(' + darkL.toFixed(2) + ' 0 0)';
     }
 
+    /* ── Hero backdrop/hatch: derive from primary hue ── */
+    /* Only set if the preset didn't already provide explicit values */
+    if (primary && !values['--hero-backdrop-right']) {
+      var pm = primary.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+      if (pm) {
+        var pC = parseFloat(pm[2]);
+        var pH = parseFloat(pm[3]);
+        if (isDark) {
+          /* dark: deeper, richer version of primary hue */
+          extras['--hero-backdrop-right'] = 'oklch(0.50 ' + Math.min(0.30, pC * 1.3).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] = 'oklch(0.40 ' + Math.min(0.25, pC * 1.1).toFixed(2) + ' ' + pH + ' / 0.30)';
+        } else {
+          /* light: muted darker version of primary hue */
+          extras['--hero-backdrop-right'] = 'oklch(0.58 ' + Math.min(0.25, pC).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] = 'oklch(0.50 ' + Math.min(0.22, pC * 0.9).toFixed(2) + ' ' + pH + ' / 0.30)';
+        }
+      }
+    }
+
     return extras;
   }
 
@@ -110,24 +129,24 @@
       label: 'Solid',
       values: {
         /* ── Basecoat / shadcn scale ── */
-        '--shadow-sm':  '2px 2px 0 var(--border)',
-        '--shadow':     '4px 4px 0 var(--border)',
-        '--shadow-md':  '3px 3px 0 var(--border)',
-        '--shadow-lg':  '8px 8px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-sm': '2px 2px 0 var(--border)',
+        '--shadow': '4px 4px 0 var(--border)',
+        '--shadow-md': '3px 3px 0 var(--border)',
+        '--shadow-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
         /* ── Proto-kit canonical aliases (components.css reads these) ── */
-        '--shadow-base':        '4px 4px 0 var(--border)',
-        '--shadow-hover':       '6px 6px 0 var(--border)',
-        '--shadow-neo-sm':      '2px 2px 0 var(--border)',
-        '--shadow-neo':         '4px 4px 0 var(--border)',
-        '--shadow-neo-md':      '3px 3px 0 var(--border)',
-        '--shadow-neo-hover':   '6px 6px 0 var(--border)',
-        '--shadow-neo-lg':      '8px 8px 0 oklch(0 0 0 / 0.2)',
-        '--shadow-hard':        '6px 6px 0 var(--border)',
+        '--shadow-base': '4px 4px 0 var(--border)',
+        '--shadow-hover': '6px 6px 0 var(--border)',
+        '--shadow-neo-sm': '2px 2px 0 var(--border)',
+        '--shadow-neo': '4px 4px 0 var(--border)',
+        '--shadow-neo-md': '3px 3px 0 var(--border)',
+        '--shadow-neo-hover': '6px 6px 0 var(--border)',
+        '--shadow-neo-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-hard': '6px 6px 0 var(--border)',
         '--shadow-hard-accent': '6px 6px 0 var(--primary)',
         /* ── Border widths (thick for neo-brutalist) ── */
-        '--border-width-sm':   '1px',
-        '--border-width-md':   '2px',
-        '--border-width-lg':   '3px',
+        '--border-width-sm': '1px',
+        '--border-width-md': '2px',
+        '--border-width-lg': '3px',
         '--border-width-thin': '2px',
         '--border-width-base': '3px',
       },
@@ -135,23 +154,25 @@
     soft: {
       label: 'Soft',
       values: {
-        '--shadow-sm':  '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
-        '--shadow':     '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-md':  '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
-        '--shadow-lg':  '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
-        '--shadow-base':        '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-hover':       '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-sm':      '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
-        '--shadow-neo':         '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-md':      '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-hover':   '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-lg':      '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
-        '--shadow-hard':        '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-hard-accent': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-sm': '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
+        '--shadow': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-md': '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
+        '--shadow-lg': '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
+        '--shadow-base': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-hover': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-sm': '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
+        '--shadow-neo': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-md': '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-hover': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-lg':
+          '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
+        '--shadow-hard': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-hard-accent':
+          '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
         /* ── Border widths (thinner for soft look) ── */
-        '--border-width-sm':   '0px',
-        '--border-width-md':   '1px',
-        '--border-width-lg':   '1px',
+        '--border-width-sm': '0px',
+        '--border-width-md': '1px',
+        '--border-width-lg': '1px',
         '--border-width-thin': '1px',
         '--border-width-base': '1px',
       },
@@ -159,23 +180,23 @@
     none: {
       label: 'None',
       values: {
-        '--shadow-sm':  'none',
-        '--shadow':     'none',
-        '--shadow-md':  'none',
-        '--shadow-lg':  'none',
-        '--shadow-base':        'none',
-        '--shadow-hover':       'none',
-        '--shadow-neo-sm':      'none',
-        '--shadow-neo':         'none',
-        '--shadow-neo-md':      'none',
-        '--shadow-neo-hover':   'none',
-        '--shadow-neo-lg':      'none',
-        '--shadow-hard':        'none',
+        '--shadow-sm': 'none',
+        '--shadow': 'none',
+        '--shadow-md': 'none',
+        '--shadow-lg': 'none',
+        '--shadow-base': 'none',
+        '--shadow-hover': 'none',
+        '--shadow-neo-sm': 'none',
+        '--shadow-neo': 'none',
+        '--shadow-neo-md': 'none',
+        '--shadow-neo-hover': 'none',
+        '--shadow-neo-lg': 'none',
+        '--shadow-hard': 'none',
         '--shadow-hard-accent': 'none',
         /* ── Border widths (minimal for flat look) ── */
-        '--border-width-sm':   '0px',
-        '--border-width-md':   '1px',
-        '--border-width-lg':   '1px',
+        '--border-width-sm': '0px',
+        '--border-width-md': '1px',
+        '--border-width-lg': '1px',
         '--border-width-thin': '1px',
         '--border-width-base': '1px',
       },
@@ -188,247 +209,263 @@
   var PRESETS = {
     neometric: {
       name: 'Neometric',
-      swatch: 'oklch(0.80 0.17 83.37)',
-      fonts: null, /* uses default loaded fonts */
+      swatch: 'oklch(0.70 0.19 55.15)',
+      fonts: null /* uses default loaded fonts */,
       radius: '2px',
       shadow: 'neo',
-      light: null, /* null = clear overrides, use tokens.css defaults */
+      light: null /* null = clear overrides, use tokens.css defaults */,
       dark: null,
     },
 
-    luminist: {
+    claude: {
       name: 'Luminist',
-      swatch: 'oklch(0.62 0.14 39.04)',
-      fonts: { sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, monospace', link: null },
+      swatch: 'oklch(0.62 0.125 52)',
+      fonts: {
+        sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
+        mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        link: null,
+      },
       radius: '0.5rem',
       shadow: 'soft',
       light: {
-        '--background': 'oklch(0.98 0.01 95.10)',
-        '--foreground': 'oklch(0.34 0.03 95.72)',
-        '--card': 'oklch(0.98 0.01 95.10)',
-        '--card-foreground': 'oklch(0.19 0.00 106.59)',
-        '--popover': 'oklch(1.00 0 0)',
-        '--popover-foreground': 'oklch(0.27 0.02 98.94)',
-        '--primary': 'oklch(0.62 0.14 39.04)',
-        '--primary-foreground': 'oklch(1.00 0 0)',
-        '--secondary': 'oklch(0.92 0.01 92.99)',
-        '--secondary-foreground': 'oklch(0.43 0.02 98.60)',
-        '--muted': 'oklch(0.93 0.02 90.24)',
-        '--muted-foreground': 'oklch(0.61 0.01 97.42)',
-        '--accent': 'oklch(0.92 0.01 92.99)',
-        '--accent-foreground': 'oklch(0.27 0.02 98.94)',
-        '--destructive': 'oklch(0.19 0.00 106.59)',
-        '--destructive-foreground': 'oklch(1.00 0 0)',
-        '--border': 'oklch(0.38 0.02 97)',
-        '--input': 'oklch(0.76 0.02 98.35)',
-        '--ring': 'oklch(0.59 0.17 253.06)',
-        '--chart-1': 'oklch(0.56 0.13 43.00)',
-        '--chart-2': 'oklch(0.69 0.16 290.41)',
-        '--chart-3': 'oklch(0.88 0.03 93.13)',
-        '--chart-4': 'oklch(0.88 0.04 298.18)',
-        '--chart-5': 'oklch(0.56 0.13 42.06)',
-        '--sidebar': 'oklch(0.97 0.01 98.88)',
-        '--sidebar-foreground': 'oklch(0.36 0.01 106.65)',
-        '--sidebar-primary': 'oklch(0.62 0.14 39.04)',
-        '--sidebar-primary-foreground': 'oklch(0.99 0 0)',
-        '--sidebar-accent': 'oklch(0.92 0.01 92.99)',
-        '--sidebar-accent-foreground': 'oklch(0.33 0 0)',
+        '--background': 'oklch(0.982 0.005 95.1)',
+        '--foreground': 'oklch(0.344 0.027 95.72)',
+        '--card': 'oklch(0.982 0.005 95.1)',
+        '--card-foreground': 'oklch(0.191 0.002 106.59)',
+        '--popover': 'oklch(1.0 0 0)',
+        '--popover-foreground': 'oklch(0.267 0.02 98.94)',
+        '--primary': 'oklch(0.62 0.125 52)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.925 0.014 92.99)',
+        '--secondary-foreground': 'oklch(0.433 0.018 98.6)',
+        '--muted': 'oklch(0.934 0.015 90.24)',
+        '--muted-foreground': 'oklch(0.606 0.008 97.42)',
+        '--accent': 'oklch(0.925 0.014 92.99)',
+        '--accent-foreground': 'oklch(0.267 0.02 98.94)',
+        '--destructive': 'oklch(0.191 0.002 106.59)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.885 0.007 97.36)',
+        '--input': 'oklch(0.762 0.016 98.35)',
+        '--ring': 'oklch(0.62 0.125 52)',
+        '--chart-1': 'oklch(0.56 0.115 56)',
+        '--chart-2': 'oklch(0.69 0.158 290.41)',
+        '--chart-3': 'oklch(0.882 0.028 93.13)',
+        '--chart-4': 'oklch(0.882 0.04 298.18)',
+        '--chart-5': 'oklch(0.56 0.122 55)',
+        '--sidebar': 'oklch(0.966 0.008 98.88)',
+        '--sidebar-foreground': 'oklch(0.359 0.005 106.65)',
+        '--sidebar-primary': 'oklch(0.62 0.125 52)',
+        '--sidebar-primary-foreground': 'oklch(0.988 0 0)',
+        '--sidebar-accent': 'oklch(0.925 0.014 92.99)',
+        '--sidebar-accent-foreground': 'oklch(0.325 0 0)',
         '--sidebar-border': 'oklch(0.94 0 0)',
-        '--sidebar-ring': 'oklch(0.77 0 0)',
+        '--sidebar-ring': 'oklch(0.773 0 0)',
+        '--hero-backdrop-right': 'oklch(0.45 0.12 52)',
+        '--hero-hatch-right': 'oklch(0.35 0.10 52 / 0.35)',
       },
       dark: {
-        '--background': 'oklch(0.27 0.00 106.64)',
-        '--foreground': 'oklch(0.81 0.01 93.01)',
-        '--card': 'oklch(0.27 0.00 106.64)',
-        '--card-foreground': 'oklch(0.98 0.01 95.10)',
-        '--popover': 'oklch(0.31 0.00 106.60)',
-        '--popover-foreground': 'oklch(0.92 0.00 106.48)',
-        '--primary': 'oklch(0.67 0.13 38.76)',
-        '--primary-foreground': 'oklch(1.00 0 0)',
-        '--secondary': 'oklch(0.98 0.01 95.10)',
-        '--secondary-foreground': 'oklch(0.31 0.00 106.60)',
-        '--muted': 'oklch(0.22 0.00 106.71)',
-        '--muted-foreground': 'oklch(0.77 0.02 99.07)',
-        '--accent': 'oklch(0.21 0.01 95.42)',
-        '--accent-foreground': 'oklch(0.97 0.01 98.88)',
-        '--destructive': 'oklch(0.64 0.21 25.33)',
-        '--destructive-foreground': 'oklch(1.00 0 0)',
-        '--border': 'oklch(0.58 0.02 97)',
-        '--input': 'oklch(0.43 0.01 100.22)',
-        '--ring': 'oklch(0.59 0.17 253.06)',
-        '--chart-1': 'oklch(0.56 0.13 43.00)',
-        '--chart-2': 'oklch(0.69 0.16 290.41)',
-        '--chart-3': 'oklch(0.21 0.01 95.42)',
-        '--chart-4': 'oklch(0.31 0.05 289.32)',
-        '--chart-5': 'oklch(0.56 0.13 42.06)',
-        '--sidebar': 'oklch(0.24 0.00 67.71)',
-        '--sidebar-foreground': 'oklch(0.81 0.01 93.01)',
-        '--sidebar-primary': 'oklch(0.33 0 0)',
-        '--sidebar-primary-foreground': 'oklch(0.99 0 0)',
-        '--sidebar-accent': 'oklch(0.17 0.00 106.62)',
-        '--sidebar-accent-foreground': 'oklch(0.81 0.01 93.01)',
+        '--background': 'oklch(0.268 0.004 106.64)',
+        '--foreground': 'oklch(0.807 0.014 93.01)',
+        '--card': 'oklch(0.268 0.004 106.64)',
+        '--card-foreground': 'oklch(0.982 0.005 95.1)',
+        '--popover': 'oklch(0.308 0.004 106.6)',
+        '--popover-foreground': 'oklch(0.921 0.004 106.48)',
+        '--primary': 'oklch(0.67 0.145 50)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.982 0.005 95.1)',
+        '--secondary-foreground': 'oklch(0.308 0.004 106.6)',
+        '--muted': 'oklch(0.221 0.004 106.71)',
+        '--muted-foreground': 'oklch(0.771 0.017 99.07)',
+        '--accent': 'oklch(0.213 0.008 95.42)',
+        '--accent-foreground': 'oklch(0.966 0.008 98.88)',
+        '--destructive': 'oklch(0.637 0.208 25.33)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.362 0.01 106.89)',
+        '--input': 'oklch(0.434 0.011 100.22)',
+        '--ring': 'oklch(0.67 0.145 50)',
+        '--chart-1': 'oklch(0.56 0.14 54)',
+        '--chart-2': 'oklch(0.69 0.158 290.41)',
+        '--chart-3': 'oklch(0.213 0.008 95.42)',
+        '--chart-4': 'oklch(0.307 0.052 289.32)',
+        '--chart-5': 'oklch(0.56 0.148 53)',
+        '--sidebar': 'oklch(0.236 0.002 67.71)',
+        '--sidebar-foreground': 'oklch(0.807 0.014 93.01)',
+        '--sidebar-primary': 'oklch(0.325 0 0)',
+        '--sidebar-primary-foreground': 'oklch(0.988 0 0)',
+        '--sidebar-accent': 'oklch(0.168 0.002 106.62)',
+        '--sidebar-accent-foreground': 'oklch(0.807 0.014 93.01)',
         '--sidebar-border': 'oklch(0.94 0 0)',
-        '--sidebar-ring': 'oklch(0.77 0 0)',
+        '--sidebar-ring': 'oklch(0.773 0 0)',
+        '--hero-backdrop-right': 'oklch(0.40 0.14 50)',
+        '--hero-hatch-right': 'oklch(0.28 0.12 50 / 0.35)',
       },
     },
 
-    dietro: {
+    cyberpunk: {
       name: 'Dietro',
-      swatch: 'oklch(0.50 0.19 27.48)',
-      fonts: {
-        sans: '"Oxanium", sans-serif',
-        mono: '"Source Code Pro", monospace',
-        link: 'https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&display=swap',
-      },
-      radius: '0px',
-      shadow: 'neo',
-      light: {
-        '--background': 'oklch(0.85 0 0)',
-        '--foreground': 'oklch(0.24 0 0)',
-        '--card': 'oklch(0.76 0 0)',
-        '--card-foreground': 'oklch(0.24 0 0)',
-        '--popover': 'oklch(0.76 0 0)',
-        '--popover-foreground': 'oklch(0.24 0 0)',
-        '--primary': 'oklch(0.50 0.19 27.48)',
-        '--primary-foreground': 'oklch(1.00 0 0)',
-        '--secondary': 'oklch(0.50 0.09 126.19)',
-        '--secondary-foreground': 'oklch(1.00 0 0)',
-        '--muted': 'oklch(0.78 0 0)',
-        '--muted-foreground': 'oklch(0.41 0 0)',
-        '--accent': 'oklch(0.59 0.10 245.74)',
-        '--accent-foreground': 'oklch(1.00 0 0)',
-        '--destructive': 'oklch(0.71 0.20 46.46)',
-        '--destructive-foreground': 'oklch(0 0 0)',
-        '--border': 'oklch(0.43 0 0)',
-        '--input': 'oklch(0.43 0 0)',
-        '--ring': 'oklch(0.50 0.19 27.48)',
-        '--chart-1': 'oklch(0.50 0.19 27.48)',
-        '--chart-2': 'oklch(0.50 0.09 126.19)',
-        '--chart-3': 'oklch(0.59 0.10 245.74)',
-        '--chart-4': 'oklch(0.71 0.20 46.46)',
-        '--chart-5': 'oklch(0.57 0.04 40.43)',
-        '--sidebar': 'oklch(0.76 0 0)',
-        '--sidebar-foreground': 'oklch(0.24 0 0)',
-        '--sidebar-primary': 'oklch(0.50 0.19 27.48)',
-        '--sidebar-primary-foreground': 'oklch(1.00 0 0)',
-        '--sidebar-accent': 'oklch(0.59 0.10 245.74)',
-        '--sidebar-accent-foreground': 'oklch(1.00 0 0)',
-        '--sidebar-border': 'oklch(0.43 0 0)',
-        '--sidebar-ring': 'oklch(0.50 0.19 27.48)',
-      },
-      dark: {
-        '--background': 'oklch(0.22 0 0)',
-        '--foreground': 'oklch(0.91 0 0)',
-        '--card': 'oklch(0.29 0 0)',
-        '--card-foreground': 'oklch(0.91 0 0)',
-        '--popover': 'oklch(0.29 0 0)',
-        '--popover-foreground': 'oklch(0.91 0 0)',
-        '--primary': 'oklch(0.61 0.21 27.03)',
-        '--primary-foreground': 'oklch(1.00 0 0)',
-        '--secondary': 'oklch(0.64 0.15 133.01)',
-        '--secondary-foreground': 'oklch(0 0 0)',
-        '--muted': 'oklch(0.26 0 0)',
-        '--muted-foreground': 'oklch(0.71 0 0)',
-        '--accent': 'oklch(0.75 0.12 244.75)',
-        '--accent-foreground': 'oklch(0 0 0)',
-        '--destructive': 'oklch(0.78 0.17 68.09)',
-        '--destructive-foreground': 'oklch(0 0 0)',
-        '--border': 'oklch(0.55 0 0)',
-        '--input': 'oklch(0.41 0 0)',
-        '--ring': 'oklch(0.61 0.21 27.03)',
-        '--chart-1': 'oklch(0.61 0.21 27.03)',
-        '--chart-2': 'oklch(0.64 0.15 133.01)',
-        '--chart-3': 'oklch(0.75 0.12 244.75)',
-        '--chart-4': 'oklch(0.78 0.17 68.09)',
-        '--chart-5': 'oklch(0.65 0.03 40.80)',
-        '--sidebar': 'oklch(0.19 0 0)',
-        '--sidebar-foreground': 'oklch(0.91 0 0)',
-        '--sidebar-primary': 'oklch(0.61 0.21 27.03)',
-        '--sidebar-primary-foreground': 'oklch(1.00 0 0)',
-        '--sidebar-accent': 'oklch(0.75 0.12 244.75)',
-        '--sidebar-accent-foreground': 'oklch(0 0 0)',
-        '--sidebar-border': 'oklch(0.55 0 0)',
-        '--sidebar-ring': 'oklch(0.61 0.21 27.03)',
-      },
-    },
-
-    stammi: {
-      name: 'Stammi',
-      swatch: 'oklch(0.83 0.13 160.91)',
+      swatch: 'oklch(0.66 0.27 355)',
       fonts: {
         sans: '"Outfit", sans-serif',
-        mono: 'monospace',
-        link: 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap',
+        mono: '"Fira Code", monospace',
+        link: 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap',
       },
       radius: '0.5rem',
-      shadow: 'soft',
+      shadow: 'neo',
       light: {
-        '--background': 'oklch(0.99 0 0)',
-        '--foreground': 'oklch(0.20 0 0)',
-        '--card': 'oklch(0.99 0 0)',
-        '--card-foreground': 'oklch(0.20 0 0)',
-        '--popover': 'oklch(0.99 0 0)',
-        '--popover-foreground': 'oklch(0.44 0 0)',
-        '--primary': 'oklch(0.83 0.13 160.91)',
-        '--primary-foreground': 'oklch(0.26 0.01 166.46)',
-        '--secondary': 'oklch(0.99 0 0)',
-        '--secondary-foreground': 'oklch(0.20 0 0)',
-        '--muted': 'oklch(0.95 0 0)',
-        '--muted-foreground': 'oklch(0.24 0 0)',
-        '--accent': 'oklch(0.95 0 0)',
-        '--accent-foreground': 'oklch(0.24 0 0)',
-        '--destructive': 'oklch(0.55 0.19 32.73)',
-        '--destructive-foreground': 'oklch(0.99 0.00 17.21)',
-        '--border': 'oklch(0.30 0 0)',
-        '--input': 'oklch(0.90 0 0)',
-        '--ring': 'oklch(0.83 0.13 160.91)',
-        '--chart-1': 'oklch(0.83 0.13 160.91)',
-        '--chart-2': 'oklch(0.62 0.19 259.81)',
-        '--chart-3': 'oklch(0.61 0.22 292.72)',
-        '--chart-4': 'oklch(0.77 0.16 70.08)',
-        '--chart-5': 'oklch(0.70 0.15 162.48)',
-        '--sidebar': 'oklch(0.99 0 0)',
-        '--sidebar-foreground': 'oklch(0.55 0 0)',
-        '--sidebar-primary': 'oklch(0.83 0.13 160.91)',
-        '--sidebar-primary-foreground': 'oklch(0.26 0.01 166.46)',
-        '--sidebar-accent': 'oklch(0.95 0 0)',
-        '--sidebar-accent-foreground': 'oklch(0.24 0 0)',
-        '--sidebar-border': 'oklch(0.30 0 0)',
-        '--sidebar-ring': 'oklch(0.83 0.13 160.91)',
+        '--background': 'oklch(0.982 0.002 247.84)',
+        '--foreground': 'oklch(0.165 0.035 281.83)',
+        '--card': 'oklch(1.0 0 0)',
+        '--card-foreground': 'oklch(0.165 0.035 281.83)',
+        '--popover': 'oklch(1.0 0 0)',
+        '--popover-foreground': 'oklch(0.165 0.035 281.83)',
+        '--primary': 'oklch(0.66 0.27 355)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.96 0.02 286.02)',
+        '--secondary-foreground': 'oklch(0.165 0.035 281.83)',
+        '--muted': 'oklch(0.96 0.02 286.02)',
+        '--muted-foreground': 'oklch(0.165 0.035 281.83)',
+        '--accent': 'oklch(0.89 0.174 171.27)',
+        '--accent-foreground': 'oklch(0.165 0.035 281.83)',
+        '--destructive': 'oklch(0.654 0.235 34.04)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.92 0.009 225.09)',
+        '--input': 'oklch(0.92 0.009 225.09)',
+        '--ring': 'oklch(0.66 0.27 355)',
+        '--chart-1': 'oklch(0.66 0.27 355)',
+        '--chart-2': 'oklch(0.54 0.28 313)',
+        '--chart-3': 'oklch(0.844 0.146 209.29)',
+        '--chart-4': 'oklch(0.89 0.174 171.27)',
+        '--chart-5': 'oklch(0.917 0.192 101.41)',
+        '--sidebar': 'oklch(0.96 0.02 286.02)',
+        '--sidebar-foreground': 'oklch(0.165 0.035 281.83)',
+        '--sidebar-primary': 'oklch(0.66 0.27 355)',
+        '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
+        '--sidebar-accent': 'oklch(0.89 0.174 171.27)',
+        '--sidebar-accent-foreground': 'oklch(0.165 0.035 281.83)',
+        '--sidebar-border': 'oklch(0.92 0.009 225.09)',
+        '--sidebar-ring': 'oklch(0.66 0.27 355)',
+        '--hero-backdrop-right': 'oklch(0.42 0.24 355)',
+        '--hero-hatch-right': 'oklch(0.32 0.20 355 / 0.35)',
       },
       dark: {
-        '--background': 'oklch(0.18 0 0)',
-        '--foreground': 'oklch(0.93 0.01 255.51)',
-        '--card': 'oklch(0.20 0 0)',
-        '--card-foreground': 'oklch(0.93 0.01 255.51)',
-        '--popover': 'oklch(0.26 0 0)',
-        '--popover-foreground': 'oklch(0.73 0 0)',
-        '--primary': 'oklch(0.44 0.10 156.76)',
-        '--primary-foreground': 'oklch(0.92 0.01 167.16)',
-        '--secondary': 'oklch(0.26 0 0)',
-        '--secondary-foreground': 'oklch(0.99 0 0)',
-        '--muted': 'oklch(0.24 0 0)',
-        '--muted-foreground': 'oklch(0.71 0 0)',
-        '--accent': 'oklch(0.31 0 0)',
-        '--accent-foreground': 'oklch(0.99 0 0)',
-        '--destructive': 'oklch(0.31 0.09 29.79)',
-        '--destructive-foreground': 'oklch(0.94 0.00 34.31)',
-        '--border': 'oklch(0.55 0 0)',
-        '--input': 'oklch(0.28 0 0)',
-        '--ring': 'oklch(0.80 0.18 151.71)',
-        '--chart-1': 'oklch(0.80 0.18 151.71)',
-        '--chart-2': 'oklch(0.71 0.14 254.62)',
-        '--chart-3': 'oklch(0.71 0.16 293.54)',
-        '--chart-4': 'oklch(0.84 0.16 84.43)',
-        '--chart-5': 'oklch(0.78 0.13 181.91)',
-        '--sidebar': 'oklch(0.18 0 0)',
-        '--sidebar-foreground': 'oklch(0.63 0 0)',
-        '--sidebar-primary': 'oklch(0.44 0.10 156.76)',
-        '--sidebar-primary-foreground': 'oklch(0.92 0.01 167.16)',
-        '--sidebar-accent': 'oklch(0.31 0 0)',
-        '--sidebar-accent-foreground': 'oklch(0.99 0 0)',
-        '--sidebar-border': 'oklch(0.55 0 0)',
-        '--sidebar-ring': 'oklch(0.80 0.18 151.71)',
+        '--background': 'oklch(0.165 0.035 281.83)',
+        '--foreground': 'oklch(0.951 0.007 260.73)',
+        '--card': 'oklch(0.254 0.061 281.14)',
+        '--card-foreground': 'oklch(0.951 0.007 260.73)',
+        '--popover': 'oklch(0.254 0.061 281.14)',
+        '--popover-foreground': 'oklch(0.951 0.007 260.73)',
+        '--primary': 'oklch(0.68 0.28 352)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.254 0.061 281.14)',
+        '--secondary-foreground': 'oklch(0.951 0.007 260.73)',
+        '--muted': 'oklch(0.212 0.052 280.99)',
+        '--muted-foreground': 'oklch(0.624 0.05 278.1)',
+        '--accent': 'oklch(0.89 0.174 171.27)',
+        '--accent-foreground': 'oklch(0.165 0.035 281.83)',
+        '--destructive': 'oklch(0.654 0.235 34.04)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.328 0.083 280.79)',
+        '--input': 'oklch(0.328 0.083 280.79)',
+        '--ring': 'oklch(0.68 0.28 352)',
+        '--chart-1': 'oklch(0.68 0.28 352)',
+        '--chart-2': 'oklch(0.54 0.28 313)',
+        '--chart-3': 'oklch(0.844 0.146 209.29)',
+        '--chart-4': 'oklch(0.89 0.174 171.27)',
+        '--chart-5': 'oklch(0.917 0.192 101.41)',
+        '--sidebar': 'oklch(0.165 0.035 281.83)',
+        '--sidebar-foreground': 'oklch(0.951 0.007 260.73)',
+        '--sidebar-primary': 'oklch(0.68 0.28 352)',
+        '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
+        '--sidebar-accent': 'oklch(0.89 0.174 171.27)',
+        '--sidebar-accent-foreground': 'oklch(0.165 0.035 281.83)',
+        '--sidebar-border': 'oklch(0.328 0.083 280.79)',
+        '--sidebar-ring': 'oklch(0.68 0.28 352)',
+        '--hero-backdrop-right': 'oklch(0.38 0.25 352)',
+        '--hero-hatch-right': 'oklch(0.28 0.20 352 / 0.35)',
+      },
+    },
+
+    twitter: {
+      name: 'Stammi',
+      swatch: 'oklch(0.66 0.155 258)',
+      fonts: {
+        sans: '"Open Sans", sans-serif',
+        mono: 'Menlo, monospace',
+        link: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap',
+      },
+      radius: '1.3rem',
+      shadow: 'soft',
+      light: {
+        '--background': 'oklch(1.0 0 0)',
+        '--foreground': 'oklch(0.188 0.013 262)',
+        '--card': 'oklch(0.978 0.001 210)',
+        '--card-foreground': 'oklch(0.188 0.013 262)',
+        '--popover': 'oklch(1.0 0 0)',
+        '--popover-foreground': 'oklch(0.188 0.013 262)',
+        '--primary': 'oklch(0.66 0.155 258)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.188 0.013 262)',
+        '--secondary-foreground': 'oklch(1.0 0 0)',
+        '--muted': 'oklch(0.922 0.001 286.37)',
+        '--muted-foreground': 'oklch(0.188 0.013 262)',
+        '--accent': 'oklch(0.939 0.017 264)',
+        '--accent-foreground': 'oklch(0.66 0.155 258)',
+        '--destructive': 'oklch(0.619 0.238 25.77)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.932 0.012 245)',
+        '--input': 'oklch(0.981 0.003 242)',
+        '--ring': 'oklch(0.67 0.152 256)',
+        '--chart-1': 'oklch(0.66 0.155 258)',
+        '--chart-2': 'oklch(0.691 0.155 160.35)',
+        '--chart-3': 'oklch(0.821 0.16 82.53)',
+        '--chart-4': 'oklch(0.706 0.182 151.71)',
+        '--chart-5': 'oklch(0.592 0.219 10.58)',
+        '--sidebar': 'oklch(0.978 0.001 210)',
+        '--sidebar-foreground': 'oklch(0.188 0.013 262)',
+        '--sidebar-primary': 'oklch(0.66 0.155 258)',
+        '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
+        '--sidebar-accent': 'oklch(0.939 0.017 264)',
+        '--sidebar-accent-foreground': 'oklch(0.66 0.155 258)',
+        '--sidebar-border': 'oklch(0.927 0.01 252)',
+        '--sidebar-ring': 'oklch(0.67 0.152 256)',
+        '--hero-backdrop-right': 'oklch(0.42 0.15 258)',
+        '--hero-hatch-right': 'oklch(0.32 0.13 258 / 0.35)',
+      },
+      dark: {
+        '--background': 'oklch(0.0 0 0)',
+        '--foreground': 'oklch(0.933 0.003 242)',
+        '--card': 'oklch(0.21 0.008 288)',
+        '--card-foreground': 'oklch(0.885 0 0)',
+        '--popover': 'oklch(0.0 0 0)',
+        '--popover-foreground': 'oklch(0.933 0.003 242)',
+        '--primary': 'oklch(0.67 0.165 255)',
+        '--primary-foreground': 'oklch(1.0 0 0)',
+        '--secondary': 'oklch(0.962 0.004 233)',
+        '--secondary-foreground': 'oklch(0.188 0.013 262)',
+        '--muted': 'oklch(0.209 0 0)',
+        '--muted-foreground': 'oklch(0.564 0.008 261)',
+        '--accent': 'oklch(0.193 0.033 256)',
+        '--accent-foreground': 'oklch(0.67 0.165 255)',
+        '--destructive': 'oklch(0.619 0.238 25.77)',
+        '--destructive-foreground': 'oklch(1.0 0 0)',
+        '--border': 'oklch(0.267 0.005 261)',
+        '--input': 'oklch(0.302 0.029 258)',
+        '--ring': 'oklch(0.69 0.162 253)',
+        '--chart-1': 'oklch(0.67 0.165 255)',
+        '--chart-2': 'oklch(0.691 0.155 160.35)',
+        '--chart-3': 'oklch(0.821 0.16 82.53)',
+        '--chart-4': 'oklch(0.706 0.182 151.71)',
+        '--chart-5': 'oklch(0.592 0.219 10.58)',
+        '--sidebar': 'oklch(0.21 0.008 288)',
+        '--sidebar-foreground': 'oklch(0.885 0 0)',
+        '--sidebar-primary': 'oklch(0.69 0.162 253)',
+        '--sidebar-primary-foreground': 'oklch(1.0 0 0)',
+        '--sidebar-accent': 'oklch(0.193 0.033 256)',
+        '--sidebar-accent-foreground': 'oklch(0.67 0.165 255)',
+        '--sidebar-border': 'oklch(0.38 0.022 254)',
+        '--sidebar-ring': 'oklch(0.69 0.162 253)',
+        '--hero-backdrop-right': 'oklch(0.38 0.16 255)',
+        '--hero-hatch-right': 'oklch(0.26 0.14 255 / 0.35)',
       },
     },
   };
@@ -487,16 +524,20 @@
     var html = '<div class="tc-bar-inner">';
 
     /* ── Close (left side — matches trigger button position) ── */
-    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
+    html +=
+      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-bar-close" aria-label="Close"><span class"tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
     html += '<div class="tc-divider"></div>';
 
     /* ── Mode (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Mode</span>';
     html += '  <div class="tc-toggle-group">';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="system"><span class="tc-mode-icon"><i data-lucide="monitor" style="width:13px;height:13px"></i></span> System</button>';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="light"><span class="tc-mode-icon"><i data-lucide="sun" style="width:13px;height:13px"></i></span> Light</button>';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="dark"><span class="tc-mode-icon"><i data-lucide="moon" style="width:13px;height:13px"></i></span> Dark</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="system"><span class="tc-mode-icon"><i data-lucide="monitor" style="width:13px;height:13px"></i></span> System</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="light"><span class="tc-mode-icon"><i data-lucide="sun" style="width:13px;height:13px"></i></span> Light</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="dark"><span class="tc-mode-icon"><i data-lucide="moon" style="width:13px;height:13px"></i></span> Dark</button>';
     html += '  </div>';
     html += '</div>';
     html += '<div class="tc-divider"></div>';
@@ -516,23 +557,18 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
-    /* ── Radius ── */
-    html += '<div class="tc-section">';
-    html += '  <span class="tc-section__title">Radius</span>';
-    html += '  <div class="tc-radius-row">';
-    html += '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="2">';
-    html += '    <span class="tc-radius-value" id="tc-radius-val">2px</span>';
-    html += '  </div>';
-    html += '</div>';
-    html += '<div class="tc-divider"></div>';
-
     /* ── Shadow (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Shadow</span>';
     html += '  <div class="tc-toggle-group">';
     Object.keys(SHADOW_STYLES).forEach(function (key) {
       var s = SHADOW_STYLES[key];
-      html += '<button class="tc-toggle-btn tc-shadow-btn" data-shadow="' + key + '">' + escHtml(s.label) + '</button>';
+      html +=
+        '<button class="tc-toggle-btn tc-shadow-btn" data-shadow="' +
+        key +
+        '">' +
+        escHtml(s.label) +
+        '</button>';
     });
     html += '  </div>';
     html += '</div>';
@@ -542,7 +578,8 @@
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Depth</span>';
     html += '  <div class="tc-depth-row">';
-    html += '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="100" step="5" value="100">';
+    html +=
+      '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="100" step="5" value="100">';
     html += '    <span class="tc-depth-value" id="tc-depth-val">100%</span>';
     html += '  </div>';
     html += '</div>';
@@ -559,8 +596,20 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
+    /* ── Radius (after border) ── */
+    html += '<div class="tc-section">';
+    html += '  <span class="tc-section__title">Radius</span>';
+    html += '  <div class="tc-radius-row">';
+    html +=
+      '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="2">';
+    html += '    <span class="tc-radius-value" id="tc-radius-val">2px</span>';
+    html += '  </div>';
+    html += '</div>';
+    html += '<div class="tc-divider"></div>';
+
     /* ── Reset ── */
-    html += '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
+    html +=
+      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
 
     html += '</div>'; /* end tc-bar-inner */
 
@@ -575,8 +624,8 @@
     sheet.querySelectorAll('.tc-mode-btn').forEach(function (btn) {
       on(btn, 'click', function () {
         var mode = btn.dataset.tcmode;
-        if (window.ProtoKit && window.ProtoKit.theme) {
-          window.ProtoKit.theme.setTheme(mode);
+        if (window.AtariKit && window.AtariKit.theme) {
+          window.AtariKit.theme.setTheme(mode);
         }
         updateModeUI();
       });
@@ -584,7 +633,9 @@
 
     /* Preset buttons */
     sheet.querySelectorAll('.tc-preset-btn').forEach(function (btn) {
-      on(btn, 'click', function () { applyPreset(btn.dataset.preset); });
+      on(btn, 'click', function () {
+        applyPreset(btn.dataset.preset);
+      });
     });
 
     /* Radius slider */
@@ -619,7 +670,9 @@
     });
 
     /* Reset */
-    on(sheet.querySelector('#tc-reset'), 'click', function () { applyPreset('neometric'); });
+    on(sheet.querySelector('#tc-reset'), 'click', function () {
+      applyPreset('neometric');
+    });
 
     if (window.lucide) window.lucide.createIcons();
     return sheet;
@@ -654,7 +707,11 @@
   function updateModeUI() {
     if (!sheet) return;
     var pref;
-    try { pref = localStorage.getItem('theme-preference') || 'system'; } catch (e) { pref = 'system'; }
+    try {
+      pref = localStorage.getItem('theme-preference') || 'system';
+    } catch (e) {
+      pref = 'system';
+    }
     sheet.querySelectorAll('.tc-mode-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.tcmode === pref);
     });
@@ -663,7 +720,11 @@
   function updatePresetUI() {
     if (!sheet) return;
     var active;
-    try { active = localStorage.getItem(STORAGE_PRESET) || 'neometric'; } catch (e) { active = 'neometric'; }
+    try {
+      active = localStorage.getItem(STORAGE_PRESET) || 'neometric';
+    } catch (e) {
+      active = 'neometric';
+    }
     sheet.querySelectorAll('.tc-preset-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.preset === active);
     });
@@ -712,21 +773,25 @@
       var c = val[i];
       if (c === '(') depth++;
       if (c === ')') depth--;
-      if (c === ',' && depth === 0) { layers.push(cur.trim()); cur = ''; }
-      else cur += c;
+      if (c === ',' && depth === 0) {
+        layers.push(cur.trim());
+        cur = '';
+      } else cur += c;
     }
     if (cur.trim()) layers.push(cur.trim());
 
-    return layers.map(function (layer) {
-      return layer.replace(/([-]?\d+(?:\.\d+)?)px/g, function (m, n) {
-        var num = parseFloat(n);
-        if (num === 0) return '0';
-        var scaled = Math.round(num * multiplier);
-        if (num > 0 && scaled < minPx) scaled = minPx;
-        if (num < 0 && scaled > -minPx) scaled = -minPx;
-        return scaled + 'px';
-      });
-    }).join(', ');
+    return layers
+      .map(function (layer) {
+        return layer.replace(/([-]?\d+(?:\.\d+)?)px/g, function (m, n) {
+          var num = parseFloat(n);
+          if (num === 0) return '0';
+          var scaled = Math.round(num * multiplier);
+          if (num > 0 && scaled < minPx) scaled = minPx;
+          if (num < 0 && scaled > -minPx) scaled = -minPx;
+          return scaled + 'px';
+        });
+      })
+      .join(', ');
   }
 
   /**
@@ -767,15 +832,20 @@
     var values = getShadowValuesAtDepth(activeStyle, mult);
     /* If user explicitly set a border scale, don't let depth change overwrite it */
     var userBorder = null;
-    try { userBorder = localStorage.getItem('neo-border-scale'); } catch (e) {}
+    try {
+      userBorder = localStorage.getItem('neo-border-scale');
+    } catch (e) {}
     var o = getOverrides();
     Object.keys(values).forEach(function (k) {
-      if (userBorder && k.indexOf('--border-width') === 0) return; /* preserve user's border choice */
+      if (userBorder && k.indexOf('--border-width') === 0)
+        return; /* preserve user's border choice */
       document.documentElement.style.setProperty(k, values[k]);
       o[k] = values[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-shadow-depth', String(mult)); } catch (e) {}
+    try {
+      localStorage.setItem('neo-shadow-depth', String(mult));
+    } catch (e) {}
     updateDepthUI();
   }
 
@@ -791,9 +861,27 @@
 
   /* ── Border width scale ─────────────────────────────────── */
   var BORDER_SCALES = {
-    sm: { '--border-width-sm': '0px', '--border-width-md': '1px', '--border-width-lg': '1px', '--border-width-thin': '1px', '--border-width-base': '1px' },
-    md: { '--border-width-sm': '1px', '--border-width-md': '2px', '--border-width-lg': '2px', '--border-width-thin': '2px', '--border-width-base': '2px' },
-    lg: { '--border-width-sm': '1px', '--border-width-md': '2px', '--border-width-lg': '3px', '--border-width-thin': '2px', '--border-width-base': '3px' },
+    sm: {
+      '--border-width-sm': '0px',
+      '--border-width-md': '1px',
+      '--border-width-lg': '1px',
+      '--border-width-thin': '1px',
+      '--border-width-base': '1px',
+    },
+    md: {
+      '--border-width-sm': '1px',
+      '--border-width-md': '2px',
+      '--border-width-lg': '2px',
+      '--border-width-thin': '2px',
+      '--border-width-base': '2px',
+    },
+    lg: {
+      '--border-width-sm': '1px',
+      '--border-width-md': '2px',
+      '--border-width-lg': '3px',
+      '--border-width-thin': '2px',
+      '--border-width-base': '3px',
+    },
   };
 
   function applyBorderWidth(key) {
@@ -805,7 +893,9 @@
       o[k] = scale[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-border-scale', key); } catch (e) {}
+    try {
+      localStorage.setItem('neo-border-scale', key);
+    } catch (e) {}
     updateBorderUI();
   }
 
@@ -827,11 +917,15 @@
   function getOverrides() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_OVERRIDES) || '{}');
-    } catch (e) { return {}; }
+    } catch (e) {
+      return {};
+    }
   }
 
   function saveOverrides(obj) {
-    try { localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(obj)); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(obj));
+    } catch (e) {}
   }
 
   function setTokenOverride(token, value) {
@@ -852,10 +946,18 @@
     document.documentElement.style.removeProperty('--font-mono');
     document.documentElement.style.removeProperty('--font-stack-mono');
     saveOverrides({});
-    try { localStorage.removeItem(STORAGE_FONTS); } catch (e) {}
-    try { localStorage.removeItem('neo-shadow-style'); } catch (e) {}
-    try { localStorage.removeItem('neo-shadow-depth'); } catch (e) {}
-    try { localStorage.removeItem('neo-border-scale'); } catch (e) {}
+    try {
+      localStorage.removeItem(STORAGE_FONTS);
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-shadow-style');
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-shadow-depth');
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-border-scale');
+    } catch (e) {}
     /* remove any injected preset font link */
     var fl = document.getElementById('tc-preset-fonts');
     if (fl) fl.remove();
@@ -892,15 +994,20 @@
     var values = getShadowValuesAtDepth(key, mult);
     /* If user explicitly set a border scale, don't let shadow overwrite it */
     var userBorder = null;
-    try { userBorder = localStorage.getItem('neo-border-scale'); } catch (e) {}
+    try {
+      userBorder = localStorage.getItem('neo-border-scale');
+    } catch (e) {}
     var o = getOverrides();
     Object.keys(values).forEach(function (k) {
-      if (userBorder && k.indexOf('--border-width') === 0) return; /* preserve user's border choice */
+      if (userBorder && k.indexOf('--border-width') === 0)
+        return; /* preserve user's border choice */
       document.documentElement.style.setProperty(k, values[k]);
       o[k] = values[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-shadow-style', key); } catch (e) {}
+    try {
+      localStorage.setItem('neo-shadow-style', key);
+    } catch (e) {}
     updateShadowUI();
   }
 
@@ -916,7 +1023,9 @@
 
     /* 2. If Neometric (default), we're done — tokens.css values apply */
     if (!preset.light && !preset.dark) {
-      try { localStorage.setItem(STORAGE_PRESET, key); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_PRESET, key);
+      } catch (e) {}
       updatePresetUI();
       updateRadiusUI();
       updateShadowUI();
@@ -971,7 +1080,9 @@
         document.documentElement.style.setProperty(k, sv[k]);
         overrides[k] = sv[k];
       });
-      try { localStorage.setItem('neo-shadow-style', preset.shadow); } catch (e) {}
+      try {
+        localStorage.setItem('neo-shadow-style', preset.shadow);
+      } catch (e) {}
     }
 
     /* 7. Fonts */
@@ -989,12 +1100,16 @@
         overrides['--font-mono'] = preset.fonts.mono;
         overrides['--font-stack-mono'] = preset.fonts.mono;
       }
-      try { localStorage.setItem(STORAGE_FONTS, JSON.stringify(preset.fonts)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_FONTS, JSON.stringify(preset.fonts));
+      } catch (e) {}
     }
 
     /* 8. Persist */
     saveOverrides(overrides);
-    try { localStorage.setItem(STORAGE_PRESET, key); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_PRESET, key);
+    } catch (e) {}
 
     /* 9. Sync UI */
     updatePresetUI();
@@ -1019,7 +1134,9 @@
      ================================================================ */
   function onThemeChange() {
     var presetKey;
-    try { presetKey = localStorage.getItem(STORAGE_PRESET); } catch (e) {}
+    try {
+      presetKey = localStorage.getItem(STORAGE_PRESET);
+    } catch (e) {}
     if (!presetKey || !PRESETS[presetKey]) return;
     var preset = PRESETS[presetKey];
     if (!preset.light && !preset.dark) return; /* Neometric uses CSS defaults */
@@ -1061,11 +1178,19 @@
   }
 
   function cleanup() {
-    _handlers.forEach(function (h) { h.el.removeEventListener(h.evt, h.fn); });
+    _handlers.forEach(function (h) {
+      h.el.removeEventListener(h.evt, h.fn);
+    });
     _handlers = [];
     document.removeEventListener('site-theme-change', onThemeChange);
-    if (sheet) { sheet.remove(); sheet = null; }
-    if (trigger) { trigger.remove(); trigger = null; }
+    if (sheet) {
+      sheet.remove();
+      sheet = null;
+    }
+    if (trigger) {
+      trigger.remove();
+      trigger = null;
+    }
   }
 
   /* Run on DOMContentLoaded */
@@ -1076,18 +1201,20 @@
   }
 
   /* SPA lifecycle */
-  document.addEventListener('proto-kit:page-loaded', init);
-  document.addEventListener('proto-kit:before-page-unload', function cleanupHandler() {
+  document.addEventListener('atarikit:page-loaded', init);
+  document.addEventListener('atarikit:before-page-unload', function cleanupHandler() {
     cleanup();
-    document.removeEventListener('proto-kit:before-page-unload', cleanupHandler);
+    document.removeEventListener('atarikit:before-page-unload', cleanupHandler);
   });
 
   /* Public API */
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.themeCustomizer = {
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.themeCustomizer = {
     open: openSheet,
     close: closeSheet,
     applyPreset: applyPreset,
-    reset: function () { applyPreset('neometric'); },
+    reset: function () {
+      applyPreset('neometric');
+    },
   };
 })();

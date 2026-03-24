@@ -4,15 +4,28 @@ layout: layouts/base.njk
 
 {# ── Navigation — variant chosen by page front-matter ───── #}
 {% set navVariant = navVariant or "nav-01" %}
-{% include "sections/nav/" + navVariant + ".njk" %}
 
-{# ── Main content from the page template ────────────────── #}
-<main id="main-content" class="pt-16">
-  {% block content %}
+{% if navVariant == "nav-04" %}
+{# ── Sidebar nav layout (hybrid.html pattern) ─────────────
+   Wraps everything in a container with the sidebar absolutely
+   positioned on the left. Main content + footer live inside.
+   Sections use CSS to offset from the sidebar via --nav-w.
+   ──────────────────────────────────────────────────────────── #}
+<div class="nav-04-layout container mx-auto relative">
+  {% include "sections/nav/nav-04.njk" %}
+  <main id="main-content">
     {{ content | safe }}
-  {% endblock %}
-</main>
+  </main>
+  {% set footerVariant = footerVariant or "footer-01" %}
+  {% include "sections/footer/" + footerVariant + ".njk" %}
+</div>
 
-{# ── Footer — variant chosen by page front-matter ──────── #}
+{% else %}
+{# ── Standard top-nav layout ──────────────────────────────── #}
+{% include "sections/nav/" + navVariant + ".njk" %}
+<main id="main-content" class="pt-16">
+  {{ content | safe }}
+</main>
 {% set footerVariant = footerVariant or "footer-01" %}
 {% include "sections/footer/" + footerVariant + ".njk" %}
+{% endif %}
