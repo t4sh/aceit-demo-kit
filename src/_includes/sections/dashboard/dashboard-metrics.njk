@@ -1,0 +1,81 @@
+{# ────────────────────────────────────────────────────────────────
+   DASHBOARD METRICS — 4-card grid with key platform metrics
+   Each card: icon, label, large value, trend indicator, colored fill
+   ──────────────────────────────────────────────────────────────── #}
+
+<section class="dash-metrics-section">
+  <div class="container mx-auto px-8 lg:px-16 py-6">
+
+    {# ── Section header ───────────────────────────────────────────── #}
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-heading font-bold text-lg">Platform Metrics</h2>
+      <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue font-mono text-detail">Last 30 days</span>
+    </div>
+
+    {# ── Metrics grid ─────────────────────────────────────────────── #}
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+      {# ── Card 1: Total Tasks ─────────────────────────────────── #}
+      <div class="neo-card neo-card--static p-5 cursor-default" style="background-color: var(--fill-blue);">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="font-mono text-label uppercase tracking-[0.12em] text-muted-foreground mb-2">Total Tasks</div>
+            <div class="font-mono text-2xl font-bold text-foreground">12,847</div>
+          </div>
+          <i data-lucide="zap" class="lucide w-5 h-5 text-muted-foreground flex-shrink-0" aria-hidden="true"></i>
+        </div>
+        <div class="flex items-center gap-1.5 pt-3 border-t border-border/20">
+          <i data-lucide="trending-up" class="lucide w-3.5 h-3.5 text-accent-green" aria-hidden="true"></i>
+          <span class="font-mono text-xs font-bold text-foreground">+14.2%</span>
+        </div>
+      </div>
+
+      {# ── Card 2: Active Agents ───────────────────────────────── #}
+      <div class="neo-card neo-card--static p-5 cursor-default" style="background-color: var(--fill-green);">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="font-mono text-label uppercase tracking-[0.12em] text-muted-foreground mb-2">Active Agents</div>
+            <div class="font-mono text-2xl font-bold text-foreground">47</div>
+          </div>
+          <i data-lucide="bot" class="lucide w-5 h-5 text-muted-foreground flex-shrink-0" aria-hidden="true"></i>
+        </div>
+        <div class="flex items-center gap-1.5 pt-3 border-t border-border/20">
+          <i data-lucide="plus" class="lucide w-3.5 h-3.5 text-accent-green" aria-hidden="true"></i>
+          <span class="font-mono text-xs font-bold text-foreground">+3 new</span>
+        </div>
+      </div>
+
+      {# ── Card 3: Avg Response ────────────────────────────────── #}
+      <div class="neo-card neo-card--static p-5 cursor-default" style="background-color: var(--fill-amber);">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="font-mono text-label uppercase tracking-[0.12em] text-muted-foreground mb-2">Avg Response</div>
+            <div class="font-mono text-2xl font-bold text-foreground">1.2s</div>
+          </div>
+          <i data-lucide="timer" class="lucide w-5 h-5 text-muted-foreground flex-shrink-0" aria-hidden="true"></i>
+        </div>
+        <div class="flex items-center gap-1.5 pt-3 border-t border-border/20">
+          <i data-lucide="trending-down" class="lucide w-3.5 h-3.5 text-accent-green" aria-hidden="true"></i>
+          <span class="font-mono text-xs font-bold text-foreground">-8.3% (faster)</span>
+        </div>
+      </div>
+
+      {# ── Card 4: Gate Pass Rate ──────────────────────────────── #}
+      <div class="neo-card neo-card--static p-5 cursor-default" style="background-color: var(--fill-purple);">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <div class="font-mono text-label uppercase tracking-[0.12em] text-muted-foreground mb-2">Gate Pass Rate</div>
+            <div class="font-mono text-2xl font-bold text-foreground">96.4%</div>
+          </div>
+          <i data-lucide="shield-check" class="lucide w-5 h-5 text-muted-foreground flex-shrink-0" aria-hidden="true"></i>
+        </div>
+        <div class="flex items-center gap-1.5 pt-3 border-t border-border/20">
+          <i data-lucide="trending-up" class="lucide w-3.5 h-3.5 text-accent-green" aria-hidden="true"></i>
+          <span class="font-mono text-xs font-bold text-foreground">+2.1%</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

@@ -141,3 +141,8 @@ memories:
     type: session
     path: sessions/260324-dashboard-feed.md
     description: "Built dashboard feed section with leaderboards. Multiple iterations on offset design, final: padding+negative-margin avatar-group. Flip-digit animation, LIVE badge, neo-card--static."
+
+  - id: sessions/260324-dashboard-expansion
+    type: session
+    path: sessions/260324-dashboard-expansion.md
+    description: "Major build: dashboard metrics/audit/notifications, human profiles (LinkedIn 3-col), nav auth state (avatar+dropdown), fun-emoji avatars, data-driven leaderboard, responsive mobile feed, placeholder pages."
