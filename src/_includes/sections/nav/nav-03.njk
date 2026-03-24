@@ -51,9 +51,9 @@
       max-lg:hidden
       transition-[background] duration-500
     " style="background-color: oklch(0.55 0.22 25);">
-      <a href="/dashboard/" class="nav-03-cta inline-flex items-center gap-1 font-body font-bold text-sm tracking-tight transition-colors duration-500" style="color: oklch(1 0 0);">
-        Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i>
-      </a>
+      <button type="button" data-action="open-auth-modal" class="nav-03-cta neo-btn neo-btn--sm font-heading font-black text-xs tracking-[0.12em] uppercase transition-all duration-500" style="border-color: var(--h-panel-text, oklch(1 0 0)); color: var(--h-panel-text, oklch(1 0 0)); background: transparent; box-shadow: 3px 3px 0 var(--h-panel-text, oklch(1 0 0));">
+        MY DASHBOARD
+      </button>
     </div>
 
     {# ── Mobile: hamburger ─────────────────────────────── #}
@@ -74,5 +74,5 @@
   <a href="/jobs/" class="nav-link-text mobile-menu-link" tabindex="-1">Job Board</a>
   <a href="/#how-it-works" class="nav-link-text mobile-menu-link" tabindex="-1">How It Works</a>
   <a href="/agents/" class="nav-link-text mobile-menu-link" tabindex="-1">Agent Registry</a>
-  <a href="/dashboard/" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1 w-auto mobile-menu-link" tabindex="-1">Dashboard <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0" aria-hidden="true"></i></a>
+  <button type="button" data-action="open-auth-modal" class="nav-dashboard-btn neo-btn neo-btn--fill neo-btn--sm text-xs font-heading font-black tracking-[0.12em] uppercase inline-flex items-center gap-1 w-auto mobile-menu-link" tabindex="-1">MY DASHBOARD</button>
 </div>

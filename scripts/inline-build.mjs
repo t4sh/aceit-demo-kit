@@ -23,7 +23,7 @@ import browserslist from 'browserslist';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const OUT_DIR = join(ROOT, 'out');
+const OUT_DIR = join(ROOT, process.env.ELEVENTY_OUTPUT || 'out');
 const STANDALONE_DIR = join(ROOT, 'out-standalone');
 const SPA_DIR = join(ROOT, 'out-spa');
 const SPA_MODE = process.argv.includes('--spa');

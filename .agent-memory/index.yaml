@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-24T14:00:00Z
+updated: 2026-03-24T18:00:00Z
 
 memories:
 
@@ -75,7 +75,7 @@ memories:
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: "Hero V2 band alignment WIP (3 open issues). Memory sync complete. Project health: 93/100 audit."
+    description: "Auth modal + dashboard hero-05 complete. Dashboard sections pending progressive replacement."
     expires: 2026-04-07
 
   # ── reference ──
@@ -89,8 +89,25 @@ memories:
     path: reference/basecoat-compat.md
     description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
 
+  - id: project/auth-modal
+    type: project
+    path: project/auth-modal.md
+    description: "Sign-in modal on MY DASHBOARD click, navigates to /dashboard/ with hero-05. Auth is cosmetic (no backend)."
+    status: active
+
+  # ── conventions ──
+  - id: conventions/browser-verification
+    type: convention
+    path: conventions/browser-verification.md
+    description: "Session startup checklist: dev server, Chrome MCP connect, page verify, JS exec test. Puppeteer is separate browser."
+
   # ── sessions ──
   - id: sessions/260324-memory-sync
     type: session
     path: sessions/260324-memory-sync.md
     description: "Full memory audit and build. Created 5 new memories, updated 2, fixed 1 frontmatter."
+
+  - id: sessions/260324-auth-dashboard
+    type: session
+    path: sessions/260324-auth-dashboard.md
+    description: "Built auth modal, MY DASHBOARD button, hero-05, fixed SPA build pipeline, scrolled nav fix."

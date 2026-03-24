@@ -1469,12 +1469,14 @@ body > *:not(.page-bg):not(.skip-link) { position: relative; z-index: 1; }
   background-color: transparent !important;
 }
 #main-nav.nav-scrolled .nav-03-cta {
-  background: var(--surface-inverse);
-  color: var(--border-fg) !important;
-  border: 3px solid var(--border);
+  background: transparent !important;
+  color: var(--border) !important;
+  border-color: var(--border) !important;
+  border-width: var(--border-width-base) !important;
+  border-style: solid !important;
   border-radius: var(--radius-neo);
   padding: 8px 16px;
-  box-shadow: var(--shadow-neo-sm);
+  box-shadow: var(--shadow-neo) !important;
 }
 
 /* Scrolled: hamburger color */
@@ -2115,6 +2117,183 @@ html.dark {
   justify-content: center;
 }
 
+/* ================================================================
+   AUTH MODAL (Sign-in overlay)
+   ================================================================ */
+.auth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--overlay-backdrop, oklch(0.15 0.01 260 / 0.55));
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+}
+.auth-modal-backdrop.active { display: flex; }
+
+.auth-modal-box {
+  background: var(--surface-card);
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  box-shadow: var(--shadow-neo-lg);
+  width: 420px;
+  max-width: 90vw;
+  overflow: hidden;
+}
+
+.auth-modal-header {
+  text-align: center;
+  padding: 32px 32px 0;
+}
+
+.auth-modal-logo {
+  width: 48px;
+  height: auto;
+  margin: 0 auto 16px;
+  color: var(--ink);
+  display: block;
+}
+
+.auth-modal-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.auth-modal-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.auth-modal-form {
+  padding: 24px 32px 32px;
+}
+
+.auth-modal-field {
+  margin-bottom: 16px;
+}
+
+.auth-modal-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.auth-modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: var(--border-width-base) solid var(--border);
+  border-radius: var(--radius-neo);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.auth-modal-input::placeholder { color: var(--ink-subtle, var(--ink-muted)); }
+.auth-modal-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.auth-modal-password-wrap {
+  position: relative;
+}
+.auth-modal-input--password {
+  padding-right: 42px;
+}
+.auth-modal-reveal {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  transition: color 150ms;
+  display: flex;
+  align-items: center;
+}
+.auth-modal-reveal:hover { color: var(--ink); }
+
+.auth-modal-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.auth-modal-forgot {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 150ms;
+}
+.auth-modal-forgot:hover { color: var(--ink); text-decoration: underline; }
+
+.auth-modal-terms {
+  margin-bottom: 20px;
+  transition: outline 150ms;
+  padding: 2px;
+  border-radius: var(--radius-neo);
+}
+.auth-modal-terms--error {
+  outline: 2px solid var(--accent-red, oklch(0.62 0.22 25));
+  outline-offset: 2px;
+}
+
+.auth-modal-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.auth-modal-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent-primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.auth-modal-terms-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-modal-terms-link:hover { color: var(--accent-primary); }
+
+.auth-modal-submit {
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  font-size: var(--fs-btn);
+}
+
 } /* end @layer components */
 
 /* ================================================================
@@ -2123,6 +2302,13 @@ html.dark {
    where @tailwindcss/browser compiles at runtime and may assign
    different layer precedence.
    ================================================================ */
+
+/* Auth modal overlay — must cover entire viewport */
+.auth-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: var(--z-overlay, 100) !important;
+}
 
 /* Command palette overlay — must cover entire viewport */
 .command-palette-backdrop {

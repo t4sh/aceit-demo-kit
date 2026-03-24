@@ -3,8 +3,8 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Hero V2 alignment fixes applied (A/B/C). Needs visual verification with npm run reset.
-tags: [current, priorities, hero, nav]
+  Auth modal + dashboard hero-05 complete. Dashboard sections pending progressive replacement.
+tags: [current, priorities, dashboard, auth]
 source: claude-app
 created: 2026-03-24
 updated: 2026-03-24
@@ -14,25 +14,29 @@ expires: 2026-04-07
 
 ## Active Work
 
-### Hero V2 — All bugs fixed and verified ✅ (COMPLETE)
+### Dashboard — Progressive Build (IN PROGRESS)
 
-All alignment, visibility, and responsive bugs debugged and fixed with live Chrome screenshots confirming correct rendering at all breakpoints.
+Auth flow and welcome hero are complete. Next: replace placeholder sections below hero-05 with real dashboard content, one section at a time.
 
 ## Recently Completed
 
-- **Fix A:** Right band misalignment — `min-w-0` on hero center column
-- **Fix B:** Left border invisible — pseudo offset `calc(100% + 8px)`
-- **Fix C:** Duplicate backdrop fills — removed inline `<div>`s
-- **Fix D:** Scrolled-state border — added container border rule
-- **Fix E:** Hero right fill not extending — removed `overflow-hidden` from `.hero-col-right`, wrapped ghost text in own clip container
-- **Fix F:** Stat cards hidden behind hero — stats `z-[1]` → `z-[3]`
-- **Fix G:** Mobile backdrop fills at `<lg` — section-level pseudos on `#hero` and nav container; nav left col bg transparent while retaining `::before` decorative fill
-- Visual verification passed at 375px, 857px, 1020px, 1024px, 1360px, 1440px, 1800px (light + dark + scroll)
-- Full agent memory sync (15 files indexed)
+- **Auth Modal:** Sign-in overlay (email, password, T&C), opens from MY DASHBOARD button
+- **MY DASHBOARD nav button:** Replaced "Dashboard" link in nav-03 (desktop + mobile)
+- **Hero-05:** Dashboard welcome hero (3-column, same structure as hero-04)
+- **Scrolled nav fix:** Button color override with `!important` for scrolled state
+- **SPA build fix:** `ELEVENTY_OUTPUT` env var for configurable input directory
+- **Hero V2 bugs:** All alignment/visibility/responsive bugs fixed and verified
+- **Full memory sync:** 15+ files indexed
 
 ## Project Health
 
-- Build: dev server works via `--output=_build` (old `out/` is read-only from previous mount)
+- Build: dev server via `--output=_dev` (old dirs read-only from previous mount)
+- SPA: 26 static pages, 134 KB gzip, auth modal included
 - Audit score: 93/100 (all issues resolved)
 - Migration: complete (archived)
 - Theme customizer: fully operational with 4 presets
+
+## Next Up
+
+1. Dashboard sections: metrics cards, agent list, activity feed, audit trail
+2. Each section replaces the placeholder below hero-05
