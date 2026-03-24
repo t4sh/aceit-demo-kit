@@ -63,16 +63,10 @@
       --font-mono: var(--font-stack-mono);
       --font-serif: var(--font-stack-serif);
 
-      /* ── Proto-kit colors — surfaces ── */
-      --color-surface: var(--surface);
-      --color-surface-alt: var(--surface-alt);
-      --color-surface-card: var(--surface-card);
-      --color-surface-inverse: var(--surface-inverse);
-      --color-surface-hover: var(--surface-hover);
+      /* ── Extended surface tokens (no standard equivalent) ── */
+      --color-background-inverse: var(--background-inverse);
 
-      /* ── Proto-kit colors — ink ── */
-      --color-ink: var(--ink);
-      --color-ink-muted: var(--ink-muted);
+      /* ── Extended ink tokens (no standard equivalent) ── */
       --color-ink-subtle: var(--ink-subtle);
 
       /* ── Proto-kit colors — border ── */
@@ -80,13 +74,10 @@
       --color-border-subtle: var(--border-subtle);
       --color-border-fg: var(--border-fg);
 
-      /* ── Proto-kit colors — accent ── */
-      --color-accent-primary: var(--accent-primary);
-      --color-accent-primary-fg: var(--accent-primary-fg);
+      /* ── Extended accent colors (no standard equivalent) ── */
       --color-accent-blue: var(--accent-blue);
       --color-accent-green: var(--accent-green);
       --color-accent-amber: var(--accent-amber);
-      --color-accent-red: var(--accent-red);
       --color-accent-orange: var(--accent-orange);
       --color-accent-purple: var(--accent-purple);
 
@@ -99,7 +90,7 @@
       --color-stats-card-3: var(--stats-card-3);
       --color-stats-card-4: var(--stats-card-4);
 
-      /* ── Basecoat/shadcn colors (bg-primary, text-muted-foreground, etc.) ── */
+      /* ── Standard Default colors (bg-background, text-foreground, bg-primary, etc.) ── */
       --color-background: var(--background);
       --color-foreground: var(--foreground);
       --color-card: var(--card);
@@ -183,7 +174,7 @@
   {# ── Page-specific head block ───────────────────────────────── #}
   {% block head %}{% endblock %}
 </head>
-<body class="bg-surface text-ink">
+<body class="bg-background text-foreground">
   {# ── Decorative page background (multi-layer neo-brutalist) ── #}
   <div class="page-bg" aria-hidden="true">
     {# Diagonal hatching — left band #}
@@ -194,7 +185,7 @@
             <path d="M0 11.3137085 L11.3137085 0 M11.3137085 11.3137085 L22.627417 0 M-11.3137085 11.3137085 L0 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="var(--surface)"/>
+        <rect width="100%" height="100%" fill="var(--background)"/>
         <rect width="100%" height="100%" fill="url(#pageHatchPat)"/>
       </svg>
     </div>
@@ -207,7 +198,7 @@
       <svg class="page-bg-barcode__svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="100%">
         <defs>
           <pattern id="pageBarcodePat" patternUnits="userSpaceOnUse" width="10" height="10">
-            <rect width="10" height="10" fill="var(--surface)"/>
+            <rect width="10" height="10" fill="var(--background)"/>
             <rect x="8" y="0" width="1" height="10" fill="var(--ghost-ink-strong)"/>
           </pattern>
         </defs>

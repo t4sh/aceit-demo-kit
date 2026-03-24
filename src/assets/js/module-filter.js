@@ -10,7 +10,7 @@
     /* Some module colors are light enough that they need dark text even in dark mode */
     var lightSolidInDarkTheme = isDark && (id === 'finance' || id === 'crm' || id === 'hr');
     if (lightSolidInDarkTheme) return 'var(--dark, #1a1a1a)';
-    return isDark ? 'var(--ink)' : 'var(--surface-card)';
+    return isDark ? 'var(--foreground)' : 'var(--card)';
   }
 
   /* ── Refresh visual styling of all filter chips from aria-pressed state ── */
@@ -30,19 +30,19 @@
         btn.style.borderColor = btn.getAttribute('data-color') || '';
       } else {
         /* Selected — solid color background */
-        btn.style.background = btn.getAttribute('data-color') || 'var(--accent-primary)';
+        btn.style.background = btn.getAttribute('data-color') || 'var(--primary)';
         btn.style.color = moduleFilterSelectedLabel(btn);
         btn.style.borderColor = btn.getAttribute('data-color') || 'var(--border)';
       }
     });
 
     if (allBtn.getAttribute('aria-pressed') === 'true') {
-      allBtn.style.background = 'var(--accent-primary)';
-      allBtn.style.color = 'var(--accent-primary-fg)';
+      allBtn.style.background = 'var(--primary)';
+      allBtn.style.color = 'var(--primary-foreground)';
       allBtn.style.borderColor = 'var(--border)';
     } else {
       allBtn.style.background = 'transparent';
-      allBtn.style.color = 'var(--ink)';
+      allBtn.style.color = 'var(--foreground)';
       allBtn.style.borderColor = 'var(--border)';
     }
   }
