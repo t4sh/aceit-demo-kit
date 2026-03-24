@@ -213,7 +213,7 @@
     profileSlot.innerHTML = [
       '<button type="button" data-action="open-auth-modal"',
       ' class="nav-03-cta neo-btn neo-btn--sm font-heading font-black text-xs tracking-[0.12em] uppercase transition-all duration-500"',
-      ' style="border-color: var(--h-panel-text, oklch(1 0 0)); color: var(--h-panel-text, oklch(1 0 0)); background: transparent; box-shadow: 3px 3px 0 var(--h-panel-text, oklch(1 0 0));">',
+      ' style="border-color: var(--panel-foreground); color: var(--panel-foreground); background: transparent; box-shadow: 3px 3px 0 var(--panel-foreground);">',
       '  MY DASHBOARD',
       '</button>'
     ].join('');

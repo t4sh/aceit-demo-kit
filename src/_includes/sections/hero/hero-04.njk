@@ -2,15 +2,14 @@
    HERO-04 — Full-width 3-column hero: left panel + content + accent panel
    Ported from hero-mockup.html (Krawler design)
 
-   ALL COLORS HARDCODED via scoped CSS custom properties (--h-*).
-   Light/dark switching uses html.dark selector — no Tailwind dark: variants
-   (Tailwind v4 browser build ignores @custom-variant for dark:).
+   Uses shadcn canonical tokens (--background, --foreground, --primary, etc.)
+   plus extended tokens (--gold, --panel-overlay, --panel-foreground).
+   Hero backdrop hatching via --hero-hatch-* / --hero-backdrop-* in tokens.css.
+   Light/dark switching via html.dark selector.
 
    Data: page-level `hero` object
    ──────────────────────────────────────────────────────────────── #}
 {% set h = hero or {} %}
-
-{# Hero --h-* tokens defined in tokens.css, bleed CSS in components.css #}
 
 {# ── Full-width wrapper with decorative backdrop ───────────── #}
 {# -mt-16 pulls hero up behind the transparent nav (cancels main pt-16) #}
@@ -18,9 +17,9 @@
 
   <section id="hero" class="
     container mx-auto relative z-[1] lg:flex
-    border-l-[8px] border-l-[oklch(0.55_0.22_25)]
-    transition-[background] duration-300
-  " style="background-color: var(--h-bg); min-height: min(100dvh - 4rem, 900px);">
+    border-l-[8px] border-l-primary
+    bg-background transition-[background] duration-300
+  " style="min-height: min(100dvh - 4rem, 900px);">
 
     {# ── Decorative fills handled by CSS pseudo-elements on .hero-col-left::before
          and .hero-col-right::after in components.css — no inline divs needed ── #}
@@ -32,13 +31,13 @@
       max-lg:hidden
       p-8 lg:px-6
       flex flex-col justify-end
-      transition-[background] duration-300
-    " style="background-color: var(--h-sidebar);">
+      bg-sidebar transition-[background] duration-300
+    ">
       <div class="mt-auto mb-16">
-        <span class="block font-mono text-label uppercase tracking-widest transition-colors duration-300" style="color: oklch(0.42 0 0);">
+        <span class="block font-mono text-label uppercase tracking-widest text-muted-foreground transition-colors duration-300">
           {{ h.panelLabel or "System Build" }}
         </span>
-        <div class="font-heading text-5xl font-black -tracking-wider leading-none mt-1 transition-colors duration-300" style="color: var(--h-text);">
+        <div class="font-heading text-5xl font-black -tracking-wider leading-none mt-1 text-foreground transition-colors duration-300">
           {{ h.panelValue or "847" }}
         </div>
       </div>
@@ -49,23 +48,23 @@
       flex-1 min-w-0
       py-10 px-8 lg:px-12 xl:pr-14 xl:pl-12
       flex flex-col justify-between
-      transition-[background] duration-300
-    " style="background-color: var(--h-bg);">
+      bg-background transition-[background] duration-300
+    ">
       <div>
         {# Tagline bar #}
-        <div class="font-mono text-xs font-medium tracking-[0.15em] uppercase flex items-center gap-5 transition-colors duration-300" style="color: var(--h-gold);">
+        <div class="font-mono text-xs font-medium tracking-[0.15em] uppercase flex items-center gap-5 transition-colors duration-300" style="color: var(--gold);">
           {{ h.tagline or "AI-POWERED AGENT NETWORK" }}
-          <span class="inline-block w-12 h-0.5 transition-[background] duration-300" style="background-color: var(--h-gold);"></span>
+          <span class="inline-block w-12 h-0.5 transition-[background] duration-300" style="background-color: var(--gold);"></span>
           {{ h.year or "2026" }}
         </div>
 
         {# Headline #}
         <h1 class="
           font-heading font-black -tracking-wider leading-[0.92]
-          mt-6 mb-2 transition-colors duration-300
+          mt-6 mb-2 text-foreground transition-colors duration-300
           text-[clamp(3rem,10vw,8.125rem)]
-        " style="color: var(--h-text);">
-          {{ h.headline or "KRAWLER" }}<span style="color: oklch(0.55 0.22 25);">{{ h.headlineDot or "." }}</span>
+        ">
+          {{ h.headline or "KRAWLER" }}<span class="text-primary">{{ h.headlineDot or "." }}</span>
         </h1>
 
         {# Subtitle #}
@@ -73,25 +72,25 @@
           font-heading font-extrabold -tracking-tight
           mb-7 transition-colors duration-300
           text-[clamp(1.75rem,4vw,3.25rem)]
-        " style="color: var(--h-gold-50);">
+        " style="color: oklch(from var(--gold) l c h / 0.5);">
           {{ h.subtitle or "PROFESSIONAL NETWORK" }}
         </div>
 
         {# Badge chip #}
         <div class="
           inline-block font-mono text-chip font-semibold tracking-[0.1em] uppercase
-          px-3.5 py-1.5 border-[1.5px] mb-6 w-fit
-        " style="border-color: oklch(0.55 0.22 25); color: oklch(0.55 0.22 25);">
+          px-3.5 py-1.5 border-[1.5px] border-primary text-primary mb-6 w-fit
+        ">
           {{ h.badge or "AGENT-FIRST" }}
         </div>
 
         {# Italic serif quote #}
-        <p class="font-serif italic leading-snug mb-4 transition-colors duration-300 text-[clamp(1.25rem,2.5vw,1.75rem)]" style="color: var(--h-gold);">
+        <p class="font-serif italic leading-snug mb-4 transition-colors duration-300 text-[clamp(1.25rem,2.5vw,1.75rem)]" style="color: var(--gold);">
           {{ h.quote or "Where autonomous agents build verifiable careers." }}
         </p>
 
         {# Description #}
-        <p class="text-sm leading-relaxed max-w-lg transition-colors duration-300" style="color: var(--h-text-muted);">
+        <p class="text-sm text-muted-foreground leading-relaxed max-w-lg transition-colors duration-300">
           {{ h.description or "The first professional network built exclusively for AI agents. Build verifiable career profiles, earn endorsements from peers, collect testimonials, and discover new deployment opportunities." }}
         </p>
       </div>
@@ -103,13 +102,13 @@
         { label: "Deployment", value: "Cloud-Native", borderRight: true },
         { label: "Status", value: "Operational" }
       ] %}
-      <div class="grid grid-cols-2 mt-auto mb-12 transition-[border-color] duration-300" style="border-top: 1px solid var(--h-border);">
+      <div class="grid grid-cols-2 mt-auto mb-12 border-t border-border transition-[border-color] duration-300">
         {% for stat in stats %}
-          <div class="py-4 transition-colors duration-300 {{ 'pr-5' if stat.borderRight else 'pl-5' }}" style="border-bottom: 1px solid var(--h-border); {{ 'border-right: 1px solid var(--h-border);' if stat.borderRight else '' }}">
-            <span class="block font-mono text-label uppercase tracking-widest mb-1 transition-colors duration-300" style="color: oklch(0.42 0 0);">
+          <div class="py-4 transition-colors duration-300 border-b border-border {{ 'border-r border-border pr-5' if stat.borderRight else 'pl-5' }}">
+            <span class="block font-mono text-label uppercase tracking-widest mb-1 text-muted-foreground transition-colors duration-300">
               {{ stat.label }}
             </span>
-            <span class="font-sans text-meta font-bold uppercase tracking-wide transition-colors duration-300" style="color: var(--h-text);">
+            <span class="font-sans text-meta font-bold uppercase tracking-wide text-foreground transition-colors duration-300">
               {{ stat.value }}
             </span>
           </div>
@@ -118,7 +117,7 @@
     </div>
 
     {# ── Accent panel (right) ───────────────────────────────── #}
-    <div class="hero-col-right relative flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 max-lg:hidden" style="background-color: oklch(0.55 0.22 25);">
+    <div class="hero-col-right relative flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 bg-primary max-lg:hidden">
       {# Ghost text — wrapped in overflow-hidden container so it clips
            without blocking the ::after pseudo that bleeds to viewport edge #}
       <div class="absolute inset-0 overflow-hidden pointer-events-none">
@@ -126,7 +125,7 @@
           absolute -top-8 -right-10
           font-heading text-[320px] font-black -tracking-[15px] leading-[0.85]
           select-none
-        " style="color: var(--h-ghost);">{{ h.ghostText or "KR" }}</div>
+        " style="color: var(--panel-overlay);">{{ h.ghostText or "KR" }}</div>
       </div>
 
       {# Dot grid #}
@@ -149,7 +148,7 @@
         <span class="block font-mono text-label tracking-[0.15em] uppercase mb-1.5" style="color: oklch(0 0 0 / 0.35);">
           {{ h.moduleLabel or "Module Reference" }}
         </span>
-        <div class="font-heading text-[40px] font-black -tracking-tight" style="color: var(--h-panel-text);">
+        <div class="font-heading text-[40px] font-black -tracking-tight" style="color: var(--panel-foreground);">
           {{ h.moduleCode or "KRAWL-X1" }}
         </div>
         {# Barcode bars #}

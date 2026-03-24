@@ -1565,10 +1565,10 @@
         135deg,
         transparent 0px,
         transparent 9px,
-        var(--h-hatch-left) 9px,
-        var(--h-hatch-left) 10px
+        var(--hero-hatch-left) 9px,
+        var(--hero-hatch-left) 10px
       ),
-      var(--h-backdrop-left, transparent);
+      var(--hero-backdrop-left, transparent);
     pointer-events: none;
   }
   .nav-03-col-right::after {
@@ -1583,10 +1583,10 @@
         45deg,
         transparent 0px,
         transparent 9px,
-        var(--h-hatch-right) 9px,
-        var(--h-hatch-right) 10px
+        var(--hero-hatch-right) 9px,
+        var(--hero-hatch-right) 10px
       ),
-      var(--h-backdrop-right, transparent);
+      var(--hero-backdrop-right, transparent);
     pointer-events: none;
   }
   /* Hide bleeds when scrolled */
@@ -1613,10 +1613,10 @@
         135deg,
         transparent 0px,
         transparent 9px,
-        var(--h-hatch-left) 9px,
-        var(--h-hatch-left) 10px
+        var(--hero-hatch-left) 9px,
+        var(--hero-hatch-left) 10px
       ),
-      var(--h-backdrop-left);
+      var(--hero-backdrop-left);
     pointer-events: none;
   }
   .hero-col-right::after {
@@ -1631,10 +1631,10 @@
         45deg,
         transparent 0px,
         transparent 9px,
-        var(--h-hatch-right) 9px,
-        var(--h-hatch-right) 10px
+        var(--hero-hatch-right) 9px,
+        var(--hero-hatch-right) 10px
       ),
-      var(--h-backdrop-right);
+      var(--hero-backdrop-right);
     pointer-events: none;
   }
 
@@ -1654,10 +1654,10 @@
           135deg,
           transparent 0px,
           transparent 9px,
-          var(--h-hatch-left) 9px,
-          var(--h-hatch-left) 10px
+          var(--hero-hatch-left) 9px,
+          var(--hero-hatch-left) 10px
         ),
-        var(--h-backdrop-left);
+        var(--hero-backdrop-left);
       pointer-events: none;
     }
     #hero::after {
@@ -1672,10 +1672,10 @@
           45deg,
           transparent 0px,
           transparent 9px,
-          var(--h-hatch-right) 9px,
-          var(--h-hatch-right) 10px
+          var(--hero-hatch-right) 9px,
+          var(--hero-hatch-right) 10px
         ),
-        var(--h-backdrop-right);
+        var(--hero-backdrop-right);
       pointer-events: none;
     }
     /* Nav left column: drop sidebar bg when hero left col is hidden
@@ -1696,10 +1696,10 @@
           45deg,
           transparent 0px,
           transparent 9px,
-          var(--h-hatch-right) 9px,
-          var(--h-hatch-right) 10px
+          var(--hero-hatch-right) 9px,
+          var(--hero-hatch-right) 10px
         ),
-        var(--h-backdrop-right, transparent);
+        var(--hero-backdrop-right, transparent);
       pointer-events: none;
     }
   }
@@ -1875,6 +1875,80 @@
     border-bottom: none;
     padding: 12px 20px;
     margin-top: 24px;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     NAV-04 — Sidebar nav layout (hybrid.html pattern)
+     ═══════════════════════════════════════════════════════════════════ */
+
+  /* Layout variables — 0 by default, activated by .nav-04-layout */
+  .nav-04-layout {
+    --nav-w: 200px;
+    --nav-gap: 3rem;
+  }
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .nav-04-layout { --nav-w: 180px; }
+  }
+  @media (max-width: 63.99rem) {
+    .nav-04-layout { --nav-w: 0px; --nav-gap: 0px; }
+  }
+
+  /* Section-clear: offset content from the sidebar.
+     Applied at section level so backgrounds stay full-bleed
+     while padding shifts content away from the sticky nav. */
+  .section-clear {
+    padding-left: calc(var(--nav-w, 0px) + var(--nav-gap, 0px));
+  }
+
+  /* In nav-04 layout, auto-apply section-clear to everything
+     after the hero: sections, footer, and wrapper divs.
+     Backgrounds stay full-bleed; only content is offset. */
+  @media (min-width: 64rem) {
+    /* All direct children of main EXCEPT the hero wrapper (first child) */
+    .nav-04-layout main > *:not(:first-child) {
+      padding-left: calc(var(--nav-w) + var(--nav-gap));
+    }
+    /* Footer (sibling of main inside the layout wrapper) */
+    .nav-04-layout > footer {
+      padding-left: calc(var(--nav-w) + var(--nav-gap));
+    }
+    /* Hero wrapper: strip the -mt-16/pt-16 (no top nav to clear) */
+    .nav-04-layout main > .relative.-mt-16 {
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+
+  /* Sidebar scrolled state: border + shadow when past hero */
+  .nav-04-inner.nav-04-scrolled {
+    border-right: 1px solid var(--sidebar-border);
+    border-bottom: 1px solid var(--sidebar-border);
+    box-shadow: var(--shadow-sm);
+    border-bottom-right-radius: var(--radius);
+  }
+  .nav-04-inner:not(.nav-04-scrolled) {
+    border-right: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    border-bottom-right-radius: 0;
+  }
+
+  /* Theme toggle active button */
+  .nav-04-theme-btn.active {
+    background-color: var(--primary);
+    color: oklch(1 0 0);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     MARQUEE-01 — Scrolling text bridge
+     ═══════════════════════════════════════════════════════════════════ */
+  @keyframes marquee-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    animation: marquee-scroll 10s linear infinite;
   }
 
   /* ── Footer oversized logo with torchlight reveal ────────────────── */
