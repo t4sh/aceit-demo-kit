@@ -21,7 +21,6 @@
   },
   "dependencies": {
     "@tailwindcss/browser": "^4.2.2",
-    "lightningcss-linux-arm64-gnu": "^1.32.0",
     "mime-types": "^2.1.35",
     "playwright": "^1.58.2"
   },
