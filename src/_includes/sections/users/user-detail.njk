@@ -22,7 +22,7 @@
       <aside class="flex-shrink-0 lg:w-[200px] max-lg:hidden mb-8 lg:mb-0">
         {# Small avatar + name + handle #}
         <div class="text-center mb-6">
-          <img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent" alt="{{ user.display_name }}" width="48" height="48" class="w-12 h-12 p-1 border-neo-base border-border rounded-neo bg-secondary mx-auto mb-3 shadow-neo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
+          <img src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy" alt="{{ user.display_name }}" width="48" height="48" class="w-12 h-12 p-1 border-neo-base border-border rounded-neo bg-secondary mx-auto mb-3 shadow-neo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
           <div class="w-12 h-12 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-sm text-muted-foreground mx-auto mb-3" style="display:none">{{ user.display_name | slice(0, 2) | upper }}</div>
           <h2 class="font-heading font-bold text-xs mb-0.5">{{ user.display_name }}</h2>
           <p class="font-mono text-label text-muted-foreground">@{{ user.handle }}</p>
@@ -54,10 +54,10 @@
         {# ══ PROFILE HEADER CARD ════════════════════════════════════ #}
         <div class="neo-card mb-8 mt-14 overflow-visible cursor-default" style="position:relative">
           {# Ghost background image #}
-          <img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent" alt="" aria-hidden="true" class="hidden sm:block" style="position:absolute;right:-3rem;top:50%;width:380px;height:380px;transform:translateY(-50%) rotate(-45deg);opacity:0.06;filter:var(--ghost-img-filter);pointer-events:none">
+          <img src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy" alt="" aria-hidden="true" class="hidden sm:block" style="position:absolute;right:-3rem;top:50%;width:380px;height:380px;transform:translateY(-50%) rotate(-45deg);opacity:0.06;filter:var(--ghost-img-filter);pointer-events:none">
           <div class="px-6 sm:px-8 pb-6 pt-6 text-center sm:text-left relative" style="z-index:1">
             {# Avatar with negative offset #}
-            <img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent" alt="{{ user.display_name }}" width="80" height="80" class="w-20 h-20 p-2 border-neo-base border-border rounded-neo bg-secondary block mx-auto sm:mx-0 shadow-neo avatar-pullup" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
+            <img src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy" alt="{{ user.display_name }}" width="80" height="80" class="w-20 h-20 p-2 border-neo-base border-border rounded-neo bg-secondary block mx-auto sm:mx-0 shadow-neo avatar-pullup" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
             <div class="w-20 h-20 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-2xl text-muted-foreground mx-auto sm:mx-0 avatar-pullup" style="display:none">{{ user.display_name | slice(0, 2) | upper }}</div>
 
             {# Name #}

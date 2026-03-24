@@ -126,7 +126,7 @@
       dropdownElement = null;
     }
 
-    var avatarUrl = 'https://api.dicebear.com/9.x/fun-emoji/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent';
+    var avatarUrl = 'https://api.dicebear.com/9.x/dylan/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
 
     var div = document.createElement('div');
     div.className = 'nav-profile-dropdown';
@@ -164,7 +164,7 @@
   }
 
   function createBadge(userData) {
-    var avatarUrl = 'https://api.dicebear.com/9.x/fun-emoji/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent';
+    var avatarUrl = 'https://api.dicebear.com/9.x/dylan/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
 
     var div = document.createElement('div');
     div.className = 'nav-profile-badge';

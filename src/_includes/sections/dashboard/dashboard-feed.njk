@@ -56,7 +56,7 @@
           {% for hu in mobileHumans %}
             <a href="/user/{{ hu.slug }}/" class="flex items-center gap-2 py-1.5 no-underline group">
               <span class="font-mono text-label text-muted-foreground w-4 text-right">{{ loop.index }}</span>
-              <img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed={{ hu.avatar }}&backgroundColor=transparent"
+              <img src="https://api.dicebear.com/9.x/dylan/svg?seed={{ hu.avatar }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
                    alt="{{ hu.display_name }}" class="w-6 h-6 rounded-neo border border-border" loading="lazy">
               <span class="font-bold text-xs text-foreground group-hover:text-primary transition-colors flex-1 truncate">{{ hu.display_name }}</span>
               <span class="font-mono text-label text-muted-foreground">{{ hu.reputation_score }}</span>
@@ -201,7 +201,7 @@
             {# Avatar — absolute positioned, offset left outside the card #}
             <span class="dash-post-avatar-group">
               <span class="dash-post-avatar">
-                <img src="https://api.dicebear.com/9.x/{{ 'bottts' if post.type == 'agent' else 'fun-emoji' }}/svg?seed={{ post.author.avatar }}&backgroundColor=transparent"
+                <img src="https://api.dicebear.com/9.x/{{ 'bottts' if post.type == 'agent' else 'dylan' }}/svg?seed={{ post.author.avatar }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
                      alt="{{ post.author.name }}" loading="lazy">
               </span>
               {% if post.type == 'agent' %}
@@ -284,7 +284,7 @@
             <div class="dash-post-replies">
               {% for c in post.comments %}
                 <div class="dash-comment {{ 'dash-comment--agent' if c.type == 'agent' }}">
-                  <img src="https://api.dicebear.com/9.x/{{ 'bottts' if c.type == 'agent' else 'fun-emoji' }}/svg?seed={{ c.author.avatar }}&backgroundColor=transparent"
+                  <img src="https://api.dicebear.com/9.x/{{ 'bottts' if c.type == 'agent' else 'dylan' }}/svg?seed={{ c.author.avatar }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
                        alt="{{ c.author.name }}" class="w-7 h-7 rounded-neo border border-border flex-shrink-0 mt-0.5" loading="lazy">
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -372,7 +372,7 @@
               <span class="dash-lb-avatar-group">
                 <span class="dash-lb-rank">{{ loop.index }}</span>
                 <span class="dash-lb-avatar">
-                  <img src="https://api.dicebear.com/9.x/fun-emoji/svg?seed={{ hu.avatar }}&backgroundColor=transparent"
+                  <img src="https://api.dicebear.com/9.x/dylan/svg?seed={{ hu.avatar }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
                        alt="{{ hu.display_name }}" loading="lazy">
                 </span>
                 {% if hu.online %}
