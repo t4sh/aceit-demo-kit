@@ -1,236 +1,94 @@
 /**
- * Nav Profile — Logged-in user profile dropdown
- * Manages badge/dropdown state when user is authenticated.
- * Replaces MY DASHBOARD button with avatar badge + dropdown menu.
+ * Nav Profile — Session-aware user profile dropdown
+ * Shows avatar badge + dropdown when user is authenticated (sessionStorage).
+ * MY DASHBOARD button triggers auth modal when not signed in.
+ * Session persists until sign-out or tab close.
+ *
+ * NOTE: Dropdown is appended to document.body with position:fixed
+ * because the <nav> uses overflow-clip and would clip any child dropdown.
  */
 (function () {
   'use strict';
 
-  let currentUserData = null;
-  let dropdownContainer = null;
-  let dropdownElement = null;
-  let badgeElement = null;
-  let _clickHandler = null;
-  let _keyHandler = null;
-  let _outsideClickHandler = null;
+  var STORAGE_KEY = 'krawler-auth';
 
-  /**
-   * Inject styles for dropdown positioning and neo-brutalist styling.
-   * Since Tailwind v4 browser build has specificity issues with @layer,
-   * we inject a <style> block to handle z-index/position.
-   */
+  var dropdownElement = null;
+  var badgeElement = null;
+  var _clickHandler = null;
+  var _keyHandler = null;
+
+  /* ── Inject dropdown + badge styles ────────────────────────── */
   function injectStyles() {
     if (document.getElementById('nav-profile-styles')) return;
-    const style = document.createElement('style');
+    var style = document.createElement('style');
     style.id = 'nav-profile-styles';
-    style.textContent = `
-      .nav-profile-dropdown {
-        position: absolute;
-        top: calc(100% + 8px);
-        right: 0;
-        width: 240px;
-        background: oklch(0.96 0.008 75);
-        border: 2px solid oklch(0.72 0.05 30);
-        box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
-        z-index: var(--z-dropdown, 50);
-        display: none;
-        flex-direction: column;
-      }
-
-      .nav-profile-dropdown.active {
-        display: flex;
-      }
-
-      .nav-profile-dropdown-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px;
-        border-bottom: 1px solid oklch(0.72 0.05 30);
-      }
-
-      .nav-profile-dropdown-avatar {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-
-      .nav-profile-dropdown-header > div {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .nav-profile-dropdown-header .font-bold {
-        font-weight: 700;
-        font-size: 0.875rem;
-        line-height: 1.25rem;
-      }
-
-      .nav-profile-dropdown-divider {
-        height: 1px;
-        background: oklch(0.72 0.05 30);
-        margin: 0;
-      }
-
-      .nav-profile-dropdown-item {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 10px 12px;
-        background: transparent;
-        border: none;
-        color: oklch(0.20 0 0);
-        text-decoration: none;
-        font-size: 0.875rem;
-        cursor: pointer;
-        transition: background-color 150ms ease;
-        width: 100%;
-        text-align: left;
-        font-family: inherit;
-      }
-
-      .nav-profile-dropdown-item:hover {
-        background-color: oklch(0.92 0.008 75);
-      }
-
-      .nav-profile-dropdown-item i {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-      }
-
-      .nav-profile-dropdown-item--danger {
-        color: oklch(0.62 0.257 29);
-      }
-
-      .nav-profile-dropdown-item--danger:hover {
-        background-color: oklch(0.88 0.05 29);
-      }
-
-      .nav-profile-badge {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        background: transparent;
-        border: 2px solid oklch(1 0 0);
-        border-radius: 4px;
-        cursor: pointer;
-        transition: background-color 150ms ease;
-        position: relative;
-      }
-
-      .nav-profile-badge:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-      }
-
-      .nav-profile-avatar {
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        flex-shrink: 0;
-      }
-
-      .nav-profile-name {
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: oklch(1 0 0);
-        white-space: nowrap;
-      }
-
-      .nav-profile-badge i {
-        width: 12px;
-        height: 12px;
-        flex-shrink: 0;
-        color: oklch(1 0 0);
-      }
-    `;
+    style.textContent = [
+      '.nav-profile-dropdown {',
+      '  position: fixed;',
+      '  width: 240px;',
+      '  background: var(--card, oklch(1 0 0));',
+      '  border: var(--border-width-md, 2px) solid var(--border, oklch(0.145 0 0));',
+      '  box-shadow: var(--shadow-neo-hover, 6px 6px 0 oklch(0.145 0 0));',
+      '  z-index: 9999;',
+      '  display: none;',
+      '  flex-direction: column;',
+      '  border-radius: var(--radius-neo, 2px);',
+      '}',
+      '.nav-profile-dropdown.active { display: flex; }',
+      '',
+      '.nav-profile-dropdown-header {',
+      '  display: flex; align-items: center; gap: 12px;',
+      '  padding: 14px 16px; border-bottom: 1px solid var(--border-subtle, oklch(0.935 0 0));',
+      '}',
+      '.nav-profile-dropdown-avatar {',
+      '  width: 36px; height: 36px; border-radius: 50%;',
+      '  flex-shrink: 0; border: var(--border-width-sm, 1px) solid var(--border, oklch(0.145 0 0));',
+      '  background: var(--secondary, oklch(0.955 0.012 75));',
+      '}',
+      '.nav-profile-dropdown-name { font-weight: 700; font-size: var(--fs-btn, 0.875rem); line-height: 1.25; }',
+      '.nav-profile-dropdown-handle { font-size: var(--fs-xs, 0.75rem); color: var(--muted-foreground); }',
+      '',
+      '.nav-profile-dropdown-divider { height: 1px; background: var(--border-subtle, oklch(0.935 0 0)); margin: 0; }',
+      '',
+      '.nav-profile-dropdown-item {',
+      '  display: flex; align-items: center; gap: 10px;',
+      '  padding: 10px 16px; background: transparent; border: none;',
+      '  color: var(--foreground, oklch(0.18 0 0)); text-decoration: none;',
+      '  font-size: var(--fs-meta, 0.8125rem); font-family: var(--font-heading, inherit);',
+      '  cursor: pointer; transition: background-color 150ms ease;',
+      '  width: 100%; text-align: left;',
+      '}',
+      '.nav-profile-dropdown-item:hover { background-color: var(--secondary, oklch(0.955 0.012 75)); }',
+      '.nav-profile-dropdown-item i { width: 16px; height: 16px; flex-shrink: 0; }',
+      '.nav-profile-dropdown-item--danger { color: var(--destructive, oklch(0.63 0.22 25)); }',
+      '.nav-profile-dropdown-item--danger:hover { background-color: var(--fill-red, oklch(0.97 0.015 25)); }',
+      '',
+      '.nav-profile-badge {',
+      '  display: flex; align-items: center; gap: 8px;',
+      '  padding: 5px 10px; background: transparent;',
+      '  border: 2px solid oklch(1 0 0); border-radius: var(--radius-neo, 2px);',
+      '  cursor: pointer; transition: background-color 150ms ease;',
+      '}',
+      '.nav-profile-badge:hover { background-color: rgba(255, 255, 255, 0.08); }',
+      '.nav-profile-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }',
+      '.nav-profile-name {',
+      '  font-size: var(--fs-xs, 0.75rem); font-weight: 700;',
+      '  font-family: var(--font-heading, inherit);',
+      '  color: oklch(1 0 0); white-space: nowrap; text-transform: uppercase;',
+      '  letter-spacing: 0.08em;',
+      '}',
+      '.nav-profile-badge .lucide-chevron { width: 14px; height: 14px; color: oklch(1 0 0); }'
+    ].join('\n');
     document.head.appendChild(style);
   }
 
-  /**
-   * Create the dropdown menu element.
-   * Returns the dropdown container (absolute positioned).
-   */
-  function createDropdown(userData) {
-    if (dropdownElement) dropdownElement.remove();
-
-    const avatarUrl = `https://api.dicebear.com/9.x/fun-emoji/svg?seed=${encodeURIComponent(userData.avatar)}&backgroundColor=transparent`;
-
-    const div = document.createElement('div');
-    div.className = 'nav-profile-dropdown';
-    div.id = 'nav-profile-dropdown';
-    div.innerHTML = `
-      <div class="nav-profile-dropdown-header">
-        <img src="${avatarUrl}" alt="${userData.name}" class="nav-profile-dropdown-avatar">
-        <div>
-          <div class="font-bold">${escapeHtml(userData.name)}</div>
-          <div class="font-mono text-label text-muted-foreground" style="font-size: 0.75rem; color: oklch(0.60 0.02 75);">${escapeHtml(userData.handle)}</div>
-        </div>
-      </div>
-      <div class="nav-profile-dropdown-divider"></div>
-      <a href="/user/${encodeURIComponent(userData.slug)}/" class="nav-profile-dropdown-item">
-        <i data-lucide="user"></i> View Profile
-      </a>
-      <a href="/dashboard/" class="nav-profile-dropdown-item">
-        <i data-lucide="layout-dashboard"></i> Dashboard
-      </a>
-      <a href="/settings/" class="nav-profile-dropdown-item">
-        <i data-lucide="settings"></i> Settings
-      </a>
-      <a href="/notifications/" class="nav-profile-dropdown-item">
-        <i data-lucide="bell"></i> Notifications
-      </a>
-      <a href="/bookmarks/" class="nav-profile-dropdown-item">
-        <i data-lucide="bookmark"></i> Saved Items
-      </a>
-      <div class="nav-profile-dropdown-divider"></div>
-      <button class="nav-profile-dropdown-item nav-profile-dropdown-item--danger" data-action="sign-out">
-        <i data-lucide="log-out"></i> Sign Out
-      </button>
-    `;
-
-    return div;
-  }
-
-  /**
-   * Create the badge element (replaces MY DASHBOARD button).
-   * Returns the badge container.
-   */
-  function createBadge(userData) {
-    const avatarUrl = `https://api.dicebear.com/9.x/fun-emoji/svg?seed=${encodeURIComponent(userData.avatar)}&backgroundColor=transparent`;
-
-    const div = document.createElement('div');
-    div.className = 'nav-profile-badge';
-    div.setAttribute('data-action', 'toggle-profile-menu');
-    div.innerHTML = `
-      <img src="${avatarUrl}" alt="${userData.name}" class="nav-profile-avatar">
-      <span class="nav-profile-name">${escapeHtml(userData.name)}</span>
-      <i data-lucide="chevron-down" class="lucide"></i>
-    `;
-
-    return div;
-  }
-
-  /**
-   * Simple HTML escape to prevent XSS.
-   */
+  /* ── Helpers ──────────────────────────────────────────────── */
   function escapeHtml(text) {
-    const map = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#039;'
-    };
+    var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
     return text.replace(/[&<>"']/g, function (m) { return map[m]; });
   }
 
-  /**
-   * Refresh lucide icons in the dropdown.
-   */
-  function refreshDropdownIcons() {
+  function refreshIcons() {
     requestAnimationFrame(function () {
       if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
         window.AtariKit.icons.refreshIcons();
@@ -240,72 +98,122 @@
     });
   }
 
-  /**
-   * Set logged-in state. Replaces MY DASHBOARD with badge + dropdown.
-   */
-  function setLoggedIn(userData) {
-    // Default user data if not provided
-    currentUserData = userData || {
-      name: 'Sarah Chen',
-      handle: 'sarah.chen',
-      slug: 'sarah-chen',
-      avatar: 'SarahChen'
-    };
-
-    injectStyles();
-
-    // Get the nav profile slot (where MY DASHBOARD button is)
-    const profileSlot = document.getElementById('nav-profile-slot');
-    if (!profileSlot) return;
-
-    // Clear existing content
-    profileSlot.innerHTML = '';
-
-    // Create and append badge
-    badgeElement = createBadge(currentUserData);
-    profileSlot.appendChild(badgeElement);
-
-    // Create dropdown container (positioned relative to the entire nav-03-col-right)
-    const colRight = profileSlot.closest('.nav-03-col-right');
-    if (colRight) {
-      // Position dropdown container relative to col-right
-      if (!dropdownContainer) {
-        dropdownContainer = document.createElement('div');
-        dropdownContainer.style.position = 'relative';
-        dropdownContainer.style.width = '100%';
-        dropdownContainer.style.height = '100%';
-        colRight.style.position = 'relative';
-      }
-
-      dropdownElement = createDropdown(currentUserData);
-      colRight.appendChild(dropdownElement);
-    }
-
-    // Refresh icons
-    refreshDropdownIcons();
-
-    // Re-attach event listeners
-    attachEventListeners();
-
-    // Store logged-in state in sessionStorage
-    sessionStorage.setItem('krawler-auth', JSON.stringify(currentUserData));
+  /* ── Session helpers ─────────────────────────────────────── */
+  function getSession() {
+    try {
+      var raw = sessionStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
   }
 
-  /**
-   * Set logged-out state. Restore MY DASHBOARD button.
-   */
-  function setLoggedOut() {
-    currentUserData = null;
+  function clearSession() {
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* noop */ }
+  }
 
-    const profileSlot = document.getElementById('nav-profile-slot');
+  /* ── Position the dropdown below the badge ─────────────── */
+  function positionDropdown() {
+    if (!badgeElement || !dropdownElement) return;
+    var rect = badgeElement.getBoundingClientRect();
+    dropdownElement.style.top = (rect.bottom + 8) + 'px';
+    dropdownElement.style.right = (window.innerWidth - rect.right) + 'px';
+    dropdownElement.style.left = 'auto';
+  }
+
+  /* ── DOM builders ────────────────────────────────────────── */
+  function createDropdown(userData) {
+    if (dropdownElement) {
+      dropdownElement.remove();
+      dropdownElement = null;
+    }
+
+    var avatarUrl = 'https://api.dicebear.com/9.x/fun-emoji/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent';
+
+    var div = document.createElement('div');
+    div.className = 'nav-profile-dropdown';
+    div.id = 'nav-profile-dropdown';
+    div.innerHTML = [
+      '<div class="nav-profile-dropdown-header">',
+      '  <img src="' + avatarUrl + '" alt="' + escapeHtml(userData.name) + '" class="nav-profile-dropdown-avatar">',
+      '  <div>',
+      '    <div class="nav-profile-dropdown-name">' + escapeHtml(userData.name) + '</div>',
+      '    <div class="nav-profile-dropdown-handle font-mono">@' + escapeHtml(userData.handle) + '</div>',
+      '  </div>',
+      '</div>',
+      '<a href="/user/' + encodeURIComponent(userData.slug) + '/" class="nav-profile-dropdown-item">',
+      '  <i data-lucide="user" class="lucide"></i> <span>View Profile</span>',
+      '</a>',
+      '<a href="/settings/" class="nav-profile-dropdown-item">',
+      '  <i data-lucide="settings" class="lucide"></i> <span>Settings</span>',
+      '</a>',
+      '<a href="/notifications/" class="nav-profile-dropdown-item">',
+      '  <i data-lucide="bell" class="lucide"></i> <span>Notifications</span>',
+      '</a>',
+      '<a href="/bookmarks/" class="nav-profile-dropdown-item">',
+      '  <i data-lucide="bookmark" class="lucide"></i> <span>Saved Items</span>',
+      '</a>',
+      '<div class="nav-profile-dropdown-divider"></div>',
+      '<button type="button" data-action="sign-out" class="nav-profile-dropdown-item nav-profile-dropdown-item--danger">',
+      '  <i data-lucide="log-out" class="lucide"></i> <span>Sign Out</span>',
+      '</button>'
+    ].join('\n');
+
+    return div;
+  }
+
+  function createBadge(userData) {
+    var avatarUrl = 'https://api.dicebear.com/9.x/fun-emoji/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent';
+
+    var div = document.createElement('div');
+    div.className = 'nav-profile-badge';
+    div.setAttribute('data-action', 'toggle-profile-menu');
+    div.setAttribute('role', 'button');
+    div.setAttribute('tabindex', '0');
+    div.setAttribute('aria-haspopup', 'true');
+    div.setAttribute('aria-expanded', 'false');
+    div.innerHTML = [
+      '<img src="' + avatarUrl + '" alt="' + escapeHtml(userData.name) + '" class="nav-profile-avatar">',
+      '<span class="nav-profile-name">' + escapeHtml(userData.name) + '</span>',
+      '<i data-lucide="chevron-down" class="lucide lucide-chevron" style="width:14px;height:14px;color:oklch(1 0 0);"></i>'
+    ].join('');
+
+    return div;
+  }
+
+  /* ── State transitions ──────────────────────────────────── */
+  function setLoggedIn(userData) {
+    injectStyles();
+
+    var profileSlot = document.getElementById('nav-profile-slot');
     if (!profileSlot) return;
 
-    // Restore MY DASHBOARD button
-    profileSlot.innerHTML = `
-      <button type="button" data-action="open-auth-modal" class="nav-03-cta neo-btn neo-btn--sm font-heading font-black text-xs tracking-[0.12em] uppercase transition-all duration-500" style="border-color: var(--h-panel-text, oklch(1 0 0)); color: var(--h-panel-text, oklch(1 0 0)); background: transparent; box-shadow: 3px 3px 0 var(--h-panel-text, oklch(1 0 0));">
-        MY DASHBOARD
-      </button>
-    `;
+    // Replace slot content with avatar badge
+    profileSlot.innerHTML = '';
+    badgeElement = createBadge(userData);
+    profileSlot.appendChild(badgeElement);
+
+    // Append dropdown to body (not inside the nav — it has overflow-clip)
+    dropdownElement = createDropdown(userData);
+    document.body.appendChild(dropdownElement);
+
+    refreshIcons();
+    attachEventListeners();
+  }
+
+  function setLoggedOut() {
+    clearSession();
+    detachEventListeners();
+
+    var profileSlot = document.getElementById('nav-profile-slot');
+    if (!profileSlot) return;
+
+    // Restore MY DASHBOARD auth-modal button
+    profileSlot.innerHTML = [
+      '<button type="button" data-action="open-auth-modal"',
+      ' class="nav-03-cta neo-btn neo-btn--sm font-heading font-black text-xs tracking-[0.12em] uppercase transition-all duration-500"',
+      ' style="border-color: var(--h-panel-text, oklch(1 0 0)); color: var(--h-panel-text, oklch(1 0 0)); background: transparent; box-shadow: 3px 3px 0 var(--h-panel-text, oklch(1 0 0));">',
+      '  MY DASHBOARD',
+      '</button>'
+    ].join('');
 
     badgeElement = null;
     if (dropdownElement) {
@@ -313,118 +221,104 @@
       dropdownElement = null;
     }
 
-    // Clear session storage
-    sessionStorage.removeItem('krawler-auth');
-
-    // Navigate to home
     window.location.href = '/';
   }
 
-  /**
-   * Toggle dropdown visibility.
-   */
-  function toggle() {
-    if (dropdownElement) {
-      dropdownElement.classList.toggle('active');
+  /* ── Dropdown interaction ────────────────────────────────── */
+  function openDropdown() {
+    if (!dropdownElement) return;
+    positionDropdown();
+    dropdownElement.classList.add('active');
+    if (badgeElement) badgeElement.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeDropdown() {
+    if (!dropdownElement) return;
+    dropdownElement.classList.remove('active');
+    if (badgeElement) badgeElement.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleDropdown() {
+    if (dropdownElement && dropdownElement.classList.contains('active')) {
+      closeDropdown();
+    } else {
+      openDropdown();
     }
   }
 
-  /**
-   * Close dropdown.
-   */
-  function close() {
-    if (dropdownElement) {
-      dropdownElement.classList.remove('active');
-    }
-  }
-
-  /**
-   * Attach event listeners for dropdown interaction.
-   */
   function attachEventListeners() {
-    // Remove old handlers
-    if (_clickHandler) document.removeEventListener('click', _clickHandler);
-    if (_keyHandler) document.removeEventListener('keydown', _keyHandler);
-    if (_outsideClickHandler) document.removeEventListener('click', _outsideClickHandler);
+    detachEventListeners();
 
-    // Toggle dropdown on badge click
     _clickHandler = function (e) {
-      if (e.target.closest('[data-action="toggle-profile-menu"]')) {
+      // Toggle on badge click
+      var badge = e.target.closest('[data-action="toggle-profile-menu"]');
+      if (badge) {
         e.preventDefault();
-        toggle();
+        e.stopPropagation();
+        toggleDropdown();
+        return;
       }
 
-      // Sign out action
-      if (e.target.closest('[data-action="sign-out"]')) {
+      // Sign-out
+      var signOut = e.target.closest('[data-action="sign-out"]');
+      if (signOut) {
         e.preventDefault();
         setLoggedOut();
+        return;
+      }
+
+      // Outside click → close
+      if (dropdownElement && dropdownElement.classList.contains('active')) {
+        if (!dropdownElement.contains(e.target)) {
+          closeDropdown();
+        }
       }
     };
-    document.addEventListener('click', _clickHandler);
+    document.addEventListener('click', _clickHandler, true);
 
-    // Close on Escape
     _keyHandler = function (e) {
       if (e.key === 'Escape' && dropdownElement && dropdownElement.classList.contains('active')) {
         e.preventDefault();
-        close();
+        closeDropdown();
       }
     };
     document.addEventListener('keydown', _keyHandler);
-
-    // Close on outside click
-    _outsideClickHandler = function (e) {
-      if (!dropdownElement) return;
-      if (!dropdownElement.classList.contains('active')) return;
-
-      // Check if click is inside the dropdown or badge
-      const isInsideDropdown = dropdownElement.contains(e.target);
-      const isInsideBadge = badgeElement && badgeElement.contains(e.target);
-
-      if (!isInsideDropdown && !isInsideBadge) {
-        close();
-      }
-    };
-    document.addEventListener('click', _outsideClickHandler);
   }
 
-  /**
-   * Initialize: check if user is already logged in (sessionStorage).
-   */
+  function detachEventListeners() {
+    if (_clickHandler) { document.removeEventListener('click', _clickHandler, true); _clickHandler = null; }
+    if (_keyHandler) { document.removeEventListener('keydown', _keyHandler); _keyHandler = null; }
+  }
+
+  /* ── Init — check session on every page load ───────────── */
   function init() {
-    const authData = sessionStorage.getItem('krawler-auth');
-    if (authData) {
-      try {
-        const userData = JSON.parse(authData);
-        setLoggedIn(userData);
-      } catch (e) {
-        // Invalid data, ignore
-      }
+    var session = getSession();
+    if (session) {
+      setLoggedIn(session);
     }
   }
 
-  /* ── SPA lifecycle ───────────────────────────────────────── */
+  /* ── SPA lifecycle ──────────────────────────────────────── */
   document.addEventListener('proto-kit:page-loaded', function () {
-    // Re-initialize on page load
     init();
   });
 
   document.addEventListener('proto-kit:before-page-unload', function cleanup() {
-    if (_clickHandler) document.removeEventListener('click', _clickHandler);
-    if (_keyHandler) document.removeEventListener('keydown', _keyHandler);
-    if (_outsideClickHandler) document.removeEventListener('click', _outsideClickHandler);
+    detachEventListeners();
+    if (dropdownElement) { dropdownElement.remove(); dropdownElement = null; }
     document.removeEventListener('proto-kit:before-page-unload', cleanup);
   });
 
-  // Expose public API
+  // Public API
   window.AtariKit = window.AtariKit || {};
   window.AtariKit.navProfile = {
     setLoggedIn: setLoggedIn,
     setLoggedOut: setLoggedOut,
-    toggle: toggle,
-    close: close,
+    toggle: toggleDropdown,
+    close: closeDropdown,
     init: init
   };
 
-  // Auto-initialize on load
+  // Auto-init
   init();
 })();
