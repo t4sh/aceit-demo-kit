@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-24T18:00:00Z
+updated: 2026-03-25T18:00:00Z
 
 memories:
 
@@ -15,7 +15,7 @@ memories:
   - id: feedback/build-pipeline
     type: feedback
     path: feedback/build-pipeline.md
-    description: "Flattening in build script only, never modify /out/, clean rebuild before audit."
+    description: "Flattening in build script only, never modify /out/, clean rebuild before audit. NEVER npm install platform-specific native binaries."
 
   - id: feedback/code-style
     type: feedback
@@ -75,8 +75,8 @@ memories:
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: "Token mapping analysis at /cds/token-map/ (living doc). Dashboard sections pending progressive replacement."
-    expires: 2026-04-07
+    description: "SPA 4-bug fix complete, Chrome MCP convention set, npm guard added. Remaining: git commit, SPA verify in browser, regenerate lockfile on local, token redistribution."
+    expires: 2026-04-08
 
   # ── reference ──
   - id: reference/architecture
@@ -109,7 +109,7 @@ memories:
   - id: conventions/browser-verification
     type: convention
     path: conventions/browser-verification.md
-    description: "Session startup checklist: dev server, Chrome MCP connect, page verify, JS exec test. Puppeteer is separate browser."
+    description: "Chrome MCP-first for debugging/screenshots. Decision matrix: Chrome MCP (quick) vs Playwright (multi-breakpoint). NEVER Puppeteer or JSDOM. npm platform-binary guard."
 
   # ── sessions ──
   - id: sessions/260324-memory-sync
@@ -135,7 +135,7 @@ memories:
   - id: project/dashboard-feed
     type: project
     path: project/dashboard-feed.md
-    description: "Dashboard 3-column feed: left sidebar (ghost+trendmap), center (activity feed+LIVE), right (agent+human leaderboards with offset avatars). Tailwind-compliant negative-margin offset technique."
+    description: "Dashboard 3-column feed: left sidebar (ghost+sticky trendmap), center (activity feed+LIVE, Lucide icons, Dylan avatars), right (leaderboards with offset avatars). Full-width strips, absolute avatar offset."
 
   - id: sessions/260324-dashboard-feed
     type: session
@@ -146,3 +146,13 @@ memories:
     type: session
     path: sessions/260324-dashboard-expansion.md
     description: "Major build: dashboard metrics/audit/notifications, human profiles (LinkedIn 3-col), nav auth state (avatar+dropdown), fun-emoji avatars, data-driven leaderboard, responsive mobile feed, placeholder pages."
+
+  - id: sessions/260324-feed-polish
+    type: session
+    path: sessions/260324-feed-polish.md
+    description: "Feed polish: Lucide reaction icons (replaced emoji), Dylan avatars (replaced fun-emoji), sticky Trending Skills sidebar, full-width engagement strips, name alignment, metrics matching, auth dropdown improvements."
+
+  - id: sessions/250325-spa-fixes
+    type: session
+    path: sessions/250325-spa-fixes.md
+    description: "SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex), Chrome MCP-first convention, npm platform-binary guard, nav-profile token colors."
