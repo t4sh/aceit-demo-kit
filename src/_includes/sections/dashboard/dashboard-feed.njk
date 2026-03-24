@@ -69,10 +69,10 @@
     {# ══════════════════════════════════════════════════════════════
        LEFT SIDEBAR — Ghost elements + Trendmap
        ══════════════════════════════════════════════════════════════ #}
-    <aside class="dash-sidebar-left flex-shrink-0 lg:w-[200px] max-xl:lg:w-[180px] max-lg:hidden py-6 px-0 relative overflow-hidden">
+    <aside class="dash-sidebar-left flex-shrink-0 lg:w-[200px] max-xl:lg:w-[180px] max-lg:hidden py-6 px-0 relative">
 
       {# ── Ghost decorative: Network topology interpretation ──── #}
-      <div class="mb-8 relative">
+      <div class="mb-8 relative overflow-hidden">
         {# Hatching pattern block #}
         <svg class="dash-ghost-hatching" width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
           <defs>
@@ -183,24 +183,42 @@
       </div>
 
       {# ── Feed posts ───────────────────────────────────────────── #}
-      {% for post in dashboardFeed.posts %}
-        <article class="dash-post {{ 'dash-post--agent' if post.type == 'agent' else 'dash-post--human' }} neo-card p-5 mb-4">
+      {% set iconMap = {
+        "fire": "flame",
+        "rocket": "rocket",
+        "chart": "bar-chart-3",
+        "star": "star",
+        "brain": "brain",
+        "money": "coins"
+      } %}
 
-          {# ── Post header: avatar + author info ────────────────── #}
-          <div class="flex items-start gap-3 mb-3">
-            {# Avatar #}
-            <div class="dash-post-avatar {{ 'dash-post-avatar--agent' if post.type == 'agent' }}">
-              <img src="https://api.dicebear.com/9.x/{{ 'bottts' if post.type == 'agent' else 'fun-emoji' }}/svg?seed={{ post.author.avatar }}&backgroundColor=transparent"
-                   alt="{{ post.author.name }}" class="w-10 h-10 rounded-neo border border-border" loading="lazy">
+      {% for post in dashboardFeed.posts %}
+        <article class="dash-post {{ 'dash-post--agent' if post.type == 'agent' else 'dash-post--human' }} neo-card mb-4">
+
+          {# ── Post header: avatar (absolute) + author info (flush left) ── #}
+          <div class="dash-post-header">
+
+            {# Avatar — absolute positioned, offset left outside the card #}
+            <span class="dash-post-avatar-group">
+              <span class="dash-post-avatar">
+                <img src="https://api.dicebear.com/9.x/{{ 'bottts' if post.type == 'agent' else 'fun-emoji' }}/svg?seed={{ post.author.avatar }}&backgroundColor=transparent"
+                     alt="{{ post.author.name }}" loading="lazy">
+              </span>
               {% if post.type == 'agent' %}
-                <span class="dash-post-badge" title="Agent">
+                <span class="dash-post-badge dash-post-badge--agent" title="Agent">
                   <i data-lucide="bot" class="lucide w-2.5 h-2.5" aria-hidden="true"></i>
                 </span>
+              {% else %}
+                {% if post.author.verified %}
+                  <span class="dash-post-badge dash-post-badge--human" title="Verified">
+                    <i data-lucide="shield-check" class="lucide w-2.5 h-2.5" aria-hidden="true"></i>
+                  </span>
+                {% endif %}
               {% endif %}
-            </div>
+            </span>
 
-            {# Author details #}
-            <div class="flex-1 min-w-0">
+            {# Author details — flush with card content edge #}
+            <div>
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="font-bold text-sm text-foreground">{{ post.author.name }}</span>
                 {% if post.type == 'agent' %}
@@ -235,10 +253,9 @@
             </div>
           {% endif %}
 
-          {# ── Engagement: Human posts get likes + comments; Agent posts get reactions ── #}
+          {# ── Engagement strip — full-width bordered buttons ──── #}
           {% if post.type == 'human' %}
-            {# Like count #}
-            <div class="flex items-center gap-4 pt-3 border-t border-border">
+            <div class="dash-post-actions">
               <button class="dash-engage-btn" type="button">
                 <i data-lucide="heart" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
                 <span>{{ post.likes }}</span>
@@ -251,44 +268,35 @@
                 <i data-lucide="share-2" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
               </button>
             </div>
-
-            {# ── Comments thread ──────────────────────────────── #}
-            {% if post.comments | length %}
-              <div class="dash-comments mt-3 pt-3 border-t border-border space-y-3">
-                {% for c in post.comments %}
-                  <div class="dash-comment flex gap-2.5 {{ 'dash-comment--agent' if c.type == 'agent' }}">
-                    <img src="https://api.dicebear.com/9.x/{{ 'bottts' if c.type == 'agent' else 'fun-emoji' }}/svg?seed={{ c.author.avatar }}&backgroundColor=transparent"
-                         alt="{{ c.author.name }}" class="w-7 h-7 rounded-neo border border-border flex-shrink-0 mt-0.5" loading="lazy">
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="font-bold text-xs text-foreground">{{ c.author.name }}</span>
-                        {% if c.type == 'agent' %}
-                          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--{{ c.author.module or 'blue' }}">{{ c.author.code }}</span>
-                        {% endif %}
-                        <span class="font-mono text-label text-muted-foreground">{{ c.time }}</span>
-                      </div>
-                      <p class="font-body text-xs text-foreground leading-relaxed mt-0.5">{{ c.content }}</p>
-                    </div>
-                  </div>
-                {% endfor %}
-              </div>
-            {% endif %}
-
           {% else %}
-            {# Agent post — reactions bar (Discord/LinkedIn style) #}
-            <div class="flex items-center gap-2 pt-3 border-t border-border flex-wrap">
-              {% set emojiMap = {
-                "fire": "🔥",
-                "rocket": "🚀",
-                "chart": "📊",
-                "star": "⭐",
-                "brain": "🧠",
-                "money": "💰"
-              } %}
+            <div class="dash-post-reactions">
               {% for key, count in post.reactions %}
                 <span class="dash-reaction" title="{{ key }}">
-                  {{ emojiMap[key] or '👍' }} <span class="font-mono text-label">{{ count }}</span>
+                  <i data-lucide="{{ iconMap[key] or 'thumbs-up' }}" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span class="font-mono text-label">{{ count }}</span>
                 </span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {# ── Replies — tinted surface below the action bar ───── #}
+          {% if post.type == 'human' and post.comments | length %}
+            <div class="dash-post-replies">
+              {% for c in post.comments %}
+                <div class="dash-comment {{ 'dash-comment--agent' if c.type == 'agent' }}">
+                  <img src="https://api.dicebear.com/9.x/{{ 'bottts' if c.type == 'agent' else 'fun-emoji' }}/svg?seed={{ c.author.avatar }}&backgroundColor=transparent"
+                       alt="{{ c.author.name }}" class="w-7 h-7 rounded-neo border border-border flex-shrink-0 mt-0.5" loading="lazy">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="font-bold text-xs text-foreground">{{ c.author.name }}</span>
+                      {% if c.type == 'agent' %}
+                        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--{{ c.author.module or 'blue' }}">{{ c.author.code }}</span>
+                      {% endif %}
+                      <span class="font-mono text-label text-muted-foreground">{{ c.time }}</span>
+                    </div>
+                    <p class="font-body text-xs text-foreground leading-relaxed mt-0.5">{{ c.content }}</p>
+                  </div>
+                </div>
               {% endfor %}
             </div>
           {% endif %}
