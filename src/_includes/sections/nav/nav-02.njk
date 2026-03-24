@@ -2,15 +2,15 @@
    NAV-02 — Centered logo with links split on both sides
    Data: site.name, nav.items (first 2 left, rest right)
    ──────────────────────────────────────────────────────────────── #}
-<nav class="border-b-2 border-border bg-surface" aria-label="Main navigation">
-  <div class="max-w-content mx-auto px-6 py-4 flex items-center justify-between gap-6">
+<nav class="border-b-2 border-border bg-background" aria-label="Main navigation">
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between gap-6">
     {% set half = (nav.items | length / 2) | round(0, "ceil") %}
 
     <!-- LEFT LINKS -->
     <ul class="flex items-center gap-6">
       {% for item in nav.items %}
         {% if loop.index0 < half %}
-          <li><a class="text-sm font-body hover:text-ink transition-colors" href="{{ item.url }}">{{ item.label }}</a></li>
+          <li><a class="text-sm font-body hover:text-foreground transition-colors" href="{{ item.url }}">{{ item.label }}</a></li>
         {% endif %}
       {% endfor %}
     </ul>
@@ -23,17 +23,17 @@
       <ul class="flex items-center gap-6">
         {% for item in nav.items %}
           {% if loop.index0 >= half %}
-            <li><a class="text-sm font-body hover:text-ink transition-colors" href="{{ item.url }}">{{ item.label }}</a></li>
+            <li><a class="text-sm font-body hover:text-foreground transition-colors" href="{{ item.url }}">{{ item.label }}</a></li>
           {% endif %}
         {% endfor %}
       </ul>
 
       <div class="flex items-center gap-2">
-        <button class="search-trigger inline-flex items-center justify-center w-9 h-9 rounded-neo border-neo-thin border-border bg-surface-card text-ink-muted hover:text-ink hover:border-border transition-colors" aria-label="Search" title="Cmd+K">
+        <button class="search-trigger inline-flex items-center justify-center w-9 h-9 rounded-neo border-neo-thin border-border bg-card text-muted-foreground hover:text-foreground hover:border-border transition-colors" aria-label="Search" title="Cmd+K">
           <i data-lucide="search" class="lucide w-4 h-4"></i>
         </button>
 
-        <div class="theme-toggle-group inline-flex items-center gap-1 p-1 rounded-neo border-neo-thin border-border bg-surface-card">
+        <div class="theme-toggle-group inline-flex items-center gap-1 p-1 rounded-neo border-neo-thin border-border bg-card">
           <button class="theme-toggle-btn theme-toggle-system inline-flex items-center justify-center w-7 h-7 rounded-neo border-neo-thin border-border transition-colors" data-theme="system" aria-label="System theme" title="System">
             <i data-lucide="monitor" class="lucide w-3.5 h-3.5"></i>
           </button>

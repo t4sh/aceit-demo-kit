@@ -23,29 +23,12 @@
   var STORAGE_PRESET    = 'neo-theme-preset';
   var STORAGE_FONTS     = 'neo-theme-fonts';
 
-  /* ── Reverse map: shadcn alias → canonical proto-kit token(s) ──
-     Components use canonical names (--accent-primary, --surface, --ink, …)
-     so when a preset sets the shadcn alias we must also propagate to the
-     canonical token(s) that components.css actually reads. */
+  /* ── Propagation map: standard token → extended token(s) ──
+     After the standard-default rename, core tokens map 1:1 so no reverse
+     mapping is needed. Only remaining extended tokens that derive from
+     standard tokens need entries here. */
   var SHADCN_TO_CANONICAL = {
-    '--primary':                ['--accent-primary'],
-    '--primary-foreground':     ['--accent-primary-fg'],
-    '--background':             ['--surface'],
-    '--foreground':             ['--ink'],
-    '--card':                   ['--surface-card'],
-    '--card-foreground':        [],           /* ink already covered by --foreground */
-    '--popover':                [],           /* surface-card already covered by --card */
-    '--popover-foreground':     [],
-    '--secondary':              ['--surface-alt'],
-    '--secondary-foreground':   [],
-    '--muted':                  ['--surface-hover'],
-    '--muted-foreground':       ['--ink-muted', '--ink-subtle'],
-    '--accent':                 [],           /* surface-alt already covered */
-    '--accent-foreground':      [],
-    '--destructive':            ['--accent-red'],
-    '--destructive-foreground': [],
-    '--input':                  ['--border-muted'],
-    '--ring':                   [],           /* accent-primary already covered by --primary */
+    '--muted-foreground':       ['--ink-subtle'],
     '--chart-1':                ['--stats-card-1'],
     '--chart-2':                ['--stats-card-2'],
     '--chart-3':                ['--stats-card-3'],
@@ -106,7 +89,7 @@
 
     /* ── Surface inverse: derive from foreground ── */
     if (fg) {
-      extras['--surface-inverse'] = fg;
+      extras['--background-inverse'] = fg;
     }
 
     /* ── Border foreground: always white or contrasting ── */
@@ -140,7 +123,7 @@
         '--shadow-neo-hover':   '6px 6px 0 var(--border)',
         '--shadow-neo-lg':      '8px 8px 0 oklch(0 0 0 / 0.2)',
         '--shadow-hard':        '6px 6px 0 var(--border)',
-        '--shadow-hard-accent': '6px 6px 0 var(--accent-primary)',
+        '--shadow-hard-accent': '6px 6px 0 var(--primary)',
         /* ── Border widths (thick for neo-brutalist) ── */
         '--border-width-sm':   '1px',
         '--border-width-md':   '2px',
@@ -503,6 +486,10 @@
 
     var html = '<div class="tc-bar-inner">';
 
+    /* ── Close (left side — matches trigger button position) ── */
+    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
+    html += '<div class="tc-divider"></div>';
+
     /* ── Mode (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Mode</span>';
@@ -574,9 +561,6 @@
 
     /* ── Reset ── */
     html += '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
-
-    /* ── Close ── */
-    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
 
     html += '</div>'; /* end tc-bar-inner */
 

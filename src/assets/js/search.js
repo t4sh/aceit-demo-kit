@@ -121,8 +121,8 @@
     if (results.length === 0 && hasQuery) {
       container.innerHTML = `
         <div class="cmd-empty py-10 px-6 text-left" role="status" aria-live="polite">
-          <h4 class="font-body font-bold text-ink-muted text-sm leading-relaxed">No results for your query.</h4>
-          <p class="font-body text-ink-muted text-sm mt-2">Try a different search or clear the box to see suggestions.</p>
+          <h4 class="font-body font-bold text-muted-foreground text-sm leading-relaxed">No results for your query.</h4>
+          <p class="font-body text-muted-foreground text-sm mt-2">Try a different search or clear the box to see suggestions.</p>
         </div>
       `;
     } else {

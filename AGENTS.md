@@ -4,8 +4,9 @@
 > For Claude-specific context, see `CLAUDE.md`.
 
 ## Memory System
-This project uses `.agent-memory/` for persistent context.
-Read `.agent-memory/index.yaml` first. See `.agent-memory/README.md` for the spec.
+All persistent memory MUST be saved to `.agent-memory/` (NOT global/external locations).
+Skill: `.agents/skills/agent-memory/SKILL.md` — read for the full spec and bootstrap instructions.
+Read `.agent-memory/index.yaml` first. Load relevant memory files based on the current task.
 
 ## Structure
 - `src/pages/` — 28 Nunjucks page templates (+ admin/, dashboard/)

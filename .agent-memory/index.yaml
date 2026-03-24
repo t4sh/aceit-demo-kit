@@ -1,9 +1,15 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-23
+updated: 2026-03-24T18:00:00Z
 
 memories:
+
+  # ── user ──
+  - id: user/identity
+    type: user
+    path: user/identity.md
+    description: "Ashish Tiwari — project owner. Values pixel-perfect fidelity, clean architecture, systematic tokens. Direct communicator."
 
   # ── feedback ──
   - id: feedback/build-pipeline
@@ -17,34 +23,111 @@ memories:
     description: "Prefer Tailwind over custom CSS, tokens over hardcoded values, neo-* naming, build script for transforms."
 
   # ── project ──
+  - id: project/overview
+    type: project
+    path: project/overview.md
+    description: "Neo-brutalist design system and AI agent marketplace. 11ty SSG, Tailwind v4, vanilla JS. Three build outputs."
+
   - id: project/migration-philosophy
     type: project
     path: project/migration-philosophy.md
     description: "Design philosophy: faithful 1:1 port with @layer separation and data extraction."
-    # status: archived — migration is complete (93/100)
+    status: archived  # migration complete (93/100)
 
   - id: project/build-status
     type: project
     path: project/build-status.md
     description: "Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip."
 
+  - id: project/hero-v2-krawler
+    type: project
+    path: project/hero-v2-krawler.md
+    description: "Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, backdrop fills. All bugs fixed. Theme Customizer UX overhaul complete."
+    status: active
+
   - id: project/theme-customizer
     type: project
     path: project/theme-customizer.md
-    description: "Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle."
+    description: "Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle. UX overhaul complete: full-width bottom bar, inline close button."
 
   - id: project/token-system
     type: project
     path: project/token-system.md
     description: "Dual token system: neo canonical to shadcn aliases, border-width scale, shadow variants, inline specificity."
 
+  # ── conventions ──
+  - id: conventions/css-architecture
+    type: convention
+    path: conventions/css-architecture.md
+    description: "@layer ordering, token precedence, overlay specificity workaround, oklch colors, dark mode via html.dark class."
+
+  - id: conventions/js-patterns
+    type: convention
+    path: conventions/js-patterns.md
+    description: "AtariKit namespace, event delegation, SPA lifecycle events, no inline handlers, module registration pattern."
+
+  - id: conventions/design-rules
+    type: convention
+    path: conventions/design-rules.md
+    description: "Enforced design rules: nav logo must match link color in all states, no underline on nav-03 link hover."
+
+  # ── context ──
+  - id: context/current-work
+    type: context
+    path: context/current-work.md
+    description: "Token mapping analysis at /cds/token-map/ (living doc). Dashboard sections pending progressive replacement."
+    expires: 2026-04-07
+
   # ── reference ──
   - id: reference/architecture
     type: reference
     path: reference/architecture.md
-    description: "11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 28 pages, 21 sections, 15 JS modules."
+    description: "11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 29 pages, 24 sections, 16 JS modules."
 
   - id: reference/basecoat-compat
     type: reference
     path: reference/basecoat-compat.md
     description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
+
+  - id: reference/token-mapping-analysis
+    type: reference
+    path: reference/token-mapping-analysis.md
+    description: "Three-way token comparison: Standard Default (33 tokens) vs Neometric (~90+ extended) vs Fubatalist. Redistribution strategy for standard-swappable themes. CDS page at /cds/token-map/."
+
+  - id: project/auth-modal
+    type: project
+    path: project/auth-modal.md
+    description: "Sign-in modal on MY DASHBOARD click, navigates to /dashboard/ with hero-05. Auth is cosmetic (no backend)."
+    status: active
+
+  # ── conventions ──
+  - id: conventions/git-lock-fix
+    type: convention
+    path: conventions/git-lock-fix.md
+    description: "Clear git lock files in FUSE-mounted repos: use mv (rename) instead of rm. Also .fuse_hidden* gitignore pattern."
+
+  - id: conventions/browser-verification
+    type: convention
+    path: conventions/browser-verification.md
+    description: "Session startup checklist: dev server, Chrome MCP connect, page verify, JS exec test. Puppeteer is separate browser."
+
+  # ── sessions ──
+  - id: sessions/260324-memory-sync
+    type: session
+    path: sessions/260324-memory-sync.md
+    description: "Full memory audit and build. Created 5 new memories, updated 2, fixed 1 frontmatter."
+
+  - id: reference/wcag-audit-checklist
+    type: reference
+    path: reference/wcag-audit-checklist.md
+    description: "WCAG 2.1 AA audit checklist, /cds/ test pages (chips/brand/buttons/cards), contrast fixes applied, verification script, future audit steps."
+
+  - id: sessions/260324-auth-dashboard
+    type: session
+    path: sessions/260324-auth-dashboard.md
+    description: "Built auth modal, MY DASHBOARD button, hero-05, fixed SPA build pipeline, scrolled nav fix."
+
+  - id: sessions/260324-wcag-audit
+    type: session
+    path: sessions/260324-wcag-audit.md
+    description: "Full WCAG audit (72→93/100). Created /cds/ pages (index TOC + chips, brand, buttons, cards). Fixed outline chip contrast, ink-subtle dark, hero subtitle contrast, token consolidation."
