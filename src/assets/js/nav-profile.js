@@ -65,19 +65,19 @@
       '',
       '.nav-profile-badge {',
       '  display: flex; align-items: center; gap: 8px;',
-      '  padding: 5px 10px; background: transparent;',
-      '  border: 2px solid oklch(1 0 0); border-radius: var(--radius-neo, 2px);',
+      '  padding: 5px 10px; background: var(--surface, oklch(0.985 0.002 75));',
+      '  border: 2px solid var(--border, oklch(0.145 0 0)); border-radius: var(--radius-neo, 2px);',
       '  cursor: pointer; transition: background-color 150ms ease;',
       '}',
-      '.nav-profile-badge:hover { background-color: rgba(255, 255, 255, 0.08); }',
+      '.nav-profile-badge:hover { background-color: var(--secondary, oklch(0.955 0.012 75)); }',
       '.nav-profile-avatar { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }',
       '.nav-profile-name {',
       '  font-size: var(--fs-xs, 0.75rem); font-weight: 700;',
       '  font-family: var(--font-heading, inherit);',
-      '  color: oklch(1 0 0); white-space: nowrap; text-transform: uppercase;',
+      '  color: var(--foreground, oklch(0.18 0 0)); white-space: nowrap; text-transform: uppercase;',
       '  letter-spacing: 0.08em;',
       '}',
-      '.nav-profile-badge .lucide-chevron { width: 14px; height: 14px; color: oklch(1 0 0); }'
+      '.nav-profile-badge .lucide-chevron { width: 14px; height: 14px; color: var(--foreground, oklch(0.18 0 0)); }'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -176,7 +176,7 @@
     div.innerHTML = [
       '<img src="' + avatarUrl + '" alt="' + escapeHtml(userData.name) + '" class="nav-profile-avatar">',
       '<span class="nav-profile-name">' + escapeHtml(userData.name) + '</span>',
-      '<i data-lucide="chevron-down" class="lucide lucide-chevron" style="width:14px;height:14px;color:oklch(1 0 0);"></i>'
+      '<i data-lucide="chevron-down" class="lucide lucide-chevron" style="width:14px;height:14px;"></i>'
     ].join('');
 
     return div;
@@ -224,7 +224,12 @@
       dropdownElement = null;
     }
 
-    window.location.href = '/';
+    // Use hash routing for SPA, falls back to normal navigation for multi-page
+    if (location.pathname.indexOf('app.html') !== -1 || location.hash.indexOf('#/') !== -1) {
+      location.hash = '/';
+    } else {
+      window.location.href = '/';
+    }
   }
 
   /* ── Dropdown interaction ────────────────────────────────── */
