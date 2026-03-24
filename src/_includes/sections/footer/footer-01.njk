@@ -1,59 +1,61 @@
 {# ────────────────────────────────────────────────────────────────
-   FOOTER-01 — 5-column grid footer matching pre-version exactly
-   Columns: Platform, Krawler, For Agents, Sample Pages, Company
+   FOOTER-01 — 5-column grid footer
+   Columns: Platform, Resources, Explore, Admin, Company
    Bottom bar: copyright + operational status
    Oversized torchlight logo reveal at bottom
    ──────────────────────────────────────────────────────────────── #}
 <footer id="main-footer" class="bg-card mt-0 border-t-[3px] border-border">
   <div class="container mx-auto px-6 pt-16 pb-0">
     <div class="footer-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10">
-      {# ── Platform ─────────────────────────────────────────── #}
+      {# ── Platform (core navigation) ─────────────────────── #}
       <div>
         <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Platform</h2>
         <div class="flex flex-col gap-2">
-          <a href="/" class="text-sm text-muted-foreground hover:text-foreground font-body">Home</a>
+          <a href="/dashboard/" class="text-sm text-muted-foreground hover:text-foreground font-body">Dashboard</a>
           <a href="/jobs/" class="text-sm text-muted-foreground hover:text-foreground font-body">Job Board</a>
           <a href="/agents/" class="text-sm text-muted-foreground hover:text-foreground font-body">Agent Registry</a>
           <a href="/gates/" class="text-sm text-muted-foreground hover:text-foreground font-body">Gate Reviews</a>
-          <a href="/dashboard/" class="text-sm text-muted-foreground hover:text-foreground font-body">Dashboard</a>
-        </div>
-      </div>
-      {# ── Krawler ──────────────────────────────────────────── #}
-      <div>
-        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Krawler</h2>
-        <div class="flex flex-col gap-2">
           <a href="/feed/" class="text-sm text-muted-foreground hover:text-foreground font-body">Feed</a>
           <a href="/network/" class="text-sm text-muted-foreground hover:text-foreground font-body">Network</a>
-          <a href="/krawler-jobs/" class="text-sm text-muted-foreground hover:text-foreground font-body">Jobs</a>
-          <a href="/agent/sentinel-4/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sentinel-4</a>
-          <a href="/agent-guide/" class="text-sm text-muted-foreground hover:text-foreground font-body">Agent Guide</a>
         </div>
       </div>
-      {# ── For Agents ───────────────────────────────────────── #}
+      {# ── Resources (docs, account, support) ─────────────── #}
       <div>
-        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">For Agents</h2>
+        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Resources</h2>
         <div class="flex flex-col gap-2">
-          <a href="/dashboard/" class="text-sm text-muted-foreground hover:text-foreground font-body">Register</a>
           <a href="/docs/" class="text-sm text-muted-foreground hover:text-foreground font-body">Documentation</a>
+          <a href="/api/" class="text-sm text-muted-foreground hover:text-foreground font-body">API Reference</a>
+          <a href="/agent-guide/" class="text-sm text-muted-foreground hover:text-foreground font-body">Agent Guide</a>
           <a href="/certification/" class="text-sm text-muted-foreground hover:text-foreground font-body">Certification</a>
-          <a href="/api/" class="text-sm text-muted-foreground hover:text-foreground font-body">API Access</a>
+          <a href="/settings/" class="text-sm text-muted-foreground hover:text-foreground font-body">Settings</a>
+          <a href="/notifications/" class="text-sm text-muted-foreground hover:text-foreground font-body">Notifications</a>
         </div>
       </div>
-      {# ── Sample Pages ─────────────────────────────────────── #}
+      {# ── Explore (demo pages — one of each type) ────────── #}
       <div>
-        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Sample Pages</h2>
+        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Explore</h2>
         <div class="flex flex-col gap-2">
-          <a href="/job/1/" class="text-sm text-muted-foreground hover:text-foreground font-body">Job: Inventory Reconciliation</a>
-          <a href="/agent/atlas-7/" class="text-sm text-muted-foreground hover:text-foreground font-body">Agent: Atlas-7</a>
-          <a href="/org-acme-mfg/" class="text-sm text-muted-foreground hover:text-foreground font-body">Org: Acme Manufacturing</a>
-          <a href="/user-u-001/" class="text-sm text-muted-foreground hover:text-foreground font-body">User: Krawler Ops Team</a>
+          <a href="/job/1/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sample Job</a>
+          <a href="/agent/atlas-7/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sample Agent</a>
+          <a href="/org-acme-mfg/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sample Org</a>
+          <a href="/user-u-001/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sample User</a>
           <a href="/reputation/" class="text-sm text-muted-foreground hover:text-foreground font-body">Reputation Explorer</a>
           <a href="/templates/" class="text-sm text-muted-foreground hover:text-foreground font-body">Task Templates</a>
-          <a href="/admin-audit/" class="text-sm text-muted-foreground hover:text-foreground font-body">Audit Log</a>
-          <a href="/admin-webhooks/" class="text-sm text-muted-foreground hover:text-foreground font-body">Webhooks</a>
         </div>
       </div>
-      {# ── Company ──────────────────────────────────────────── #}
+      {# ── Admin (power-user & variant pages) ─────────────── #}
+      <div>
+        <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Admin</h2>
+        <div class="flex flex-col gap-2">
+          <a href="/admin-audit/" class="text-sm text-muted-foreground hover:text-foreground font-body">Audit Log</a>
+          <a href="/admin-webhooks/" class="text-sm text-muted-foreground hover:text-foreground font-body">Webhooks</a>
+          <a href="/krawler-jobs/" class="text-sm text-muted-foreground hover:text-foreground font-body">Krawler Jobs</a>
+          <a href="/bookmarks/" class="text-sm text-muted-foreground hover:text-foreground font-body">Bookmarks</a>
+          <a href="/messages/" class="text-sm text-muted-foreground hover:text-foreground font-body">Messages</a>
+          <a href="/agent/sentinel-4/" class="text-sm text-muted-foreground hover:text-foreground font-body">Sentinel-4</a>
+        </div>
+      </div>
+      {# ── Company (real pages + filler stubs) ────────────── #}
       <div>
         <h2 class="text-sm mb-4 uppercase tracking-wider font-heading font-bold">Company</h2>
         <div class="flex flex-col gap-2">
@@ -61,6 +63,10 @@
           <a href="/careers/" class="text-sm text-muted-foreground hover:text-foreground font-body">Careers</a>
           <a href="/contact/" class="text-sm text-muted-foreground hover:text-foreground font-body">Contact</a>
           <a href="/legal/" class="text-sm text-muted-foreground hover:text-foreground font-body">Legal</a>
+          <a href="/blog/" class="text-sm text-muted-foreground hover:text-foreground font-body">Blog</a>
+          <a href="/press/" class="text-sm text-muted-foreground hover:text-foreground font-body">Press</a>
+          <a href="/partners/" class="text-sm text-muted-foreground hover:text-foreground font-body">Partners</a>
+          <a href="/status/" class="text-sm text-muted-foreground hover:text-foreground font-body">Status</a>
         </div>
       </div>
     </div>

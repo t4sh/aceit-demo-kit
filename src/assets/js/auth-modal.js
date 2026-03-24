@@ -110,8 +110,27 @@
         terms.closest('.auth-modal-terms').classList.add('auth-modal-terms--error');
         return;
       }
+      // Store auth session
+      var userData = {
+        name: 'Sarah Chen',
+        handle: 'sarah.chen',
+        slug: 'sarah-chen',
+        avatar: 'SarahChen'
+      };
+      sessionStorage.setItem('krawler-auth', JSON.stringify(userData));
+
+      // Set logged-in nav state
+      if (window.AtariKit && window.AtariKit.navProfile) {
+        window.AtariKit.navProfile.setLoggedIn(userData);
+      }
+
       close();
-      window.location.href = '/dashboard/';
+      // Use hash routing for SPA, falls back to normal navigation for multi-page
+      if (location.pathname.indexOf('app.html') !== -1 || location.hash.indexOf('#/') !== -1) {
+        location.hash = '/dashboard/';
+      } else {
+        window.location.href = '/dashboard/';
+      }
     });
 
     // Clear terms error on check

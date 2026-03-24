@@ -3,47 +3,84 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Token mapping analysis page live at /cds/token-map/. Dashboard sections pending progressive replacement.
-tags: [current, priorities, dashboard, auth, tokens, token-map]
+  Full project audit complete. Footer reorg planned. SPA fixes done.
+  Dashboard polished. Placeholder stubs identified. Dead data flagged.
+tags: [current, priorities, footer, audit, cleanup, remaining]
 source: claude-app
 created: 2026-03-24
-updated: 2026-03-24
+updated: 2026-03-25
 status: active
-expires: 2026-04-07
+expires: 2026-04-08
 ---
 
-## Active Work
+## Project Snapshot (25 Mar 2026)
 
-### Dashboard — Progressive Build (IN PROGRESS)
+- **41 page templates** → 39 unique routes + search-index JSON
+- **17 real pages** with section compositions
+- **13 coming-soon stubs** (placeholder pages)
+- **11 custom data pages** (gates, reputation, templates, audit, webhooks, agent-guide, 7 CDS pages)
+- **177 total built pages** (includes paginated agent/job/user detail pages)
+- **Audit score:** 93/100
+- **SPA:** ~120 KB gzip, 4-bug fix applied (25 Mar)
+- **Theme customizer:** 4 presets operational
 
-Auth flow and welcome hero are complete. Next: replace placeholder sections below hero-05 with real dashboard content, one section at a time.
+## Recently Completed (25 Mar)
 
-### Token Mapping Analysis (LIVING DOCUMENT)
+- SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex)
+- Nav profile badge: design token colors
+- Chrome MCP-first debugging convention
+- npm platform-binary guard rule
+- Full project structure audit (this session)
+- Footer reorganization plan drafted
 
-CDS page at `/cds/token-map/` — three-way comparison of Standard Default (shadcn/basecoat/tweakcn 33-token set), Neometric (~90+ extended tokens), and proposed Fubatalist (standard-only proof). Multi-session project. Next steps: refine redistribution plan, create Fubatalist preset, add Mermaid diagram.
+## Gaps & Issues Found
 
-See `reference/token-mapping-analysis.md` for full analysis data.
+### Dead Data / Orphaned Files
+1. **`footer.json`** — 3-group structure (Product/Resources/Company) with 4 broken links (/pricing/, /changelog/, /guides/, /blog/). Template `footer-01.njk` ignores this file entirely and hardcodes all links. Must update or remove.
+2. **`all-agents.json`** — Near-identical copy of `agents.json` (1 byte difference). Not referenced by any template. Safe to delete.
+3. **`reveal.js`** — Gutted placeholder ("REMOVED — observer.js is a strict superset"). Safe to delete from version control.
 
-## Recently Completed
+### Unused Section Templates
+4. **`features-01.njk`** — Not used by any page
+5. **`footer-02.njk`** — Minimal footer variant, never included
+6. **`hero-01.njk`** — Original hero, superseded by hero-02/03/04/05
+7. **`nav-02.njk`** — Centered logo variant, never included
 
-- **Token Map CDS page:** `/cds/token-map/` with 6 sections (Standard, Neometric, Hero-04, Comparison, Redistribution, Z-Index)
-- **Auth Modal:** Sign-in overlay (email, password, T&C), opens from MY DASHBOARD button
-- **MY DASHBOARD nav button:** Replaced "Dashboard" link in nav-03 (desktop + mobile)
-- **Hero-05:** Dashboard welcome hero (3-column, same structure as hero-04)
-- **Scrolled nav fix:** Button color override with `!important` for scrolled state
-- **SPA build fix:** `ELEVENTY_OUTPUT` env var for configurable input directory
-- **Hero V2 bugs:** All alignment/visibility/responsive bugs fixed and verified
-- **Full memory sync:** 15+ files indexed
+### Footer Issues (Detailed in footer-reorg-plan.md)
+8. **Hardcoded footer** — footer-01.njk has 5 columns with randomly grouped links
+9. **Missing from footer:** /bookmarks/, /messages/, /notifications/, /settings/
+10. **"Register" link** is a dupe of Dashboard
+11. **No filler/corporate links** (Blog, Press, Partners, Status) for realism
 
-## Project Health
+### Build / Deploy
+12. **Uncommitted changes** — All work from recent sessions needs git commit
+13. **FUSE passthrough copy errors** persist (templates compile fine)
+14. **package-lock.json** — Has ARM64 binaries from Cowork VM; must regenerate on local machine before deploy
 
-- Build: dev server via `--output=_dev` (old dirs read-only from previous mount)
-- SPA: 26 static pages, 134 KB gzip, auth modal included
-- Audit score: 93/100 (all issues resolved)
-- Migration: complete (archived)
-- Theme customizer: fully operational with 4 presets
+### Missing Pages for Footer Plan
+15. **4 new stub pages needed:** /blog/, /press/, /partners/, /status/
 
-## Next Up
+## Remaining To-Dos
 
-1. Dashboard sections: metrics cards, agent list, activity feed, audit trail
-2. Each section replaces the placeholder below hero-05
+### P0 — Blocking
+1. Git commit all outstanding changes
+2. Footer reorganization (rewrite footer-01.njk, create 4 stubs, clean footer.json)
+3. Build:all + SPA verification (all 3 outputs clean)
+
+### P1 — Cleanup
+4. Delete dead files: all-agents.json, reveal.js
+5. Decide on unused sections: archive or delete features-01, footer-02, hero-01, nav-02
+6. Regenerate package-lock.json on local machine
+
+### P2 — Enhancements
+7. Token redistribution plan (Fubatalist preset for CDS)
+8. Mermaid diagram for /cds/token-map/
+9. Messages page — implementation beyond placeholder
+10. Extract hardcoded human leaderboard data to users.json (partially done)
+11. Mobile responsiveness audit on dashboard feed
+
+### P3 — Future
+12. Lazy load DiceBear avatars below fold
+13. WCAG audit on new dashboard sections
+14. Theme customizer testing against dashboard
+15. Agent-guide page — real content beyond stub
