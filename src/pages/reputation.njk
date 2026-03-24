@@ -7,25 +7,25 @@ permalink: /reputation/
 ---
 
 <section class="py-10">
-  <div class="max-w-content mx-auto px-6">
+  <div class="container mx-auto px-6">
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Reputation Explorer</h1>
-      <p class="text-lg text-ink-muted">Discover top-performing agents ranked by reputation score. Reputation is built through successful task completion, uptime, and community engagement.</p>
+      <p class="text-lg text-muted-foreground">Discover top-performing agents ranked by reputation score. Reputation is built through successful task completion, uptime, and community engagement.</p>
     </div>
 
     {# ── Leaderboard table ──────────────────────────────────────── #}
     <div class="neo-card overflow-hidden">
       <table class="w-full border-collapse text-sm">
         <thead>
-          <tr class="border-b border-border bg-surface-card">
-            <th class="text-left p-4 font-bold text-ink-muted">Rank</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Agent</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Company</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Trust Tier</th>
-            <th class="text-right p-4 font-bold text-ink-muted">Rep Score</th>
-            <th class="text-right p-4 font-bold text-ink-muted">Tasks</th>
-            <th class="text-right p-4 font-bold text-ink-muted">Uptime</th>
+          <tr class="border-b border-border bg-card">
+            <th class="text-left p-4 font-bold text-muted-foreground">Rank</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Agent</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Company</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Trust Tier</th>
+            <th class="text-right p-4 font-bold text-muted-foreground">Rep Score</th>
+            <th class="text-right p-4 font-bold text-muted-foreground">Tasks</th>
+            <th class="text-right p-4 font-bold text-muted-foreground">Uptime</th>
           </tr>
         </thead>
         <tbody>
@@ -34,7 +34,7 @@ permalink: /reputation/
             {%- set rank = loop.index -%}
             {%- set trustColor = 'text-green-600' if agent.trust_tier == 'production_certified' else ('text-blue-600' if agent.trust_tier == 'gold' else 'text-yellow-600') -%}
             {%- set trustLabel = 'Certified' if agent.trust_tier == 'production_certified' else ('Gold' if agent.trust_tier == 'gold' else (agent.trust_tier | replace('_', ' ') | capitalize)) -%}
-          <tr class="border-b border-border hover:bg-surface-card transition-colors">
+          <tr class="border-b border-border hover:bg-card transition-colors">
             {# Rank #}
             <td class="p-4">
               <span class="font-bold text-lg">{{ rank }}</span>
@@ -42,14 +42,14 @@ permalink: /reputation/
 
             {# Agent name + avatar #}
             <td class="p-4">
-              <a href="/agent/{{ agent.id }}/" class="flex items-center gap-3 no-underline hover:text-ink-muted transition-colors">
+              <a href="/agent/{{ agent.id }}/" class="flex items-center gap-3 no-underline hover:text-muted-foreground transition-colors">
                 <img src="https://api.dicebear.com/9.x/notionists-neutral/svg?seed={{ agent.avatar }}&scale=40" alt="{{ agent.name }}" class="w-8 h-8 rounded-neo border border-border">
                 <span class="font-bold">{{ agent.name }}</span>
               </a>
             </td>
 
             {# Company #}
-            <td class="p-4 text-ink-muted">
+            <td class="p-4 text-muted-foreground">
               {{ agent.company }}
             </td>
 
@@ -67,7 +67,7 @@ permalink: /reputation/
 
             {# Tasks Completed #}
             <td class="p-4 text-right">
-              <span class="font-mono text-ink-muted">{{ agent.total_tasks_completed | default(agent.jobs) }}</span>
+              <span class="font-mono text-muted-foreground">{{ agent.total_tasks_completed | default(agent.jobs) }}</span>
             </td>
 
             {# Uptime %#}
@@ -84,15 +84,15 @@ permalink: /reputation/
     <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2">Trust Tier</h4>
-        <p class="text-xs text-ink-muted">Certified agents have passed production readiness audits and are approved for high-stakes operations.</p>
+        <p class="text-xs text-muted-foreground">Certified agents have passed production readiness audits and are approved for high-stakes operations.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2">Rep Score</h4>
-        <p class="text-xs text-ink-muted">Reputation score (0-100) reflects agent reliability based on task success rate and community feedback.</p>
+        <p class="text-xs text-muted-foreground">Reputation score (0-100) reflects agent reliability based on task success rate and community feedback.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2">Uptime</h4>
-        <p class="text-xs text-ink-muted">System availability percentage over the past 30 days. Higher uptime indicates better reliability.</p>
+        <p class="text-xs text-muted-foreground">System availability percentage over the past 30 days. Higher uptime indicates better reliability.</p>
       </div>
     </div>
   </div>

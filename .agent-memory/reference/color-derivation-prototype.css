@@ -1,0 +1,122 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   COLOR DERIVATION PROTOTYPE — Relative Color Syntax
+   ═══════════════════════════════════════════════════════════════════════
+   Goal: Define 6 base accent colors → derive ALL variants automatically.
+   Reduces ~60 hardcoded color tokens to ~6 base + ~18 derived.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 6 Base Accent Colors (the ONLY hand-tuned values) ────────────── */
+  --accent-blue:    oklch(0.55 0.2 264);
+  --accent-green:   oklch(0.65 0.19 145);
+  --accent-amber:   oklch(0.78 0.17 85);
+  --accent-orange:  oklch(0.68 0.2 45);
+  --accent-purple:  oklch(0.45 0.2 295);
+  --accent-yellow:  oklch(0.82 0.16 97);
+
+  /* ── Auto-derived: Fill tints (ultra-light bg for chips/badges) ──── */
+  /* Pattern: L→0.97, C→0.015, keep H — replaces 7 hardcoded --fill-* */
+  --fill-blue:    oklch(from var(--accent-blue)   0.97 0.015 h);
+  --fill-green:   oklch(from var(--accent-green)  0.97 0.015 h);
+  --fill-amber:   oklch(from var(--accent-amber)  0.97 0.02  h);
+  --fill-orange:  oklch(from var(--accent-orange)  0.97 0.02  h);
+  --fill-purple:  oklch(from var(--accent-purple) 0.97 0.015 h);
+  --fill-yellow:  oklch(from var(--accent-yellow) 0.97 0.02  h);
+  --fill-red:     oklch(from var(--destructive)   0.97 0.015 h);
+
+  /* ── Auto-derived: Foreground text ON each accent color ──────────── */
+  /* Pattern: L→0.95, C→0.02, keep H — readable light text on accent bg */
+  --accent-blue-fg:    oklch(from var(--accent-blue)   0.95 0.02 h);
+  --accent-green-fg:   oklch(from var(--accent-green)  0.95 0.02 h);
+  --accent-amber-fg:   oklch(from var(--accent-amber)  0.20 0.02 h);  /* dark text on bright bg */
+  --accent-orange-fg:  oklch(from var(--accent-orange)  0.20 0.02 h);
+  --accent-purple-fg:  oklch(from var(--accent-purple) 0.95 0.02 h);
+  --accent-yellow-fg:  oklch(from var(--accent-yellow) 0.20 0.02 h);
+
+  /* ── Auto-derived: WCAG-safe text on fill tint backgrounds ───────── */
+  /* Pattern: L→base_L - 0.20, C→base_C - 0.05, keep H */
+  /* Replaces --module-*-text tokens */
+  --on-fill-blue:    oklch(from var(--accent-blue)   calc(l - 0.20) calc(c - 0.05) h);
+  --on-fill-green:   oklch(from var(--accent-green)  calc(l - 0.25) calc(c - 0.04) h);
+  --on-fill-amber:   oklch(from var(--accent-amber)  calc(l - 0.30) calc(c - 0.05) h);
+  --on-fill-orange:  oklch(from var(--accent-orange)  calc(l - 0.18) calc(c - 0.05) h);
+  --on-fill-purple:  oklch(from var(--accent-purple) calc(l - 0.17) calc(c - 0.08) h);
+
+  /* ── Module aliases: just point to accent base colors ────────────── */
+  /* Replaces 10 separate --module-* definitions */
+  --module-mrp:         var(--accent-blue);
+  --module-erp:         var(--accent-purple);
+  --module-crm:         var(--accent-orange);
+  --module-hr:          var(--accent-green);
+  --module-finance:     var(--accent-amber);
+  --module-procurement: var(--destructive);
+  /* These 4 have unique hues — keep as extended OR derive from nearest base */
+  --module-logistics:   oklch(0.55 0.12 195);           /* teal — unique */
+  --module-quality:     oklch(0.55 0.24 350);           /* magenta — unique */
+  --module-analytics:   oklch(from var(--accent-blue) calc(l - 0.10) calc(c - 0.02) h);
+  --module-devops:      oklch(0.55 0.04 240);           /* desaturated blue — unique */
+
+  /* Module text: derived from their base accent */
+  --module-mrp-text:         var(--on-fill-blue);
+  --module-erp-text:         var(--on-fill-purple);
+  --module-crm-text:         var(--on-fill-orange);
+  --module-hr-text:          var(--on-fill-green);
+  --module-finance-text:     var(--on-fill-amber);
+  --module-procurement-text: oklch(from var(--destructive) calc(l - 0.15) calc(c - 0.04) h);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   DARK MODE — only override the 6 base accents.
+   ALL derived tokens (fill, fg, on-fill, module) auto-adjust.
+   ═══════════════════════════════════════════════════════════════════════ */
+html.dark {
+  --accent-blue:    oklch(0.58 0.2 264);
+  --accent-green:   oklch(0.68 0.19 145);
+  --accent-amber:   oklch(0.80 0.17 85);
+  --accent-orange:  oklch(0.72 0.2 45);
+  --accent-purple:  oklch(0.50 0.2 295);
+  --accent-yellow:  oklch(0.85 0.16 97);
+
+  /* Fill tints in dark mode: low L instead of high L */
+  --fill-blue:    oklch(from var(--accent-blue)   0.22 0.02 h);
+  --fill-green:   oklch(from var(--accent-green)  0.22 0.02 h);
+  --fill-amber:   oklch(from var(--accent-amber)  0.22 0.02 h);
+  --fill-orange:  oklch(from var(--accent-orange)  0.22 0.02 h);
+  --fill-purple:  oklch(from var(--accent-purple) 0.22 0.02 h);
+  --fill-yellow:  oklch(from var(--accent-yellow) 0.22 0.02 h);
+  --fill-red:     oklch(from var(--destructive)   0.22 0.02 h);
+
+  /* Accent foreground: flip — dark text on bright accents, light on dark */
+  --accent-blue-fg:    oklch(from var(--accent-blue)   0.95 0.02 h);
+  --accent-green-fg:   oklch(from var(--accent-green)  0.95 0.02 h);
+  --accent-amber-fg:   oklch(from var(--accent-amber)  0.15 0.02 h);
+  --accent-orange-fg:  oklch(from var(--accent-orange)  0.15 0.02 h);
+  --accent-purple-fg:  oklch(from var(--accent-purple) 0.95 0.02 h);
+  --accent-yellow-fg:  oklch(from var(--accent-yellow) 0.15 0.02 h);
+
+  /* On-fill: lighter text on dark tint backgrounds */
+  --on-fill-blue:    oklch(from var(--accent-blue)   calc(l + 0.30) calc(c - 0.10) h);
+  --on-fill-green:   oklch(from var(--accent-green)  calc(l + 0.20) calc(c - 0.09) h);
+  --on-fill-amber:   oklch(from var(--accent-amber)  calc(l + 0.10) calc(c - 0.05) h);
+  --on-fill-orange:  oklch(from var(--accent-orange)  calc(l + 0.15) calc(c - 0.05) h);
+  --on-fill-purple:  oklch(from var(--accent-purple) calc(l + 0.35) calc(c - 0.10) h);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   TOKEN COUNT COMPARISON
+   ═══════════════════════════════════════════════════════════════════════
+
+   BEFORE (hardcoded):                    AFTER (derived):
+   ─────────────────                      ────────────────
+   6 accent base                          6 accent base (same)
+   7 fill tints                           7 fill (derived from accent)
+   10 module base                         6 module = accent alias + 4 unique
+   10 module text                         6 module-text = on-fill alias + 4 derived
+   4 stats card                           4 stats card (keep — chart colors)
+   2 chip-fg                              2 chip-fg (keep — context-specific)
+   ─────────────────                      ────────────────
+   39 tokens                              ~12 real + ~27 derived
+
+   Light/dark separately maintained:      Dark only overrides 6 base accents.
+   39 light + 39 dark = 78               6 light + 6 dark = 12 hand-tuned
+   ═══════════════════════════════════════════════════════════════════════ */

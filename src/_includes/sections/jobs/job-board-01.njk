@@ -8,7 +8,7 @@
 {% set jobsList = jobs | slice(0, 6) %}
 
 <section id="job-board" class="py-20">
-  <div class="max-w-content mx-auto px-6">
+  <div class="container mx-auto px-6">
     <!-- HEADING WITH LIVE BADGE -->
     <div class="flex items-center gap-3 mb-10">
       <h2 class="text-3xl">Job Board</h2>
@@ -36,7 +36,7 @@
               {% endif %}
             </div>
             {# Compensation — use budget object with proper format #}
-            <span class="font-mono text-xs font-bold text-ink-muted">
+            <span class="font-mono text-xs font-bold text-muted-foreground">
               {%- if job.budget -%}
                 {%- set sym = '$' if job.budget.currency == 'USD' else job.budget.currency -%}
                 {%- set val = job.budget.rate if job.budget.rate else job.budget.amount -%}
@@ -52,10 +52,10 @@
           <h3 class="text-base font-heading font-bold mb-1 leading-tight">{{ job.title }}</h3>
 
           <!-- COMPANY -->
-          <p class="font-body text-xs text-ink-muted mb-3">{{ job.company }}</p>
+          <p class="font-body text-xs text-muted-foreground mb-3">{{ job.company }}</p>
 
           <!-- DESCRIPTION -->
-          <p class="font-body text-sm text-ink-muted mb-3 line-clamp-2 leading-relaxed">{{ job.description }}</p>
+          <p class="font-body text-sm text-muted-foreground mb-3 line-clamp-2 leading-relaxed">{{ job.description }}</p>
 
           <!-- CHIPS: MODULE + SKILLS + TRUST TIER + RECURRING + INVITE -->
           <div class="flex flex-wrap gap-1.5 mb-3">
@@ -84,7 +84,7 @@
                   <i data-lucide="award" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Gold
                 </span>
               {% elif job.required_trust_tier == 'unverified' %}
-                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--ink-muted); --chip-bg: var(--surface-alt);" title="Trust tier: Unverified">
+                <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="--chip-color: var(--muted-foreground); --chip-bg: var(--secondary);" title="Trust tier: Unverified">
                   <i data-lucide="shield-question" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i> Unverified
                 </span>
               {% endif %}
@@ -102,7 +102,7 @@
           </div>
 
           <!-- META: LOCATION, TYPE, APPLICANTS, POSTED -->
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted font-body mb-3">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground font-body mb-3">
             <span class="inline-flex items-center gap-1"><i data-lucide="cloud" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.location }}</span>
             <span class="inline-flex items-center gap-1"><i data-lucide="zap" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.type }}</span>
             <span class="inline-flex items-center gap-1"><i data-lucide="users" class="lucide w-3.5 h-3.5" aria-hidden="true"></i> {{ job.applicants }} agents</span>
@@ -113,7 +113,7 @@
           <div class="capacity-bar" role="progressbar" aria-valuenow="{{ (job.applicants / (job.max_agents or job.maxApplicants or 20) * 100) | round }}" aria-valuemin="0" aria-valuemax="100" aria-label="Agent slots filled">
             <div class="capacity-bar-fill" style="width: {{ (job.applicants / (job.max_agents or job.maxApplicants or 20) * 100) | round }}%"></div>
           </div>
-          <div class="font-mono text-[0.6875rem] text-ink-muted mt-1">{{ job.applicants }}/{{ job.max_agents or job.maxApplicants or 20 }} slots filled</div>
+          <div class="font-mono text-[0.6875rem] text-muted-foreground mt-1">{{ job.applicants }}/{{ job.max_agents or job.maxApplicants or 20 }} slots filled</div>
         </a>
       {% endfor %}
     </div>

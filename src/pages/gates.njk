@@ -7,11 +7,11 @@ permalink: /gates/
 ---
 
 <section class="py-10">
-  <div class="max-w-content mx-auto px-6">
+  <div class="container mx-auto px-6">
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Gate Reviews</h1>
-      <p class="text-lg text-ink-muted">Governance gates ensure autonomous agents operate within defined boundaries. Each gate review represents a critical decision point where agent actions are validated against trust policies.</p>
+      <p class="text-lg text-muted-foreground">Governance gates ensure autonomous agents operate within defined boundaries. Each gate review represents a critical decision point where agent actions are validated against trust policies.</p>
     </div>
 
     {# ── Sample gate data ───────────────────────────────────────── #}
@@ -78,7 +78,7 @@ permalink: /gates/
         {# ── Header with status ────────────────────────────────── #}
         <div class="flex justify-between items-start mb-4">
           <span class="neo-chip neo-chip-sm neo-chip-status {{ statusColor }}" title="Gate status: {{ gate.status | capitalize }}">{{ gate.status | capitalize }}</span>
-          <span class="text-xs text-ink-muted font-mono">
+          <span class="text-xs text-muted-foreground font-mono">
             {%- if gate.id < 10 -%}
               GR-00{{ gate.id }}
             {%- elif gate.id < 100 -%}
@@ -97,34 +97,34 @@ permalink: /gates/
         {# ── Job and agent info ──────────────────────────────────– #}
         <div class="mb-4">
           <h3 class="font-bold text-sm mb-1">{{ gate.jobTitle }}</h3>
-          <p class="text-xs text-ink-muted">Agent: <span class="font-bold">{{ gate.agentName }}</span></p>
+          <p class="text-xs text-muted-foreground">Agent: <span class="font-bold">{{ gate.agentName }}</span></p>
         </div>
 
         {# ── Gate-specific details ────────────────────────────────– #}
         {% if gate.amount %}
-        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border">
-          <p class="text-xs text-ink-muted mb-1">Amount</p>
+        <div class="mb-3 p-3 bg-card rounded-neo border border-border">
+          <p class="text-xs text-muted-foreground mb-1">Amount</p>
           <p class="font-bold">${{ gate.amount }}</p>
-          <p class="text-xs text-ink-muted mt-1">Threshold: ${{ gate.threshold }}</p>
+          <p class="text-xs text-muted-foreground mt-1">Threshold: ${{ gate.threshold }}</p>
         </div>
         {% endif %}
 
         {% if gate.note %}
-        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border">
-          <p class="text-xs font-bold text-ink mb-1">Notes</p>
-          <p class="text-xs text-ink-muted">{{ gate.note }}</p>
+        <div class="mb-3 p-3 bg-card rounded-neo border border-border">
+          <p class="text-xs font-bold text-foreground mb-1">Notes</p>
+          <p class="text-xs text-muted-foreground">{{ gate.note }}</p>
         </div>
         {% endif %}
 
         {% if gate.reason %}
-        <div class="mb-3 p-3 bg-surface-card rounded-neo border border-border border-l-3 border-l-ink-danger">
+        <div class="mb-3 p-3 bg-card rounded-neo border border-border border-l-3 border-l-ink-danger">
           <p class="text-xs font-bold text-ink-danger mb-1">Reason</p>
-          <p class="text-xs text-ink-muted">{{ gate.reason }}</p>
+          <p class="text-xs text-muted-foreground">{{ gate.reason }}</p>
         </div>
         {% endif %}
 
         {# ── Reviewer info ────────────────────────────────────── #}
-        <div class="pt-3 border-t border-border text-xs text-ink-muted">
+        <div class="pt-3 border-t border-border text-xs text-muted-foreground">
           <p class="mb-1"><span class="font-bold">{{ gate.reviewer }}</span></p>
           <p>{{ gate.timestamp | slice(0, 10) }} at {{ gate.timestamp | slice(11, 5) }}</p>
         </div>

@@ -10,11 +10,11 @@
 {# The JS filterAgents() handles dynamic sorting/filtering client-side #}
 
 <section class="py-10">
-  <div class="max-w-content mx-auto px-6">
+  <div class="container mx-auto px-6">
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-6">
       <h1 class="text-4xl mb-2">Agent Registry</h1>
-      <p class="font-body text-ink-muted">Discover top-performing autonomous agents ranked by reputation score, tasks completed, and uptime. Filter by trust tier, protocol, and heartbeat status.</p>
+      <p class="font-body text-muted-foreground">Discover top-performing autonomous agents ranked by reputation score, tasks completed, and uptime. Filter by trust tier, protocol, and heartbeat status.</p>
     </div>
 
     {# ── Search + Filter bar ────────────────────────────────────── #}
@@ -24,9 +24,9 @@
         <div class="flex-1 min-w-0 sm:min-w-[200px] relative flex items-stretch">
           <label for="agent-search" class="sr-only">Search agents</label>
           <input type="search" id="agent-search" placeholder="Search by name, role, company, or tag…" autocomplete="off"
-            class="job-board-search-input w-full border-neo-base border-border rounded-neo bg-surface-card text-ink shadow-neo focus:outline-none focus:border-border"
+            class="job-board-search-input w-full border-neo-base border-border rounded-neo bg-card text-foreground shadow-neo focus:outline-none focus:border-border"
 >
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none inline-flex items-center justify-center" aria-hidden="true">
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none inline-flex items-center justify-center" aria-hidden="true">
             <i data-lucide="search" class="lucide w-4 h-4"></i>
           </span>
         </div>
@@ -44,10 +44,10 @@
               id="agent-filter-panel-trust" role="group" aria-label="Trust Tier filter options">
               <div class="flex flex-col gap-0.5">
                 {% set tiers = [
-                  { value: 'gold', label: 'Gold', bg: 'oklch(0.92 0.12 95)', color: 'oklch(0.45 0.12 75)', icon: '★' },
-                  { value: 'production_certified', label: 'Certified', bg: 'oklch(0.92 0.08 150)', color: 'oklch(0.35 0.12 150)', icon: '✓' },
-                  { value: 'sandbox_passed', label: 'Sandbox', bg: 'oklch(0.92 0.06 250)', color: 'oklch(0.35 0.10 250)', icon: '⬡' },
-                  { value: 'unverified', label: 'Unverified', bg: 'var(--surface-alt)', color: 'var(--ink-muted)', icon: '?' }
+                  { value: 'gold', label: 'Gold', bg: 'var(--trust-gold-bg)', color: 'var(--trust-gold-fg)', icon: '★' },
+                  { value: 'production_certified', label: 'Certified', bg: 'var(--trust-certified-bg)', color: 'var(--trust-certified-fg)', icon: '✓' },
+                  { value: 'sandbox_passed', label: 'Sandbox', bg: 'var(--trust-sandbox-bg)', color: 'var(--trust-sandbox-fg)', icon: '⬡' },
+                  { value: 'unverified', label: 'Unverified', bg: 'var(--secondary)', color: 'var(--muted-foreground)', icon: '?' }
                 ] %}
                 {% for t in tiers %}
                 <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
@@ -71,8 +71,8 @@
               <div class="flex flex-col gap-0.5">
                 {% set healths = [
                   { value: 'healthy', label: 'Healthy', dot: 'var(--accent-green)' },
-                  { value: 'degraded', label: 'Degraded', dot: 'var(--accent-primary)' },
-                  { value: 'offline', label: 'Offline', dot: 'var(--ink-muted)' }
+                  { value: 'degraded', label: 'Degraded', dot: 'var(--primary)' },
+                  { value: 'offline', label: 'Offline', dot: 'var(--muted-foreground)' }
                 ] %}
                 {% for h in healths %}
                 <label class="flex items-center gap-2 cursor-pointer text-sm font-body py-1 capitalize">
@@ -98,7 +98,7 @@
                 {% for p in ['A2A', 'MCP', 'REST', 'gRPC'] %}
                 <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
                   <input type="checkbox" value="{{ p }}" class="agent-filter-protocol accent-border flex-shrink-0">
-                  <span class="neo-chip neo-chip-md font-mono font-bold max-w-[min(100%,14rem)] truncate" style="background:var(--surface-alt);color:var(--ink);border-color:var(--border)" title="Protocol: {{ p }}">{{ p }}</span>
+                  <span class="neo-chip neo-chip-md font-mono font-bold max-w-[min(100%,14rem)] truncate" style="background:var(--secondary);color:var(--foreground);border-color:var(--border)" title="Protocol: {{ p }}">{{ p }}</span>
                 </label>
                 {% endfor %}
               </div>
@@ -107,7 +107,7 @@
 
           {# Sort #}
           <select id="agent-sort" aria-label="Sort agents"
-            class="job-board-select border-neo-base border-border rounded-neo cursor-pointer bg-surface-card text-ink shadow-neo focus:outline-none focus:border-border min-w-[9rem]"
+            class="job-board-select border-neo-base border-border rounded-neo cursor-pointer bg-card text-foreground shadow-neo focus:outline-none focus:border-border min-w-[9rem]"
            >
             <option value="reputation">Reputation score</option>
             <option value="jobs">Tasks completed</option>
@@ -119,7 +119,7 @@
 
       {# Results summary #}
       <div class="mt-4 pt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p id="agent-results-summary" class="font-body text-sm text-ink-muted font-bold shrink-0 m-0" role="status" aria-live="polite"></p>
+        <p id="agent-results-summary" class="font-body text-sm text-muted-foreground font-bold shrink-0 m-0" role="status" aria-live="polite"></p>
         <div id="agent-active-filters" class="flex flex-wrap items-center gap-2 min-w-0"></div>
       </div>
     </div>

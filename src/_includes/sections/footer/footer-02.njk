@@ -2,19 +2,19 @@
    FOOTER-02 — Minimal single-line footer with copyright and nav
    Data: site.name, nav.items
    ──────────────────────────────────────────────────────────────── #}
-<footer class="border-t-2 border-border bg-surface mt-20">
-  <div class="max-w-content mx-auto px-6 py-6">
+<footer class="border-t-2 border-border bg-background mt-20">
+  <div class="container mx-auto px-6 py-6">
     <div class="flex items-center justify-between gap-6">
-      <span class="text-xs text-ink-muted font-mono">&copy; {% year %} {{ site.name or "ProtoKit" }}</span>
+      <span class="text-xs text-muted-foreground font-mono">&copy; {% year %} {{ site.name or "ProtoKit" }}</span>
 
       <div class="flex items-center gap-6">
         <nav class="flex items-center gap-4">
           {% for item in nav.items %}
-            <a class="text-xs text-ink-muted hover:text-ink font-body transition-colors" href="{{ item.url }}">{{ item.label }}</a>
+            <a class="text-xs text-muted-foreground hover:text-foreground font-body transition-colors" href="{{ item.url }}">{{ item.label }}</a>
           {% endfor %}
         </nav>
 
-        <div class="theme-toggle-group inline-flex items-center gap-1 p-1 rounded-neo border-neo-thin border-border bg-surface-card">
+        <div class="theme-toggle-group inline-flex items-center gap-1 p-1 rounded-neo border-neo-thin border-border bg-card">
           <button class="theme-toggle-btn theme-toggle-system inline-flex items-center justify-center w-6 h-6 rounded-neo border-neo-thin border-border transition-colors" data-theme="system" aria-label="System theme" title="System">
             <i data-lucide="monitor" class="lucide w-3 h-3"></i>
           </button>
