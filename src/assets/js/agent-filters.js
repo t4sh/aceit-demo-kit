@@ -188,7 +188,7 @@
     gold:                  { label: '★ Gold',       bg: 'var(--trust-gold-bg)',      fg: 'var(--trust-gold-fg)',      border: 'var(--trust-gold-border)' },
     production_certified:  { label: '✓ Certified',  bg: 'var(--trust-certified-bg)', fg: 'var(--trust-certified-fg)', border: 'var(--trust-certified-border)' },
     sandbox_passed:        { label: '⬡ Sandbox',    bg: 'var(--trust-sandbox-bg)',   fg: 'var(--trust-sandbox-fg)',   border: 'var(--trust-sandbox-border)' },
-    unverified:            { label: '? Unverified',  bg: 'var(--surface-alt)',        fg: 'var(--ink-muted)',          border: 'var(--border)' }
+    unverified:            { label: '? Unverified',  bg: 'var(--secondary)',        fg: 'var(--muted-foreground)',          border: 'var(--border)' }
   };
 
   function updateActiveChips() {
@@ -215,7 +215,7 @@
       var colors = {
         healthy:  { bg: 'var(--fill-green)',  fg: 'var(--trust-certified-fg)' },
         degraded: { bg: 'var(--fill-amber)', fg: 'var(--trust-gold-fg)' },
-        offline:  { bg: 'var(--surface-alt)',                       fg: 'var(--ink-muted)' }
+        offline:  { bg: 'var(--secondary)',                       fg: 'var(--muted-foreground)' }
       };
       var hc = colors[cb.value] || colors.offline;
       parts.push(chipMarkup('Health: ' + cb.value,
@@ -232,7 +232,7 @@
     if (parts.length) {
       parts.push(
         '<button type="button" class="job-board-filter-chip neo-chip neo-chip-md gap-1 max-w-[min(100%,18rem)] border-2 cursor-pointer transition-colors hover:bg-ink hover:text-surface hover:border-ink" ' +
-        'style="min-height:30px;background:var(--surface-alt);border-color:var(--border);color:var(--ink-muted)" ' +
+        'style="min-height:30px;background:var(--secondary);border-color:var(--border);color:var(--muted-foreground)" ' +
         'onclick="event.preventDefault();event.stopPropagation();clearAllAgentFilters()">' +
         '<span class="truncate text-left normal-case tracking-normal font-semibold">Clear all</span>' +
         '</button>'

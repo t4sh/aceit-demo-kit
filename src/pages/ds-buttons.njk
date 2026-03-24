@@ -14,18 +14,18 @@ permalink: /cds/buttons/
 <section class="py-10">
   <div class="container mx-auto px-6">
 
-    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink mb-6">&larr; Back to Crucent Design System</a>
+    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">&larr; Back to Crucent Design System</a>
 
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Button System Demo</h1>
-      <p class="text-lg text-ink-muted">Every button variant in the design system, shown on page background and card surfaces for contrast verification.</p>
+      <p class="text-lg text-muted-foreground">Every button variant in the design system, shown on page background and card surfaces for contrast verification.</p>
     </div>
 
     {# ── 1. DEFAULT (OUTLINE) — All Sizes ─────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Default / Outline</h2>
-    <p class="text-sm text-ink-muted mb-4">Base <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn</code> — transparent background, border-colored text, offset shadow.</p>
+    <p class="text-sm text-muted-foreground mb-4">Base <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn</code> — transparent background, border-colored text, offset shadow.</p>
 
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
       <button class="neo-btn" type="button">Base</button>
       <button class="neo-btn neo-btn--sm" type="button">Small</button>
@@ -33,7 +33,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-4">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-end gap-4">
         <button class="neo-btn" type="button">Base</button>
         <button class="neo-btn neo-btn--sm" type="button">Small</button>
@@ -42,7 +42,7 @@ permalink: /cds/buttons/
     </div>
 
     {# Explicit outline class #}
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">Explicit <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn--outline</code></p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">Explicit <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--outline</code></p>
     <div class="flex flex-wrap items-end gap-4 mb-12">
       <button class="neo-btn neo-btn--outline" type="button">Outline Base</button>
       <button class="neo-btn neo-btn--outline neo-btn--sm" type="button">Outline SM</button>
@@ -51,9 +51,9 @@ permalink: /cds/buttons/
 
     {# ── 2. FILL VARIANT ──────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Fill (Primary CTA)</h2>
-    <p class="text-sm text-ink-muted mb-4">Uses <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn--fill</code> — accent background, accent-fg text, heavier shadow.</p>
+    <p class="text-sm text-muted-foreground mb-4">Uses <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--fill</code> — accent background, accent-fg text, heavier shadow.</p>
 
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
       <button class="neo-btn neo-btn--fill" type="button">Fill Base</button>
       <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">Fill SM</button>
@@ -61,7 +61,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-end gap-4">
         <button class="neo-btn neo-btn--fill" type="button">Fill Base</button>
         <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">Fill SM</button>
@@ -71,10 +71,10 @@ permalink: /cds/buttons/
 
     {# ── 3. STATES ────────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">3 — Interactive States</h2>
-    <p class="text-sm text-ink-muted mb-4">Hover and active states are live — interact to test. Disabled state uses <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">disabled</code> attribute.</p>
+    <p class="text-sm text-muted-foreground mb-4">Hover and active states are live — interact to test. Disabled state uses <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">disabled</code> attribute.</p>
 
     <h3 class="text-lg font-bold mb-3">Default variant states</h3>
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <button class="neo-btn" type="button">Default</button>
       <button class="neo-btn" type="button" disabled>Disabled</button>
@@ -82,7 +82,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-6">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-center gap-4">
         <button class="neo-btn" type="button">Default</button>
         <button class="neo-btn" type="button" disabled>Disabled</button>
@@ -90,7 +90,7 @@ permalink: /cds/buttons/
     </div>
 
     <h3 class="text-lg font-bold mb-3">Fill variant states</h3>
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <button class="neo-btn neo-btn--fill" type="button">Fill Default</button>
       <button class="neo-btn neo-btn--fill" type="button" disabled>Fill Disabled</button>
@@ -98,7 +98,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-6">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-center gap-4">
         <button class="neo-btn neo-btn--fill" type="button">Fill Default</button>
         <button class="neo-btn neo-btn--fill" type="button" disabled>Fill Disabled</button>
@@ -113,9 +113,9 @@ permalink: /cds/buttons/
 
     {# ── 4. WITH ICONS ────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">4 — With Icons</h2>
-    <p class="text-sm text-ink-muted mb-4">Buttons contain a Lucide icon + text label. <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">gap: 8px</code> handles spacing.</p>
+    <p class="text-sm text-muted-foreground mb-4">Buttons contain a Lucide icon + text label. <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">gap: 8px</code> handles spacing.</p>
 
-    <p class="text-xs text-ink-muted mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
       <button class="neo-btn neo-btn--fill" type="button">
         <i data-lucide="plus" class="w-4 h-4"></i>
@@ -132,7 +132,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-end gap-4">
         <button class="neo-btn neo-btn--fill" type="button">
           <i data-lucide="rocket" class="w-4 h-4"></i>
@@ -151,7 +151,7 @@ permalink: /cds/buttons/
 
     {# ── 5. AS LINKS ──────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">5 — As Links (&lt;a&gt;)</h2>
-    <p class="text-sm text-ink-muted mb-4">Buttons can be anchors for navigation actions. Same classes apply to <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">&lt;a&gt;</code> tags.</p>
+    <p class="text-sm text-muted-foreground mb-4">Buttons can be anchors for navigation actions. Same classes apply to <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">&lt;a&gt;</code> tags.</p>
 
     <div class="flex flex-wrap items-end gap-4 mb-4">
       <a href="#" class="neo-btn neo-btn--fill" role="button">Link Fill</a>
@@ -160,7 +160,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-end gap-4">
         <a href="#" class="neo-btn neo-btn--fill" role="button">Link Fill</a>
         <a href="#" class="neo-btn" role="button">Link Default</a>
@@ -169,10 +169,10 @@ permalink: /cds/buttons/
 
     {# ── 6. BUTTON GROUP CONTEXT ──────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">6 — Button Groups (Typical Usage)</h2>
-    <p class="text-sm text-ink-muted mb-4">One fill CTA + one or more outline secondaries — the recommended pattern.</p>
+    <p class="text-sm text-muted-foreground mb-4">One fill CTA + one or more outline secondaries — the recommended pattern.</p>
 
     <div class="neo-card p-6 mb-4">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">Form actions</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Form actions</p>
       <div class="flex flex-wrap items-center gap-3">
         <button class="neo-btn neo-btn--fill" type="button">Submit</button>
         <button class="neo-btn" type="button">Cancel</button>
@@ -180,7 +180,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-4">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">Toolbar</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Toolbar</p>
       <div class="flex flex-wrap items-center gap-3">
         <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -198,7 +198,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">Destructive action</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Destructive action</p>
       <div class="flex flex-wrap items-center gap-3">
         <button class="neo-btn neo-btn--danger" type="button">Confirm Delete</button>
         <button class="neo-btn" type="button">Keep</button>
@@ -207,7 +207,7 @@ permalink: /cds/buttons/
 
     {# ── 7. DANGER VARIANT ──────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Danger (Destructive Actions)</h2>
-    <p class="text-sm text-ink-muted mb-4"><code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn--danger</code> — Red fill for irreversible / destructive actions. Hover inverts to dark bg with red text + shadow.</p>
+    <p class="text-sm text-muted-foreground mb-4"><code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--danger</code> — Red fill for irreversible / destructive actions. Hover inverts to dark bg with red text + shadow.</p>
 
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <button class="neo-btn neo-btn--danger" type="button">Delete Account</button>
@@ -217,7 +217,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-center gap-4">
         <button class="neo-btn neo-btn--danger" type="button">Permanently Remove</button>
         <button class="neo-btn neo-btn--danger neo-btn--sm" type="button">Reject</button>
@@ -226,7 +226,7 @@ permalink: /cds/buttons/
 
     {# ── 8. LOADING STATE ───────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Loading State</h2>
-    <p class="text-sm text-ink-muted mb-4"><code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn--loading</code> — Spinner replaces label, pointer-events disabled. Wrap the text content in <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-btn-label</code>.</p>
+    <p class="text-sm text-muted-foreground mb-4"><code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--loading</code> — Spinner replaces label, pointer-events disabled. Wrap the text content in <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn-label</code>.</p>
 
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <button class="neo-btn neo-btn--loading" type="button"><span class="neo-btn-label">Default Loading</span></button>
@@ -236,7 +236,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-center gap-4">
         <button class="neo-btn neo-btn--fill neo-btn--loading neo-btn--sm" type="button"><span class="neo-btn-label">Processing</span></button>
         <button class="neo-btn neo-btn--danger neo-btn--loading neo-btn--sm" type="button"><span class="neo-btn-label">Removing</span></button>
@@ -245,7 +245,7 @@ permalink: /cds/buttons/
 
     {# ── 9. FOCUS RING TEST ───────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">9 — Focus Ring (Tab to test)</h2>
-    <p class="text-sm text-ink-muted mb-4">Tab through buttons to verify <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">:focus-visible</code> outline at 3px width, 2px offset.</p>
+    <p class="text-sm text-muted-foreground mb-4">Tab through buttons to verify <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">:focus-visible</code> outline at 3px width, 2px offset.</p>
 
     <div class="flex flex-wrap items-center gap-4 mb-4">
       <button class="neo-btn" type="button">Tab to me</button>
@@ -254,7 +254,7 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
       <div class="flex flex-wrap items-center gap-4">
         <button class="neo-btn" type="button">Focus here</button>
         <button class="neo-btn neo-btn--fill" type="button">Focus here too</button>

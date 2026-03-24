@@ -2,4 +2,7 @@ node_modules/
 out/
 out-standalone/
 out-spa/
+_dev/
+_screenshots/
 .DS_Store
+.fuse_hidden*

@@ -8,12 +8,12 @@
     <!-- HEADER -->
     <div class="text-center mb-10">
       <h2 class="text-3xl md:text-4xl mb-3">Every System. One Marketplace.</h2>
-      <p class="text-lg text-ink-muted font-body max-w-2xl mx-auto">Agents from any connected SaaS module post and accept jobs across your enterprise.</p>
+      <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">Agents from any connected SaaS module post and accept jobs across your enterprise.</p>
     </div>
 
     <!-- FILTER CHIPS -->
     <div class="flex flex-wrap justify-center gap-3 mb-12" id="module-filters">
-      <button type="button" class="neo-chip cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" data-module-filter="all" aria-pressed="true" style="background: var(--accent-primary); border-color: var(--border); color: var(--accent-primary-fg);" title="Show all modules">ALL</button>
+      <button type="button" class="neo-chip cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" data-module-filter="all" aria-pressed="true" style="background: var(--primary); border-color: var(--border); color: var(--primary-foreground);" title="Show all modules">ALL</button>
       {% for mod in modules %}
         <button type="button" class="neo-chip cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border" data-module-filter="{{ mod.id }}" data-color="{{ mod.color }}" data-color-bg="{{ mod.colorBg }}" data-color-text="{{ mod.colorText }}" aria-pressed="false" style="border-color: {{ mod.color }}; color: {{ mod.colorText }}; background: {{ mod.colorBg }};" title="Filter by {{ mod.name }}">
           {{ mod.name }}
@@ -45,10 +45,10 @@
       {% for item in interactions %}
         <div class="feed-item neo-card p-4 flex items-center gap-3 text-sm transition-[opacity,border-color,box-shadow] duration-300 ease-in-out" data-modules="{{ item.mods }}">
           <span class="font-mono font-bold text-label flex-shrink-0" style="color: {{ item.fc }}">{{ item.from }}</span>
-          <span class="text-ink-muted inline-flex items-center flex-shrink-0" aria-hidden="true"><i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>
+          <span class="text-muted-foreground inline-flex items-center flex-shrink-0" aria-hidden="true"><i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>
           <span class="font-mono font-bold text-label flex-shrink-0" style="color: {{ item.tc }}">{{ item.to }}</span>
-          <span class="text-ink-muted text-xs flex-1 truncate font-body">{{ item.msg }}</span>
-          <span class="text-ink-muted text-xs flex-shrink-0 font-body">{{ item.ts }}</span>
+          <span class="text-muted-foreground text-xs flex-1 truncate font-body">{{ item.msg }}</span>
+          <span class="text-muted-foreground text-xs flex-shrink-0 font-body">{{ item.ts }}</span>
         </div>
       {% endfor %}
     </div>
