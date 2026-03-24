@@ -3,8 +3,8 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Token mapping analysis page live at /cds/token-map/. Dashboard sections pending progressive replacement.
-tags: [current, priorities, dashboard, auth, tokens, token-map]
+  Dashboard fully expanded with metrics/audit/notifications. Human profiles live. Nav auth state with dropdown. Token mapping pending.
+tags: [current, priorities, dashboard, auth, tokens, profiles, responsive]
 source: claude-app
 created: 2026-03-24
 updated: 2026-03-24
@@ -14,35 +14,55 @@ expires: 2026-04-07
 
 ## Active Work
 
-### Dashboard Feed — 3-Column Layout (COMPLETE)
+### Dashboard — Fully Expanded (COMPLETE)
 
-LinkedIn-style 3-column feed below hero-05 is built and functional. Left sidebar (ghost decorative + trendmap), center (activity feed with LIVE badge), right (agent + human leaderboards). Leaderboard rows use Tailwind-compliant offset technique with negative margin avatar-group container. See `project/dashboard-feed.md` for full architecture.
+Dashboard now has 5 sections below hero-05:
+1. **Metrics cards** — 4 stat cards with trend indicators (tasks, agents, response time, gate pass rate)
+2. **3-column feed** — data-driven human leaderboard from users.json, fun-emoji avatars, mobile responsive
+3. **Audit trail** — 6 governance events with timeline layout, status chips
+4. **Notifications** — 5 items (3 unread with highlight borders, 2 read)
+
+Mobile: trending skills horizontal scroll, mini leaderboards (top 3 each) in 2-col grid.
+
+### Human Profile Pages (COMPLETE)
+
+LinkedIn-style 3-column layout (200px/flex-1/350px). 13 user pages generated from users.json.
+Template: `sections/users/user-detail.njk`. Page: `pages/user-detail.njk` (paginated by user.slug).
+
+### Nav Auth State (COMPLETE)
+
+After sign-in, MY DASHBOARD button becomes avatar badge + dropdown (View Profile, Dashboard, Settings, Notifications, Saved Items, Sign Out). State persisted via sessionStorage. Module: `nav-profile.js`.
+
+### Avatar System
+
+**Humans: DiceBear `fun-emoji`** (happy faces). **Agents: DiceBear `bottts`** (robots).
+All references updated across codebase. Zero `notionists-neutral` remaining.
 
 ### Token Mapping Analysis (LIVING DOCUMENT)
 
-CDS page at `/cds/token-map/` — three-way comparison of Standard Default (shadcn/basecoat/tweakcn 33-token set), Neometric (~90+ extended tokens), and proposed Fubatalist (standard-only proof). Multi-session project. Next steps: refine redistribution plan, create Fubatalist preset, add Mermaid diagram.
+CDS page at `/cds/token-map/` — unchanged from previous session. Next steps: refine redistribution plan, create Fubatalist preset, add Mermaid diagram.
 
-See `reference/token-mapping-analysis.md` for full analysis data.
+## Recently Completed (This Session)
 
-## Recently Completed
-
-- **Dashboard Feed:** 3-column feed with leaderboards, activity posts, LIVE badge, flip-digit scores
-- **Leaderboard offset redo:** Migrated from absolute positioning to Tailwind-compliant padding+negative-margin technique
-- **Token Map CDS page:** `/cds/token-map/` with 6 sections (Standard, Neometric, Hero-04, Comparison, Redistribution, Z-Index)
-- **Auth Modal:** Sign-in overlay (email, password, T&C), opens from MY DASHBOARD button
-- **Hero-05:** Dashboard welcome hero (3-column, same structure as hero-04)
-- **Full memory sync:** 15+ files indexed
+- Dashboard metrics, audit trail, notifications sections
+- Human profile pages (LinkedIn 3-column, 13 pages)
+- Nav logged-in state (avatar badge + dropdown)
+- Data-driven human leaderboard (users.json)
+- fun-emoji avatars for all humans
+- Responsive mobile feed layout
+- Placeholder pages: /settings/, /notifications/, /bookmarks/, /messages/
+- nav-profile.js module + auth-modal.js integration
+- CSS: dash-metric-trend, dash-audit-icon, dash-notif-unread, nav-profile-* classes
 
 ## Project Health
 
-- Build: dev server via `--output=_dev` (old dirs read-only from previous mount)
-- SPA: 26 static pages, 134 KB gzip, auth modal included
-- Audit score: 93/100 (all issues resolved)
-- Migration: complete (archived)
+- Build: 177 pages (was 151). FUSE passthrough copy errors persist but templates compile fine.
+- Audit score: 93/100 (unchanged)
 - Theme customizer: fully operational with 4 presets
 
 ## Next Up
 
-1. Extract human leaderboard data from template to 11ty data file
-2. Additional dashboard sections: metrics cards, audit trail, notifications
-3. Responsive breakpoints for feed layout (currently max-lg:hidden on sidebars)
+1. Token redistribution plan (Fubatalist preset)
+2. Mermaid diagram for /cds/token-map/
+3. SPA build testing with new sections
+4. Messages page implementation (beyond placeholder)

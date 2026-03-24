@@ -3026,6 +3026,78 @@
   .dash-lb-digit--flipping .dash-lb-digit-inner {
     animation: dash-lb-flip 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
+
+  /* ── DASHBOARD METRICS ─────────────────────────────────────────── */
+  .dash-metric-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    font-weight: 700;
+  }
+  .dash-metric-trend--up { color: var(--accent-green); }
+  .dash-metric-trend--down { color: var(--destructive); }
+
+  /* ── DASHBOARD AUDIT ───────────────────────────────────────────── */
+  .dash-audit-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-neo);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── DASHBOARD NOTIFICATIONS ───────────────────────────────────── */
+  .dash-notif-unread {
+    position: relative;
+  }
+  .dash-notif-unread::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+  }
+
+  /* ── NAV PROFILE ───────────────────────────────────────────────── */
+  /* NOTE: position/z-index handled by JS inline styles to avoid @layer issues */
+  .nav-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px 12px 4px 4px;
+    border: var(--border-width-md) solid var(--border);
+    border-radius: var(--radius-neo);
+    background: var(--card);
+    box-shadow: var(--shadow-neo-sm);
+    transition: box-shadow 150ms ease, transform 150ms ease;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-xs);
+    color: var(--foreground);
+  }
+  .nav-profile-badge:hover {
+    box-shadow: var(--shadow-neo);
+    transform: translate(-1px, -1px);
+  }
+  .nav-profile-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-neo);
+    border: 1px solid var(--border);
+  }
+  .nav-profile-name {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
 } /* end @layer components */
 
 /* ================================================================

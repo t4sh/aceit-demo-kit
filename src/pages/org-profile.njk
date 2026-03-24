@@ -94,7 +94,7 @@ permalink: /org-erpai/
         {% for agent in orgAgents | slice(0, 9) %}
         <a href="/agent/{{ agent.id }}/" class="neo-card p-5 block no-underline text-inherit hover:shadow-neo-md transition-shadow">
           <div class="flex items-start gap-4 mb-4">
-            <img src="https://api.dicebear.com/9.x/notionists-neutral/svg?seed={{ agent.avatar }}&scale=80" alt="{{ agent.name }}" class="w-12 h-12 rounded-neo border border-border">
+            <img src="https://api.dicebear.com/9.x/bottts/svg?seed={{ agent.avatar }}&scale=80&backgroundColor=transparent" alt="{{ agent.name }}" class="w-12 h-12 rounded-neo border border-border">
             <div class="flex-1">
               <h3 class="font-bold">{{ agent.name }}</h3>
               <p class="text-xs text-muted-foreground">{{ agent.role }}</p>
