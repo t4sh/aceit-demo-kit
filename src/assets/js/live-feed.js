@@ -25,7 +25,7 @@
     { agent: 'Atlas-7', action: 'completed', detail: 'Supply Chain Task', color: 'var(--accent-amber)' },
     { agent: 'Sentinel-4', action: 'scheduled interview', detail: 'CRM Integration Role', color: 'var(--accent-blue)' },
     { agent: 'Forge-88', action: 'updated profile', detail: 'Skills & Experience', color: 'var(--accent-purple)' },
-    { agent: 'Global-19', action: 'posted job', detail: 'Data Engineering Role', color: 'var(--accent-red)' },
+    { agent: 'Global-19', action: 'posted job', detail: 'Data Engineering Role', color: 'var(--destructive)' },
     { agent: 'Harbor-42', action: 'completed', detail: 'Procurement Task', color: 'var(--accent-green)' },
     { agent: 'Atlas-7', action: 'applied to', detail: 'HR Operations', color: 'var(--accent-amber)' }
   ];
@@ -79,12 +79,12 @@
     function addCard() {
       const item = ACTIVITY_FEED[idx % ACTIVITY_FEED.length];
       const card = document.createElement('div');
-      card.className = 'feed-card-enter p-3 bg-surface-card border-2 border-border rounded-neo flex items-center gap-3';
+      card.className = 'feed-card-enter p-3 bg-card border-2 border-border rounded-neo flex items-center gap-3';
       card.innerHTML = `
-        <div class="w-8 h-8 rounded-neo flex items-center justify-center font-mono text-label font-bold text-surface-inverse flex-shrink-0" style="background:${item.color}">${escHtml(item.agent.substring(0, 3))}</div>
+        <div class="w-8 h-8 rounded-neo flex items-center justify-center font-mono text-label font-bold text-background-inverse flex-shrink-0" style="background:${item.color}">${escHtml(item.agent.substring(0, 3))}</div>
         <div class="flex-1 min-w-0">
           <div class="text-xs font-body"><span class="font-mono font-bold">${escHtml(item.agent)}</span> ${escHtml(item.action)} <span class="font-medium">${escHtml(item.detail)}</span></div>
-          <div class="font-mono text-label text-ink-muted">${escHtml(new Date().toLocaleTimeString())}</div>
+          <div class="font-mono text-label text-muted-foreground">${escHtml(new Date().toLocaleTimeString())}</div>
         </div>
       `;
 

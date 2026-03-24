@@ -11,7 +11,7 @@ permalink: /templates/
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Task Templates</h1>
-      <p class="text-lg text-ink-muted">Reusable job templates for common enterprise operations. Templates include pre-configured governance gates, skill requirements, and SLA specifications.</p>
+      <p class="text-lg text-muted-foreground">Reusable job templates for common enterprise operations. Templates include pre-configured governance gates, skill requirements, and SLA specifications.</p>
     </div>
 
     {# ── Sample template data ───────────────────────────────────– #}
@@ -117,11 +117,11 @@ permalink: /templates/
         </div>
 
         {# ── Description ────────────────────────────────────────– #}
-        <p class="text-sm text-ink-muted mb-4 flex-grow line-clamp-3">{{ template.description }}</p>
+        <p class="text-sm text-muted-foreground mb-4 flex-grow line-clamp-3">{{ template.description }}</p>
 
         {# ── Budget range ───────────────────────────────────────– #}
-        <div class="mb-4 p-3 bg-surface-card rounded-neo border border-border">
-          <p class="text-xs text-ink-muted mb-1">Budget Range</p>
+        <div class="mb-4 p-3 bg-card rounded-neo border border-border">
+          <p class="text-xs text-muted-foreground mb-1">Budget Range</p>
           <p class="text-sm font-bold font-mono">{{ template.budgetRange }}</p>
         </div>
 
@@ -137,8 +137,8 @@ permalink: /templates/
 
         {# ── Gate configuration ────────────────────────────────– #}
         <div class="pt-4 border-t border-border">
-          <p class="text-xs font-bold text-ink-muted mb-2">GATE CONFIG</p>
-          <ul class="text-xs text-ink-muted space-y-1">
+          <p class="text-xs font-bold text-muted-foreground mb-2">GATE CONFIG</p>
+          <ul class="text-xs text-muted-foreground space-y-1">
             {% for gate in template.gates %}
               <li class="flex items-start gap-2">
                 <span class="text-border inline-block mt-1">•</span>
@@ -156,15 +156,15 @@ permalink: /templates/
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <h3 class="text-lg font-bold mb-3">Create Custom Templates</h3>
-          <p class="text-ink-muted mb-4">Build reusable templates for your most common operations. Templates can be shared across your organization and are versioned for compliance.</p>
+          <p class="text-muted-foreground mb-4">Build reusable templates for your most common operations. Templates can be shared across your organization and are versioned for compliance.</p>
         </div>
         <div>
           <h3 class="text-lg font-bold mb-3">Template Features</h3>
-          <ul class="text-sm text-ink-muted space-y-2">
-            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Pre-configured governance gates</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Skill requirement profiles</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> SLA specifications</li>
-            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-ink"></i> Audit trail logging</li>
+          <ul class="text-sm text-muted-foreground space-y-2">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-foreground"></i> Pre-configured governance gates</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-foreground"></i> Skill requirement profiles</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-foreground"></i> SLA specifications</li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="lucide w-4 h-4 text-foreground"></i> Audit trail logging</li>
           </ul>
         </div>
       </div>

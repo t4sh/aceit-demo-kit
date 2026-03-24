@@ -2,7 +2,7 @@
    DESIGN TOKENS — Single source of truth for ALL runtime design tokens
    ═══════════════════════════════════════════════════════════════════════
    • Tailwind v4 @theme (in base.njk) references these via var() to generate
-     utility classes (bg-surface, text-ink, border-border, etc.)
+     utility classes (bg-background, text-foreground, border-border, etc.)
    • Handwritten component CSS also uses var() directly.
    • shadcn/ui compatible aliases at the bottom enable tweakcn theme swaps
      and direct use of shadcn/blocks HTML.
@@ -56,33 +56,33 @@
   --shadow-neo-hover: 6px 6px 0 var(--border);
   --shadow-neo-lg:    8px 8px 0 oklch(0 0 0 / 0.2);
 
-  /* ── Surface ────────────────────────────────────────────────────────── */
-  --surface: oklch(0.985 0.002 85);
-  --surface-alt: oklch(0.955 0.012 75);
-  --surface-card: oklch(1 0 0);
-  --surface-inverse: oklch(28.271% 0.00839 75.191);
-  --surface-hover: oklch(0.945 0 0);
+  /* ── Background (Standard Default) ────────────────────────────────────────────────────────── */
+  --background: oklch(0.985 0.002 85);
+  --secondary: oklch(0.955 0.012 75);
+  --card: oklch(1 0 0);
+  --background-inverse: oklch(28.271% 0.00839 75.191);
+  --muted: oklch(0.945 0 0);
 
-  /* ── Ink ─────────────────────────────────────────────────────────────── */
-  --ink: oklch(0.18 0 0);
-  --ink-muted: oklch(0.42 0.02 55);
+  /* ── Foreground (Standard Default) ─────────────────────────────────────────────────────────────── */
+  --foreground: oklch(0.18 0 0);
+  --muted-foreground: oklch(0.42 0.02 55);
   --ink-subtle: oklch(0.35 0 0);
 
   /* ── Border ──────────────────────────────────────────────────────────── */
   --border: oklch(0.145 0 0);
   --border-fg: oklch(1 0 0);
-  --border-muted: oklch(0.89 0.02 70);
+  --input: oklch(0.89 0.02 70);
   --border-subtle: oklch(0.935 0 0);
 
   /* ── Dark base ───────────────────────────────────────────────────────── */
   --dark: oklch(0.13 0 0);
 
-  /* ── Accent: primary ─────────────────────────────────────────────────── */
-  --accent-primary: oklch(0.80 0.17 83.37);
-  --accent-primary-fg: oklch(0.20 0.02 80);
+  /* ── Primary (Standard Default) ─────────────────────────────────────────────────── */
+  --primary: oklch(0.80 0.17 83.37);
+  --primary-foreground: oklch(0.20 0.02 80);
 
-  /* ── Accent: semantic colors ─────────────────────────────────────────── */
-  --accent-red: oklch(0.63 0.22 25);
+  /* ── Extended accent colors + Destructive ─────────────────────────────────────────── */
+  --destructive: oklch(0.63 0.22 25);
   --accent-orange: oklch(0.68 0.2 45);
   --accent-blue: oklch(0.55 0.2 264);
   --accent-amber: oklch(0.78 0.17 85);
@@ -90,26 +90,36 @@
   --accent-yellow: oklch(0.82 0.16 97);
   --accent-purple: oklch(0.45 0.2 295);
 
-  /* ── Fills (ultra-light tints for chip/badge backgrounds) ────────────── */
-  --fill-blue: oklch(0.97 0.015 264);
-  --fill-green: oklch(0.97 0.015 145);
-  --fill-amber: oklch(0.97 0.02 85);
-  --fill-yellow: oklch(0.97 0.02 97);
-  --fill-purple: oklch(0.96 0.015 295);
-  --fill-red: oklch(0.97 0.015 25);
-  --fill-orange: oklch(0.97 0.02 45);
+  /* ── Fills — derived from accent base via relative color syntax ────── */
+  --fill-blue:    oklch(from var(--accent-blue)   0.97 0.015 h);
+  --fill-green:   oklch(from var(--accent-green)  0.97 0.015 h);
+  --fill-amber:   oklch(from var(--accent-amber)  0.97 0.02  h);
+  --fill-yellow:  oklch(from var(--accent-yellow) 0.97 0.02  h);
+  --fill-purple:  oklch(from var(--accent-purple) 0.97 0.015 h);
+  --fill-red:     oklch(from var(--destructive)   0.97 0.015 h);
+  --fill-orange:  oklch(from var(--accent-orange) 0.97 0.02  h);
 
-  /* ── Module colors (bg + WCAG-safe text on tint) ─────────────────────── */
-  --module-mrp: oklch(0.55 0.2 264);          --module-mrp-text: oklch(0.35 0.15 264);
-  --module-erp: oklch(0.45 0.2 295);           --module-erp-text: oklch(0.28 0.12 295);
-  --module-crm: oklch(0.68 0.2 45);            --module-crm-text: oklch(0.5 0.15 55);
-  --module-hr: oklch(0.65 0.19 145);           --module-hr-text: oklch(0.4 0.15 145);
-  --module-finance: oklch(0.78 0.17 85);       --module-finance-text: oklch(0.48 0.12 85);
-  --module-procurement: oklch(0.63 0.22 25);   --module-procurement-text: oklch(0.48 0.18 25);
-  --module-logistics: oklch(0.55 0.12 195);    --module-logistics-text: oklch(0.42 0.08 195);
-  --module-quality: oklch(0.55 0.24 350);      --module-quality-text: oklch(0.38 0.18 350);
-  --module-analytics: oklch(0.45 0.18 264);    --module-analytics-text: oklch(0.28 0.1 264);
-  --module-devops: oklch(0.55 0.04 240);       --module-devops-text: oklch(0.35 0.03 240);
+  /* ── On-fill text — WCAG-safe dark text on fill-tint backgrounds ───── */
+  --on-fill-blue:    oklch(from var(--accent-blue)   calc(l - 0.20) calc(c - 0.05) h);
+  --on-fill-green:   oklch(from var(--accent-green)  calc(l - 0.25) calc(c - 0.04) h);
+  --on-fill-amber:   oklch(from var(--accent-amber)  calc(l - 0.30) calc(c - 0.05) h);
+  --on-fill-orange:  oklch(from var(--accent-orange) calc(l - 0.18) calc(c - 0.05) h);
+  --on-fill-purple:  oklch(from var(--accent-purple) calc(l - 0.17) calc(c - 0.08) h);
+  --on-fill-red:     oklch(from var(--destructive)   calc(l - 0.15) calc(c - 0.04) h);
+
+  /* ── Module colors — aliases to accent base + derived text ─────────── */
+  --module-mrp:         var(--accent-blue);       --module-mrp-text:         var(--on-fill-blue);
+  --module-erp:         var(--accent-purple);     --module-erp-text:         var(--on-fill-purple);
+  --module-crm:         var(--accent-orange);     --module-crm-text:         var(--on-fill-orange);
+  --module-hr:          var(--accent-green);      --module-hr-text:          var(--on-fill-green);
+  --module-finance:     var(--accent-amber);      --module-finance-text:     var(--on-fill-amber);
+  --module-procurement: var(--destructive);       --module-procurement-text: var(--on-fill-red);
+  /* Unique-hue modules (no accent base match) */
+  --module-logistics: oklch(0.55 0.12 195);      --module-logistics-text: oklch(0.42 0.08 195);
+  --module-quality:   oklch(0.55 0.24 350);      --module-quality-text:   oklch(0.38 0.18 350);
+  --module-analytics: oklch(from var(--accent-blue) calc(l - 0.10) calc(c - 0.02) h);
+                                                 --module-analytics-text: oklch(0.28 0.1 264);
+  --module-devops:    oklch(0.55 0.04 240);      --module-devops-text:    oklch(0.35 0.03 240);
 
   /* ── Warm palette ────────────────────────────────────────────────────── */
   --warm-50: oklch(0.985 0.002 85);
@@ -167,8 +177,8 @@
   /* ── Hero / decorative ───────────────────────────────────────────────── */
   --hero-flip-a: oklch(0.38 0.15 264);
   --hero-flip-b: oklch(0.52 0.16 55);
-  --surface-inverse-30: oklch(1 0 0 / 0.3);
-  --surface-inverse-20: oklch(1 0 0 / 0.2);
+  --background-inverse-30: oklch(1 0 0 / 0.3);
+  --background-inverse-20: oklch(1 0 0 / 0.2);
 
   /* ── Header tints (governance/agents cards) ──────────────────────────── */
   --surface-header-alt: oklch(0.92 0.028 15);
@@ -223,42 +233,22 @@
 
   /* ── Hard shadow (neo-brutalist — largest solid offset) ────────────── */
   --shadow-hard: var(--shadow-neo-hover);
-  --shadow-hard-accent: 6px 6px 0 var(--accent-primary);
+  --shadow-hard-accent: 6px 6px 0 var(--primary);
 
-  /* ── Basecoat / shadcn/ui / tweakcn Compatible Aliases ─────────────────
-     Full token parity with:
-       • https://github.com/hunvreus/basecoat (theme format)
-       • https://tweakcn.com (theme editor)
-       • shadcn/ui v2 (component library)
-     Replace this block with a tweakcn.com or Basecoat theme export to
-     re-skin everything. Any shadcn/blocks HTML using bg-card,
-     text-muted-foreground, etc. resolves via these mappings.
+  /* ── Standard Default — Derived Tokens ──────────────────────────────────
+     These tokens derive from core standard tokens above. A tweakcn/Basecoat
+     theme export only needs to set the core 15 (background, foreground,
+     card, primary, secondary, muted, destructive, border, input, ring,
+     + foreground variants) — these derive automatically.
      ──────────────────────────────────────────────────────────────────── */
-
-  /* ── Core surfaces ── */
-  --background: var(--surface);
-  --foreground: var(--ink);
-  --card: var(--surface-card);
-  --card-foreground: var(--ink);
-  --popover: var(--surface-card);
-  --popover-foreground: var(--ink);
-
-  /* ── Semantic colors ── */
-  --primary: var(--accent-primary);
-  --primary-foreground: var(--accent-primary-fg);
-  --secondary: var(--surface-alt);
-  --secondary-foreground: var(--ink);
-  --muted: var(--surface-alt);
-  --muted-foreground: var(--ink-muted);
-  --accent: var(--surface-alt);
-  --accent-foreground: var(--ink);
-  --destructive: var(--accent-red);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
   --destructive-foreground: var(--border-fg);
-
-  /* ── Form / interactive ── */
-  /* --border: already defined above as proto-kit canonical token */
-  --input: var(--border-muted);
-  --ring: var(--accent-primary);
+  --ring: var(--primary);
   --radius: var(--radius-neo);
 
   /* ── Charts (5-slot scale for Recharts / shadcn charts) ── */
@@ -269,14 +259,14 @@
   --chart-5: var(--accent-orange);
 
   /* ── Sidebar (Basecoat sidebar component tokens) ── */
-  --sidebar: var(--surface-alt);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--accent-primary);
-  --sidebar-primary-foreground: var(--accent-primary-fg);
-  --sidebar-accent: var(--surface-hover);
-  --sidebar-accent-foreground: var(--ink);
+  --sidebar: var(--secondary);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border-subtle);
-  --sidebar-ring: var(--accent-primary);
+  --sidebar-ring: var(--primary);
 
   /* ── Fonts (Basecoat expects these at :root) ── */
   --font-sans: var(--font-stack-sans);
@@ -302,24 +292,24 @@
 html.dark {
   color-scheme: dark;
 
-  --surface: oklch(0.27 0.025 45);
-  --surface-alt: oklch(0.19 0.012 50);
-  --surface-card: oklch(0.23 0.022 40);
-  --surface-inverse: oklch(0.98 0.002 85);
-  --surface-hover: oklch(0.22 0.012 50);
+  --background: oklch(0.27 0.025 45);
+  --secondary: oklch(0.19 0.012 50);
+  --card: oklch(0.23 0.022 40);
+  --background-inverse: oklch(0.98 0.002 85);
+  --muted: oklch(0.22 0.012 50);
 
-  --ink: oklch(0.97 0.002 85);
-  --ink-muted: oklch(0.63 0.01 90.4);
+  --foreground: oklch(0.97 0.002 85);
+  --muted-foreground: oklch(0.63 0.01 90.4);
   --ink-subtle: oklch(0.65 0.01 75);
 
   --border: oklch(0.58 0.09 78.67);
   --border-fg: oklch(0.13 0.005 60);
-  --border-muted: oklch(0.26 0.008 60);
+  --input: oklch(0.26 0.008 60);
   --border-subtle: oklch(0.22 0.006 60);
   --dark: oklch(0.11 0.005 50);
 
-  --accent-primary: oklch(0.84 0.2 82.28);
-  --accent-primary-fg: oklch(0.22 0.02 75);
+  --primary: oklch(0.84 0.2 82.28);
+  --primary-foreground: oklch(0.22 0.02 75);
 
   --overlay-backdrop: oklch(0 0 0 / 0.65);
   --tap-highlight: oklch(1 0 0 / 0.08);
@@ -336,7 +326,7 @@ html.dark {
   --selection-card-bg: oklch(0.10 0.12 90);
   --selection-stats-bg: oklch(0.12 0.10 90);
 
-  --accent-red: oklch(0.65 0.22 25);
+  --destructive: oklch(0.65 0.22 25);
   --accent-orange: oklch(0.7 0.2 45);
   --accent-blue: oklch(0.58 0.2 264);
   --accent-amber: oklch(0.8 0.17 85);
@@ -344,16 +334,19 @@ html.dark {
   --accent-yellow: oklch(0.85 0.16 97);
   --accent-purple: oklch(0.5 0.2 295);
 
-  --module-mrp: oklch(0.58 0.2 264);          --module-mrp-text: oklch(0.88 0.08 264);
-  --module-erp: oklch(0.5 0.2 295);            --module-erp-text: oklch(0.85 0.1 295);
-  --module-crm: oklch(0.72 0.2 45);            --module-crm-text: oklch(0.92 0.06 55);
-  --module-hr: oklch(0.68 0.19 145);           --module-hr-text: oklch(0.88 0.1 145);
-  --module-finance: oklch(0.82 0.17 85);       --module-finance-text: oklch(0.92 0.08 85);
-  --module-procurement: oklch(0.65 0.22 25);   --module-procurement-text: oklch(0.88 0.12 25);
+  /* Module aliases + on-fill auto-derive from dark accent overrides above.
+     Only unique-hue modules need explicit dark overrides. */
+  --on-fill-blue:    oklch(from var(--accent-blue)   calc(l + 0.30) calc(c - 0.10) h);
+  --on-fill-green:   oklch(from var(--accent-green)  calc(l + 0.20) calc(c - 0.09) h);
+  --on-fill-amber:   oklch(from var(--accent-amber)  calc(l + 0.10) calc(c - 0.05) h);
+  --on-fill-orange:  oklch(from var(--accent-orange) calc(l + 0.15) calc(c - 0.05) h);
+  --on-fill-purple:  oklch(from var(--accent-purple) calc(l + 0.35) calc(c - 0.10) h);
+  --on-fill-red:     oklch(from var(--destructive)   calc(l + 0.20) calc(c - 0.08) h);
   --module-logistics: oklch(0.58 0.12 195);    --module-logistics-text: oklch(0.82 0.08 195);
-  --module-quality: oklch(0.58 0.24 350);      --module-quality-text: oklch(0.85 0.14 350);
-  --module-analytics: oklch(0.5 0.18 264);     --module-analytics-text: oklch(0.85 0.1 264);
-  --module-devops: oklch(0.58 0.04 240);       --module-devops-text: oklch(0.82 0.03 240);
+  --module-quality:   oklch(0.58 0.24 350);    --module-quality-text:   oklch(0.85 0.14 350);
+  --module-analytics: oklch(from var(--accent-blue) calc(l - 0.08) calc(c - 0.02) h);
+                                               --module-analytics-text: oklch(0.85 0.1 264);
+  --module-devops:    oklch(0.58 0.04 240);    --module-devops-text:    oklch(0.82 0.03 240);
 
   /* ── Hero-04 dark palette ── */
   --h-bg: oklch(0.13 0 0);
@@ -372,8 +365,8 @@ html.dark {
 
   --hero-flip-a: oklch(0.75 0.12 264);
   --hero-flip-b: oklch(0.82 0.12 55);
-  --surface-inverse-30: oklch(0 0 0 / 0.4);
-  --surface-inverse-20: oklch(0 0 0 / 0.3);
+  --background-inverse-30: oklch(0 0 0 / 0.4);
+  --background-inverse-20: oklch(0 0 0 / 0.3);
 
   --surface-header-alt: oklch(0.32 0.04 15);
   --surface-header-warm: oklch(0.38 0.06 95);
@@ -393,13 +386,14 @@ html.dark {
   --stats-card-3: oklch(0.34 0.12 250);
   --stats-card-4: oklch(0.36 0.12 150);
 
-  --fill-blue: oklch(0.22 0.02 264);
-  --fill-green: oklch(0.22 0.02 145);
-  --fill-amber: oklch(0.22 0.025 85);
-  --fill-yellow: oklch(0.22 0.025 97);
-  --fill-purple: oklch(0.22 0.02 295);
-  --fill-red: oklch(0.22 0.02 25);
-  --fill-orange: oklch(0.22 0.025 45);
+  /* Fills — derived (dark: low lightness tints) */
+  --fill-blue:    oklch(from var(--accent-blue)   0.22 0.02 h);
+  --fill-green:   oklch(from var(--accent-green)  0.22 0.02 h);
+  --fill-amber:   oklch(from var(--accent-amber)  0.22 0.025 h);
+  --fill-yellow:  oklch(from var(--accent-yellow) 0.22 0.025 h);
+  --fill-purple:  oklch(from var(--accent-purple) 0.22 0.02 h);
+  --fill-red:     oklch(from var(--destructive)   0.22 0.02 h);
+  --fill-orange:  oklch(from var(--accent-orange) 0.22 0.025 h);
 
   --shadow-neo-lg: 8px 8px 0 oklch(0 0 0 / 0.5);
 
@@ -415,25 +409,22 @@ html.dark {
   --trust-sandbox-border: oklch(0.42 0.08 250);
 
   /* ── Basecoat / shadcn dark overrides ────────────────────────────────── */
-  --card-foreground: var(--ink);
-  --popover: var(--surface-card);
-  --popover-foreground: var(--ink);
-  --secondary-foreground: var(--ink);
-  --muted: var(--surface-alt);
-  --muted-foreground: var(--ink-muted);
-  --accent: var(--surface-alt);
-  --accent-foreground: var(--ink);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
   --destructive-foreground: var(--border-fg);
-  --input: var(--border-muted);
   --chart-5: var(--accent-orange);
 
   /* Sidebar (dark) */
-  --sidebar: var(--surface-alt);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--accent-primary);
-  --sidebar-primary-foreground: var(--accent-primary-fg);
-  --sidebar-accent: var(--surface-hover);
-  --sidebar-accent-foreground: var(--ink);
+  --sidebar: var(--secondary);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border-subtle);
-  --sidebar-ring: var(--accent-primary);
+  --sidebar-ring: var(--primary);
 }

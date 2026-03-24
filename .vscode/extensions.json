@@ -1,0 +1,25 @@
+{
+  "recommendations": [
+    // ── Templates & HTML ─────────────────────────────────────
+    "eseom.nunjucks-template",           // Nunjucks syntax highlighting + snippets
+    "ronnidc.nunjucks",                  // Nunjucks language support (formatter/colorizer)
+
+    // ── Tailwind CSS ─────────────────────────────────────────
+    "bradlc.vscode-tailwindcss",         // Tailwind IntelliSense — class autocomplete, hover preview, lint
+
+    // ── CSS / Design Tokens ──────────────────────────────────
+    "vunguyentuan.vscode-css-variables",  // CSS custom property autocomplete (--token-name)
+    "nize.oklch-preview",                // oklch() color swatches inline
+
+    // ── JavaScript ───────────────────────────────────────────
+    "dbaeumer.vscode-eslint",            // ESLint integration
+
+    // ── Formatting ───────────────────────────────────────────
+    "esbenp.prettier-vscode",            // Prettier — formats JS, CSS, JSON, njk (via plugin)
+    "stylelint.vscode-stylelint",        // Stylelint — CSS linting with Tailwind v4 rules
+
+    // ── Editor fundamentals ──────────────────────────────────
+    "editorconfig.editorconfig",         // Enforce .editorconfig (indent, charset, EOL)
+    "streetsidesoftware.code-spell-checker" // Catch typos in tokens, classes, comments
+  ]
+}
