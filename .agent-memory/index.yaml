@@ -131,3 +131,13 @@ memories:
     type: session
     path: sessions/260324-wcag-audit.md
     description: "Full WCAG audit (72→93/100). Created /cds/ pages (index TOC + chips, brand, buttons, cards). Fixed outline chip contrast, ink-subtle dark, hero subtitle contrast, token consolidation."
+
+  - id: project/dashboard-feed
+    type: project
+    path: project/dashboard-feed.md
+    description: "Dashboard 3-column feed: left sidebar (ghost+trendmap), center (activity feed+LIVE), right (agent+human leaderboards with offset avatars). Tailwind-compliant negative-margin offset technique."
+
+  - id: sessions/260324-dashboard-feed
+    type: session
+    path: sessions/260324-dashboard-feed.md
+    description: "Built dashboard feed section with leaderboards. Multiple iterations on offset design, final: padding+negative-margin avatar-group. Flip-digit animation, LIVE badge, neo-card--static."
