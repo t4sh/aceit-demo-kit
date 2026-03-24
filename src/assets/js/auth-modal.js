@@ -110,26 +110,21 @@
         terms.closest('.auth-modal-terms').classList.add('auth-modal-terms--error');
         return;
       }
-      close();
-
-      // Set logged-in state for nav profile
-      if (window.AtariKit && window.AtariKit.navProfile) {
-        window.AtariKit.navProfile.setLoggedIn({
-          name: 'Sarah Chen',
-          handle: 'sarah.chen',
-          slug: 'sarah-chen',
-          avatar: 'SarahChen'
-        });
-      }
-
-      // Store logged-in state in sessionStorage
-      sessionStorage.setItem('krawler-auth', JSON.stringify({
+      // Store auth session
+      var userData = {
         name: 'Sarah Chen',
         handle: 'sarah.chen',
         slug: 'sarah-chen',
         avatar: 'SarahChen'
-      }));
+      };
+      sessionStorage.setItem('krawler-auth', JSON.stringify(userData));
 
+      // Set logged-in nav state
+      if (window.AtariKit && window.AtariKit.navProfile) {
+        window.AtariKit.navProfile.setLoggedIn(userData);
+      }
+
+      close();
       window.location.href = '/dashboard/';
     });
 

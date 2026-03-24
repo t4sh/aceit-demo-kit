@@ -1766,6 +1766,23 @@
     box-shadow: var(--shadow-neo) !important;
   }
 
+  /* Scrolled: profile badge reverts to dark theme colors */
+  #main-nav.nav-scrolled .nav-profile-badge {
+    border-color: var(--border) !important;
+    box-shadow: var(--shadow-neo) !important;
+    background: transparent !important;
+  }
+  #main-nav.nav-scrolled .nav-profile-name {
+    color: var(--foreground) !important;
+  }
+  #main-nav.nav-scrolled .nav-profile-avatar {
+    border: var(--border-width-sm) solid var(--border);
+  }
+  #main-nav.nav-scrolled .nav-profile-badge .lucide,
+  #main-nav.nav-scrolled .nav-profile-badge i {
+    color: var(--foreground) !important;
+  }
+
   /* Scrolled: hamburger color */
   #main-nav.nav-scrolled .hamburger {
     color: var(--foreground) !important;
