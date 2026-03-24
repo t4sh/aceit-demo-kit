@@ -14,7 +14,7 @@
       {# ── TEXT SIDE ─────────────────────────────────────────── #}
       <div>
         {% if h.badge %}
-          <div class="hero-line font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink-muted mb-4">{{ h.badge }}</div>
+          <div class="hero-line font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground mb-4">{{ h.badge }}</div>
         {% endif %}
 
         {# h1: fs-hero clamp(2rem,4.5vw,3.25rem), weight 900, tracking -0.04em, line-height 1.1 #}
@@ -37,7 +37,7 @@
         </h1>
 
         {# Subtitle: font-body, text-base, ink-muted, max-w-lg #}
-        <p class="hero-line font-body text-base text-ink-muted mb-6 max-w-lg leading-relaxed">
+        <p class="hero-line font-body text-base text-muted-foreground mb-6 max-w-lg leading-relaxed">
           {{ h.subtitle or "Let agents run the pipeline. Every step is logged—you step in only when it matters." }}
         </p>
 
@@ -54,8 +54,8 @@
         </div>
 
         {# Quick search kbd hint #}
-        <div class="hero-line mt-4 flex items-center gap-2 text-xs font-mono text-ink-muted">
-          <kbd class="px-2 py-1 border-neo-thin border-border rounded-neo font-bold bg-surface-card inline-flex items-center gap-1">
+        <div class="hero-line mt-4 flex items-center gap-2 text-xs font-mono text-muted-foreground">
+          <kbd class="px-2 py-1 border-neo-thin border-border rounded-neo font-bold bg-card inline-flex items-center gap-1">
             <i data-lucide="command" class="lucide w-3 h-3 flex-shrink-0" aria-hidden="true"></i>K
           </kbd>
           <span>Quick search</span>
@@ -66,8 +66,8 @@
       <div class="hero-feed relative" style="min-height: 280px;">
         <div class="absolute top-0 right-0 flex items-center gap-2 mb-3">
           <span class="live-feed-pulse w-2 h-2 rounded-full bg-accent-green inline-block" style="animation: pulse-live 2s infinite;" aria-hidden="true"></span>
-          <span class="font-mono text-xs font-bold uppercase text-ink-muted">Live Activity</span>
-          <button type="button" class="live-feed-toggle inline-flex items-center justify-center w-6 h-6 rounded-neo border-neo-thin border-border bg-surface-card text-ink-muted hover:text-ink hover:border-border transition-colors" aria-label="Pause live feed" title="Pause live feed">
+          <span class="font-mono text-xs font-bold uppercase text-muted-foreground">Live Activity</span>
+          <button type="button" class="live-feed-toggle inline-flex items-center justify-center w-6 h-6 rounded-neo border-neo-thin border-border bg-card text-muted-foreground hover:text-foreground hover:border-border transition-colors" aria-label="Pause live feed" title="Pause live feed">
             <i data-lucide="pause" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
           </button>
         </div>

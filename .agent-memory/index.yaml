@@ -75,7 +75,7 @@ memories:
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: "Auth modal + dashboard hero-05 complete. Dashboard sections pending progressive replacement."
+    description: "Token mapping analysis at /cds/token-map/ (living doc). Dashboard sections pending progressive replacement."
     expires: 2026-04-07
 
   # ── reference ──
@@ -88,6 +88,11 @@ memories:
     type: reference
     path: reference/basecoat-compat.md
     description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
+
+  - id: reference/token-mapping-analysis
+    type: reference
+    path: reference/token-mapping-analysis.md
+    description: "Three-way token comparison: Standard Default (33 tokens) vs Neometric (~90+ extended) vs Fubatalist. Redistribution strategy for standard-swappable themes. CDS page at /cds/token-map/."
 
   - id: project/auth-modal
     type: project

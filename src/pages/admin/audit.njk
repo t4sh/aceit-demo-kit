@@ -11,7 +11,7 @@ permalink: /admin-audit/
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Audit Log</h1>
-      <p class="text-lg text-ink-muted">Immutable system audit trail. All administrative actions, agent deployments, and high-value transactions are recorded with actor identity and cryptographic verification.</p>
+      <p class="text-lg text-muted-foreground">Immutable system audit trail. All administrative actions, agent deployments, and high-value transactions are recorded with actor identity and cryptographic verification.</p>
     </div>
 
     {# ── Sample audit data ──────────────────────────────────────– #}
@@ -112,22 +112,22 @@ permalink: /admin-audit/
     <div class="neo-card overflow-hidden">
       <table class="w-full border-collapse text-sm">
         <thead>
-          <tr class="border-b border-border bg-surface-card">
-            <th class="text-left p-4 font-bold text-ink-muted">Timestamp</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Actor</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Action</th>
-            <th class="text-left p-4 font-bold text-ink-muted">Target</th>
-            <th class="text-left p-4 font-bold text-ink-muted">IP/Hash</th>
-            <th class="text-center p-4 font-bold text-ink-muted">Status</th>
+          <tr class="border-b border-border bg-card">
+            <th class="text-left p-4 font-bold text-muted-foreground">Timestamp</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Actor</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Action</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">Target</th>
+            <th class="text-left p-4 font-bold text-muted-foreground">IP/Hash</th>
+            <th class="text-center p-4 font-bold text-muted-foreground">Status</th>
           </tr>
         </thead>
         <tbody>
           {% for entry in auditLog %}
             {%- set statusColor = 'neo-chip-status-success' if entry.status == 'success' else ('neo-chip-status-warning' if entry.status == 'warning' else 'neo-chip-status-error') -%}
-          <tr class="border-b border-border hover:bg-surface-card transition-colors">
+          <tr class="border-b border-border hover:bg-card transition-colors">
             {# Timestamp #}
             <td class="p-4">
-              <span class="font-mono text-xs text-ink-muted">{{ entry.timestamp | slice(0, 10) }}<br>{{ entry.timestamp | slice(11, 8) }}</span>
+              <span class="font-mono text-xs text-muted-foreground">{{ entry.timestamp | slice(0, 10) }}<br>{{ entry.timestamp | slice(11, 8) }}</span>
             </td>
 
             {# Actor #}
@@ -141,13 +141,13 @@ permalink: /admin-audit/
             </td>
 
             {# Target #}
-            <td class="p-4 text-ink-muted max-w-xs truncate">
+            <td class="p-4 text-muted-foreground max-w-xs truncate">
               {{ entry.target }}
             </td>
 
             {# IP/Hash #}
             <td class="p-4">
-              <span class="font-mono text-xs text-ink-muted">{{ entry.ipHash }}</span>
+              <span class="font-mono text-xs text-muted-foreground">{{ entry.ipHash }}</span>
             </td>
 
             {# Status #}
@@ -169,21 +169,21 @@ permalink: /admin-audit/
           <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-success" title="Success status">Success</span>
           Action completed successfully
         </h4>
-        <p class="text-xs text-ink-muted">Normal audit events that completed as expected.</p>
+        <p class="text-xs text-muted-foreground">Normal audit events that completed as expected.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
           <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-warning" title="Warning status">Warning</span>
           Action with warnings
         </h4>
-        <p class="text-xs text-ink-muted">Events that completed but triggered compliance warnings.</p>
+        <p class="text-xs text-muted-foreground">Events that completed but triggered compliance warnings.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
           <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error" title="Error status">Error</span>
           Action failed
         </h4>
-        <p class="text-xs text-ink-muted">Critical events that failed validation or security checks.</p>
+        <p class="text-xs text-muted-foreground">Critical events that failed validation or security checks.</p>
       </div>
     </div>
 
@@ -191,21 +191,21 @@ permalink: /admin-audit/
     <div class="mt-12 pt-12 border-t border-border">
       <div class="neo-card p-6">
         <h3 class="text-lg font-bold mb-4">Audit Log Security</h3>
-        <ul class="space-y-3 text-sm text-ink-muted">
+        <ul class="space-y-3 text-sm text-muted-foreground">
           <li class="flex items-start gap-3">
-            <i data-lucide="check" class="lucide w-4 h-4 text-ink flex-shrink-0 mt-0.5"></i>
+            <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
             <span><span class="font-bold">Immutable Records:</span> All audit entries are cryptographically signed and cannot be modified after creation.</span>
           </li>
           <li class="flex items-start gap-3">
-            <i data-lucide="check" class="lucide w-4 h-4 text-ink flex-shrink-0 mt-0.5"></i>
+            <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
             <span><span class="font-bold">Actor Identification:</span> Every action is attributed to a verified user account with multi-factor authentication.</span>
           </li>
           <li class="flex items-start gap-3">
-            <i data-lucide="check" class="lucide w-4 h-4 text-ink flex-shrink-0 mt-0.5"></i>
+            <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
             <span><span class="font-bold">IP Hashing:</span> Source IP addresses are one-way hashed to preserve privacy while enabling anomaly detection.</span>
           </li>
           <li class="flex items-start gap-3">
-            <i data-lucide="check" class="lucide w-4 h-4 text-ink flex-shrink-0 mt-0.5"></i>
+            <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
             <span><span class="font-bold">Retention:</span> Audit logs are retained for 7 years in compliance with SOX, HIPAA, and GDPR requirements.</span>
           </li>
         </ul>

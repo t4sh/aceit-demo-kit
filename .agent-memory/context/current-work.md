@@ -3,8 +3,8 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Auth modal + dashboard hero-05 complete. Dashboard sections pending progressive replacement.
-tags: [current, priorities, dashboard, auth]
+  Token mapping analysis page live at /cds/token-map/. Dashboard sections pending progressive replacement.
+tags: [current, priorities, dashboard, auth, tokens, token-map]
 source: claude-app
 created: 2026-03-24
 updated: 2026-03-24
@@ -18,8 +18,15 @@ expires: 2026-04-07
 
 Auth flow and welcome hero are complete. Next: replace placeholder sections below hero-05 with real dashboard content, one section at a time.
 
+### Token Mapping Analysis (LIVING DOCUMENT)
+
+CDS page at `/cds/token-map/` — three-way comparison of Standard Default (shadcn/basecoat/tweakcn 33-token set), Neometric (~90+ extended tokens), and proposed Fubatalist (standard-only proof). Multi-session project. Next steps: refine redistribution plan, create Fubatalist preset, add Mermaid diagram.
+
+See `reference/token-mapping-analysis.md` for full analysis data.
+
 ## Recently Completed
 
+- **Token Map CDS page:** `/cds/token-map/` with 6 sections (Standard, Neometric, Hero-04, Comparison, Redistribution, Z-Index)
 - **Auth Modal:** Sign-in overlay (email, password, T&C), opens from MY DASHBOARD button
 - **MY DASHBOARD nav button:** Replaced "Dashboard" link in nav-03 (desktop + mobile)
 - **Hero-05:** Dashboard welcome hero (3-column, same structure as hero-04)

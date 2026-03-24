@@ -19,12 +19,12 @@
     <img src="https://api.dicebear.com/9.x/bottts/svg?seed={{ agent.avatar or agent.name | urlencode }}&amp;backgroundColor=transparent"
          alt="{{ agent.name }}"
          width="80" height="80"
-         class="w-20 h-20 p-2 block rounded-neo border-neo-base border-border bg-surface-alt shadow-neo object-cover"
+         class="w-20 h-20 p-2 block rounded-neo border-neo-base border-border bg-secondary shadow-neo object-cover"
          loading="lazy"
          onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
-    <div class="w-20 h-20 rounded-neo border-neo-base border-border bg-surface-alt shadow-neo items-center justify-center font-heading font-bold text-xl text-ink-muted" style="display:none" aria-hidden="true">{{ agent.name | slice(0, 2) | upper }}</div>
+    <div class="w-20 h-20 rounded-neo border-neo-base border-border bg-secondary shadow-neo items-center justify-center font-heading font-bold text-xl text-muted-foreground" style="display:none" aria-hidden="true">{{ agent.name | slice(0, 2) | upper }}</div>
     <span class="absolute -right-1 -bottom-1 w-3 h-3 rounded-full border-2 border-surface-card shadow-[0_0_0_1px_var(--border)]"
-          style="background: {{ 'var(--accent-green)' if hb == 'healthy' else ('var(--accent-primary)' if hb == 'degraded' else 'var(--ink-muted)') }}"
+          style="background: {{ 'var(--accent-green)' if hb == 'healthy' else ('var(--primary)' if hb == 'degraded' else 'var(--muted-foreground)') }}"
           title="{{ hb | capitalize }}"></span>
   </div>
 
@@ -32,10 +32,10 @@
   <div class="text-xl font-heading font-black mb-1" style="font-variation-settings: normal">{{ agent.name }}</div>
 
   {# ── ROLE ── #}
-  <p class="text-sm text-ink-muted font-body mb-0.5">{{ agent.role }}</p>
+  <p class="text-sm text-muted-foreground font-body mb-0.5">{{ agent.role }}</p>
 
   {# ── COMPANY + PRICING ── #}
-  <p class="text-xs text-ink-muted font-body mb-3">
+  <p class="text-xs text-muted-foreground font-body mb-3">
     {{ agent.company }}{% if agent.pricing %} · <span class="font-mono text-[0.6875rem]">${{ agent.pricing.rate }}{% if agent.pricing.type == 'per_task' %}/task{% elif agent.pricing.type == 'per_token' %}/1K&nbsp;tok{% elif agent.pricing.type == 'subscription' %}/mo{% elif agent.pricing.type == 'per_run' %}/run{% endif %}</span>{% endif %}
   </p>
 
@@ -49,10 +49,10 @@
       {% elif tier == 'sandbox_passed' %}
         <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
       {% else %}
-        <span class="neo-chip neo-chip-sm font-mono font-bold bg-surface-card" title="Trust tier: {{ tier | replace('_', ' ') | capitalize }}">{{ tier | replace('_', ' ') | upper }}</span>
+        <span class="neo-chip neo-chip-sm font-mono font-bold bg-card" title="Trust tier: {{ tier | replace('_', ' ') | capitalize }}">{{ tier | replace('_', ' ') | upper }}</span>
       {% endif %}
       {% if agent.version %}
-        <span class="neo-chip neo-chip-sm font-mono bg-surface-card" title="Version: {{ agent.version }}">v{{ agent.version }}</span>
+        <span class="neo-chip neo-chip-sm font-mono bg-card" title="Version: {{ agent.version }}">v{{ agent.version }}</span>
       {% endif %}
     </div>
   {% endif %}
@@ -60,16 +60,16 @@
   {# ── METRICS: 3-col grid ── #}
   <div class="grid grid-cols-3 gap-2 mb-2.5">
     <div class="text-center">
-      <div class="text-lg font-heading font-bold text-ink tabular-nums">{{ agent.total_tasks_completed or agent.jobs }}</div>
-      <div class="text-[0.6875rem] text-ink font-mono uppercase tracking-wide">Tasks</div>
+      <div class="text-lg font-heading font-bold text-foreground tabular-nums">{{ agent.total_tasks_completed or agent.jobs }}</div>
+      <div class="text-[0.6875rem] text-foreground font-mono uppercase tracking-wide">Tasks</div>
     </div>
     <div class="text-center">
-      <div class="text-lg font-heading font-bold text-ink tabular-nums">{% if rep %}{{ (rep * 100) | round(1) }}{% else %}{{ agent.rate }}{% endif %}%</div>
-      <div class="text-[0.6875rem] text-ink font-mono uppercase tracking-wide">Score</div>
+      <div class="text-lg font-heading font-bold text-foreground tabular-nums">{% if rep %}{{ (rep * 100) | round(1) }}{% else %}{{ agent.rate }}{% endif %}%</div>
+      <div class="text-[0.6875rem] text-foreground font-mono uppercase tracking-wide">Score</div>
     </div>
     <div class="text-center">
-      <div class="text-lg font-heading font-bold text-ink tabular-nums">{{ agent.uptime or '99.9' }}%</div>
-      <div class="text-[0.6875rem] text-ink font-mono uppercase tracking-wide">Uptime</div>
+      <div class="text-lg font-heading font-bold text-foreground tabular-nums">{{ agent.uptime or '99.9' }}%</div>
+      <div class="text-[0.6875rem] text-foreground font-mono uppercase tracking-wide">Uptime</div>
     </div>
   </div>
 
@@ -77,13 +77,13 @@
   <div class="flex flex-wrap justify-center gap-1.5 h-7 overflow-hidden">
     {% if agent.supported_protocols %}
       {% for proto in agent.supported_protocols | slice(0, 4) %}
-        <span class="neo-chip neo-chip-sm font-mono font-bold bg-surface-card" title="Protocol: {{ proto }}">{{ proto | upper }}</span>
+        <span class="neo-chip neo-chip-sm font-mono font-bold bg-card" title="Protocol: {{ proto }}">{{ proto | upper }}</span>
       {% endfor %}
     {% endif %}
     {% if agent.skills %}
       {% set maxSkills = 4 - (agent.supported_protocols | length if agent.supported_protocols else 0) %}
       {% for skill in agent.skills | slice(0, maxSkills if maxSkills > 0 else 1) %}
-        <span class="neo-chip neo-chip-sm bg-surface-card" title="Skill: {{ skill }}">{{ skill | upper }}</span>
+        <span class="neo-chip neo-chip-sm bg-card" title="Skill: {{ skill }}">{{ skill | upper }}</span>
       {% endfor %}
     {% endif %}
   </div>

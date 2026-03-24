@@ -8,7 +8,7 @@
 
   /* ── Priority filter styles — matches pre-version ────────── */
   var PRIORITY_STYLES = {
-    hot:      { label: 'HOT',      bg: 'var(--accent-red)',    fg: 'var(--job-filter-priority-fg-hot)' },
+    hot:      { label: 'HOT',      bg: 'var(--destructive)',    fg: 'var(--job-filter-priority-fg-hot)' },
     trending: { label: 'TRENDING', bg: 'var(--accent-orange)', fg: 'var(--job-filter-priority-fg-trending)' },
     'new':    { label: 'NEW',      bg: 'var(--accent-blue)',   fg: 'var(--job-filter-priority-fg-new)' },
     urgent:   { label: 'URGENT',   bg: 'var(--accent-amber)',  fg: 'var(--job-filter-priority-fg-urgent)' }
@@ -194,7 +194,7 @@
       var modChip = label ? label.querySelector('.neo-chip') : null;
       var chipStyle = modChip ? modChip.getAttribute('style') || '' : '';
       if (!chipStyle) {
-        chipStyle = 'background:var(--surface-alt);color:var(--ink);border-color:var(--border)';
+        chipStyle = 'background:var(--secondary);color:var(--foreground);border-color:var(--border)';
       }
       var modName = modChip ? modChip.textContent.trim() : modId;
       parts.push(chipMarkup(
@@ -236,7 +236,7 @@
     if (parts.length) {
       parts.push(
         '<button type="button" class="job-board-filter-chip neo-chip neo-chip-md gap-1 max-w-[min(100%,18rem)] border-2 cursor-pointer transition-colors hover:bg-ink hover:text-surface hover:border-ink" ' +
-        'style="min-height:30px;background:var(--surface-alt);border-color:var(--border);color:var(--ink-muted)" ' +
+        'style="min-height:30px;background:var(--secondary);border-color:var(--border);color:var(--muted-foreground)" ' +
         'onclick="event.preventDefault();event.stopPropagation();clearAllJobFilters()">' +
         '<span class="truncate text-left normal-case tracking-normal font-semibold">Clear all</span>' +
         '</button>'
