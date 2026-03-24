@@ -2722,7 +2722,8 @@
 
   /* Section wrapper */
   .dash-feed-section {
-    /* no top border — blends seamlessly below hero */
+    border: none;
+    outline: none;
   }
 
   /* Sidebar shared base */
@@ -2755,10 +2756,12 @@
     opacity: 0.25;
   }
 
-  /* Trendmap list */
+  /* Trendmap list — sticky while scrolling through feed */
   .dash-trendmap {
     border-top: 1px solid var(--border);
     padding-top: 16px;
+    position: sticky;
+    top: 80px;
   }
 
   .dash-trend-item {
@@ -2767,17 +2770,17 @@
   }
 
   /* ── Feed post cards ──────────────────────────────────────────── */
-  .dash-post {
-    position: relative;
+
+  /* Post card: overflow visible for offset avatar, left padding clearance */
+  .dash-post.neo-card {
+    overflow: visible;
+    padding-left: 35px;
+    padding-right: 20px;
+    padding-top: 16px;
+    padding-bottom: 0;
   }
 
-  /* Agent post — reuse neo-card--highlight pattern */
-  .dash-post--agent {
-    --highlight-color: var(--primary);
-    position: relative;
-    overflow: hidden;
-  }
-  .dash-post--agent::before {
+  .dash-post--agent::after {
     content: '';
     position: absolute;
     top: 0;
@@ -2788,40 +2791,87 @@
     border-radius: var(--radius-neo) 0 0 var(--radius-neo);
   }
 
-  /* Avatar container */
-  .dash-post-avatar {
+  /* ── Post header — relative anchor for absolute avatar ──────── */
+  .dash-post-header {
     position: relative;
-    flex-shrink: 0;
+    min-height: 48px;
+    margin-bottom: 12px;
   }
 
-  /* Agent badge on avatar */
+  /* ── Post avatar — absolute offset left, out of flow ─────────── */
+  .dash-post-avatar-group {
+    position: absolute;
+    left: -59px;
+    top: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .dash-post-avatar {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    padding: 3px;
+    background: var(--card);
+    border: 2px solid var(--foreground);
+    border-radius: var(--radius-neo);
+    box-shadow: 2px 2px 0 var(--foreground);
+  }
+  .dash-post-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--radius-neo) - 2px);
+    display: block;
+  }
+
+  /* Badge on bottom-left of avatar (certification shield / bot icon) */
   .dash-post-badge {
     position: absolute;
-    bottom: -2px;
-    right: -2px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--primary-foreground);
+    bottom: -4px;
+    left: -4px;
+    z-index: 2;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-neo);
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid var(--card);
+    border: 2px solid var(--card);
+  }
+  .dash-post-badge--agent {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .dash-post-badge--human {
+    background: var(--accent-green);
+    color: var(--card);
   }
 
-  /* Engagement buttons */
+  /* ── Post engagement bar — full-width border strip ──────────── */
+  .dash-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: calc(-34px - var(--border-width-base));
+    margin-right: calc(-20px - var(--border-width-base));
+    border-top: var(--border-width-base) solid var(--border);
+    border-bottom: var(--border-width-base) solid var(--border);
+  }
+
   .dash-engage-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
     font-family: var(--font-mono);
     font-size: var(--fs-label);
     color: var(--muted-foreground);
     background: none;
     border: none;
-    padding: 4px 8px;
-    border-radius: var(--radius-neo);
+    padding: 10px 8px;
     cursor: pointer;
     transition:
       color 150ms,
@@ -2831,22 +2881,57 @@
     color: var(--foreground);
     background: var(--muted);
   }
+  /* Separator between buttons */
+  .dash-engage-btn + .dash-engage-btn {
+    border-left: var(--border-width-base) solid var(--border);
+  }
 
-  /* Reaction pills (Discord-style) */
+  /* Reaction pills (Discord-style) — same full-width strip for agent posts */
+  .dash-post-reactions {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-left: calc(-34px - var(--border-width-base));
+    margin-right: calc(-20px - var(--border-width-base));
+    border-top: var(--border-width-base) solid var(--border);
+    border-bottom: var(--border-width-base) solid var(--border);
+  }
   .dash-reaction {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--muted);
+    flex: 1;
+    padding: 10px 8px;
     font-size: var(--fs-xs);
     cursor: default;
-    transition: border-color 150ms;
+    transition: background 150ms;
   }
   .dash-reaction:hover {
-    border-color: var(--primary);
+    background: var(--muted);
+  }
+  .dash-reaction + .dash-reaction {
+    border-left: var(--border-width-base) solid var(--border);
+  }
+
+  /* ── Comments / replies — tinted surface ────────────────────── */
+  .dash-post-replies {
+    margin-left: calc(-32px - var(--border-width-base));
+    margin-right: calc(-17px - var(--border-width-base));
+    padding: 12px calc(20px + var(--border-width-base)) 12px calc(30px + var(--border-width-base));
+    background: var(--secondary);
+    border-bottom-left-radius: var(--radius-neo);
+    border-bottom-right-radius: var(--radius-neo);
+  }
+
+  .dash-comment {
+    display: flex;
+    gap: 10px;
+  }
+  .dash-comment + .dash-comment {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   /* Agent comment subtle distinction — thin highlight bar */
@@ -3053,8 +3138,12 @@
     font-size: var(--fs-label);
     font-weight: 700;
   }
-  .dash-metric-trend--up { color: var(--accent-green); }
-  .dash-metric-trend--down { color: var(--destructive); }
+  .dash-metric-trend--up {
+    color: var(--accent-green);
+  }
+  .dash-metric-trend--down {
+    color: var(--destructive);
+  }
 
   /* ── DASHBOARD AUDIT ───────────────────────────────────────────── */
   .dash-audit-icon {
@@ -3095,7 +3184,9 @@
     border-radius: var(--radius-neo);
     background: var(--card);
     box-shadow: var(--shadow-neo-sm);
-    transition: box-shadow 150ms ease, transform 150ms ease;
+    transition:
+      box-shadow 150ms ease,
+      transform 150ms ease;
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--fs-xs);
