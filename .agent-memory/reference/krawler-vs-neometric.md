@@ -38,6 +38,8 @@ status: active
 | --muted (light) | oklch(0.945 0 0) neutral | oklch(0.94 0.011 85) warm | Warm tint added |
 | --font-stack-sans | Inter Tight | Space Grotesk | Font import added to base.njk |
 | --primary (dark) | oklch(0.84 0.2 82.28) gold | oklch(0.84 0.2 25) red | Re-hued, kept boosted L |
+| --primary-foreground (both) | oklch(0.20 0.02 80) dark | oklch(1 0 0) white | WCAG contrast fix for red primary |
+| --ring / --sidebar-ring (both) | var(--primary) → red | var(--accent-purple) | Focus ring: purple avoids red=error |
 
 ## Tokens Kept as Neometric
 
