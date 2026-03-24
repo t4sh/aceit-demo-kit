@@ -45,17 +45,31 @@
 - Sentinel-4 → /agent/sentinel-4/
 
 ### Column 5 — Company (real + filler)
-- About → /about/ (real)
-- Careers → /careers/ (real)
-- Contact → /contact/ (real)
-- Legal → /legal/ (real)
-- Blog → /coming-soon/ (filler)
-- Press → /coming-soon/ (filler)
-- Partners → /coming-soon/ (filler)
-- Status → /coming-soon/ (filler)
+- About → /about/ (real, stub)
+- Careers → /careers/ (real, stub)
+- Contact → /contact/ (real, stub)
+- Legal → /legal/ (real, stub)
+- Blog → /blog/ (NEW filler stub page)
+- Press → /press/ (NEW filler stub page)
+- Partners → /partners/ (NEW filler stub page)
+- Status → /status/ (NEW filler stub page)
+
+## Existing "Coming Soon" Stub Pages
+Many pages already exist as stub/coming-soon placeholders. No shared `/coming-soon/` route needed.
+
+**Simple text stubs** (description + "Coming soon" paragraph):
+/docs/, /api/, /certification/, /krawler-jobs/, /network/, /feed/,
+/contact/, /careers/, /legal/, /user-u-001/, /org-acme-mfg/
+
+**Chip-badge stubs** (title + COMING SOON amber chip):
+/bookmarks/, /messages/, /notifications/, /settings/
+
+New filler pages (blog, press, partners, status) should follow the same
+stub pattern — each gets its own route so the footer links feel authentic.
 
 ## Implementation Steps
-1. Create `/coming-soon/` page (minimal branded page)
+1. Create 4 new stub pages: blog.njk, press.njk, partners.njk, status.njk
+   (follow existing stub pattern from e.g. careers.njk)
 2. Rewrite `footer-01.njk` with new 5-column layout
 3. Update or remove `footer.json` (currently dead data)
 4. Verify column height balance (6-6-6-6-8 links)
@@ -63,7 +77,10 @@
 ## Files to Modify
 - `src/_includes/sections/footer/footer-01.njk` — main template
 - `src/_data/footer.json` — either update to match or remove
-- `src/pages/coming-soon.njk` — NEW page to create
+- `src/pages/blog.njk` — NEW stub page
+- `src/pages/press.njk` — NEW stub page
+- `src/pages/partners.njk` — NEW stub page
+- `src/pages/status.njk` — NEW stub page
 
 ## Pages NOT included in footer (intentional)
 - /index-B/ — alt homepage variant, not for navigation
