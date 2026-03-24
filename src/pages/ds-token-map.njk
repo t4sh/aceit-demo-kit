@@ -557,31 +557,184 @@ permalink: /cds/token-map/
   </div>
 </section>
 
-<!-- Section 5: Redistribution Plan -->
+<!-- Section 5: Color Derivation Patterns (oklch relative color syntax) -->
+{% set derivationRecipes = [
+  {
+    name: "Fill Tint",
+    formula: "oklch(from base 0.97 0.015 h)",
+    darkFormula: "oklch(from base 0.22 0.02 h)",
+    purpose: "Ultra-light chip / badge backgrounds",
+    example: "--fill-blue from --accent-blue",
+    count: "7 tokens"
+  },
+  {
+    name: "On-Fill Text",
+    formula: "oklch(from base calc(l - 0.20) calc(c - 0.05) h)",
+    darkFormula: "oklch(from base calc(l + 0.30) calc(c - 0.10) h)",
+    purpose: "WCAG-safe dark text on fill-tint backgrounds",
+    example: "--on-fill-blue from --accent-blue",
+    count: "6 tokens"
+  },
+  {
+    name: "Module Alias",
+    formula: "var(--accent-*)",
+    darkFormula: "(inherits dark accent override)",
+    purpose: "ERP module colors point to accent bases",
+    example: "--module-mrp = var(--accent-blue)",
+    count: "6 aliases + 4 unique-hue"
+  },
+  {
+    name: "Module Text Alias",
+    formula: "var(--on-fill-*)",
+    darkFormula: "(inherits dark on-fill override)",
+    purpose: "Module text colors point to on-fill derivations",
+    example: "--module-mrp-text = var(--on-fill-blue)",
+    count: "6 aliases + 4 unique-hue"
+  }
+] %}
+
+{% set hueMap = [
+  { hue: "Blue (264)", base: "--accent-blue", light: "oklch(0.55 0.2 264)", dark: "oklch(0.58 0.2 264)", modules: "mrp, analytics" },
+  { hue: "Green (145)", base: "--accent-green", light: "oklch(0.65 0.19 145)", dark: "oklch(0.68 0.19 145)", modules: "hr" },
+  { hue: "Amber (85)", base: "--accent-amber", light: "oklch(0.78 0.17 85)", dark: "oklch(0.80 0.17 85)", modules: "finance" },
+  { hue: "Red (25)", base: "--destructive", light: "oklch(0.63 0.22 25)", dark: "oklch(0.65 0.22 25)", modules: "procurement" },
+  { hue: "Purple (295)", base: "--accent-purple", light: "oklch(0.45 0.2 295)", dark: "oklch(0.50 0.2 295)", modules: "erp" },
+  { hue: "Orange (45)", base: "--accent-orange", light: "oklch(0.68 0.2 45)", dark: "oklch(0.70 0.2 45)", modules: "crm" }
+] %}
+
+<section class="mb-12">
+  <h2 class="text-3xl font-bold mb-2">Color Derivation — oklch Relative Color Syntax</h2>
+  <p class="text-muted-foreground mb-8">6 base accent colors generate all fill, on-fill, and module tokens automatically. Dark mode only overrides the 6 bases — everything else auto-adjusts.</p>
+
+  <!-- Before/After comparison -->
+  <div class="mb-10">
+    <h3 class="text-xl font-semibold mb-4 text-foreground">Before vs After</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="neo-card p-6 border border-border">
+        <h4 class="font-semibold text-foreground mb-3">Before (Hardcoded)</h4>
+        <div class="space-y-2 text-sm text-muted-foreground">
+          <p>39 light + 39 dark = <strong class="text-foreground">78 hand-tuned</strong> color tokens</p>
+          <p>Every fill, module, and on-fill was a separate hardcoded oklch value</p>
+          <p>Changing one accent hue required updating 8+ dependent tokens manually</p>
+        </div>
+      </div>
+      <div class="neo-card p-6 border border-border bg-card">
+        <h4 class="font-semibold text-foreground mb-3">After (Derived)</h4>
+        <div class="space-y-2 text-sm text-muted-foreground">
+          <p>6 base + 6 dark overrides = <strong class="text-foreground">12 hand-tuned</strong> values</p>
+          <p>28 tokens auto-derive via <code class="font-mono text-xs bg-muted px-1 py-0.5 rounded">oklch(from var(--base) L C h)</code></p>
+          <p>Change one base accent and all fills, on-fills, and modules adapt</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Derivation recipes -->
+  <div class="mb-10">
+    <h3 class="text-xl font-semibold mb-4 text-foreground">Derivation Recipes</h3>
+    <div class="neo-card overflow-hidden border border-border">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-card border-b border-border">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-foreground">Pattern</th>
+              <th class="px-4 py-3 text-left font-semibold text-foreground">Light Formula</th>
+              <th class="px-4 py-3 text-left font-semibold text-foreground">Dark Formula</th>
+              <th class="px-4 py-3 text-left font-semibold text-foreground">Purpose</th>
+              <th class="px-4 py-3 text-left font-semibold text-foreground">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for recipe in derivationRecipes %}
+              <tr class="border-b border-border hover:bg-card">
+                <td class="px-4 py-3 font-semibold text-foreground text-xs">{{ recipe.name }}</td>
+                <td class="px-4 py-3 font-mono text-xs text-muted-foreground">{{ recipe.formula }}</td>
+                <td class="px-4 py-3 font-mono text-xs text-muted-foreground">{{ recipe.darkFormula }}</td>
+                <td class="px-4 py-3 text-xs text-muted-foreground">{{ recipe.purpose }}</td>
+                <td class="px-4 py-3 text-xs text-muted-foreground">{{ recipe.count }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hue family map -->
+  <div class="mb-10">
+    <h3 class="text-xl font-semibold mb-4 text-foreground">Hue Family Map — 6 Bases</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+      {% for family in hueMap %}
+        <div class="neo-card p-4 border border-border">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-neo border border-border" style="background: {{ family.light }}"></div>
+            <div class="w-10 h-10 rounded-neo border border-border" style="background: {{ family.dark }}"></div>
+            <span class="font-semibold text-sm text-foreground">{{ family.hue }}</span>
+          </div>
+          <div class="font-mono text-xs text-muted-foreground mb-1">{{ family.base }}</div>
+          <div class="text-xs text-muted-foreground">Modules: {{ family.modules }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="mt-4 neo-card p-4 bg-card border border-border">
+      <p class="text-sm text-muted-foreground"><strong>Exceptions (unique hue, not derived):</strong> --module-logistics (195 teal), --module-quality (350 magenta), --module-devops (240 desaturated blue), --module-analytics (darker blue variant). Hero-04 palette (--h-*) is scoped and not theme-swappable.</p>
+    </div>
+  </div>
+
+  <!-- Live swatch comparison: base → fill → on-fill -->
+  <div>
+    <h3 class="text-xl font-semibold mb-4 text-foreground">Live Derivation Chain (base → fill → on-fill)</h3>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+      {% set liveChains = [
+        { name: "Blue",   base: "var(--accent-blue)",   fill: "var(--fill-blue)",   text: "var(--on-fill-blue)" },
+        { name: "Green",  base: "var(--accent-green)",  fill: "var(--fill-green)",  text: "var(--on-fill-green)" },
+        { name: "Amber",  base: "var(--accent-amber)",  fill: "var(--fill-amber)",  text: "var(--on-fill-amber)" },
+        { name: "Red",    base: "var(--destructive)",    fill: "var(--fill-red)",    text: "var(--on-fill-red)" },
+        { name: "Purple", base: "var(--accent-purple)",  fill: "var(--fill-purple)", text: "var(--on-fill-purple)" },
+        { name: "Orange", base: "var(--accent-orange)",  fill: "var(--fill-orange)", text: "var(--on-fill-orange)" }
+      ] %}
+      {% for chain in liveChains %}
+        <div class="neo-card p-3 border border-border">
+          <p class="font-semibold text-xs text-foreground mb-2">{{ chain.name }}</p>
+          <div class="w-full h-6 rounded-neo border border-border mb-1" style="background: {{ chain.base }}"></div>
+          <p class="font-mono text-caption text-muted-foreground mb-2">base</p>
+          <div class="w-full h-6 rounded-neo border border-border mb-1" style="background: {{ chain.fill }}"></div>
+          <p class="font-mono text-caption text-muted-foreground mb-2">fill</p>
+          <div class="w-full rounded-neo border border-border px-2 py-1 mb-1" style="background: {{ chain.fill }}; color: {{ chain.text }}">
+            <span class="text-xs font-semibold">Aa</span>
+          </div>
+          <p class="font-mono text-caption text-muted-foreground">on-fill</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Redistribution Plan -->
 {% set strategyCards = [
   {
     title: "Keep as Neometric Theme",
-    description: "Keep all current values but ensure every Standard Default alias resolves with Neometric overrides. Zero visual change, full shadcn block compatibility.",
+    description: "All current values preserved. Every Standard Default alias resolves with Neometric overrides. Zero visual change, full shadcn block compatibility.",
     benefit: "Zero visual change",
-    status: "✅ Already mostly done"
+    status: "✅ Complete"
   },
   {
-    title: "Hero → Fubatalist Theme Set",
-    description: "Extract --h-* hero tokens into a separate theme layer. The hero section's warm/gold/red palette becomes its own theme named 'Fubatalist' that can be applied independently.",
-    benefit: "Isolated hero styling",
-    status: "🔄 Proposed"
+    title: "Fubatalist Proof Preset",
+    description: "Standard-only preset using shadcn's zinc baseline — 33 tokens, soft shadows, 0.5rem radius. Proves the system works without any Neometric extended tokens.",
+    benefit: "Standard-swappable proof",
+    status: "✅ Complete — in Theme Customizer"
   },
   {
     title: "Standard-Swappable Architecture",
-    description: "Layer 1: Standard Default tokens (copy-paste from tweakcn export). Layer 2: Neometric overrides (the delta that makes it brutalist). Layer 3: Fubatalist hero palette (opt-in). Swap layer 1 with any tweakcn theme for different look with Neometric personality.",
+    description: "Layer 1: Standard Default tokens (copy-paste from tweakcn export). Layer 2: Neometric overrides (the delta that makes it brutalist). Layer 3: Extended tokens (oklch-derived fills, modules, warm palette). Swap layer 1 with any tweakcn theme.",
     benefit: "Maximum flexibility",
-    status: "🎯 Recommended"
+    status: "✅ Complete — 5 presets live"
   }
 ] %}
 
 <section class="mb-12">
-  <h2 class="text-3xl font-bold mb-2">Redistribution Plan — Path to Standard-Swappable</h2>
-  <p class="text-muted-foreground mb-8">Strategy for making Neometric tokens redistributable across standard default variables while preserving the visual identity.</p>
+  <h2 class="text-3xl font-bold mb-2">Redistribution Plan — Standard-Swappable Architecture</h2>
+  <p class="text-muted-foreground mb-8">Three-layer token architecture enabling any tweakcn/shadcn theme to work with the Neometric design language.</p>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
     {% for card in strategyCards %}
@@ -597,15 +750,27 @@ permalink: /cds/token-map/
   </div>
 
   <div class="mt-8 neo-card p-6 bg-card border border-border-muted">
-    <h3 class="text-lg font-semibold text-foreground mb-4">Implementation Roadmap</h3>
-    <ol class="text-sm text-muted-foreground space-y-3 list-decimal list-inside">
-      <li>Audit current Neometric tokens and ensure all Standard Default tokens are aliased</li>
-      <li>Create a separate theme file for Fubatalist (hero) tokens with warm/gold/red palette</li>
-      <li>Restructure tokens.css into three distinct layers with clear export boundaries</li>
-      <li>Document token inheritance and alias resolution for theme swapping</li>
-      <li>Test with tweakcn presets to verify Standard-Swappable architecture</li>
-      <li>Build demo showing layer composition and theme switching capability</li>
-    </ol>
+    <h3 class="text-lg font-semibold text-foreground mb-4">Theme Presets Available</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="border-b border-border">
+          <tr>
+            <th class="px-4 py-2 text-left font-semibold text-foreground">Preset</th>
+            <th class="px-4 py-2 text-left font-semibold text-foreground">Source</th>
+            <th class="px-4 py-2 text-left font-semibold text-foreground">Shadow</th>
+            <th class="px-4 py-2 text-left font-semibold text-foreground">Radius</th>
+            <th class="px-4 py-2 text-left font-semibold text-foreground">Tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-border"><td class="px-4 py-2 font-semibold text-foreground">Neometric</td><td class="px-4 py-2 text-muted-foreground">tokens.css defaults</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">neo</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">2px</td><td class="px-4 py-2 text-muted-foreground">33 standard + extended</td></tr>
+          <tr class="border-b border-border"><td class="px-4 py-2 font-semibold text-foreground">Claude</td><td class="px-4 py-2 text-muted-foreground">tweakcn/claude</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">soft</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">0.5rem</td><td class="px-4 py-2 text-muted-foreground">32 light + 32 dark</td></tr>
+          <tr class="border-b border-border"><td class="px-4 py-2 font-semibold text-foreground">Cyberpunk</td><td class="px-4 py-2 text-muted-foreground">tweakcn/cyberpunk</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">neo</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">0.5rem</td><td class="px-4 py-2 text-muted-foreground">32 light + 32 dark</td></tr>
+          <tr class="border-b border-border"><td class="px-4 py-2 font-semibold text-foreground">Twitter</td><td class="px-4 py-2 text-muted-foreground">tweakcn/twitter</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">soft</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">1.3rem</td><td class="px-4 py-2 text-muted-foreground">32 light + 32 dark</td></tr>
+          <tr><td class="px-4 py-2 font-semibold text-foreground">Fubatalist</td><td class="px-4 py-2 text-muted-foreground">shadcn zinc baseline</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">soft</td><td class="px-4 py-2 font-mono text-xs text-muted-foreground">0.5rem</td><td class="px-4 py-2 text-muted-foreground">32 light + 32 dark</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 

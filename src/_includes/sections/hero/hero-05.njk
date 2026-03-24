@@ -1,6 +1,6 @@
 {# ────────────────────────────────────────────────────────────────
    HERO-05 — Dashboard welcome hero (based on hero-04 structure)
-   Same 3-column flex layout with --h-* scoped color tokens.
+   Same 3-column flex layout using shadcn canonical tokens.
    Personalized welcome message instead of marketing headline.
 
    Data: page-level `hero` object
@@ -12,9 +12,9 @@
 
   <section id="hero" class="
     container mx-auto relative z-[1] lg:flex
-    border-l-[8px] border-l-[oklch(0.55_0.22_25)]
-    transition-[background] duration-300
-  " style="background-color: var(--h-bg); min-height: min(70dvh - 4rem, 640px);">
+    border-l-[8px] border-l-primary
+    bg-background transition-[background] duration-300
+  " style="min-height: min(70dvh - 4rem, 640px);">
 
     {# ── Left spacer column ──────────────────────────────────── #}
     <div class="
@@ -23,13 +23,13 @@
       max-lg:hidden
       p-8 lg:px-6
       flex flex-col justify-end
-      transition-[background] duration-300
-    " style="background-color: var(--h-sidebar);">
+      bg-sidebar transition-[background] duration-300
+    ">
       <div class="mt-auto mb-16">
-        <span class="block font-mono text-label uppercase tracking-widest transition-colors duration-300" style="color: oklch(0.42 0 0);">
+        <span class="block font-mono text-label uppercase tracking-widest text-muted-foreground transition-colors duration-300">
           {{ h.panelLabel or "Session" }}
         </span>
-        <div class="font-heading text-5xl font-black -tracking-wider leading-none mt-1 transition-colors duration-300" style="color: var(--h-text);">
+        <div class="font-heading text-5xl font-black -tracking-wider leading-none mt-1 text-foreground transition-colors duration-300">
           {{ h.panelValue or "LIVE" }}
         </div>
       </div>
@@ -40,23 +40,23 @@
       flex-1 min-w-0
       py-10 px-8 lg:px-12 xl:pr-14 xl:pl-12
       flex flex-col justify-between
-      transition-[background] duration-300
-    " style="background-color: var(--h-bg);">
+      bg-background transition-[background] duration-300
+    ">
       <div>
         {# Tagline bar #}
-        <div class="font-mono text-xs font-medium tracking-[0.15em] uppercase flex items-center gap-5 transition-colors duration-300" style="color: var(--h-gold);">
+        <div class="font-mono text-xs font-medium tracking-[0.15em] uppercase flex items-center gap-5 transition-colors duration-300" style="color: var(--gold);">
           {{ h.tagline or "KRAWLER DASHBOARD" }}
-          <span class="inline-block w-12 h-0.5 transition-[background] duration-300" style="background-color: var(--h-gold);"></span>
+          <span class="inline-block w-12 h-0.5 transition-[background] duration-300" style="background-color: var(--gold);"></span>
           {{ h.year or "2026" }}
         </div>
 
         {# Headline #}
         <h1 class="
           font-heading font-black -tracking-wider leading-[0.92]
-          mt-6 mb-2 transition-colors duration-300
+          mt-6 mb-2 text-foreground transition-colors duration-300
           text-[clamp(2.5rem,8vw,6rem)]
-        " style="color: var(--h-text);">
-          {{ h.headline or "WELCOME" }}<span style="color: oklch(0.55 0.22 25);">{{ h.headlineDot or "." }}</span>
+        ">
+          {{ h.headline or "WELCOME" }}<span class="text-primary">{{ h.headlineDot or "." }}</span>
         </h1>
 
         {# Subtitle #}
@@ -64,17 +64,17 @@
           font-heading font-extrabold -tracking-tight
           mb-7 transition-colors duration-300
           text-[clamp(1.25rem,3vw,2.25rem)]
-        " style="color: var(--h-gold-50);">
+        " style="color: oklch(from var(--gold) l c h / 0.5);">
           {{ h.subtitle or "YOUR AGENT COMMAND CENTER" }}
         </div>
 
         {# Italic serif quote #}
-        <p class="font-serif italic leading-snug mb-4 transition-colors duration-300 text-[clamp(1.1rem,2vw,1.5rem)]" style="color: var(--h-gold);">
+        <p class="font-serif italic leading-snug mb-4 transition-colors duration-300 text-[clamp(1.1rem,2vw,1.5rem)]" style="color: var(--gold);">
           {{ h.quote or "Monitor, deploy, and manage your autonomous agents from one place." }}
         </p>
 
         {# Description #}
-        <p class="text-sm leading-relaxed max-w-lg transition-colors duration-300" style="color: var(--h-text-muted);">
+        <p class="text-sm text-muted-foreground leading-relaxed max-w-lg transition-colors duration-300">
           {{ h.description or "Track operational metrics, manage agent skills, review audit trails, configure webhooks, and oversee your entire agent fleet in real time." }}
         </p>
       </div>
@@ -86,13 +86,13 @@
         { label: "Tasks Today", value: "1,247", borderRight: true },
         { label: "Status", value: "All Green" }
       ] %}
-      <div class="grid grid-cols-2 mt-auto mb-12 transition-[border-color] duration-300" style="border-top: 1px solid var(--h-border);">
+      <div class="grid grid-cols-2 mt-auto mb-12 border-t border-border transition-[border-color] duration-300">
         {% for stat in stats %}
-          <div class="py-4 transition-colors duration-300 {{ 'pr-5' if stat.borderRight else 'pl-5' }}" style="border-bottom: 1px solid var(--h-border); {{ 'border-right: 1px solid var(--h-border);' if stat.borderRight else '' }}">
-            <span class="block font-mono text-label uppercase tracking-widest mb-1 transition-colors duration-300" style="color: oklch(0.42 0 0);">
+          <div class="py-4 transition-colors duration-300 border-b border-border {{ 'border-r border-border pr-5' if stat.borderRight else 'pl-5' }}">
+            <span class="block font-mono text-label uppercase tracking-widest mb-1 text-muted-foreground transition-colors duration-300">
               {{ stat.label }}
             </span>
-            <span class="font-sans text-meta font-bold uppercase tracking-wide transition-colors duration-300" style="color: var(--h-text);">
+            <span class="font-sans text-meta font-bold uppercase tracking-wide text-foreground transition-colors duration-300">
               {{ stat.value }}
             </span>
           </div>
@@ -101,14 +101,14 @@
     </div>
 
     {# ── Accent panel (right) ───────────────────────────────── #}
-    <div class="hero-col-right relative flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 max-lg:hidden" style="background-color: oklch(0.55 0.22 25);">
+    <div class="hero-col-right relative flex flex-col justify-between flex-shrink-0 lg:w-[350px] max-xl:lg:w-[280px] p-8 bg-primary max-lg:hidden">
       {# Ghost text #}
       <div class="absolute inset-0 overflow-hidden pointer-events-none">
         <div class="
           absolute -top-8 -right-10
           font-heading text-[320px] font-black -tracking-[15px] leading-[0.85]
           select-none
-        " style="color: var(--h-ghost);">{{ h.ghostText or "DB" }}</div>
+        " style="color: var(--panel-overlay);">{{ h.ghostText or "DB" }}</div>
       </div>
 
       {# Dot grid #}
@@ -131,7 +131,7 @@
         <span class="block font-mono text-label tracking-[0.15em] uppercase mb-1.5" style="color: oklch(0 0 0 / 0.35);">
           {{ h.moduleLabel or "Dashboard Module" }}
         </span>
-        <div class="font-heading text-[40px] font-black -tracking-tight" style="color: var(--h-panel-text);">
+        <div class="font-heading text-[40px] font-black -tracking-tight" style="color: var(--panel-foreground);">
           {{ h.moduleCode or "DASH-01" }}
         </div>
         {# Barcode bars #}

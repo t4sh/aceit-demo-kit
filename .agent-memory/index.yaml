@@ -78,6 +78,12 @@ memories:
     description: "Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify."
     expires: 2026-04-08
 
+  - id: context/hero-token-migration
+    type: context
+    path: context/hero-token-migration.md
+    description: "Hero-04 --h-* token migration to shadcn canonical. 16 scoped tokens → 5 standard + 7 extended. Hatching kept with --hero-* prefix. Gold derived from primary."
+    expires: 2026-04-08
+
   - id: context/footer-reorg-plan
     type: context
     path: footer-reorg-plan.md
@@ -94,6 +100,11 @@ memories:
     type: reference
     path: reference/basecoat-compat.md
     description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
+
+  - id: reference/krawler-vs-neometric
+    type: reference
+    path: reference/krawler-vs-neometric.md
+    description: "Krawler vs Neometric theme comparison. 35 vs 90+ tokens. 4 cherry-picked: --primary (red), --muted (warm), --font-sans (Space Grotesk), --primary dark (re-hued)."
 
   - id: reference/token-mapping-analysis
     type: reference
