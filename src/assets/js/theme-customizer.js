@@ -20,20 +20,20 @@
      CONSTANTS
      ================================================================ */
   var STORAGE_OVERRIDES = 'neo-theme-overrides';
-  var STORAGE_PRESET    = 'neo-theme-preset';
-  var STORAGE_FONTS     = 'neo-theme-fonts';
+  var STORAGE_PRESET = 'neo-theme-preset';
+  var STORAGE_FONTS = 'neo-theme-fonts';
 
   /* ── Propagation map: standard token → extended token(s) ──
      After the standard-default rename, core tokens map 1:1 so no reverse
      mapping is needed. Only remaining extended tokens that derive from
      standard tokens need entries here. */
   var SHADCN_TO_CANONICAL = {
-    '--muted-foreground':       ['--ink-subtle'],
-    '--chart-1':                ['--stats-card-1'],
-    '--chart-2':                ['--stats-card-2'],
-    '--chart-3':                ['--stats-card-3'],
-    '--chart-4':                ['--stats-card-4'],
-    '--chart-5':                ['--stats-bar'],
+    '--muted-foreground': ['--ink-subtle'],
+    '--chart-1': ['--stats-card-1'],
+    '--chart-2': ['--stats-card-2'],
+    '--chart-3': ['--stats-card-3'],
+    '--chart-4': ['--stats-card-4'],
+    '--chart-5': ['--stats-bar'],
   };
 
   /**
@@ -79,7 +79,7 @@
       var bL = parseLightness(border);
       if (bL !== null) {
         /* For light mode, subtle = lighter; for dark mode, subtle = darker */
-        var subtleL = isDark ? Math.max(0.15, bL - 0.10) : Math.min(0.95, bL + 0.45);
+        var subtleL = isDark ? Math.max(0.15, bL - 0.1) : Math.min(0.95, bL + 0.45);
         var borderParts = border.match(/oklch\([\d.]+ ([\d.]+) ([\d.]+)/);
         var bC = borderParts ? borderParts[1] : '0';
         var bH = borderParts ? borderParts[2] : '0';
@@ -110,24 +110,24 @@
       label: 'Solid',
       values: {
         /* ── Basecoat / shadcn scale ── */
-        '--shadow-sm':  '2px 2px 0 var(--border)',
-        '--shadow':     '4px 4px 0 var(--border)',
-        '--shadow-md':  '3px 3px 0 var(--border)',
-        '--shadow-lg':  '8px 8px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-sm': '2px 2px 0 var(--border)',
+        '--shadow': '4px 4px 0 var(--border)',
+        '--shadow-md': '3px 3px 0 var(--border)',
+        '--shadow-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
         /* ── Proto-kit canonical aliases (components.css reads these) ── */
-        '--shadow-base':        '4px 4px 0 var(--border)',
-        '--shadow-hover':       '6px 6px 0 var(--border)',
-        '--shadow-neo-sm':      '2px 2px 0 var(--border)',
-        '--shadow-neo':         '4px 4px 0 var(--border)',
-        '--shadow-neo-md':      '3px 3px 0 var(--border)',
-        '--shadow-neo-hover':   '6px 6px 0 var(--border)',
-        '--shadow-neo-lg':      '8px 8px 0 oklch(0 0 0 / 0.2)',
-        '--shadow-hard':        '6px 6px 0 var(--border)',
+        '--shadow-base': '4px 4px 0 var(--border)',
+        '--shadow-hover': '6px 6px 0 var(--border)',
+        '--shadow-neo-sm': '2px 2px 0 var(--border)',
+        '--shadow-neo': '4px 4px 0 var(--border)',
+        '--shadow-neo-md': '3px 3px 0 var(--border)',
+        '--shadow-neo-hover': '6px 6px 0 var(--border)',
+        '--shadow-neo-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-hard': '6px 6px 0 var(--border)',
         '--shadow-hard-accent': '6px 6px 0 var(--primary)',
         /* ── Border widths (thick for neo-brutalist) ── */
-        '--border-width-sm':   '1px',
-        '--border-width-md':   '2px',
-        '--border-width-lg':   '3px',
+        '--border-width-sm': '1px',
+        '--border-width-md': '2px',
+        '--border-width-lg': '3px',
         '--border-width-thin': '2px',
         '--border-width-base': '3px',
       },
@@ -135,23 +135,25 @@
     soft: {
       label: 'Soft',
       values: {
-        '--shadow-sm':  '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
-        '--shadow':     '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-md':  '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
-        '--shadow-lg':  '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
-        '--shadow-base':        '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-hover':       '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-sm':      '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
-        '--shadow-neo':         '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-md':      '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-hover':   '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-neo-lg':      '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
-        '--shadow-hard':        '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
-        '--shadow-hard-accent': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-sm': '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
+        '--shadow': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-md': '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
+        '--shadow-lg': '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
+        '--shadow-base': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-hover': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-sm': '0 1px 3px oklch(0 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.08)',
+        '--shadow-neo': '0 2px 6px oklch(0 0 0 / 0.14), 0 1px 3px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-md': '0 4px 12px -2px oklch(0 0 0 / 0.16), 0 2px 4px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-hover': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-neo-lg':
+          '0 12px 24px -4px oklch(0 0 0 / 0.18), 0 4px 8px -2px oklch(0 0 0 / 0.10)',
+        '--shadow-hard': '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
+        '--shadow-hard-accent':
+          '0 6px 16px -2px oklch(0 0 0 / 0.18), 0 3px 6px oklch(0 0 0 / 0.10)',
         /* ── Border widths (thinner for soft look) ── */
-        '--border-width-sm':   '0px',
-        '--border-width-md':   '1px',
-        '--border-width-lg':   '1px',
+        '--border-width-sm': '0px',
+        '--border-width-md': '1px',
+        '--border-width-lg': '1px',
         '--border-width-thin': '1px',
         '--border-width-base': '1px',
       },
@@ -159,23 +161,23 @@
     none: {
       label: 'None',
       values: {
-        '--shadow-sm':  'none',
-        '--shadow':     'none',
-        '--shadow-md':  'none',
-        '--shadow-lg':  'none',
-        '--shadow-base':        'none',
-        '--shadow-hover':       'none',
-        '--shadow-neo-sm':      'none',
-        '--shadow-neo':         'none',
-        '--shadow-neo-md':      'none',
-        '--shadow-neo-hover':   'none',
-        '--shadow-neo-lg':      'none',
-        '--shadow-hard':        'none',
+        '--shadow-sm': 'none',
+        '--shadow': 'none',
+        '--shadow-md': 'none',
+        '--shadow-lg': 'none',
+        '--shadow-base': 'none',
+        '--shadow-hover': 'none',
+        '--shadow-neo-sm': 'none',
+        '--shadow-neo': 'none',
+        '--shadow-neo-md': 'none',
+        '--shadow-neo-hover': 'none',
+        '--shadow-neo-lg': 'none',
+        '--shadow-hard': 'none',
         '--shadow-hard-accent': 'none',
         /* ── Border widths (minimal for flat look) ── */
-        '--border-width-sm':   '0px',
-        '--border-width-md':   '1px',
-        '--border-width-lg':   '1px',
+        '--border-width-sm': '0px',
+        '--border-width-md': '1px',
+        '--border-width-lg': '1px',
         '--border-width-thin': '1px',
         '--border-width-base': '1px',
       },
@@ -189,17 +191,21 @@
     neometric: {
       name: 'Neometric',
       swatch: 'oklch(0.80 0.17 83.37)',
-      fonts: null, /* uses default loaded fonts */
+      fonts: null /* uses default loaded fonts */,
       radius: '2px',
       shadow: 'neo',
-      light: null, /* null = clear overrides, use tokens.css defaults */
+      light: null /* null = clear overrides, use tokens.css defaults */,
       dark: null,
     },
 
     claude: {
-      name: 'Claude',
+      name: 'Luminist',
       swatch: 'oklch(0.617 0.138 39.04)',
-      fonts: { sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, monospace', link: null },
+      fonts: {
+        sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
+        mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+        link: null,
+      },
       radius: '0.5rem',
       shadow: 'soft',
       light: {
@@ -273,7 +279,7 @@
     },
 
     cyberpunk: {
-      name: 'Cyberpunk',
+      name: 'Dietro',
       swatch: 'oklch(0.673 0.29 341.41)',
       fonts: {
         sans: '"Outfit", sans-serif',
@@ -353,7 +359,7 @@
     },
 
     twitter: {
-      name: 'Twitter',
+      name: 'Stammi',
       swatch: 'oklch(0.672 0.161 245.0)',
       fonts: {
         sans: '"Open Sans", sans-serif',
@@ -431,82 +437,6 @@
         '--sidebar-ring': 'oklch(0.682 0.158 243.35)',
       },
     },
-
-    fubatalist: {
-      name: 'Fubatalist',
-      swatch: 'oklch(0.21 0 0)',
-      fonts: { sans: 'ui-sans-serif, system-ui, -apple-system, sans-serif', mono: 'ui-monospace, SFMono-Regular, Menlo, monospace', link: null },
-      radius: '0.5rem',
-      shadow: 'soft',
-      light: {
-        '--background': 'oklch(1.0 0 0)',
-        '--foreground': 'oklch(0.145 0 0)',
-        '--card': 'oklch(1.0 0 0)',
-        '--card-foreground': 'oklch(0.145 0 0)',
-        '--popover': 'oklch(1.0 0 0)',
-        '--popover-foreground': 'oklch(0.145 0 0)',
-        '--primary': 'oklch(0.205 0 0)',
-        '--primary-foreground': 'oklch(0.985 0 0)',
-        '--secondary': 'oklch(0.96 0.003 264.54)',
-        '--secondary-foreground': 'oklch(0.205 0 0)',
-        '--muted': 'oklch(0.96 0.003 264.54)',
-        '--muted-foreground': 'oklch(0.556 0.01 286.07)',
-        '--accent': 'oklch(0.96 0.003 264.54)',
-        '--accent-foreground': 'oklch(0.205 0 0)',
-        '--destructive': 'oklch(0.577 0.245 27.33)',
-        '--destructive-foreground': 'oklch(0.985 0 0)',
-        '--border': 'oklch(0.922 0.004 286.03)',
-        '--input': 'oklch(0.922 0.004 286.03)',
-        '--ring': 'oklch(0.708 0 0)',
-        '--chart-1': 'oklch(0.646 0.222 41.12)',
-        '--chart-2': 'oklch(0.6 0.118 184.7)',
-        '--chart-3': 'oklch(0.398 0.07 227.39)',
-        '--chart-4': 'oklch(0.828 0.189 84.43)',
-        '--chart-5': 'oklch(0.769 0.188 70.08)',
-        '--sidebar': 'oklch(0.985 0.002 247.86)',
-        '--sidebar-foreground': 'oklch(0.145 0 0)',
-        '--sidebar-primary': 'oklch(0.205 0 0)',
-        '--sidebar-primary-foreground': 'oklch(0.985 0 0)',
-        '--sidebar-accent': 'oklch(0.96 0.003 264.54)',
-        '--sidebar-accent-foreground': 'oklch(0.205 0 0)',
-        '--sidebar-border': 'oklch(0.922 0.004 286.03)',
-        '--sidebar-ring': 'oklch(0.708 0 0)',
-      },
-      dark: {
-        '--background': 'oklch(0.145 0 0)',
-        '--foreground': 'oklch(0.985 0 0)',
-        '--card': 'oklch(0.145 0 0)',
-        '--card-foreground': 'oklch(0.985 0 0)',
-        '--popover': 'oklch(0.145 0 0)',
-        '--popover-foreground': 'oklch(0.985 0 0)',
-        '--primary': 'oklch(0.985 0 0)',
-        '--primary-foreground': 'oklch(0.205 0 0)',
-        '--secondary': 'oklch(0.264 0.004 286.03)',
-        '--secondary-foreground': 'oklch(0.985 0 0)',
-        '--muted': 'oklch(0.264 0.004 286.03)',
-        '--muted-foreground': 'oklch(0.708 0 0)',
-        '--accent': 'oklch(0.264 0.004 286.03)',
-        '--accent-foreground': 'oklch(0.985 0 0)',
-        '--destructive': 'oklch(0.577 0.245 27.33)',
-        '--destructive-foreground': 'oklch(0.985 0 0)',
-        '--border': 'oklch(0.264 0.004 286.03)',
-        '--input': 'oklch(0.264 0.004 286.03)',
-        '--ring': 'oklch(0.556 0 0)',
-        '--chart-1': 'oklch(0.488 0.243 264.05)',
-        '--chart-2': 'oklch(0.696 0.17 162.48)',
-        '--chart-3': 'oklch(0.769 0.188 70.08)',
-        '--chart-4': 'oklch(0.627 0.265 303.9)',
-        '--chart-5': 'oklch(0.645 0.246 16.44)',
-        '--sidebar': 'oklch(0.205 0 0)',
-        '--sidebar-foreground': 'oklch(0.985 0 0)',
-        '--sidebar-primary': 'oklch(0.488 0.243 264.05)',
-        '--sidebar-primary-foreground': 'oklch(0.985 0 0)',
-        '--sidebar-accent': 'oklch(0.264 0.004 286.03)',
-        '--sidebar-accent-foreground': 'oklch(0.985 0 0)',
-        '--sidebar-border': 'oklch(0.264 0.004 286.03)',
-        '--sidebar-ring': 'oklch(0.556 0 0)',
-      },
-    },
   };
 
   /* ================================================================
@@ -563,16 +493,20 @@
     var html = '<div class="tc-bar-inner">';
 
     /* ── Close (left side — matches trigger button position) ── */
-    html += '<button class="tc-bar-close neo-btn neo-btn--xs" aria-label="Close"><i data-lucide="x" style="width:12px;height:12px"></i></button>';
+    html +=
+      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-bar-close" aria-label="Close"><span class"tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
     html += '<div class="tc-divider"></div>';
 
     /* ── Mode (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Mode</span>';
     html += '  <div class="tc-toggle-group">';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="system"><span class="tc-mode-icon"><i data-lucide="monitor" style="width:13px;height:13px"></i></span> System</button>';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="light"><span class="tc-mode-icon"><i data-lucide="sun" style="width:13px;height:13px"></i></span> Light</button>';
-    html += '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="dark"><span class="tc-mode-icon"><i data-lucide="moon" style="width:13px;height:13px"></i></span> Dark</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="system"><span class="tc-mode-icon"><i data-lucide="monitor" style="width:13px;height:13px"></i></span> System</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="light"><span class="tc-mode-icon"><i data-lucide="sun" style="width:13px;height:13px"></i></span> Light</button>';
+    html +=
+      '    <button class="tc-toggle-btn tc-mode-btn" data-tcmode="dark"><span class="tc-mode-icon"><i data-lucide="moon" style="width:13px;height:13px"></i></span> Dark</button>';
     html += '  </div>';
     html += '</div>';
     html += '<div class="tc-divider"></div>';
@@ -592,23 +526,18 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
-    /* ── Radius ── */
-    html += '<div class="tc-section">';
-    html += '  <span class="tc-section__title">Radius</span>';
-    html += '  <div class="tc-radius-row">';
-    html += '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="2">';
-    html += '    <span class="tc-radius-value" id="tc-radius-val">2px</span>';
-    html += '  </div>';
-    html += '</div>';
-    html += '<div class="tc-divider"></div>';
-
     /* ── Shadow (grouped toggle) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Shadow</span>';
     html += '  <div class="tc-toggle-group">';
     Object.keys(SHADOW_STYLES).forEach(function (key) {
       var s = SHADOW_STYLES[key];
-      html += '<button class="tc-toggle-btn tc-shadow-btn" data-shadow="' + key + '">' + escHtml(s.label) + '</button>';
+      html +=
+        '<button class="tc-toggle-btn tc-shadow-btn" data-shadow="' +
+        key +
+        '">' +
+        escHtml(s.label) +
+        '</button>';
     });
     html += '  </div>';
     html += '</div>';
@@ -618,7 +547,8 @@
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Depth</span>';
     html += '  <div class="tc-depth-row">';
-    html += '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="100" step="5" value="100">';
+    html +=
+      '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="100" step="5" value="100">';
     html += '    <span class="tc-depth-value" id="tc-depth-val">100%</span>';
     html += '  </div>';
     html += '</div>';
@@ -635,8 +565,20 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
+    /* ── Radius (after border) ── */
+    html += '<div class="tc-section">';
+    html += '  <span class="tc-section__title">Radius</span>';
+    html += '  <div class="tc-radius-row">';
+    html +=
+      '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="2">';
+    html += '    <span class="tc-radius-value" id="tc-radius-val">2px</span>';
+    html += '  </div>';
+    html += '</div>';
+    html += '<div class="tc-divider"></div>';
+
     /* ── Reset ── */
-    html += '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
+    html +=
+      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
 
     html += '</div>'; /* end tc-bar-inner */
 
@@ -660,7 +602,9 @@
 
     /* Preset buttons */
     sheet.querySelectorAll('.tc-preset-btn').forEach(function (btn) {
-      on(btn, 'click', function () { applyPreset(btn.dataset.preset); });
+      on(btn, 'click', function () {
+        applyPreset(btn.dataset.preset);
+      });
     });
 
     /* Radius slider */
@@ -695,7 +639,9 @@
     });
 
     /* Reset */
-    on(sheet.querySelector('#tc-reset'), 'click', function () { applyPreset('neometric'); });
+    on(sheet.querySelector('#tc-reset'), 'click', function () {
+      applyPreset('neometric');
+    });
 
     if (window.lucide) window.lucide.createIcons();
     return sheet;
@@ -730,7 +676,11 @@
   function updateModeUI() {
     if (!sheet) return;
     var pref;
-    try { pref = localStorage.getItem('theme-preference') || 'system'; } catch (e) { pref = 'system'; }
+    try {
+      pref = localStorage.getItem('theme-preference') || 'system';
+    } catch (e) {
+      pref = 'system';
+    }
     sheet.querySelectorAll('.tc-mode-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.tcmode === pref);
     });
@@ -739,7 +689,11 @@
   function updatePresetUI() {
     if (!sheet) return;
     var active;
-    try { active = localStorage.getItem(STORAGE_PRESET) || 'neometric'; } catch (e) { active = 'neometric'; }
+    try {
+      active = localStorage.getItem(STORAGE_PRESET) || 'neometric';
+    } catch (e) {
+      active = 'neometric';
+    }
     sheet.querySelectorAll('.tc-preset-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.dataset.preset === active);
     });
@@ -788,21 +742,25 @@
       var c = val[i];
       if (c === '(') depth++;
       if (c === ')') depth--;
-      if (c === ',' && depth === 0) { layers.push(cur.trim()); cur = ''; }
-      else cur += c;
+      if (c === ',' && depth === 0) {
+        layers.push(cur.trim());
+        cur = '';
+      } else cur += c;
     }
     if (cur.trim()) layers.push(cur.trim());
 
-    return layers.map(function (layer) {
-      return layer.replace(/([-]?\d+(?:\.\d+)?)px/g, function (m, n) {
-        var num = parseFloat(n);
-        if (num === 0) return '0';
-        var scaled = Math.round(num * multiplier);
-        if (num > 0 && scaled < minPx) scaled = minPx;
-        if (num < 0 && scaled > -minPx) scaled = -minPx;
-        return scaled + 'px';
-      });
-    }).join(', ');
+    return layers
+      .map(function (layer) {
+        return layer.replace(/([-]?\d+(?:\.\d+)?)px/g, function (m, n) {
+          var num = parseFloat(n);
+          if (num === 0) return '0';
+          var scaled = Math.round(num * multiplier);
+          if (num > 0 && scaled < minPx) scaled = minPx;
+          if (num < 0 && scaled > -minPx) scaled = -minPx;
+          return scaled + 'px';
+        });
+      })
+      .join(', ');
   }
 
   /**
@@ -843,15 +801,20 @@
     var values = getShadowValuesAtDepth(activeStyle, mult);
     /* If user explicitly set a border scale, don't let depth change overwrite it */
     var userBorder = null;
-    try { userBorder = localStorage.getItem('neo-border-scale'); } catch (e) {}
+    try {
+      userBorder = localStorage.getItem('neo-border-scale');
+    } catch (e) {}
     var o = getOverrides();
     Object.keys(values).forEach(function (k) {
-      if (userBorder && k.indexOf('--border-width') === 0) return; /* preserve user's border choice */
+      if (userBorder && k.indexOf('--border-width') === 0)
+        return; /* preserve user's border choice */
       document.documentElement.style.setProperty(k, values[k]);
       o[k] = values[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-shadow-depth', String(mult)); } catch (e) {}
+    try {
+      localStorage.setItem('neo-shadow-depth', String(mult));
+    } catch (e) {}
     updateDepthUI();
   }
 
@@ -867,9 +830,27 @@
 
   /* ── Border width scale ─────────────────────────────────── */
   var BORDER_SCALES = {
-    sm: { '--border-width-sm': '0px', '--border-width-md': '1px', '--border-width-lg': '1px', '--border-width-thin': '1px', '--border-width-base': '1px' },
-    md: { '--border-width-sm': '1px', '--border-width-md': '2px', '--border-width-lg': '2px', '--border-width-thin': '2px', '--border-width-base': '2px' },
-    lg: { '--border-width-sm': '1px', '--border-width-md': '2px', '--border-width-lg': '3px', '--border-width-thin': '2px', '--border-width-base': '3px' },
+    sm: {
+      '--border-width-sm': '0px',
+      '--border-width-md': '1px',
+      '--border-width-lg': '1px',
+      '--border-width-thin': '1px',
+      '--border-width-base': '1px',
+    },
+    md: {
+      '--border-width-sm': '1px',
+      '--border-width-md': '2px',
+      '--border-width-lg': '2px',
+      '--border-width-thin': '2px',
+      '--border-width-base': '2px',
+    },
+    lg: {
+      '--border-width-sm': '1px',
+      '--border-width-md': '2px',
+      '--border-width-lg': '3px',
+      '--border-width-thin': '2px',
+      '--border-width-base': '3px',
+    },
   };
 
   function applyBorderWidth(key) {
@@ -881,7 +862,9 @@
       o[k] = scale[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-border-scale', key); } catch (e) {}
+    try {
+      localStorage.setItem('neo-border-scale', key);
+    } catch (e) {}
     updateBorderUI();
   }
 
@@ -903,11 +886,15 @@
   function getOverrides() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_OVERRIDES) || '{}');
-    } catch (e) { return {}; }
+    } catch (e) {
+      return {};
+    }
   }
 
   function saveOverrides(obj) {
-    try { localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(obj)); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(obj));
+    } catch (e) {}
   }
 
   function setTokenOverride(token, value) {
@@ -928,10 +915,18 @@
     document.documentElement.style.removeProperty('--font-mono');
     document.documentElement.style.removeProperty('--font-stack-mono');
     saveOverrides({});
-    try { localStorage.removeItem(STORAGE_FONTS); } catch (e) {}
-    try { localStorage.removeItem('neo-shadow-style'); } catch (e) {}
-    try { localStorage.removeItem('neo-shadow-depth'); } catch (e) {}
-    try { localStorage.removeItem('neo-border-scale'); } catch (e) {}
+    try {
+      localStorage.removeItem(STORAGE_FONTS);
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-shadow-style');
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-shadow-depth');
+    } catch (e) {}
+    try {
+      localStorage.removeItem('neo-border-scale');
+    } catch (e) {}
     /* remove any injected preset font link */
     var fl = document.getElementById('tc-preset-fonts');
     if (fl) fl.remove();
@@ -968,15 +963,20 @@
     var values = getShadowValuesAtDepth(key, mult);
     /* If user explicitly set a border scale, don't let shadow overwrite it */
     var userBorder = null;
-    try { userBorder = localStorage.getItem('neo-border-scale'); } catch (e) {}
+    try {
+      userBorder = localStorage.getItem('neo-border-scale');
+    } catch (e) {}
     var o = getOverrides();
     Object.keys(values).forEach(function (k) {
-      if (userBorder && k.indexOf('--border-width') === 0) return; /* preserve user's border choice */
+      if (userBorder && k.indexOf('--border-width') === 0)
+        return; /* preserve user's border choice */
       document.documentElement.style.setProperty(k, values[k]);
       o[k] = values[k];
     });
     saveOverrides(o);
-    try { localStorage.setItem('neo-shadow-style', key); } catch (e) {}
+    try {
+      localStorage.setItem('neo-shadow-style', key);
+    } catch (e) {}
     updateShadowUI();
   }
 
@@ -992,7 +992,9 @@
 
     /* 2. If Neometric (default), we're done — tokens.css values apply */
     if (!preset.light && !preset.dark) {
-      try { localStorage.setItem(STORAGE_PRESET, key); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_PRESET, key);
+      } catch (e) {}
       updatePresetUI();
       updateRadiusUI();
       updateShadowUI();
@@ -1047,7 +1049,9 @@
         document.documentElement.style.setProperty(k, sv[k]);
         overrides[k] = sv[k];
       });
-      try { localStorage.setItem('neo-shadow-style', preset.shadow); } catch (e) {}
+      try {
+        localStorage.setItem('neo-shadow-style', preset.shadow);
+      } catch (e) {}
     }
 
     /* 7. Fonts */
@@ -1065,12 +1069,16 @@
         overrides['--font-mono'] = preset.fonts.mono;
         overrides['--font-stack-mono'] = preset.fonts.mono;
       }
-      try { localStorage.setItem(STORAGE_FONTS, JSON.stringify(preset.fonts)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_FONTS, JSON.stringify(preset.fonts));
+      } catch (e) {}
     }
 
     /* 8. Persist */
     saveOverrides(overrides);
-    try { localStorage.setItem(STORAGE_PRESET, key); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_PRESET, key);
+    } catch (e) {}
 
     /* 9. Sync UI */
     updatePresetUI();
@@ -1095,7 +1103,9 @@
      ================================================================ */
   function onThemeChange() {
     var presetKey;
-    try { presetKey = localStorage.getItem(STORAGE_PRESET); } catch (e) {}
+    try {
+      presetKey = localStorage.getItem(STORAGE_PRESET);
+    } catch (e) {}
     if (!presetKey || !PRESETS[presetKey]) return;
     var preset = PRESETS[presetKey];
     if (!preset.light && !preset.dark) return; /* Neometric uses CSS defaults */
@@ -1137,11 +1147,19 @@
   }
 
   function cleanup() {
-    _handlers.forEach(function (h) { h.el.removeEventListener(h.evt, h.fn); });
+    _handlers.forEach(function (h) {
+      h.el.removeEventListener(h.evt, h.fn);
+    });
     _handlers = [];
     document.removeEventListener('site-theme-change', onThemeChange);
-    if (sheet) { sheet.remove(); sheet = null; }
-    if (trigger) { trigger.remove(); trigger = null; }
+    if (sheet) {
+      sheet.remove();
+      sheet = null;
+    }
+    if (trigger) {
+      trigger.remove();
+      trigger = null;
+    }
   }
 
   /* Run on DOMContentLoaded */
@@ -1164,6 +1182,8 @@
     open: openSheet,
     close: closeSheet,
     applyPreset: applyPreset,
-    reset: function () { applyPreset('neometric'); },
+    reset: function () {
+      applyPreset('neometric');
+    },
   };
 })();
