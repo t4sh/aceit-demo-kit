@@ -1,0 +1,32 @@
+{# ── Marquee Bridge — scrolling words + stats strip ───── #}
+<section class="section-clear bg-background transition-[background] duration-300 overflow-hidden">
+  <div class="overflow-hidden py-5 border-t border-[oklch(0.5_0_0/0.06)]">
+    <div class="flex animate-marquee whitespace-nowrap">
+      {% for w in ["PROTO", "/", "OBSERVE", "/", "REASON", "/", "ACT", "/", "ITERATE", "PROTO", "/", "OBSERVE", "/", "REASON", "/", "ACT", "/", "ITERATE"] %}
+        {% if w == "/" %}
+          <span class="font-display text-[clamp(2rem,4vw,3rem)] font-black text-primary px-3 leading-none">/</span>
+        {% else %}
+          <span class="font-display text-[clamp(3rem,6vw,4.5rem)] font-black uppercase px-4 leading-none text-foreground transition-colors duration-300{% if loop.index % 4 == 3 %} opacity-20{% endif %}">{{ w }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="flex items-center border-t border-[oklch(0.5_0_0/0.06)] max-md:flex-wrap">
+    <div class="flex-1 py-3.5 px-8 border-r border-[oklch(0.5_0_0/0.06)] font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300">
+      <strong class="block font-display text-base font-extrabold text-foreground -tracking-tight mb-0.5 transition-colors duration-300">720+</strong>
+      Apps Available
+    </div>
+    <div class="flex-1 py-3.5 px-8 border-r border-[oklch(0.5_0_0/0.06)] font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300">
+      <strong class="block font-display text-base font-extrabold text-foreground -tracking-tight mb-0.5 transition-colors duration-300">&infin;</strong>
+      Agent Seats
+    </div>
+    <div class="flex-1 py-3.5 px-8 border-r border-[oklch(0.5_0_0/0.06)] font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300">
+      <strong class="block font-display text-base font-extrabold text-foreground -tracking-tight mb-0.5 transition-colors duration-300">$10K</strong>
+      Free Credits
+    </div>
+    <div class="flex-1 py-3.5 px-8 font-mono text-[9px] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300">
+      <strong class="block font-display text-base font-extrabold text-foreground -tracking-tight mb-0.5 transition-colors duration-300">&lt;200ms</strong>
+      Avg Latency
+    </div>
+  </div>
+</section>

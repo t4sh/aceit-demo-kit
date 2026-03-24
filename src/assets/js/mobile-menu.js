@@ -76,18 +76,18 @@
   }
 
   // Re-init on SPA page load
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // Cleanup on SPA page unload
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     _btnHandlers.forEach(({ el, fn }) => el.removeEventListener('click', fn));
     _btnHandlers = [];
     _linkHandlers.forEach(({ el, fn }) => el.removeEventListener('click', fn));
     _linkHandlers = [];
     if (_trapHandler) { document.removeEventListener('keydown', _trapHandler); _trapHandler = null; }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.mobileMenu = { toggle, init };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.mobileMenu = { toggle, init };
 })();

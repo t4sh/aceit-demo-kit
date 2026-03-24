@@ -16,6 +16,7 @@
   var badgeElement = null;
   var _clickHandler = null;
   var _keyHandler = null;
+  var _originalSlotHTML = null;
 
   /* ── Inject dropdown + badge styles ────────────────────────── */
   function injectStyles() {
@@ -92,8 +93,6 @@
     requestAnimationFrame(function () {
       if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
         window.AtariKit.icons.refreshIcons();
-      } else if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-        window.ProtoKit.icons.refreshIcons();
       }
     });
   }
@@ -189,6 +188,11 @@
     var profileSlot = document.getElementById('nav-profile-slot');
     if (!profileSlot) return;
 
+    // Save original slot content for logout restore (works across nav variants)
+    if (_originalSlotHTML === null) {
+      _originalSlotHTML = profileSlot.innerHTML;
+    }
+
     // Replace slot content with avatar badge
     profileSlot.innerHTML = '';
     badgeElement = createBadge(userData);
@@ -209,14 +213,15 @@
     var profileSlot = document.getElementById('nav-profile-slot');
     if (!profileSlot) return;
 
-    // Restore MY DASHBOARD auth-modal button
-    profileSlot.innerHTML = [
-      '<button type="button" data-action="open-auth-modal"',
-      ' class="nav-03-cta neo-btn neo-btn--sm font-heading font-black text-xs tracking-[0.12em] uppercase transition-all duration-500"',
-      ' style="border-color: var(--h-panel-text, oklch(1 0 0)); color: var(--h-panel-text, oklch(1 0 0)); background: transparent; box-shadow: 3px 3px 0 var(--h-panel-text, oklch(1 0 0));">',
-      '  MY DASHBOARD',
-      '</button>'
-    ].join('');
+    // Restore original slot content (works across nav-01, nav-03, etc.)
+    if (_originalSlotHTML !== null) {
+      profileSlot.innerHTML = _originalSlotHTML;
+    } else {
+      // Fallback: generic auth-modal button
+      profileSlot.innerHTML = '<button type="button" data-action="open-auth-modal"'
+        + ' class="neo-btn neo-btn--fill neo-btn--sm text-xs inline-flex items-center gap-1">'
+        + 'Dashboard</button>';
+    }
 
     badgeElement = null;
     if (dropdownElement) {
@@ -307,14 +312,14 @@
   }
 
   /* ── SPA lifecycle ──────────────────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', function () {
+  document.addEventListener('atarikit:page-loaded', function () {
     init();
   });
 
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     detachEventListeners();
     if (dropdownElement) { dropdownElement.remove(); dropdownElement = null; }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   // Public API

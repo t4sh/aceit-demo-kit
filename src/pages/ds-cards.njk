@@ -25,7 +25,7 @@ permalink: /cds/cards/
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Default Card</h2>
     <p class="text-sm text-muted-foreground mb-4">Base <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-card</code> — 3px border, 4px offset shadow, lift-on-hover. Hover to test interaction.</p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-12">
       <div class="neo-card p-6">
         <h3 class="text-lg font-bold mb-2">Basic Card</h3>
         <p class="text-sm text-muted-foreground">Default content container with body text at standard size. Hover to see the lift and shadow expand.</p>
@@ -110,13 +110,13 @@ permalink: /cds/cards/
       <div class="neo-card p-6">
         <div class="flex items-start justify-between mb-3">
           <h4 class="text-base font-bold">Senior AI Engineer</h4>
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-open">Open</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-open">Open</span>
         </div>
         <p class="text-sm text-muted-foreground mb-3">Build and deploy autonomous agents for enterprise governance workflows.</p>
         <div class="flex flex-wrap gap-2 mb-3">
-          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--blue">Python</span>
-          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--purple">LLMs</span>
-          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green">Remote</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--blue">Python</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--purple">LLMs</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--green">Remote</span>
         </div>
         <p class="text-xs text-muted-foreground font-mono">Posted 3 days ago</p>
       </div>
@@ -124,12 +124,12 @@ permalink: /cds/cards/
       <div class="neo-card neo-card--highlight neo-card--highlight-amber p-6">
         <div class="flex items-start justify-between mb-3">
           <h4 class="text-base font-bold">Compliance Analyst</h4>
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-pending">Pending</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-pending">Pending</span>
         </div>
         <p class="text-sm text-muted-foreground mb-3">Monitor agent behavior and enforce governance policies across the platform.</p>
         <div class="flex flex-wrap gap-2 mb-3">
-          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--amber">Compliance</span>
-          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--red">Urgent</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--amber">Compliance</span>
+          <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--red">Urgent</span>
         </div>
         <p class="text-xs text-muted-foreground font-mono">Posted 1 day ago</p>
       </div>
@@ -147,8 +147,8 @@ permalink: /cds/cards/
           </div>
         </div>
         <div class="flex flex-wrap gap-2 mb-3">
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-active">Active</span>
-          <span class="neo-chip neo-chip-xs neo-chip-trust-certified">Certified</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-active">Active</span>
+          <span class="neo-chip neo-chip--xs neo-chip--trust-certified">Certified</span>
         </div>
         <p class="text-sm text-muted-foreground">Scans data pipelines for PII leaks and compliance violations in real-time.</p>
       </div>
@@ -162,8 +162,8 @@ permalink: /cds/cards/
           </div>
         </div>
         <div class="flex flex-wrap gap-2 mb-3">
-          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error">Error</span>
-          <span class="neo-chip neo-chip-xs neo-chip-trust-sandbox">Sandbox</span>
+          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error">Error</span>
+          <span class="neo-chip neo-chip--xs neo-chip--trust-sandbox">Sandbox</span>
         </div>
         <p class="text-sm text-muted-foreground">Quarantined — exceeded risk threshold during automated trading session.</p>
       </div>
@@ -191,7 +191,7 @@ permalink: /cds/cards/
             <td class="p-4">Deployed to production</td>
             <td class="p-4 font-mono text-xs">DataSentry</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-success">Success</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success">Success</span>
             </td>
             <td class="p-4 text-right text-muted-foreground text-xs font-mono">2m ago</td>
           </tr>
@@ -199,7 +199,7 @@ permalink: /cds/cards/
             <td class="p-4">Config updated</td>
             <td class="p-4 font-mono text-xs">CrawlBot</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-warning">Warning</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning">Warning</span>
             </td>
             <td class="p-4 text-right text-muted-foreground text-xs font-mono">15m ago</td>
           </tr>
@@ -207,7 +207,7 @@ permalink: /cds/cards/
             <td class="p-4">Rate limit hit</td>
             <td class="p-4 font-mono text-xs">AutoTrader</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error">Error</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error">Error</span>
             </td>
             <td class="p-4 text-right text-muted-foreground text-xs font-mono">1h ago</td>
           </tr>
@@ -220,17 +220,17 @@ permalink: /cds/cards/
     <p class="text-sm text-muted-foreground mb-4">Chips inside cards should have their <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">box-shadow</code> suppressed. Compare with chips on page background above.</p>
 
     <div class="flex flex-wrap gap-3 mb-4">
-      <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue">On page (shadow visible)</span>
-      <span class="neo-chip neo-chip-sm neo-chip--solid neo-chip--green">On page (shadow visible)</span>
-      <span class="neo-chip neo-chip-sm">On page (shadow visible)</span>
+      <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue">On page (shadow visible)</span>
+      <span class="neo-chip neo-chip--sm neo-chip--solid neo-chip--green">On page (shadow visible)</span>
+      <span class="neo-chip neo-chip--sm">On page (shadow visible)</span>
     </div>
 
     <div class="neo-card p-6 mb-12">
       <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Same chips inside a card (shadow suppressed)</p>
       <div class="flex flex-wrap gap-3">
-        <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue">In card (no shadow)</span>
-        <span class="neo-chip neo-chip-sm neo-chip--solid neo-chip--green">In card (no shadow)</span>
-        <span class="neo-chip neo-chip-sm">In card (no shadow)</span>
+        <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue">In card (no shadow)</span>
+        <span class="neo-chip neo-chip--sm neo-chip--solid neo-chip--green">In card (no shadow)</span>
+        <span class="neo-chip neo-chip--sm">In card (no shadow)</span>
       </div>
     </div>
 
@@ -238,7 +238,7 @@ permalink: /cds/cards/
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Padding Reference</h2>
     <p class="text-sm text-muted-foreground mb-4">Cards use Tailwind padding utilities. Recommended: <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">p-4</code> for compact, <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">p-6</code> for standard.</p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-12">
       <div class="neo-card p-2">
         <p class="text-sm text-muted-foreground"><code class="font-mono text-xs">p-2</code> — Tight (not recommended)</p>
       </div>
@@ -254,7 +254,7 @@ permalink: /cds/cards/
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Interactive / Clickable Cards</h2>
     <p class="text-sm text-muted-foreground mb-4">Cards rendered as <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">&lt;a&gt;</code> elements — full-card click target with hover lift, keyboard focusable.</p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-4">
       <a href="#" class="neo-card neo-card--highlight neo-card--highlight-blue p-6 no-underline block" aria-label="Example clickable card: Agent detail">
         <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">Clickable card</p>
         <p class="text-lg font-bold mb-1">Agent Detail →</p>

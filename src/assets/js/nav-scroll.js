@@ -3,7 +3,7 @@
  * - Pages with #hero: nav starts transparent, becomes solid after hero scrolls away.
  * - Pages without #hero: nav is always solid (nav-scrolled applied immediately).
  * Uses IntersectionObserver for performance.
- * Re-initializes on SPA page transitions via proto-kit:page-loaded.
+ * Re-initializes on SPA page transitions via atarikit:page-loaded.
  */
 (function () {
   var nav = document.getElementById('main-nav');
@@ -44,15 +44,15 @@
   init();
 
   // Re-run on SPA page transitions
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // SPA cleanup
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (observer) {
       observer.disconnect();
       observer = null;
     }
-    document.removeEventListener('proto-kit:page-loaded', init);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:page-loaded', init);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 })();

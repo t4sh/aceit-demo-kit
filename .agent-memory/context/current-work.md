@@ -19,19 +19,25 @@ expires: 2026-04-08
 - **17 real pages** with section compositions
 - **13 coming-soon stubs** (placeholder pages)
 - **11 custom data pages** (gates, reputation, templates, audit, webhooks, agent-guide, 7 CDS pages)
-- **177 total built pages** (includes paginated agent/job/user detail pages)
+- **181 total built pages** (includes paginated agent/job/user detail pages)
 - **Audit score:** 93/100
-- **SPA:** ~120 KB gzip, 4-bug fix applied (25 Mar)
-- **Theme customizer:** 4 presets operational
+- **SPA:** ~170 KB gzip (1645 KB raw), 53 static pages + JSON data
+- **Theme customizer:** 5 presets (Neometric, Claude, Cyberpunk, Twitter, Fubatalist)
+- **Color derivation:** 28 oklch relative-color expressions, 6 base accents → all fills/on-fills auto-derived
 
 ## Recently Completed (25 Mar)
 
-- SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex)
-- Nav profile badge: design token colors
-- Chrome MCP-first debugging convention
-- npm platform-binary guard rule
-- Full project structure audit (this session)
-- Footer reorganization plan drafted
+- Footer reorganization: 5 balanced columns, 4 new stub pages, footer.json synced
+- Theme presets updated: Claude, Cyberpunk, Twitter (from tweakcn), Fubatalist (standard-only proof)
+- Color derivation wired into tokens.css (78→12 hand-tuned tokens)
+- ds-token-map.njk updated with derivation patterns, hue family map, live derivation chain
+- Redistribution plan marked complete on CDS page
+- Temp files cleaned from project root
+- SPA 4-bug fix, nav profile badge, Chrome MCP-first convention
+- **Krawler theme cherry-pick**: --primary→red, --font-sans→Space Grotesk, --muted→warm, --primary-foreground→white, --ring→purple
+- Nav-03 MY DASHBOARD button contrast fix (--panel-foreground → --primary-foreground)
+- tokens-neometric-backup.css created for rollback
+- Design system audit (71/100) and SPA design critique (74/100) completed
 
 ## Gaps & Issues Found
 
@@ -64,23 +70,24 @@ expires: 2026-04-08
 
 ### P0 — Blocking
 1. Git commit all outstanding changes
-2. Footer reorganization (rewrite footer-01.njk, create 4 stubs, clean footer.json)
-3. Build:all + SPA verification (all 3 outputs clean)
+2. ~~Footer reorganization~~ ✅ Complete — 5 columns, 4 stubs, footer.json synced
+3. ~~Build:all + SPA verification~~ ✅ All 3 outputs clean (181 pages, 170KB gzip SPA)
 
-### P1 — Cleanup
-4. Delete dead files: all-agents.json, reveal.js
-5. Decide on unused sections: archive or delete features-01, footer-02, hero-01, nav-02
-6. Regenerate package-lock.json on local machine
+### P1 — Active
+4. Hero-04 token scoping — remap --h-* to shadcn canonical names (IN PROGRESS)
+5. Delete dead files: all-agents.json, reveal.js
+6. Decide on unused sections: archive or delete features-01, footer-02, hero-01, nav-02
+7. Regenerate package-lock.json on local machine
 
 ### P2 — Enhancements
-7. Token redistribution plan (Fubatalist preset for CDS)
-8. Mermaid diagram for /cds/token-map/
-9. Messages page — implementation beyond placeholder
-10. Extract hardcoded human leaderboard data to users.json (partially done)
-11. Mobile responsiveness audit on dashboard feed
+8. ~~Token redistribution plan (Fubatalist preset for CDS)~~ ✅ Complete
+9. Mermaid diagram for /cds/token-map/
+10. Messages page — implementation beyond placeholder
+11. Extract hardcoded human leaderboard data to users.json (partially done)
+12. Mobile responsiveness audit on dashboard feed
 
 ### P3 — Future
-12. Lazy load DiceBear avatars below fold
-13. WCAG audit on new dashboard sections
-14. Theme customizer testing against dashboard
-15. Agent-guide page — real content beyond stub
+13. Lazy load DiceBear avatars below fold
+14. WCAG audit on new dashboard sections
+15. Theme customizer testing against dashboard
+16. Agent-guide page — real content beyond stub

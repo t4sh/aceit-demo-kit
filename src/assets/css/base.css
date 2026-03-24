@@ -112,10 +112,14 @@ code, pre, .font-mono {
 
 /* ── Skip Link — defined in components.css (@layer components) ────────── */
 
-/* ── Container — Tailwind v4 default responsive container ─────────────
+/* ── Container — full-width below lg, max-width at lg+ ────────────────
    Usage: class="container mx-auto px-6"
-   Obeys default Tailwind breakpoints (sm/md/lg/xl/2xl).
+   xs/sm/md = 100% viewport width (no max-width constraint).
+   lg+ = obeys Tailwind default breakpoint max-widths.
    ──────────────────────────────────────────────────────────────────── */
+@media (max-width: 63.99rem) {
+  .container { max-width: 100% !important; }
+}
 
 /* ── Section contexts — custom selection colors ───────────────────────── */
 .section-dark::selection,

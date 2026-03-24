@@ -139,8 +139,8 @@
     }
 
     // Refresh lucide icons if there are any
-    if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-      window.ProtoKit.icons.refreshIcons();
+    if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
+      window.AtariKit.icons.refreshIcons();
     }
   }
 
@@ -212,13 +212,13 @@
   document.addEventListener('click', _clickHandler);
 
   /* ── Re-init on SPA page load ──────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', () => {
+  document.addEventListener('atarikit:page-loaded', () => {
     // Modal is reused across pages; no duplicate listeners needed
     // because createModal() is idempotent (returns existing modal)
   });
 
   /* ── Cleanup on SPA page unload ────────────────────────── */
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (modal) {
       const input = modal.querySelector('#cmd-input');
       if (input && _inputHandler) input.removeEventListener('input', _inputHandler);
@@ -231,9 +231,9 @@
     if (_clickHandler) document.removeEventListener('click', _clickHandler);
     index = null;
     paletteIdx = 0;
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.search = { open, close };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.search = { open, close };
 })();

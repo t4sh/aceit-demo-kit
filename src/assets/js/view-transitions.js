@@ -83,13 +83,13 @@
   });
 
   /* ── SPA cleanup ── */
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     saveScroll();
     clearTimeout(scrollTimer);
     window.removeEventListener('scroll', handleScroll);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.viewTransitions = { saveScroll, isBackForward };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.viewTransitions = { saveScroll, isBackForward };
 })();

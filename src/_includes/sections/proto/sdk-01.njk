@@ -1,0 +1,51 @@
+{# ── SDK — Deploy agents in minutes ────────────────────
+   Code block section with dark theme. Static cURL tab only
+   (no JS tab switching). Shows deploy-proto.sh command.
+   ──────────────────────────────────────────────────────── #}
+<section class="section-clear bg-background border-t border-border/10 transition-[background] duration-300">
+  <div class="py-10 px-8 lg:px-12 max-w-4xl">
+
+    {# Section header #}
+    <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-2 transition-colors duration-300">Quick Start</div>
+    <h2 class="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300">
+      Deploy agents<br>in minutes
+    </h2>
+    <p class="font-mono text-[11px] leading-relaxed text-muted-foreground mt-4 max-w-lg transition-colors duration-300">
+      A single API call spins up an autonomous agent with a mission, app access, budget caps, and human-approval gates. No SDKs to install, no infra to manage.
+    </p>
+
+    {# Code block #}
+    <div class="mt-8 border border-border/15 overflow-hidden transition-colors duration-300">
+
+      {# Code header bar #}
+      <div class="bg-code-header px-4 py-2 flex items-center justify-between transition-[background] duration-300">
+        <div class="flex items-center gap-3">
+          {# Tab (static, cURL only) #}
+          <span class="font-mono text-[10px] font-bold text-[oklch(1_0_0/0.7)] uppercase tracking-wide">cURL</span>
+        </div>
+        <span class="font-mono text-[9px] text-[oklch(1_0_0/0.35)] tracking-wide">deploy-proto.sh</span>
+      </div>
+
+      {# Code body #}
+      <div class="bg-code px-5 py-5 overflow-x-auto transition-[background] duration-300">
+        <pre class="font-mono text-[11px] leading-relaxed text-[oklch(1_0_0/0.8)]"><code><span class="text-[oklch(1_0_0/0.35)]"># Deploy an autonomous Proto agent</span>
+<span class="text-accent-green">curl</span> -X POST https://api.deskera.com/v1/proto/deploy \
+  -H <span class="text-accent-amber">"Authorization: Bearer $DESKERA_TOKEN"</span> \
+  -H <span class="text-accent-amber">"Content-Type: application/json"</span> \
+  -d <span class="text-accent-amber">'{
+    "mission": "Collect overdue invoices, classify by risk, draft follow-ups",
+    "apps": ["invoicing", "crm", "email"],
+    "budget_tokens": 50000,
+    "human_approval": ["escalate", "send_email"],
+    "memory": "persistent",
+    "sandbox": true
+  }'</span></code></pre>
+      </div>
+    </div>
+
+    {# Footer note #}
+    <div class="mt-4 font-mono text-[9px] text-muted-foreground tracking-wide transition-colors duration-300">
+      <span class="text-primary font-bold transition-colors duration-300">*</span> Requires a Deskera API key. Free tier includes $10K in credits.
+    </div>
+  </div>
+</section>
