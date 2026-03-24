@@ -28,6 +28,7 @@
   --fs-detail: 0.65rem;                        /* ~10.4px — detail tables, chart labels, log meta */
   --fs-chip: 0.6875rem;                        /* 11px — neo-chip base */
   --fs-xs: 0.75rem;                            /* 12px — small text, meta info */
+  --fs-meta: 0.8125rem;                         /* 13px — hero stat labels, compact meta */
   --fs-btn: 0.875rem;                          /* 14px — buttons, inputs */
   --fs-body: 1rem;                             /* 16px — base body */
   --fs-subhead: 1.125rem;                      /* 18px — sub-headings, card metrics */
@@ -124,6 +125,10 @@
   --stats-card-2: oklch(0.78 0.15 45);
   --stats-card-3: oklch(0.78 0.14 250);
   --stats-card-4: oklch(0.80 0.14 150);
+
+  /* ── Chip foreground (WCAG-safe text on solid fills) ─────────────────── */
+  --chip-fg-on-light: oklch(0.13 0.02 75);     /* dark text on warm/bright chip bgs */
+  --chip-fg-on-dark: oklch(0.99 0.003 85);      /* light text on cool/deep chip bgs */
 
   /* ── Overlays / UI ───────────────────────────────────────────────────── */
   --overlay-backdrop: oklch(0 0 0 / 0.5);
@@ -305,7 +310,7 @@ html.dark {
 
   --ink: oklch(0.97 0.002 85);
   --ink-muted: oklch(0.63 0.01 90.4);
-  --ink-subtle: oklch(0.5 0.01 75);
+  --ink-subtle: oklch(0.65 0.01 75);
 
   --border: oklch(0.58 0.09 78.67);
   --border-fg: oklch(0.13 0.005 60);
@@ -359,7 +364,7 @@ html.dark {
   --h-text-muted: oklch(0.65 0 0);
   --h-border: oklch(0.22 0 0);
   --h-ghost: oklch(0 0 0 / 0.15);
-  --h-panel-text: oklch(0.13 0 0);
+  --h-panel-text: oklch(0.92 0 0);
   --h-backdrop-left: oklch(0.09 0 0);
   --h-backdrop-right: oklch(0.40 0.20 25);
   --h-hatch-left: oklch(0.35 0.03 75 / 0.55);

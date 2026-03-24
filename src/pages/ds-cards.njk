@@ -1,0 +1,284 @@
+---
+layout: layouts/page.njk
+title: "Cards — Design System"
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /cds/cards/
+---
+
+{# ════════════════════════════════════════════════════════════════
+   CARD SYSTEM DEMO — Exhaustive showcase of every neo-card variant
+   Used for accessibility audits and contrast verification.
+   ════════════════════════════════════════════════════════════════ #}
+
+<section class="py-10">
+  <div class="container mx-auto px-6">
+
+    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-ink-muted hover:text-ink mb-6">&larr; Back to Crucent Design System</a>
+
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Card System Demo</h1>
+      <p class="text-lg text-ink-muted">Every card variant in the design system, with hover, highlight, and nested-content patterns for visual verification.</p>
+    </div>
+
+    {# ── 1. DEFAULT CARD ──────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Default Card</h2>
+    <p class="text-sm text-ink-muted mb-4">Base <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-card</code> — 3px border, 4px offset shadow, lift-on-hover. Hover to test interaction.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="neo-card p-6">
+        <h3 class="text-lg font-bold mb-2">Basic Card</h3>
+        <p class="text-sm text-ink-muted">Default content container with body text at standard size. Hover to see the lift and shadow expand.</p>
+      </div>
+
+      <div class="neo-card p-6">
+        <h3 class="text-lg font-bold mb-2">With Metadata</h3>
+        <p class="text-sm text-ink-muted mb-3">Card with secondary metadata below.</p>
+        <p class="text-xs text-ink-muted font-mono">Updated 2 hours ago</p>
+      </div>
+
+      <div class="neo-card p-6">
+        <h3 class="text-lg font-bold mb-2">With Button</h3>
+        <p class="text-sm text-ink-muted mb-4">Cards can contain interactive elements.</p>
+        <button class="neo-btn neo-btn--sm" type="button">Action</button>
+      </div>
+    </div>
+
+    {# ── 2. HIGHLIGHT VARIANTS ────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Highlight Variants</h2>
+    <p class="text-sm text-ink-muted mb-4">Left-edge color strip via <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">.neo-card--highlight</code> + color modifier. 4px wide accent strip with border-radius matching the card.</p>
+
+    {% set highlightColors = [
+      { name: 'Default (primary)', cls: '' },
+      { name: 'Green', cls: 'neo-card--highlight-green' },
+      { name: 'Red', cls: 'neo-card--highlight-red' },
+      { name: 'Blue', cls: 'neo-card--highlight-blue' },
+      { name: 'Orange', cls: 'neo-card--highlight-orange' },
+      { name: 'Amber', cls: 'neo-card--highlight-amber' },
+      { name: 'Purple', cls: 'neo-card--highlight-purple' }
+    ] %}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      {% for hl in highlightColors %}
+      <div class="neo-card neo-card--highlight {{ hl.cls }} p-6">
+        <h3 class="text-lg font-bold mb-1">{{ hl.name }}</h3>
+        <p class="text-sm text-ink-muted">Highlight strip color: <code class="font-mono text-xs">{{ hl.cls if hl.cls else '--accent-primary (default)' }}</code></p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# ── 3. CUSTOM HIGHLIGHT COLOR ────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">3 — Custom Highlight Color</h2>
+    <p class="text-sm text-ink-muted mb-4">Override <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">--highlight-color</code> directly on the element for one-off colors.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <div class="neo-card neo-card--highlight p-6" style="--highlight-color: oklch(0.7 0.18 330);">
+        <h3 class="text-lg font-bold mb-1">Pink (custom)</h3>
+        <p class="text-sm text-ink-muted font-mono">--highlight-color: oklch(0.7 0.18 330)</p>
+      </div>
+      <div class="neo-card neo-card--highlight p-6" style="--highlight-color: oklch(0.75 0.15 195);">
+        <h3 class="text-lg font-bold mb-1">Teal (custom)</h3>
+        <p class="text-sm text-ink-muted font-mono">--highlight-color: oklch(0.75 0.15 195)</p>
+      </div>
+    </div>
+
+    {# ── 4. CARD CONTENT PATTERNS ─────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">4 — Content Patterns</h2>
+    <p class="text-sm text-ink-muted mb-4">Typical card layouts used across dashboard, jobs, and governance pages.</p>
+
+    {# Dashboard stat card #}
+    <h3 class="text-lg font-bold mb-3">Dashboard Stat Card</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      {% set stats = [
+        { label: 'Total Agents', value: '1,247', delta: '+12%', color: 'green' },
+        { label: 'Active Jobs', value: '89', delta: '+3%', color: 'blue' },
+        { label: 'Compliance', value: '94%', delta: '-1%', color: 'amber' },
+        { label: 'Incidents', value: '7', delta: '+2', color: 'red' }
+      ] %}
+      {% for stat in stats %}
+      <div class="neo-card neo-card--highlight neo-card--highlight-{{ stat.color }} p-4">
+        <p class="text-xs text-ink-muted font-bold uppercase tracking-wide mb-1">{{ stat.label }}</p>
+        <p class="text-2xl font-bold mb-1">{{ stat.value }}</p>
+        <p class="text-xs text-ink-muted">{{ stat.delta }} from last week</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# Job listing card #}
+    <h3 class="text-lg font-bold mb-3">Job Listing Card</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="neo-card p-6">
+        <div class="flex items-start justify-between mb-3">
+          <h4 class="text-base font-bold">Senior AI Engineer</h4>
+          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-open">Open</span>
+        </div>
+        <p class="text-sm text-ink-muted mb-3">Build and deploy autonomous agents for enterprise governance workflows.</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--blue">Python</span>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--purple">LLMs</span>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green">Remote</span>
+        </div>
+        <p class="text-xs text-ink-muted font-mono">Posted 3 days ago</p>
+      </div>
+
+      <div class="neo-card neo-card--highlight neo-card--highlight-amber p-6">
+        <div class="flex items-start justify-between mb-3">
+          <h4 class="text-base font-bold">Compliance Analyst</h4>
+          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-pending">Pending</span>
+        </div>
+        <p class="text-sm text-ink-muted mb-3">Monitor agent behavior and enforce governance policies across the platform.</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--amber">Compliance</span>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--red">Urgent</span>
+        </div>
+        <p class="text-xs text-ink-muted font-mono">Posted 1 day ago</p>
+      </div>
+    </div>
+
+    {# Agent / governance card #}
+    <h3 class="text-lg font-bold mb-3">Agent Governance Card</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <div class="neo-card p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-surface-card border-2 border-border flex items-center justify-center font-bold text-sm">AI</div>
+          <div>
+            <h4 class="text-base font-bold">DataSentry v2.1</h4>
+            <p class="text-xs text-ink-muted">Monitoring Agent</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-active">Active</span>
+          <span class="neo-chip neo-chip-xs neo-chip-trust-certified">Certified</span>
+        </div>
+        <p class="text-sm text-ink-muted">Scans data pipelines for PII leaks and compliance violations in real-time.</p>
+      </div>
+
+      <div class="neo-card neo-card--highlight neo-card--highlight-red p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-surface-card border-2 border-border flex items-center justify-center font-bold text-sm">⚠</div>
+          <div>
+            <h4 class="text-base font-bold">AutoTrader v0.9</h4>
+            <p class="text-xs text-ink-muted">Trading Agent</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error">Error</span>
+          <span class="neo-chip neo-chip-xs neo-chip-trust-sandbox">Sandbox</span>
+        </div>
+        <p class="text-sm text-ink-muted">Quarantined — exceeded risk threshold during automated trading session.</p>
+      </div>
+    </div>
+
+    {# ── 5. CARD WITH TABLE ───────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">5 — Card with Table</h2>
+    <p class="text-sm text-ink-muted mb-4">Cards wrapping tabular content — common in admin and audit views.</p>
+
+    <div class="neo-card overflow-hidden mb-12">
+      <div class="p-4 border-b border-border">
+        <h3 class="text-base font-bold">Recent Activity</h3>
+      </div>
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-border bg-surface-card">
+            <th class="text-left p-4 font-bold text-ink-muted">Event</th>
+            <th class="text-left p-4 font-bold text-ink-muted">Agent</th>
+            <th class="text-center p-4 font-bold text-ink-muted">Status</th>
+            <th class="text-right p-4 font-bold text-ink-muted">Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-border">
+            <td class="p-4">Deployed to production</td>
+            <td class="p-4 font-mono text-xs">DataSentry</td>
+            <td class="p-4 text-center">
+              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-success">Success</span>
+            </td>
+            <td class="p-4 text-right text-ink-muted text-xs font-mono">2m ago</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="p-4">Config updated</td>
+            <td class="p-4 font-mono text-xs">CrawlBot</td>
+            <td class="p-4 text-center">
+              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-warning">Warning</span>
+            </td>
+            <td class="p-4 text-right text-ink-muted text-xs font-mono">15m ago</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="p-4">Rate limit hit</td>
+            <td class="p-4 font-mono text-xs">AutoTrader</td>
+            <td class="p-4 text-center">
+              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-error">Error</span>
+            </td>
+            <td class="p-4 text-right text-ink-muted text-xs font-mono">1h ago</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {# ── 6. NESTED CHIPS IN CARDS (Shadow Suppression) ────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">6 — Shadow Suppression Test</h2>
+    <p class="text-sm text-ink-muted mb-4">Chips inside cards should have their <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">box-shadow</code> suppressed. Compare with chips on page background above.</p>
+
+    <div class="flex flex-wrap gap-3 mb-4">
+      <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue">On page (shadow visible)</span>
+      <span class="neo-chip neo-chip-sm neo-chip--solid neo-chip--green">On page (shadow visible)</span>
+      <span class="neo-chip neo-chip-sm">On page (shadow visible)</span>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">Same chips inside a card (shadow suppressed)</p>
+      <div class="flex flex-wrap gap-3">
+        <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue">In card (no shadow)</span>
+        <span class="neo-chip neo-chip-sm neo-chip--solid neo-chip--green">In card (no shadow)</span>
+        <span class="neo-chip neo-chip-sm">In card (no shadow)</span>
+      </div>
+    </div>
+
+    {# ── 7. SPACING & PADDING REFERENCE ───────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Padding Reference</h2>
+    <p class="text-sm text-ink-muted mb-4">Cards use Tailwind padding utilities. Recommended: <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">p-4</code> for compact, <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">p-6</code> for standard.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="neo-card p-2">
+        <p class="text-sm text-ink-muted"><code class="font-mono text-xs">p-2</code> — Tight (not recommended)</p>
+      </div>
+      <div class="neo-card p-4">
+        <p class="text-sm text-ink-muted"><code class="font-mono text-xs">p-4</code> — Compact</p>
+      </div>
+      <div class="neo-card p-6">
+        <p class="text-sm text-ink-muted"><code class="font-mono text-xs">p-6</code> — Standard</p>
+      </div>
+    </div>
+
+    {# ── 8. INTERACTIVE / CLICKABLE CARDS ───────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Interactive / Clickable Cards</h2>
+    <p class="text-sm text-ink-muted mb-4">Cards rendered as <code class="font-mono text-xs bg-surface-card px-1 py-0.5 rounded">&lt;a&gt;</code> elements — full-card click target with hover lift, keyboard focusable.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+      <a href="#" class="neo-card neo-card--highlight neo-card--highlight-blue p-6 no-underline block" aria-label="Example clickable card: Agent detail">
+        <p class="text-xs text-ink-muted mb-1 font-bold uppercase tracking-wide">Clickable card</p>
+        <p class="text-lg font-bold mb-1">Agent Detail →</p>
+        <p class="text-sm text-ink-muted">Click or tab + enter to navigate. The whole card is the link target.</p>
+      </a>
+      <a href="#" class="neo-card neo-card--highlight neo-card--highlight-green p-6 no-underline block" aria-label="Example clickable card: Job posting">
+        <p class="text-xs text-ink-muted mb-1 font-bold uppercase tracking-wide">Clickable card</p>
+        <p class="text-lg font-bold mb-1">Job Posting →</p>
+        <p class="text-sm text-ink-muted">Hover for lift effect, focus-visible for outline ring.</p>
+      </a>
+      <a href="#" class="neo-card neo-card--highlight neo-card--highlight-purple p-6 no-underline block" aria-label="Example clickable card: Dashboard module">
+        <p class="text-xs text-ink-muted mb-1 font-bold uppercase tracking-wide">Clickable card</p>
+        <p class="text-lg font-bold mb-1">Dashboard →</p>
+        <p class="text-sm text-ink-muted">Assistive tech reads the aria-label for the link purpose.</p>
+      </a>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-ink-muted mb-3 font-bold uppercase tracking-wide">On card surface — nested clickable card</p>
+      <a href="#" class="neo-card p-4 no-underline block" aria-label="Nested clickable card example">
+        <p class="font-bold mb-1">Nested Interactive Card</p>
+        <p class="text-sm text-ink-muted">Cards can nest inside cards and remain independently clickable.</p>
+      </a>
+    </div>
+
+  </div>
+</section>

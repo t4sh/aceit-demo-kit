@@ -107,7 +107,17 @@ memories:
     path: sessions/260324-memory-sync.md
     description: "Full memory audit and build. Created 5 new memories, updated 2, fixed 1 frontmatter."
 
+  - id: reference/wcag-audit-checklist
+    type: reference
+    path: reference/wcag-audit-checklist.md
+    description: "WCAG 2.1 AA audit checklist, /cds/ test pages (chips/brand/buttons/cards), contrast fixes applied, verification script, future audit steps."
+
   - id: sessions/260324-auth-dashboard
     type: session
     path: sessions/260324-auth-dashboard.md
     description: "Built auth modal, MY DASHBOARD button, hero-05, fixed SPA build pipeline, scrolled nav fix."
+
+  - id: sessions/260324-wcag-audit
+    type: session
+    path: sessions/260324-wcag-audit.md
+    description: "Full WCAG audit (72→93/100). Created /cds/ pages (index TOC + chips, brand, buttons, cards). Fixed outline chip contrast, ink-subtle dark, hero subtitle contrast, token consolidation."

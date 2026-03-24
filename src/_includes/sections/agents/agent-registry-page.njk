@@ -44,9 +44,9 @@
               id="agent-filter-panel-trust" role="group" aria-label="Trust Tier filter options">
               <div class="flex flex-col gap-0.5">
                 {% set tiers = [
-                  { value: 'gold', label: 'Gold', bg: 'oklch(0.92 0.12 95)', color: 'oklch(0.45 0.12 75)', icon: '★' },
-                  { value: 'production_certified', label: 'Certified', bg: 'oklch(0.92 0.08 150)', color: 'oklch(0.35 0.12 150)', icon: '✓' },
-                  { value: 'sandbox_passed', label: 'Sandbox', bg: 'oklch(0.92 0.06 250)', color: 'oklch(0.35 0.10 250)', icon: '⬡' },
+                  { value: 'gold', label: 'Gold', bg: 'var(--trust-gold-bg)', color: 'var(--trust-gold-fg)', icon: '★' },
+                  { value: 'production_certified', label: 'Certified', bg: 'var(--trust-certified-bg)', color: 'var(--trust-certified-fg)', icon: '✓' },
+                  { value: 'sandbox_passed', label: 'Sandbox', bg: 'var(--trust-sandbox-bg)', color: 'var(--trust-sandbox-fg)', icon: '⬡' },
                   { value: 'unverified', label: 'Unverified', bg: 'var(--surface-alt)', color: 'var(--ink-muted)', icon: '?' }
                 ] %}
                 {% for t in tiers %}

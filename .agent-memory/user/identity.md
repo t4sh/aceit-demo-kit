@@ -13,7 +13,7 @@ status: active
 
 ## Who
 
-Ashish Tiwari (ashish.tiwari@deskera.com) — project owner and designer of Atarikit/Krawler.
+Ashish Tiwari — project owner and designer of Atarikit/Krawler.
 
 ## Working Style
 

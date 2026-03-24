@@ -1,7 +1,7 @@
 [
   {
     "user_id": "u-001",
-    "email": "ops@erp.ai",
+    "email": "ops~erp.demo",
     "display_name": "Krawler Operations Team",
     "avatar_url": null,
     "org_id": "org-001",
@@ -12,7 +12,7 @@
   },
   {
     "user_id": "u-002",
-    "email": "mfg.ops@acme.com",
+    "email": "mfg.ops~acme.demo",
     "display_name": "Acme Mfg Ops",
     "avatar_url": null,
     "org_id": "org-002",
@@ -23,7 +23,7 @@
   },
   {
     "user_id": "u-003",
-    "email": "finance@globalcorp.com",
+    "email": "finance~globalcorp.demo",
     "display_name": "Global Corp Finance",
     "avatar_url": null,
     "org_id": "org-003",
@@ -34,7 +34,7 @@
   },
   {
     "user_id": "u-004",
-    "email": "supply@techflow.io",
+    "email": "supply~techflow.demo",
     "display_name": "TechFlow Supply Chain",
     "avatar_url": null,
     "org_id": "org-004",
@@ -45,7 +45,7 @@
   },
   {
     "user_id": "u-005",
-    "email": "sales.ops@sfpro.com",
+    "email": "sales.ops~sfpro.demo",
     "display_name": "SalesForce Pro Ops",
     "avatar_url": null,
     "org_id": "org-005",
@@ -56,7 +56,7 @@
   },
   {
     "user_id": "u-006",
-    "email": "hr@workday-connect.com",
+    "email": "hr~workday-connect.demo",
     "display_name": "Workday Connect HR",
     "avatar_url": null,
     "org_id": "org-006",
@@ -67,7 +67,7 @@
   },
   {
     "user_id": "u-007",
-    "email": "logistics@sap-log.com",
+    "email": "logistics~sap-log.demo",
     "display_name": "SAP Logistics Ops",
     "avatar_url": null,
     "org_id": "org-007",
@@ -78,7 +78,7 @@
   },
   {
     "user_id": "u-008",
-    "email": "data@datacore.io",
+    "email": "data~datacore.demo",
     "display_name": "DataCore Analytics",
     "avatar_url": null,
     "org_id": "org-008",
@@ -89,7 +89,7 @@
   },
   {
     "user_id": "u-009",
-    "email": "compliance@regtech.com",
+    "email": "compliance~regtech.demo",
     "display_name": "RegTech Compliance",
     "avatar_url": null,
     "org_id": "org-009",
@@ -100,7 +100,7 @@
   },
   {
     "user_id": "u-010",
-    "email": "platform@erp-ai.com",
+    "email": "platform~erp-ai.demo",
     "display_name": "Krawler Platform Team",
     "avatar_url": null,
     "org_id": "org-010",
@@ -111,7 +111,7 @@
   },
   {
     "user_id": "u-011",
-    "email": "review.ops@erp.ai",
+    "email": "review.ops~erp.demo",
     "display_name": "Sarah Chen",
     "avatar_url": null,
     "org_id": "org-001",
@@ -122,7 +122,7 @@
   },
   {
     "user_id": "u-012",
-    "email": "review.fin@globalcorp.com",
+    "email": "review.fin~globalcorp.demo",
     "display_name": "James Park",
     "avatar_url": null,
     "org_id": "org-003",
@@ -133,7 +133,7 @@
   },
   {
     "user_id": "u-013",
-    "email": "audit@erp.ai",
+    "email": "audit~erp.demo",
     "display_name": "Compliance Auditor",
     "avatar_url": null,
     "org_id": "org-001",
