@@ -1887,10 +1887,15 @@
     --nav-gap: 3rem;
   }
   @media (min-width: 64rem) and (max-width: 79.99rem) {
-    .nav-04-layout { --nav-w: 180px; }
+    .nav-04-layout {
+      --nav-w: 180px;
+    }
   }
   @media (max-width: 63.99rem) {
-    .nav-04-layout { --nav-w: 0px; --nav-gap: 0px; }
+    .nav-04-layout {
+      --nav-w: 0px;
+      --nav-gap: 0px;
+    }
   }
 
   /* Section-clear: offset content from the sidebar.
@@ -1944,8 +1949,12 @@
      MARQUEE-01 — Scrolling text bridge
      ═══════════════════════════════════════════════════════════════════ */
   @keyframes marquee-scroll {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
   .marquee-track {
     animation: marquee-scroll 10s linear infinite;
@@ -2285,12 +2294,32 @@
     justify-content: flex-start;
     flex-wrap: nowrap;
     gap: 10px 16px;
-    padding: 8px 16px 8px 0;
+    padding: 8px 16px;
     overflow-x: auto;
   }
-  @media (max-width: 639px) {
+  /* Tablet + mobile: wrap sections, right-align, close at bottom-left */
+  @media (max-width: 1023px) {
+    .theme-customizer-bar {
+      position: relative;
+    }
     .tc-bar-inner {
       flex-wrap: wrap;
+      justify-content: flex-start;
+      padding: 12px 16px 48px 16px;
+      gap: 10px 14px;
+      overflow-x: visible;
+    }
+    .tc-bar-close {
+      position: absolute;
+      bottom: 10px;
+      left: 16px;
+      margin-left: 0;
+    }
+    .tc-divider {
+      display: none;
+    }
+    .tc-section {
+      align-items: flex-end;
     }
   }
 
@@ -2477,20 +2506,20 @@
     margin-top: auto;
   }
 
-  /* ── Close button — left side, styled identical to toggle groups ── */
+  /* ── Close button — compact square, bottom-aligned ── */
   .tc-bar-close {
     flex-shrink: 0;
-    padding: 7px 8px !important;
+    width: 29px !important;
+    height: 29px !important;
+    padding: 0px;
     min-width: auto !important;
-    margin-left: 24px;
     align-self: flex-end;
-    margin-bottom: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-neo, 2px);
     background: var(--background, #f5f5f5);
     border: var(--border-width-thin, 2px) solid var(--border, #000);
+    border-radius: var(--radius-neo, 2px);
     box-shadow: var(--shadow-neo-sm, 2px 2px 0 #000);
     cursor: pointer;
     transition:
