@@ -1,0 +1,95 @@
+{# ────────────────────────────────────────────────────────────────
+   DASHBOARD AUDIT TRAIL — Real-time governance audit log
+   Timeline layout: icon (in circle) + content + time + status chip
+   ──────────────────────────────────────────────────────────────── #}
+
+<section class="dash-audit-section">
+  <div class="container mx-auto px-8 lg:px-16 py-6">
+
+    {# ── Section header ───────────────────────────────────────────── #}
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-heading font-bold text-lg">Audit Trail</h2>
+      <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--green font-mono text-detail">Real-time</span>
+    </div>
+
+    {# ── Audit log card ───────────────────────────────────────────── #}
+    <div class="neo-card neo-card--static p-6 cursor-default">
+      <div class="space-y-0">
+
+        {# ── Event 1: Gate review passed ─────────────────────────── #}
+        <div class="flex items-start gap-3 py-4 border-b border-border/30 last:border-0">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-green); margin-top: 0.25rem;">
+            <i data-lucide="shield-check" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">Gate review passed — Atlas-7 procurement batch #4721</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">2m ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green font-mono font-bold flex-shrink-0">PASSED</span>
+        </div>
+
+        {# ── Event 2: Confidence threshold warning ───────────────── #}
+        <div class="flex items-start gap-3 py-4 border-b border-border/30 last:border-0">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-amber); margin-top: 0.25rem;">
+            <i data-lucide="alert-triangle" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">Confidence threshold warning — Nexus-12 dropped below 0.85</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">15m ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--amber font-mono font-bold flex-shrink-0">WARNING</span>
+        </div>
+
+        {# ── Event 3: Agent deployment approved ──────────────────── #}
+        <div class="flex items-start gap-3 py-4 border-b border-border/30 last:border-0">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-green); margin-top: 0.25rem;">
+            <i data-lucide="check-circle" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">Agent deployment approved — Helix-3 v3.4.1 production release</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">32m ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green font-mono font-bold flex-shrink-0">APPROVED</span>
+        </div>
+
+        {# ── Event 4: Compliance audit completed ────────────────── #}
+        <div class="flex items-start gap-3 py-4 border-b border-border/30 last:border-0">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-blue); margin-top: 0.25rem;">
+            <i data-lucide="file-text" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">Compliance audit completed — Q1 2026 regulatory review</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">1h ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--blue font-mono font-bold flex-shrink-0">COMPLETE</span>
+        </div>
+
+        {# ── Event 5: Human gate override ────────────────────────── #}
+        <div class="flex items-start gap-3 py-4 border-b border-border/30 last:border-0">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-purple); margin-top: 0.25rem;">
+            <i data-lucide="user-check" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">Human gate override — James Park approved high-value transaction</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">2h ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--purple font-mono font-bold flex-shrink-0">OVERRIDE</span>
+        </div>
+
+        {# ── Event 6: MoltBook signature verified ─────────────────── #}
+        <div class="flex items-start gap-3 py-4">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--fill-green); margin-top: 0.25rem;">
+            <i data-lucide="shield" class="lucide w-4 h-4 text-foreground" aria-hidden="true"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-body text-sm text-foreground">MoltBook signature verified — Atlas-7 Ed25519 re-attestation</div>
+            <div class="font-mono text-label text-muted-foreground mt-0.5">3h ago</div>
+          </div>
+          <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green font-mono font-bold flex-shrink-0">VERIFIED</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
