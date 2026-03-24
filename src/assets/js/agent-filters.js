@@ -375,24 +375,24 @@
   }
 
   /* ── Re-init on SPA page load ──────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   /* ── Cleanup on page unload ────────────────────────────── */
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (closeClickHandler) {
       document.removeEventListener('click', closeClickHandler);
     }
     document.removeEventListener('keydown', handleEscape);
     document.removeEventListener('input', handleFilterInput);
     document.removeEventListener('change', handleFilterInput);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   /* ── Namespace ────────────────────────────────────────── */
-  window.ProtoKit = window.ProtoKit || {};
+  window.AtariKit = window.AtariKit || {};
   /* Global window.* functions are kept because dynamically generated
      chip onclick handlers reference them by name. */
-  window.ProtoKit.agentFilters = {
+  window.AtariKit.agentFilters = {
     init,
     filterAgents: window.filterAgents,
     toggleAgentFilterPanel: window.toggleAgentFilterPanel

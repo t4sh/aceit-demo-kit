@@ -244,8 +244,8 @@
 
   {# ── Shared JS Utilities ────────────────────────────────────── #}
   {# SPA LIFECYCLE (dispatched by inline-build.mjs in /out-spa/ only):
-     • proto-kit:page-loaded       — fired after hash-routed content is injected
-     • proto-kit:before-page-unload — fired before navigating away from current view
+     • atarikit:page-loaded       — fired after hash-routed content is injected
+     • atarikit:before-page-unload — fired before navigating away from current view
      Modules that add document-level listeners should clean up on before-page-unload
      to avoid leaks. In MPA mode these events never fire; cleanup is handled by
      normal page navigation. #}

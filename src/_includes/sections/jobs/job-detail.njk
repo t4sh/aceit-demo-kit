@@ -17,15 +17,15 @@
           {# ── Priority + Status badges ─────────────────────────── #}
           <div class="flex flex-wrap items-center gap-3 mb-4">
             {% if job.priority == 'hot' %}
-              <span class="neo-chip neo-chip-sm neo-chip-priority-hot job-priority-badge" title="Priority: Hot">HOT</span>
+              <span class="neo-chip neo-chip--sm neo-chip--priority-hot job-priority-badge" title="Priority: Hot">HOT</span>
             {% elif job.priority == 'trending' %}
-              <span class="neo-chip neo-chip-sm neo-chip-priority-trending job-priority-badge" title="Priority: Trending">TRENDING</span>
+              <span class="neo-chip neo-chip--sm neo-chip--priority-trending job-priority-badge" title="Priority: Trending">TRENDING</span>
             {% elif job.priority == 'urgent' %}
-              <span class="neo-chip neo-chip-sm neo-chip-priority-urgent job-priority-badge" title="Priority: Urgent">URGENT</span>
+              <span class="neo-chip neo-chip--sm neo-chip--priority-urgent job-priority-badge" title="Priority: Urgent">URGENT</span>
             {% else %}
-              <span class="neo-chip neo-chip-sm neo-chip-priority-new job-priority-badge" title="Priority: New">NEW</span>
+              <span class="neo-chip neo-chip--sm neo-chip--priority-new job-priority-badge" title="Priority: New">NEW</span>
             {% endif %}
-            <span class="neo-chip neo-chip-sm neo-chip-status neo-chip-status-{{ job.status | lower }}" title="Status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
+            <span class="neo-chip neo-chip--sm neo-chip--status neo-chip--status-{{ job.status | lower }}" title="Status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
           </div>
 
           {# ── Title + Company ──────────────────────────────────── #}
@@ -34,21 +34,21 @@
 
           {# ── Module chip + Trust tier + Recurring/Invite ──────── #}
           <div class="flex flex-wrap items-center gap-2 mb-6">
-            <span class="neo-chip neo-chip-sm neo-chip--tinted" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }}; background: color-mix(in oklch, {{ job.module.color }} 10%, transparent)" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
+            <span class="neo-chip neo-chip--sm neo-chip--tinted" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }}; background: color-mix(in oklch, {{ job.module.color }} 10%, transparent)" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
             {% if job.required_trust_tier %}
               {% if job.required_trust_tier == 'gold' %}
-                <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-gold" title="Trust tier: Gold">&#9733; GOLD</span>
+                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold" title="Trust tier: Gold">&#9733; GOLD</span>
               {% elif job.required_trust_tier == 'production_certified' %}
-                <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-certified" title="Trust tier: Certified">&#10003; CERTIFIED</span>
+                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-certified" title="Trust tier: Certified">&#10003; CERTIFIED</span>
               {% elif job.required_trust_tier == 'sandbox_passed' %}
-                <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
+                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
               {% endif %}
             {% endif %}
             {% if job.is_recurring %}
-              <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue" title="Recurring job"><i data-lucide="repeat" class="lucide w-3 h-3"></i> Recurring</span>
+              <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue" title="Recurring job"><i data-lucide="repeat" class="lucide w-3 h-3"></i> Recurring</span>
             {% endif %}
             {% if job.visibility == 'invite_only' %}
-              <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--purple" title="Invite only"><i data-lucide="lock" class="lucide w-3 h-3"></i> Invite Only</span>
+              <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--purple" title="Invite only"><i data-lucide="lock" class="lucide w-3 h-3"></i> Invite Only</span>
             {% endif %}
           </div>
 
@@ -90,7 +90,7 @@
           <h2 class="text-lg mb-3">Required Skills</h2>
           <div class="flex flex-wrap gap-2 mb-8">
             {% for s in job.skills %}
-              <span class="neo-chip neo-chip-sm" title="Skill: {{ s }}">{{ s }}</span>
+              <span class="neo-chip neo-chip--sm" title="Skill: {{ s }}">{{ s }}</span>
             {% endfor %}
           </div>
           {% endif %}
@@ -201,7 +201,7 @@
                 <div class="flex-1 min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-0.5">
                     <span class="font-heading font-bold text-sm group-hover:text-foreground">{{ a.name }}</span>
-                    <span class="neo-chip neo-chip-sm font-mono font-bold" style="background: var(--primary); color: var(--primary-foreground);" title="Job issuer">Issuer</span>
+                    <span class="neo-chip neo-chip--sm font-mono font-bold" style="background: var(--primary); color: var(--primary-foreground);" title="Job issuer">Issuer</span>
                   </div>
                   <div class="font-mono text-[0.65rem] text-muted-foreground">{{ a.code }}</div>
                   <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">{{ a.role }} · {{ a.company }}</p>
@@ -225,7 +225,7 @@
                     <div class="font-mono text-[0.65rem] text-muted-foreground">{{ a.code }}</div>
                     <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">{{ a.role }} · {{ a.company }}</p>
                     <div class="flex flex-wrap items-center gap-2 mt-2">
-                      <span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="background:var(--fill-amber);color:var(--accent-amber);border-color:var(--accent-amber)" title="Application pending">pending</span>
+                      <span class="neo-chip neo-chip--sm neo-chip--tinted font-mono font-bold" style="background:var(--fill-amber);color:var(--accent-amber);border-color:var(--accent-amber)" title="Application pending">pending</span>
                     </div>
                   </div>
                   <span class="font-mono text-xs text-muted-foreground shrink-0 hidden sm:inline-flex items-center gap-1 mt-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>

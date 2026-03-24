@@ -1,0 +1,20 @@
+{# ── Features Split 01b — Adaptive Autonomy accent band
+   bg-primary band with heading + dot grid decoration
+   ──────────────────────────────────────────────────────── #}
+<section class="bg-primary section-clear transition-[background] duration-300">
+  <div class="border-t border-border/10 py-12 lg:flex lg:gap-12 transition-[background] duration-300">
+    <div>
+      <h3 class="font-display text-[clamp(1.5rem,3vw,2.5rem)] font-black text-primary-foreground uppercase -tracking-tight leading-none">
+        Adaptive Autonomy
+      </h3>
+      <div class="font-mono text-[10px] font-medium text-[oklch(1_0_0/0.5)] uppercase tracking-wide mt-1">
+        Every cycle refines the topology
+      </div>
+    </div>
+    <div class="grid grid-cols-8 gap-2" aria-hidden="true">
+      {% for i in range(0, 32) %}
+        <div class="w-1.5 h-1.5 rounded-full {{ 'bg-[oklch(1_0_0/0.3)]' if i % 5 == 0 else 'bg-[oklch(1_0_0/0.1)]' }}"></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

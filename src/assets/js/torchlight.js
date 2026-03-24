@@ -70,11 +70,11 @@
   }
 
   // Re-init after view transitions
-  document.addEventListener('proto-kit:page-loaded', init);
+  document.addEventListener('atarikit:page-loaded', init);
 
   // Cleanup on SPA page unload
-  document.addEventListener('proto-kit:before-page-unload', cleanup);
+  document.addEventListener('atarikit:before-page-unload', cleanup);
 
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.torchlight = { init, cleanup };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.torchlight = { init, cleanup };
 })();

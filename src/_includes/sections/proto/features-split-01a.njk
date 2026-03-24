@@ -1,0 +1,35 @@
+{# ── Features Split 01a — Observe. Reason. Act. Iterate.
+   bg-secondary content block with agentic loop description
+   ──────────────────────────────────────────────────────── #}
+<section class="bg-secondary section-clear transition-[background] duration-300">
+  <div class="border-t border-border/10 py-12 lg:flex lg:gap-12 transition-[background] duration-300">
+
+    <div class="flex-1 transition-colors duration-300">
+      <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300">The Agentic Loop</div>
+      <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] font-black uppercase leading-[0.92] -tracking-tight text-foreground transition-colors duration-300">
+        Observe. Reason.<br>Act. Iterate. 1
+      </h2>
+      <p class="font-mono text-[11px] leading-relaxed text-muted-foreground mt-5 max-w-lg transition-colors duration-300">
+        Every Proto agent runs an autonomous loop: it reads live business data, classifies intent, executes multi-step operations across your entire app fabric, then feeds results back into the next cycle. No prompt chains. No brittle pipelines. Just a self-improving topology that adapts to every task.
+      </p>
+      <div class="flex gap-6 mt-6">
+        {% for item in [
+          { label: "Observe", desc: "Ingest live data" },
+          { label: "Reason", desc: "Classify &amp; plan" },
+          { label: "Act", desc: "Execute ops" },
+          { label: "Iterate", desc: "Feed forward" }
+        ] %}
+        <div>
+          <div class="font-display text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">{{ item.label }}</div>
+          <div class="font-mono text-[9px] text-muted-foreground tracking-wide mt-0.5 transition-colors duration-300">{{ item.desc }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="max-lg:hidden flex items-center justify-center overflow-hidden flex-shrink-0 w-[200px] transition-colors duration-300">
+      <span class="font-display text-[9rem] font-black text-foreground/4 uppercase leading-none select-none transition-colors duration-300" aria-hidden="true">ORA</span>
+    </div>
+
+  </div>
+</section>

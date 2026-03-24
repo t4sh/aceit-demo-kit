@@ -94,8 +94,6 @@
         icon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
         if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
           window.AtariKit.icons.refreshIcons();
-        } else if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-          window.ProtoKit.icons.refreshIcons();
         }
       }
     };
@@ -151,8 +149,6 @@
     requestAnimationFrame(function () {
       if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
         window.AtariKit.icons.refreshIcons();
-      } else if (window.ProtoKit && window.ProtoKit.icons && window.ProtoKit.icons.refreshIcons) {
-        window.ProtoKit.icons.refreshIcons();
       }
       var email = m.querySelector('#auth-email');
       if (email) email.focus();
@@ -175,11 +171,11 @@
   document.addEventListener('click', _clickHandler);
 
   /* ── SPA lifecycle ───────────────────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', function () {
+  document.addEventListener('atarikit:page-loaded', function () {
     // Modal is reused; idempotent
   });
 
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (modal) {
       if (_backdropHandler) modal.removeEventListener('click', _backdropHandler);
       if (_revealHandler) modal.removeEventListener('click', _revealHandler);
@@ -188,7 +184,7 @@
     }
     if (_keyHandler) document.removeEventListener('keydown', _keyHandler);
     if (_clickHandler) document.removeEventListener('click', _clickHandler);
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   window.AtariKit = window.AtariKit || {};

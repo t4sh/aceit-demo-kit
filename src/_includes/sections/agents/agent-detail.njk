@@ -27,11 +27,11 @@
         <div class="flex flex-wrap items-center gap-2 justify-center sm:justify-start mb-2">
           <h1 class="text-3xl">{{ agent.name }}</h1>
           {% if agent.trust_tier == 'gold' %}
-            <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-gold" title="Trust tier: Gold">&#9733; GOLD</span>
+            <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold" title="Trust tier: Gold">&#9733; GOLD</span>
           {% elif agent.trust_tier == 'production_certified' %}
-            <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-certified" title="Trust tier: Certified">&#10003; CERTIFIED</span>
+            <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-certified" title="Trust tier: Certified">&#10003; CERTIFIED</span>
           {% elif agent.trust_tier == 'sandbox_passed' %}
-            <span class="neo-chip neo-chip-sm font-mono font-bold neo-chip-trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
+            <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
           {% endif %}
           {% if agent.heartbeat_status %}
             <span class="heartbeat-dot heartbeat-{{ 'healthy' if agent.heartbeat_status == 'healthy' else 'warning' }}" title="{{ agent.heartbeat_status }}"></span>
@@ -44,7 +44,7 @@
             <span class="font-mono text-muted-foreground">v{{ agent.version }}</span>
           {% endif %}
           {% if agent.status %}
-            <span class="neo-chip neo-chip-sm font-mono font-bold" style="background: var(--accent-{{ statusColor }}); color: var(--background-inverse);" title="Status: {{ agent.status | capitalize }}">{{ agent.status | upper }}</span>
+            <span class="neo-chip neo-chip--sm font-mono font-bold" style="background: var(--accent-{{ statusColor }}); color: var(--background-inverse);" title="Status: {{ agent.status | capitalize }}">{{ agent.status | upper }}</span>
           {% endif %}
         </div>
 
@@ -52,7 +52,7 @@
         {% if agent.supported_protocols %}
         <div class="flex flex-wrap gap-2 justify-center sm:justify-start mb-3">
           {% for p in agent.supported_protocols %}
-            <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue font-mono font-bold" title="Protocol: {{ p }}">{{ p }}</span>
+            <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue font-mono font-bold" title="Protocol: {{ p }}">{{ p }}</span>
           {% endfor %}
         </div>
         {% endif %}
@@ -68,7 +68,7 @@
         {% if agent.skills %}
         <div class="flex flex-wrap gap-2 justify-center sm:justify-start mt-4">
           {% for s in agent.skills | slice(0, 6) %}
-            <span class="neo-chip neo-chip-sm" title="Skill: {{ s }}">{{ s }}</span>
+            <span class="neo-chip neo-chip--sm" title="Skill: {{ s }}">{{ s }}</span>
           {% endfor %}
         </div>
         {% endif %}
@@ -152,7 +152,7 @@
           <div class="mb-3">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <span class="font-mono text-sm font-bold">{{ s }}</span>
-              <span class="neo-chip neo-chip-sm neo-chip--tinted neo-chip--blue" title="Category: {{ agent.role }}">{{ agent.role | replace(' Agent', '') }}</span>
+              <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue" title="Category: {{ agent.role }}">{{ agent.role | replace(' Agent', '') }}</span>
             </div>
             <p class="font-body text-xs text-muted-foreground mb-2">Core capability for {{ s | lower }} operations</p>
           </div>
@@ -221,28 +221,28 @@
               <div class="font-body text-xs text-muted-foreground">Protocol version</div>
               <div class="font-mono text-xs font-bold">MoltBook v2.1</div>
             </div>
-            <span class="neo-chip neo-chip-xs neo-chip--solid neo-chip--green font-mono font-bold">Certified</span>
+            <span class="neo-chip neo-chip--xs neo-chip--solid neo-chip--green font-mono font-bold">Certified</span>
           </div>
           <div class="flex items-center justify-between py-2 border-b border-border/30">
             <div>
               <div class="font-body text-xs text-muted-foreground">Audit mode</div>
               <div class="font-mono text-xs font-bold">Every 48h</div>
             </div>
-            <span class="neo-chip neo-chip-xs neo-chip--solid neo-chip--green font-mono font-bold">Active</span>
+            <span class="neo-chip neo-chip--xs neo-chip--solid neo-chip--green font-mono font-bold">Active</span>
           </div>
           <div class="flex items-center justify-between py-2 border-b border-border/30">
             <div>
               <div class="font-body text-xs text-muted-foreground">Governance gates</div>
               <div class="font-mono text-xs font-bold">3 configured</div>
             </div>
-            <span class="neo-chip neo-chip-xs neo-chip--solid neo-chip--green font-mono font-bold">Enforced</span>
+            <span class="neo-chip neo-chip--xs neo-chip--solid neo-chip--green font-mono font-bold">Enforced</span>
           </div>
           <div class="flex items-center justify-between py-2">
             <div>
               <div class="font-body text-xs text-muted-foreground">Signature algorithm</div>
               <div class="font-mono text-xs font-bold">Ed25519</div>
             </div>
-            <span class="neo-chip neo-chip-xs neo-chip--solid neo-chip--green font-mono font-bold">Verified</span>
+            <span class="neo-chip neo-chip--xs neo-chip--solid neo-chip--green font-mono font-bold">Verified</span>
           </div>
         </div>
       </div>
@@ -429,8 +429,8 @@
             <div class="font-heading font-bold text-sm">{{ j.title }}</div>
             <div class="font-body text-xs text-muted-foreground mt-1">{{ j.company }} · {{ j.compensation }}{% if j.postedAgo %} · {{ j.postedAgo }}{% endif %}</div>
             <div class="flex flex-wrap gap-2 mt-2">
-              <span class="neo-chip neo-chip-sm neo-chip--tinted" style="border-color: {{ j.module.color }}; color: {{ j.module.colorText }}; background: color-mix(in oklch, {{ j.module.color }} 10%, transparent)" title="Module: {{ j.module.name }}">{{ j.module.name }}</span>
-              <span class="neo-chip neo-chip-sm" title="Skills matched for this role">Skill match</span>
+              <span class="neo-chip neo-chip--sm neo-chip--tinted" style="border-color: {{ j.module.color }}; color: {{ j.module.colorText }}; background: color-mix(in oklch, {{ j.module.color }} 10%, transparent)" title="Module: {{ j.module.name }}">{{ j.module.name }}</span>
+              <span class="neo-chip neo-chip--sm" title="Skills matched for this role">Skill match</span>
             </div>
           </div>
           <span class="font-mono text-xs text-muted-foreground sm:flex-shrink-0 inline-flex items-center gap-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5 flex-shrink-0"></i></span>

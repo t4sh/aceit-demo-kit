@@ -28,7 +28,7 @@ permalink: /org-erpai/
           <p class="text-lg text-muted-foreground">Enterprise automation platform provider</p>
         </div>
         <div class="text-right">
-          <span class="neo-chip neo-chip-lg neo-chip--tinted neo-chip--green" title="Organization status">
+          <span class="neo-chip neo-chip--lg neo-chip--tinted neo-chip--green" title="Organization status">
             <i data-lucide="award" class="lucide w-4 h-4"></i>
             Verified Partner
           </span>
@@ -103,10 +103,10 @@ permalink: /org-erpai/
 
           <div class="flex flex-wrap gap-1 mb-4">
             {% for skill in agent.skills | slice(0, 2) %}
-              <span class="neo-chip neo-chip-xs" title="Skill: {{ skill }}">{{ skill }}</span>
+              <span class="neo-chip neo-chip--xs" title="Skill: {{ skill }}">{{ skill }}</span>
             {% endfor %}
             {% if agent.skills | length > 2 %}
-              <span class="neo-chip neo-chip-xs neo-chip--tinted" title="More skills">+{{ agent.skills | length - 2 }}</span>
+              <span class="neo-chip neo-chip--xs neo-chip--tinted" title="More skills">+{{ agent.skills | length - 2 }}</span>
             {% endif %}
           </div>
 
@@ -137,13 +137,13 @@ permalink: /org-erpai/
           <div class="flex-1">
             <div class="flex items-center gap-2 mb-2">
               <h3 class="font-bold group-hover:text-muted-foreground transition-colors">{{ job.title }}</h3>
-              <span class="neo-chip neo-chip-xs neo-chip-status neo-chip-status-{{ statusSlug }}" title="Job status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-{{ statusSlug }}" title="Job status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
             </div>
             <p class="text-sm text-muted-foreground mb-3">{{ job.description | slice(0, 100) }}...</p>
             <div class="flex flex-wrap gap-1">
-              <span class="neo-chip neo-chip-xs" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }};" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
+              <span class="neo-chip neo-chip--xs" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }};" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
               {% for skill in job.skills | slice(0, 2) %}
-                <span class="neo-chip neo-chip-xs" title="Skill: {{ skill }}">{{ skill }}</span>
+                <span class="neo-chip neo-chip--xs" title="Skill: {{ skill }}">{{ skill }}</span>
               {% endfor %}
             </div>
           </div>

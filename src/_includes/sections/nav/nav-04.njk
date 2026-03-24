@@ -32,18 +32,21 @@
       <a href="/#how-it-works" class="nav-04-link font-sans text-[11px] font-bold tracking-wide uppercase leading-snug no-underline transition-colors duration-300 text-foreground hover:text-primary">How it Works</a>
       <a href="/agents/" class="nav-04-link font-sans text-[11px] font-bold tracking-wide uppercase leading-snug no-underline transition-colors duration-300 text-foreground hover:text-primary">Agents</a>
       <a href="/jobs/" class="nav-04-link font-sans text-[11px] font-bold tracking-wide uppercase leading-snug no-underline transition-colors duration-300 text-foreground hover:text-primary">Jobs</a>
+      <div id="nav-profile-slot">
+        <button type="button" data-action="open-auth-modal" class="nav-04-link font-sans text-[11px] font-bold tracking-wide uppercase leading-snug no-underline transition-colors duration-300 text-foreground hover:text-primary bg-transparent border-none cursor-pointer p-0 text-left">Dashboard</button>
+      </div>
     </div>
 
-    {# ── Theme toggle (light / dark / system) ── #}
-    <div class="nav-04-theme-toggle flex gap-0.5 bg-[oklch(0.5_0_0/0.12)] rounded-lg p-0.5 mt-8">
-      <button type="button" data-action="set-theme" data-theme="light" class="nav-04-theme-btn flex items-center justify-center w-8 h-7 border-none rounded-md bg-transparent text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground hover:bg-[oklch(0.5_0_0/0.1)]" title="Light" aria-label="Light theme">
-        <i data-lucide="sun" class="lucide w-3.5 h-3.5"></i>
+    {# ── Theme toggle (same pattern as nav-01) ── #}
+    <div class="theme-toggle mt-8" role="radiogroup" aria-label="Color theme">
+      <button type="button" role="radio" class="theme-toggle-btn" data-theme="system" aria-label="System theme" title="System" aria-checked="true">
+        <i data-lucide="monitor" class="lucide" aria-hidden="true"></i>
       </button>
-      <button type="button" data-action="set-theme" data-theme="dark" class="nav-04-theme-btn flex items-center justify-center w-8 h-7 border-none rounded-md bg-transparent text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground hover:bg-[oklch(0.5_0_0/0.1)]" title="Dark" aria-label="Dark theme">
-        <i data-lucide="moon" class="lucide w-3.5 h-3.5"></i>
+      <button type="button" role="radio" class="theme-toggle-btn" data-theme="light" aria-label="Light theme" title="Light" aria-checked="false">
+        <i data-lucide="sun" class="lucide" aria-hidden="true"></i>
       </button>
-      <button type="button" data-action="set-theme" data-theme="system" class="nav-04-theme-btn flex items-center justify-center w-8 h-7 border-none rounded-md bg-transparent text-muted-foreground transition-all duration-200 cursor-pointer hover:text-foreground hover:bg-[oklch(0.5_0_0/0.1)]" title="System" aria-label="System theme">
-        <i data-lucide="monitor" class="lucide w-3.5 h-3.5"></i>
+      <button type="button" role="radio" class="theme-toggle-btn" data-theme="dark" aria-label="Dark theme" title="Dark" aria-checked="false">
+        <i data-lucide="moon" class="lucide" aria-hidden="true"></i>
       </button>
     </div>
   </nav>

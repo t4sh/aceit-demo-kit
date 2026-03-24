@@ -1,0 +1,120 @@
+{# ── Technical — Self-Generating Topology ──────────────
+   2-column: left has headline, italic subtitle, 2x2 grid of
+   4 technical columns, and dark trace bar. Right has card
+   sidebar with execution metadata, barcode, decorations.
+   ──────────────────────────────────────────────────────── #}
+<section class="section-clear bg-background border-t border-border/10 transition-[background] duration-300">
+  <div class="grid grid-cols-12 max-lg:grid-cols-1">
+
+    {# ── Left Column — content + 2x2 grid ────────────── #}
+    <div class="col-span-8 max-lg:col-span-full py-10 px-8 lg:px-12 transition-colors duration-300">
+
+      {# Headline #}
+      <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300">Architecture Deep Dive</div>
+      <h2 class="font-display text-[clamp(2rem,4vw,3.5rem)] font-black uppercase leading-[0.92] -tracking-tight text-foreground transition-colors duration-300">
+        Self-Generating<br>Topology
+      </h2>
+
+      {# Italic subtitle #}
+      <div class="font-serif text-lg italic text-muted-foreground mt-3 transition-colors duration-300">
+        Execution graphs that write themselves
+      </div>
+
+      {# 2x2 technical columns grid #}
+      <div class="grid grid-cols-2 max-sm:grid-cols-1 gap-6 mt-8">
+        {% for col in [
+          { code: "T1", label: "Topology Engine", desc: "Dynamically generates execution DAGs from mission prompts. No hardcoded workflows — every graph is unique to the task." },
+          { code: "S2", label: "Tool Synthesis", desc: "When no connector exists, Proto writes one. Generates, validates, and sandboxes API adapters at runtime." },
+          { code: "M3", label: "Memory Graph", desc: "Entities, relationships, and outcomes persist across runs. Agents recall past decisions to avoid repeated mistakes." },
+          { code: "C4", label: "Coordination Layer", desc: "Parent agents spawn specialists, delegate sub-tasks, and merge results. Deadlock detection and automatic fallback built in." }
+        ] %}
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-2 mb-2">
+            <span class="font-mono text-[10px] font-bold text-primary tracking-wide transition-colors duration-300">{{ col.code }}</span>
+            <span class="font-display text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">{{ col.label }}</span>
+          </div>
+          <p class="font-mono text-[10px] leading-relaxed text-muted-foreground transition-colors duration-300">{{ col.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      {# Dark trace bar #}
+      <div class="mt-8 bg-surface-invert px-5 py-3 flex items-center justify-between transition-[background] duration-300">
+        <div class="font-mono text-[9px] font-medium text-[oklch(1_0_0/0.5)] uppercase tracking-wide">
+          Trace ID: proto-topo-0x7f3a
+        </div>
+        <div class="flex gap-1">
+          <div class="w-1.5 h-1.5 rounded-full bg-accent-green"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-[oklch(1_0_0/0.2)]"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-[oklch(1_0_0/0.2)]"></div>
+        </div>
+      </div>
+    </div>
+
+    {# ── Right Column — card sidebar ──────────────────── #}
+    <div class="col-span-4 max-lg:col-span-full border-l border-border/10 bg-secondary py-10 px-6 flex flex-col gap-5 overflow-hidden transition-[background,color] duration-300">
+
+      {# Execution metadata #}
+      <div class="space-y-2">
+        {% for meta in [
+          { key: "Runtime", val: "Proto Engine v1.0" },
+          { key: "Topology", val: "Self-Generating DAG" },
+          { key: "Sandbox", val: "Enabled (L3)" },
+          { key: "Memory", val: "Persistent Graph" },
+          { key: "Latency", val: "<200ms p95" }
+        ] %}
+        <div class="flex justify-between items-baseline">
+          <span class="font-mono text-[9px] text-muted-foreground uppercase tracking-wide transition-colors duration-300">{{ meta.key }}</span>
+          <span class="font-mono text-[10px] font-medium text-foreground transition-colors duration-300">{{ meta.val }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      {# Divider #}
+      <div class="w-full h-px bg-border/15"></div>
+
+      {# P-Max label #}
+      <div class="flex items-center gap-2">
+        <span class="font-display text-lg font-black text-foreground/20 uppercase transition-colors duration-300">P-Max</span>
+        <span class="font-mono text-[9px] text-muted-foreground tracking-wide transition-colors duration-300">Autonomous Tier</span>
+      </div>
+
+      {# Barcode stripes #}
+      <div class="flex gap-[2px]">
+        <div class="w-[2px] h-5 bg-border/20"></div>
+        <div class="w-[1px] h-5 bg-border/15"></div>
+        <div class="w-[3px] h-5 bg-border/20"></div>
+        <div class="w-[1px] h-5 bg-border/10"></div>
+        <div class="w-[2px] h-5 bg-border/20"></div>
+        <div class="w-[1px] h-5 bg-border/15"></div>
+        <div class="w-[3px] h-5 bg-border/20"></div>
+        <div class="w-[1px] h-5 bg-border/10"></div>
+        <div class="w-[2px] h-5 bg-border/20"></div>
+        <div class="w-[1px] h-5 bg-border/15"></div>
+        <div class="w-[2px] h-5 bg-border/10"></div>
+        <div class="w-[3px] h-5 bg-border/20"></div>
+      </div>
+
+      {# Topology icon (diamond grid) #}
+      <div class="grid grid-cols-3 gap-1 w-fit" aria-hidden="true">
+        <div class="w-3 h-3 bg-primary/30 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/60 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/30 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/60 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/60 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/30 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/60 rotate-45"></div>
+        <div class="w-3 h-3 bg-primary/30 rotate-45"></div>
+      </div>
+
+      {# Ghost "2026" text #}
+      <div class="font-display text-[clamp(4rem,8vw,7rem)] font-black text-foreground/4 leading-none select-none mt-auto transition-colors duration-300" aria-hidden="true">
+        2026
+      </div>
+
+      {# Circle decoration #}
+      <div class="w-20 h-20 rounded-full border-2 border-border/10 self-end transition-colors duration-300" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

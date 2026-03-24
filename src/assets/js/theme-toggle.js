@@ -126,18 +126,18 @@
   }
 
   // Re-init on SPA page load (toggle buttons may be re-rendered)
-  document.addEventListener('proto-kit:page-loaded', initWithCleanup);
+  document.addEventListener('atarikit:page-loaded', initWithCleanup);
 
   // Cleanup on SPA page unload
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     _btnHandlers.forEach(({ el, fn }) => el.removeEventListener('click', fn));
     _btnHandlers = [];
     if (_systemHandler) systemQuery.removeEventListener('change', _systemHandler);
     _systemHandler = null;
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   // Expose for programmatic use
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.theme = { setTheme, init: initWithCleanup };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.theme = { setTheme, init: initWithCleanup };
 })();

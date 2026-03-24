@@ -123,18 +123,18 @@
   }
 
   /* ── Re-init on SPA page load ──────────────────────────── */
-  document.addEventListener('proto-kit:page-loaded', initModuleFilters);
+  document.addEventListener('atarikit:page-loaded', initModuleFilters);
 
   /* ── Cleanup on page unload ────────────────────────────── */
-  document.addEventListener('proto-kit:before-page-unload', function cleanup() {
+  document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (themeChangeListener) {
       document.removeEventListener('site-theme-change', themeChangeListener);
       window.__moduleFilterThemeListener = false;
     }
-    document.removeEventListener('proto-kit:before-page-unload', cleanup);
+    document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   /* ── Namespace ────────────────────────────────────────── */
-  window.ProtoKit = window.ProtoKit || {};
-  window.ProtoKit.moduleFilter = { init: initModuleFilters };
+  window.AtariKit = window.AtariKit || {};
+  window.AtariKit.moduleFilter = { init: initModuleFilters };
 })();

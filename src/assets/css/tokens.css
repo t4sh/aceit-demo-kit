@@ -78,7 +78,7 @@
   --dark: oklch(0.13 0 0);
 
   /* ── Primary (Standard Default) ─────────────────────────────────────────────────── */
-  --primary: oklch(0.55 0.22 25);          /* Krawler red (was gold 83.37) */
+  --primary: oklch(0.7 0.19 55.15);        /* warm muted amber */
   --primary-foreground: oklch(1 0 0);          /* white — WCAG fix for red primary */
 
   /* ── Extended accent colors + Destructive ─────────────────────────────────────────── */
@@ -167,15 +167,15 @@
   /* ── Extended: inverted surfaces (steps, ticker, code blocks) ────────── */
   --surface-invert: oklch(0.15 0 0);
   --surface-invert-muted: oklch(1 0 0 / 0.5);
-  --primary-hover: oklch(0.48 0.20 25);
+  --primary-hover: oklch(0.62 0.17 55.15);
   --code: oklch(0.10 0 0);
   --code-header: oklch(0.14 0 0);
 
   /* ── Hero backdrop hatching (decorative bleed fills) ─────────────────── */
   --hero-backdrop-left: oklch(0.88 0.015 75);
-  --hero-backdrop-right: oklch(0.45 0.20 25);
+  --hero-backdrop-right: oklch(0.58 0.19 55);
   --hero-hatch-left: oklch(0.80 0.025 75 / 0.45);
-  --hero-hatch-right: oklch(0.35 0.18 25 / 0.35);
+  --hero-hatch-right: oklch(0.50 0.17 55 / 0.30);
   --hero-hatch-spacing: 10px;
   --hero-hatch-width: 1px;
 
@@ -193,7 +193,10 @@
 
   /* ── Animation / transitions ───────────────────────────────────────── */
   --duration-fast: 150ms;
+  --duration-quick: 250ms;
   --duration-base: 300ms;
+  --duration-medium: 400ms;
+  --duration-moderate: 500ms;
   --duration-slow: 600ms;
   --duration-slower: 1000ms;
   --easing-default: cubic-bezier(0.22, 1, 0.36, 1);
@@ -201,6 +204,10 @@
 
   /* ── Z-index scale ─────────────────────────────────────────────────── */
   --z-base: 1;
+  --z-above: 2;
+  --z-local: 10;
+  --z-raised: 11;
+  --z-component: 40;
   --z-dropdown: 50;
   --z-sticky: 60;
   --z-overlay: 100;
@@ -313,7 +320,7 @@ html.dark {
   --border-subtle: oklch(0.22 0.006 60);
   --dark: oklch(0.11 0.005 50);
 
-  --primary: oklch(0.84 0.2 25);           /* re-hued to red (was gold 82.28) */
+  --primary: oklch(0.82 0.35 39);           /* dark-mode warm orange-red (was red 0.84 0.2 25) */
   --primary-foreground: oklch(1 0 0);          /* white — matches all other presets */
 
   --overlay-backdrop: oklch(0 0 0 / 0.65);
@@ -358,15 +365,15 @@ html.dark {
   --panel-overlay: oklch(0 0 0 / 0.15);
   --panel-foreground: oklch(0.13 0 0);
   --surface-invert: oklch(0.13 0 0);
-  --primary-hover: oklch(0.48 0.20 25);
+  --primary-hover: oklch(0.75 0.32 39);
   --code: oklch(0.10 0 0);
   --code-header: oklch(0.14 0 0);
 
   /* ── Hero hatching dark ── */
   --hero-backdrop-left: oklch(0.09 0 0);
-  --hero-backdrop-right: oklch(0.40 0.20 25);
+  --hero-backdrop-right: oklch(0.50 0.22 55);
   --hero-hatch-left: oklch(0.35 0.03 75 / 0.55);
-  --hero-hatch-right: oklch(0.28 0.16 25 / 0.35);
+  --hero-hatch-right: oklch(0.40 0.18 55 / 0.30);
 
   --hero-flip-a: oklch(0.75 0.12 264);
   --hero-flip-b: oklch(0.82 0.12 55);
