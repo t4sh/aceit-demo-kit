@@ -527,14 +527,15 @@ async function buildSPA() {
   function convertLinksToHash(html) {
     // Convert href="/path/" to href="#/path/"
     // But skip external links, anchors, and data: URIs
-    return html.replace(
-      /href=["'](\/[^"'#]*?)["']/g,
-      (match, path) => {
-        // Keep absolute external links
-        if (path.startsWith('//')) return match;
-        return `href="#${path}"`;
-      }
-    );
+    // IMPORTANT: Use separate regexes for " and ' to avoid mismatched quotes
+    // (which corrupts JS string literals inside <script> blocks)
+    function replaceLink(match, path) {
+      if (path.startsWith('//')) return match;
+      return match.replace(path, '#' + path);
+    }
+    html = html.replace(/href="(\/[^"#]*?)"/g, replaceLink);
+    html = html.replace(/href='(\/[^'#]*?)'/g, replaceLink);
+    return html;
   }
 
   const shellBeforeHash = convertLinksToHash(shellBefore);

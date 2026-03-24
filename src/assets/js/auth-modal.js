@@ -125,7 +125,12 @@
       }
 
       close();
-      window.location.href = '/dashboard/';
+      // Use hash routing for SPA, falls back to normal navigation for multi-page
+      if (location.pathname.indexOf('app.html') !== -1 || location.hash.indexOf('#/') !== -1) {
+        location.hash = '/dashboard/';
+      } else {
+        window.location.href = '/dashboard/';
+      }
     });
 
     // Clear terms error on check
