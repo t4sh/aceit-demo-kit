@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-25T18:00:00Z
+updated: 2026-03-25T21:15:00Z
 
 memories:
 
@@ -173,3 +173,15 @@ memories:
     type: session
     path: sessions/250325-spa-fixes.md
     description: "SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex), Chrome MCP-first convention, npm platform-binary guard, nav-profile token colors."
+
+  # ── audits ──
+  - id: audits/250325-design-system-audit
+    type: reference
+    path: audits/250325-design-system-audit.md
+    description: "Design system audit of SPA — score 71/100, 19 issues. P0: muted-foreground dark contrast, primary contrast, ink-muted unregistered. P1: type scale 18% adoption, text-chip 284 hardcoded."
+
+  # ── sessions (this session) ──
+  - id: sessions/260325-theme-tokenization
+    type: session
+    path: sessions/260325-theme-tokenization.md
+    description: "Krawler→Neometric cherry-pick: primary→red, font→Space Grotesk, muted→warm, primary-foreground→white, ring→purple. Nav-03 contrast fix. Design critique (74/100)."

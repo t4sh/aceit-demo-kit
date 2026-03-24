@@ -34,6 +34,10 @@ expires: 2026-04-08
 - Redistribution plan marked complete on CDS page
 - Temp files cleaned from project root
 - SPA 4-bug fix, nav profile badge, Chrome MCP-first convention
+- **Krawler theme cherry-pick**: --primary→red, --font-sans→Space Grotesk, --muted→warm, --primary-foreground→white, --ring→purple
+- Nav-03 MY DASHBOARD button contrast fix (--panel-foreground → --primary-foreground)
+- tokens-neometric-backup.css created for rollback
+- Design system audit (71/100) and SPA design critique (74/100) completed
 
 ## Gaps & Issues Found
 
