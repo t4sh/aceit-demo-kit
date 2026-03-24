@@ -185,10 +185,10 @@
 
   /* ── Trust tier chip styles ──────────────────────────────── */
   var TRUST_STYLES = {
-    gold:                  { label: '★ Gold',       bg: 'oklch(0.92 0.12 95)',  fg: 'oklch(0.45 0.12 75)',  border: 'oklch(0.65 0.15 80)' },
-    production_certified:  { label: '✓ Certified',  bg: 'oklch(0.92 0.08 150)', fg: 'oklch(0.35 0.12 150)', border: 'oklch(0.55 0.15 150)' },
-    sandbox_passed:        { label: '⬡ Sandbox',    bg: 'oklch(0.92 0.06 250)', fg: 'oklch(0.35 0.10 250)', border: 'oklch(0.55 0.12 250)' },
-    unverified:            { label: '? Unverified',  bg: 'var(--surface-alt)',   fg: 'var(--ink-muted)',      border: 'var(--border)' }
+    gold:                  { label: '★ Gold',       bg: 'var(--trust-gold-bg)',      fg: 'var(--trust-gold-fg)',      border: 'var(--trust-gold-border)' },
+    production_certified:  { label: '✓ Certified',  bg: 'var(--trust-certified-bg)', fg: 'var(--trust-certified-fg)', border: 'var(--trust-certified-border)' },
+    sandbox_passed:        { label: '⬡ Sandbox',    bg: 'var(--trust-sandbox-bg)',   fg: 'var(--trust-sandbox-fg)',   border: 'var(--trust-sandbox-border)' },
+    unverified:            { label: '? Unverified',  bg: 'var(--surface-alt)',        fg: 'var(--ink-muted)',          border: 'var(--border)' }
   };
 
   function updateActiveChips() {
@@ -213,8 +213,8 @@
 
     document.querySelectorAll('.agent-filter-health:checked').forEach(function (cb) {
       var colors = {
-        healthy:  { bg: 'var(--fill-green,oklch(0.92 0.08 150))',  fg: 'oklch(0.35 0.12 150)' },
-        degraded: { bg: 'var(--fill-amber,oklch(0.92 0.12 95))',   fg: 'oklch(0.45 0.12 75)' },
+        healthy:  { bg: 'var(--fill-green)',  fg: 'var(--trust-certified-fg)' },
+        degraded: { bg: 'var(--fill-amber)', fg: 'var(--trust-gold-fg)' },
         offline:  { bg: 'var(--surface-alt)',                       fg: 'var(--ink-muted)' }
       };
       var hc = colors[cb.value] || colors.offline;
@@ -225,7 +225,7 @@
 
     document.querySelectorAll('.agent-filter-protocol:checked').forEach(function (cb) {
       parts.push(chipMarkup(cb.value,
-        'background:var(--fill-blue,oklch(0.92 0.06 250));color:oklch(0.35 0.10 250);border-color:oklch(0.55 0.12 250)',
+        'background:var(--fill-blue);color:var(--trust-sandbox-fg);border-color:var(--trust-sandbox-border)',
         "event.preventDefault();event.stopPropagation();removeAgentFilter('protocol','" + escJsStr(cb.value) + "')"));
     });
 

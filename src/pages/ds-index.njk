@@ -1,0 +1,80 @@
+---
+layout: layouts/page.njk
+title: "Crucent Design System"
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /cds/
+---
+
+{# ════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM INDEX — Table of contents for all DS demo pages.
+   Used for quick navigation during audits and reviews.
+   ════════════════════════════════════════════════════════════════ #}
+
+<section class="py-10">
+  <div class="container mx-auto px-6 max-w-3xl">
+
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Crucent Design System</h1>
+      <p class="text-lg text-ink-muted">Component showcase and accessibility test pages for the Krawler neo-brutalist design system.</p>
+    </div>
+
+    {# ── PAGE INDEX ───────────────────────────────────────────── #}
+    <div class="grid gap-6">
+
+      <a href="/cds/brand/" class="neo-card neo-card--highlight neo-card--highlight-amber p-6 no-underline group">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-xl font-bold mb-1 group-hover:underline">Brand</h2>
+            <p class="text-sm text-ink-muted">Logo wordmark and favicon at all sizes, tested on every surface — page, card, inverse, accent. Inline data-URI favicons and clear space guidelines.</p>
+          </div>
+          <span class="text-ink-muted text-xl ml-4 shrink-0">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="/cds/buttons/" class="neo-card neo-card--highlight neo-card--highlight-green p-6 no-underline group">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-xl font-bold mb-1 group-hover:underline">Buttons</h2>
+            <p class="text-sm text-ink-muted">Default, outline, and fill variants in 3 sizes. Disabled and aria-disabled states, icon buttons, link-as-button, button groups, and focus ring testing.</p>
+          </div>
+          <span class="text-ink-muted text-xl ml-4 shrink-0">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="/cds/cards/" class="neo-card neo-card--highlight neo-card--highlight-blue p-6 no-underline group">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-xl font-bold mb-1 group-hover:underline">Cards</h2>
+            <p class="text-sm text-ink-muted">Default and 7 highlight-color variants. Dashboard stat, job listing, and governance card patterns. Table cards, shadow suppression test, and padding reference.</p>
+          </div>
+          <span class="text-ink-muted text-xl ml-4 shrink-0">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="/cds/chips/" class="neo-card neo-card--highlight neo-card--highlight-purple p-6 no-underline group">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-xl font-bold mb-1 group-hover:underline">Chips</h2>
+            <p class="text-sm text-ink-muted">All chip sizes and 3 intents (outline, tinted, solid) across 7 accent colors. Status badges, priority badges, trust tier badges, and macro-generated output.</p>
+          </div>
+          <span class="text-ink-muted text-xl ml-4 shrink-0">&rarr;</span>
+        </div>
+      </a>
+
+    </div>
+
+    {# ── AUDIT INFO ───────────────────────────────────────────── #}
+    <div class="mt-12 neo-card p-6">
+      <h2 class="text-lg font-bold mb-2">Audit Notes</h2>
+      <p class="text-sm text-ink-muted mb-3">These pages serve as visual regression targets for WCAG 2.1 AA compliance. Every component is shown on both page background and card surface, in light and dark mode.</p>
+      <div class="flex flex-wrap gap-3">
+        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--green">WCAG 2.1 AA</span>
+        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--blue">4.5:1 text</span>
+        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--purple">3.0:1 UI</span>
+        <span class="neo-chip neo-chip-xs neo-chip--tinted neo-chip--amber">oklch verified</span>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -32,7 +32,7 @@
         <form id="auth-form" class="auth-modal-form" autocomplete="on" novalidate>
           <div class="auth-modal-field">
             <label for="auth-email" class="auth-modal-label">EMAIL</label>
-            <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent@krawler.io" autocomplete="email" spellcheck="false" required>
+            <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent~krawler.demo" autocomplete="email" spellcheck="false" required>
           </div>
 
           <div class="auth-modal-field">

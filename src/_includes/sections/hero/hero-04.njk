@@ -35,7 +35,7 @@
       transition-[background] duration-300
     " style="background-color: var(--h-sidebar);">
       <div class="mt-auto mb-16">
-        <span class="block font-mono text-label uppercase tracking-widest transition-colors duration-300" style="color: oklch(0.58 0 0);">
+        <span class="block font-mono text-label uppercase tracking-widest transition-colors duration-300" style="color: oklch(0.42 0 0);">
           {{ h.panelLabel or "System Build" }}
         </span>
         <div class="font-heading text-5xl font-black -tracking-wider leading-none mt-1 transition-colors duration-300" style="color: var(--h-text);">
@@ -106,10 +106,10 @@
       <div class="grid grid-cols-2 mt-auto mb-12 transition-[border-color] duration-300" style="border-top: 1px solid var(--h-border);">
         {% for stat in stats %}
           <div class="py-4 transition-colors duration-300 {{ 'pr-5' if stat.borderRight else 'pl-5' }}" style="border-bottom: 1px solid var(--h-border); {{ 'border-right: 1px solid var(--h-border);' if stat.borderRight else '' }}">
-            <span class="block font-mono text-label uppercase tracking-widest mb-1 transition-colors duration-300" style="color: oklch(0.58 0 0);">
+            <span class="block font-mono text-label uppercase tracking-widest mb-1 transition-colors duration-300" style="color: oklch(0.42 0 0);">
               {{ stat.label }}
             </span>
-            <span class="font-sans text-[13px] font-bold uppercase tracking-wide transition-colors duration-300" style="color: var(--h-text);">
+            <span class="font-sans text-meta font-bold uppercase tracking-wide transition-colors duration-300" style="color: var(--h-text);">
               {{ stat.value }}
             </span>
           </div>
