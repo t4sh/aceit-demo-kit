@@ -219,7 +219,7 @@
     } else {
       // Fallback: generic auth-modal button
       profileSlot.innerHTML = '<button type="button" data-action="open-auth-modal"'
-        + ' class="btn btn--primary btn--sm text-xs inline-flex items-center gap-1">'
+        + ' class="btn btn--primary btn--sm text-xs gap-1">'
         + 'Dashboard</button>';
     }
 
