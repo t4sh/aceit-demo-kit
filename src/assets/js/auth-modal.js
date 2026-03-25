@@ -56,7 +56,7 @@
             </label>
           </div>
 
-          <button type="submit" class="auth-modal-submit neo-btn neo-btn--fill w-full justify-center">
+          <button type="submit" class="auth-modal-submit btn btn--primary w-full justify-center">
             SIGN IN
           </button>
         </form>

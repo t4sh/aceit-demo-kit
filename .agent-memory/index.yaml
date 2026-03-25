@@ -186,7 +186,17 @@ memories:
     path: conventions/theme-color-system.md
     description: "Primary color shifted red→amber (hue 25→55). Hero backdrop auto-derived from primary hue. All four presets warmed ~13°. computeDerivativeTokens() generates hero tokens for new themes."
 
+  - id: reference/theme-derivation-strategy
+    type: reference
+    path: reference/theme-derivation-strategy.md
+    description: "Architecture spec v2: generic tweakcn→AtariKit derivation. 7 layers (L1+L1b surface, L2 border, L3 shadow, L4 typography with mono/serif/script detection, L5 buttons, L6 WCAG). v2 adds chroma gate, accent exemption, surface ladder, font category detection. Retested against 8 themes."
+
   - id: sessions/260325-theme-tokenization
     type: session
     path: sessions/260325-theme-tokenization.md
     description: "Krawler→Neometric cherry-pick: primary→red, font→Space Grotesk, muted→warm, primary-foreground→white, ring→purple. Nav-03 contrast fix. Design critique (74/100)."
+
+  - id: sessions/250325-theme-derivation-v2
+    type: session
+    path: sessions/250325-theme-derivation-v2.md
+    description: "v2 surface fixes (chroma gate, accent exemption, surface ladder, setIfMissing). New button variants (secondary/ghost/link/lg/icon). CDS pages for shadows + typography. Strategy doc v2. 186 pages build."
