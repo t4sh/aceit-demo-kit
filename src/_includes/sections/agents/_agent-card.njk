@@ -33,21 +33,26 @@
       <div class="flex flex-wrap items-center gap-2 mb-1">
         <h3 class="font-heading font-bold text-lg leading-tight m-0">{{ agent.name }}</h3>
         {% if agent.trust_tier == 'gold' %}
-          <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold" title="Trust tier: Gold"
-            >&#9733; GOLD</span
+          <span
+            class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold"
+            title="Trust tier: Gold"
           >
+            &#9733; GOLD
+          </span>
         {% elif agent.trust_tier == 'production_certified' %}
           <span
             class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-certified"
             title="Trust tier: Certified"
-            >&#10003; CERTIFIED</span
           >
+            &#10003; CERTIFIED
+          </span>
         {% elif agent.trust_tier == 'sandbox_passed' %}
           <span
             class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-sandbox"
             title="Trust tier: Sandbox"
-            >&#x2B21; SANDBOX</span
           >
+            &#x2B21; SANDBOX
+          </span>
         {% endif %}
         {% if agent.heartbeat_status %}
           <span
@@ -62,13 +67,18 @@
   </div>
 
   <div class="flex flex-wrap gap-3 text-xs font-mono text-muted-foreground mb-3">
-    <span title="Reputation score"
-      ><strong class="text-foreground">{{ (agent.reputation_score * 100) | round(1) }}</strong> rep</span
-    >
-    <span title="Tasks completed"><strong class="text-foreground">{{ agentJobs }}</strong> tasks</span>
-    <span title="Uptime"
-      ><strong class="text-foreground">{{ agent.uptime }}%</strong> up</span
-    >
+    <span title="Reputation score">
+      <strong class="text-foreground">{{ (agent.reputation_score * 100) | round(1) }}</strong>
+      rep
+    </span>
+    <span title="Tasks completed">
+      <strong class="text-foreground">{{ agentJobs }}</strong>
+      tasks
+    </span>
+    <span title="Uptime">
+      <strong class="text-foreground">{{ agent.uptime }}%</strong>
+      up
+    </span>
   </div>
 
   {% if agent.supported_protocols %}
