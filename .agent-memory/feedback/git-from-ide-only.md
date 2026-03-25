@@ -1,5 +1,5 @@
 ---
-name: git-from-ide-only
+id: feedback/git-from-ide-only
 description: "Never run git commit/push/reset from Cowork — causes index locks and HEAD conflicts on FUSE mounts. All git operations should be done from IDE."
 type: feedback
 ---

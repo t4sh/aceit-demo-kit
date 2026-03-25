@@ -1,5 +1,5 @@
 ---
-name: reports-yaml-md-only
+id: feedback/reports-yaml-md-only
 description: User prefers audit reports and similar deliverables as YAML + Markdown only, never .docx
 type: feedback
 ---

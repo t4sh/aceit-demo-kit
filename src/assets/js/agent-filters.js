@@ -212,9 +212,8 @@
     return String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   }
 
-  /* ── Active filter chip markup (pre-version style) ───────── */
-  function chipMarkup(label, chipStyle, onclickJs) {
-    const onclickAttr = onclickJs.replace(/"/g, '&quot;');
+  /* ── Active filter chip markup (delegated — no inline onclick) ─ */
+  function chipMarkup(label, chipStyle, action, value) {
     return (
       '<span class="job-board-filter-chip neo-chip neo-chip--md gap-1 pr-1 max-w-[min(100%,18rem)] border-2" style="' +
       chipStyle +
@@ -222,9 +221,9 @@
       '<span class="truncate text-left normal-case tracking-normal font-semibold">' +
       escHtml(label) +
       '</span>' +
-      '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" onclick="' +
-      onclickAttr +
-      '">' +
+      '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" data-filter-action="' +
+      escHtml(action) +
+      '"' + (value != null ? ' data-filter-value="' + escHtml(value) + '"' : '') + '>' +
       '<i data-lucide="x" class="lucide w-3.5 h-3.5"></i>' +
       '</button></span>'
     );
@@ -270,7 +269,7 @@
         chipMarkup(
           'Search: ' + q,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          'event.preventDefault();event.stopPropagation();removeAgentFilter("search")'
+          'remove-agent-filter', 'search'
         )
       );
     }
@@ -281,9 +280,7 @@
         chipMarkup(
           ts.label,
           'background:' + ts.bg + ';color:' + ts.fg + ';border-color:' + ts.border,
-          "event.preventDefault();event.stopPropagation();removeAgentFilter('trust','" +
-            escJsStr(cb.value) +
-            "')"
+          'remove-agent-filter', 'trust:' + cb.value
         )
       );
     });
@@ -299,9 +296,7 @@
         chipMarkup(
           'Health: ' + cb.value,
           'background:' + hc.bg + ';color:' + hc.fg + ';border-color:' + hc.fg,
-          "event.preventDefault();event.stopPropagation();removeAgentFilter('health','" +
-            escJsStr(cb.value) +
-            "')"
+          'remove-agent-filter', 'health:' + cb.value
         )
       );
     });
@@ -311,9 +306,7 @@
         chipMarkup(
           cb.value,
           'background:var(--fill-blue);color:var(--trust-sandbox-fg);border-color:var(--trust-sandbox-border)',
-          "event.preventDefault();event.stopPropagation();removeAgentFilter('protocol','" +
-            escJsStr(cb.value) +
-            "')"
+          'remove-agent-filter', 'protocol:' + cb.value
         )
       );
     });
@@ -322,7 +315,7 @@
       parts.push(
         '<button type="button" class="job-board-filter-chip neo-chip neo-chip--md gap-1 max-w-[min(100%,18rem)] border-2 cursor-pointer transition-colors hover:bg-ink hover:text-surface hover:border-ink" ' +
           'style="min-height:30px;background:var(--secondary);border-color:var(--border);color:var(--muted-foreground)" ' +
-          'onclick="event.preventDefault();event.stopPropagation();clearAllAgentFilters()">' +
+          'data-filter-action="clear-all-agent-filters">' +
           '<span class="truncate text-left normal-case tracking-normal font-semibold">Clear all</span>' +
           '</button>'
       );
@@ -511,6 +504,13 @@
   document.addEventListener('input', handleFilterInput);
   document.addEventListener('change', handleFilterInput);
 
+  /* ── Delegated image error handler (hides broken avatars) ── */
+  document.addEventListener('error', function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-hide-on-error')) {
+      e.target.style.display = 'none';
+    }
+  }, true);
+
   /* ── Init: restore from URL or show total count ──────────── */
   function init() {
     const summary = document.getElementById('agent-results-summary');
@@ -533,6 +533,23 @@
   /* ── Re-init on SPA page load ──────────────────────────── */
   document.addEventListener('atarikit:page-loaded', init);
 
+  /* ── Delegated chip action handler ───────────────────── */
+  function handleChipAction(e) {
+    var btn = e.target.closest('[data-filter-action]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var action = btn.getAttribute('data-filter-action');
+    var val = btn.getAttribute('data-filter-value') || '';
+    if (action === 'clear-all-agent-filters') {
+      window.clearAllAgentFilters();
+    } else if (action === 'remove-agent-filter') {
+      var parts = val.split(':');
+      window.removeAgentFilter(parts[0], parts.slice(1).join(':'));
+    }
+  }
+  document.addEventListener('click', handleChipAction);
+
   /* ── Cleanup on page unload ────────────────────────────── */
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (closeClickHandler) {
@@ -541,13 +558,12 @@
     document.removeEventListener('keydown', handleEscape);
     document.removeEventListener('input', handleFilterInput);
     document.removeEventListener('change', handleFilterInput);
+    document.removeEventListener('click', handleChipAction);
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   /* ── Namespace ────────────────────────────────────────── */
   window.AtariKit = window.AtariKit || {};
-  /* Global window.* functions are kept because dynamically generated
-     chip onclick handlers reference them by name. */
   window.AtariKit.agentFilters = {
     init,
     filterAgents: window.filterAgents,
