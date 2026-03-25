@@ -924,10 +924,8 @@
 
     var html = '<div class="tc-bar-inner">';
 
-    /* ── Close (left side — matches trigger button position) ── */
-    html +=
-      '<button class="btn btn--xs btn--outline tc-bar-close" aria-label="Close"><span class"tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
-    html += '<div class="tc-divider"></div>';
+    /* ── Controls row: all sections in a wrapping flex row ── */
+    html += '<div class="tc-controls">';
 
     /* ── Mode (grouped toggle) ── */
     html += '<div class="tc-section">';
@@ -1014,11 +1012,17 @@
     html += '  <div class="tc-wcag-grid" id="tc-wcag-grid">';
     html += '  </div>';
     html += '</div>';
-    html += '<div class="tc-divider"></div>';
 
-    /* ── Reset ── */
+    html += '</div>'; /* end tc-controls */
+
+    /* ── Actions row: close + spacer + reset ── */
+    html += '<div class="tc-actions">';
+    html +=
+      '<button class="btn btn--xs btn--outline tc-bar-close" aria-label="Close"><span class="tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
+    html += '<span class="tc-actions-spacer"></span>';
     html +=
       '<button class="btn btn--xs btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
+    html += '</div>';
 
     html += '</div>'; /* end tc-bar-inner */
 

@@ -96,7 +96,7 @@
  * Spacing scale (padding block / inline):
  *   base  12px 24px
  *   --sm   8px 16px
- *   --xs   8px 12px
+ *   --xs   4px 12px
  * ────────────────────────────────────────────────────────────────── */
   /* NOTE: gap + padding use raw px — intentional component-internal constants
    matching the original design spec. Not token-derived. */
@@ -146,7 +146,7 @@
   }
 
   .btn--xs {
-    padding: 8px 12px;
+    padding: 4px 12px;
     font-size: var(--fs-xs);
   }
 
@@ -2395,33 +2395,50 @@
     transform: translateY(0);
   }
 
-  /* ── Bar inner layout ────────────────────────────────────── */
+  /* ── Bar inner layout (two-row: controls + actions) ───────── */
   .tc-bar-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  /* ── Controls row: single non-wrapping row on desktop ────── */
+  .tc-controls {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     flex-wrap: nowrap;
-    gap: 10px 16px;
-    padding: 8px 16px;
-    overflow-x: auto;
+    gap: 10px 10px;
+    padding: 8px 12px;
   }
-  /* Tablet + mobile: wrap sections, right-align, close at bottom-left */
-  @media (max-width: 1023px) {
-    .theme-customizer-bar {
-      position: relative;
-    }
-    .tc-bar-inner {
+  .tc-controls > .tc-section {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .tc-controls > .tc-section .tc-toggle-group {
+    flex-wrap: nowrap;
+  }
+
+  /* ── Actions row: close left, reset right ────────────────── */
+  .tc-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 8px;
+    border-top: var(--border-width-thin) solid var(--input);
+  }
+  .tc-actions-spacer {
+    flex: 1 1 0%;
+  }
+
+  /* Tablet + mobile: groups wrap, actions stick to bottom */
+  @media (max-width: 1099px) {
+    .tc-controls {
       flex-wrap: wrap;
       justify-content: flex-start;
-      padding: 12px 16px 48px 16px;
+      padding: 12px 16px;
       gap: 10px 14px;
       overflow-x: visible;
-    }
-    .tc-bar-close {
-      position: absolute;
-      bottom: 10px;
-      left: 16px;
-      margin-left: 0;
     }
     .tc-divider {
       display: none;
@@ -2452,7 +2469,9 @@
   /* ── Divider between groups ──────────────────────────────── */
   .tc-divider {
     width: 1px;
+    flex-shrink: 0;
     align-self: stretch;
+    min-height: 32px;
     background: var(--input);
   }
 
@@ -2470,8 +2489,8 @@
   .tc-toggle-btn {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 10px;
+    gap: 4px;
+    padding: 5px 7px;
     border: none;
     background: none;
     border-radius: 0;
@@ -2526,7 +2545,7 @@
     gap: 6px;
   }
   .tc-radius-slider {
-    width: 80px;
+    width: 60px;
     -webkit-appearance: none;
     appearance: none;
     height: 5px;
@@ -2568,7 +2587,7 @@
     gap: 6px;
   }
   .tc-depth-slider {
-    width: 70px;
+    width: 55px;
     -webkit-appearance: none;
     appearance: none;
     height: 5px;
@@ -2616,19 +2635,20 @@
 
   /* ── WCAG preview panel ────────────────────────────── */
   .tc-wcag-section {
-    min-width: 120px;
+    min-width: 100px;
+    margin-left: auto;
   }
   .tc-wcag-grid {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
   .tc-wcag-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 11px;
+    gap: 5px;
+    font-size: 10px;
     line-height: 1.1;
   }
   .tc-wcag-label {

@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: "2.0"
-updated: 2026-03-25T21:15:00Z
+updated: 2026-03-25T23:00:00Z
 
 memories:
 
@@ -179,6 +179,11 @@ memories:
     type: reference
     path: audits/250325-design-system-audit.md
     description: "Design system audit of SPA — score 71/100, 19 issues. P0: muted-foreground dark contrast, primary contrast, ink-muted unregistered. P1: type scale 18% adoption, text-chip 284 hardcoded."
+
+  - id: audits/250325-wcag-neometric-tokens
+    type: reference
+    path: audits/250325-wcag-neometric-tokens.html
+    description: "Static HTML contrast report: Neometric base tokens (oklch L³). Fails: primary-fg/primary light+dark, destructive-fg/destructive light, muted-fg/bg dark (marginal)."
 
   # ── sessions (this session) ──
   - id: conventions/theme-color-system
