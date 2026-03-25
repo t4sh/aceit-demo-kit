@@ -3,16 +3,29 @@ id: context/hero-token-migration
 type: context
 title: Hero-04 Token Migration — --h-* to shadcn canonical
 description: >-
-  Complete mapping for replacing 16 scoped --h-* tokens with shadcn canonical
-  names + 7 new extended tokens. Hatching kept with new names.
+  COMPLETE (25 Mar 2026). hero-04, tokens.css, nav-03, components use --background/--gold/--hero-*.
+  Remaining legacy labels: ds-token-map hero table updated; grep .agent-memory for historical --h-* mentions.
 tags: [hero, tokens, migration, shadcn, canonical, hatching]
 created: 2026-03-25
-updated: 2026-03-25
-status: active
+updated: 2026-03-26
+status: archived
 expires: 2026-04-08
 ---
 
-## Token Mapping: --h-* → canonical
+## Completion record
+
+| Area | Status |
+|------|--------|
+| `tokens.css` | `--hero-*`, `--gold`, `--panel-*`; no `--h-*` definitions |
+| `hero-04.njk` | Canonical + extended tokens only (see file header comment) |
+| `src/` runtime | No `var(--h-*)` — only CDS docs had legacy names **until** ds-token-map refresh |
+| `components.css` | Uses `--hero-hatch-*` / `--hero-backdrop-*` (comment cleanup done) |
+
+Optional follow-up: refresh `.agent-memory/project/hero-v2-krawler.md` and convention docs that still describe `--h-*` as current.
+
+---
+
+## Token Mapping: --h-* → canonical (reference)
 
 ### Direct replacements (use existing standard tokens)
 
@@ -56,15 +69,13 @@ expires: 2026-04-08
 | `--code` | SDK code block bg | `oklch(0.10 0 0)` | `oklch(0.10 0 0)` |
 | `--code-header` | Code block header bg | `oklch(0.14 0 0)` | `oklch(0.14 0 0)` |
 
-## Files to modify
+## Files touched (done)
 
-1. **tokens.css** — Delete all 16 `--h-*` definitions (light + dark). Add 7 new extended tokens: `--gold`, `--panel-overlay`, `--panel-foreground`, `--hero-backdrop-left/right`, `--hero-hatch-left/right/spacing/width`.
-2. **hero-04.njk** — Replace all `style="color: var(--h-*)"` with Tailwind classes or new token refs.
-3. **hero-05.njk** — Same pattern as hero-04.
-4. **nav-03.njk** — Replace `var(--h-bg, ...)` → `var(--background)`, `var(--h-gold, ...)` → `var(--gold)`, `var(--h-panel-text, ...)` → `var(--panel-foreground)`, `var(--h-sidebar, ...)` → `var(--sidebar)`, `var(--h-text, ...)` → `var(--foreground)`.
-5. **nav-profile.js** — Replace `var(--h-panel-text, ...)` → `var(--panel-foreground)`.
-6. **components.css** — Replace `--h-hatch-left/right` → `--hero-hatch-left/right`, `--h-backdrop-left/right` → `--hero-backdrop-left/right`.
-7. **base.njk (@theme block)** — Register new extended tokens if needed for Tailwind utility generation.
+1. **tokens.css** — Extended hero + panel + gold tokens; `--h-*` removed.
+2. **hero-04.njk** / **hero-05.njk** — Canonical tokens.
+3. **nav-03.njk** / **nav-profile.js** — `--gold`, `--panel-foreground`, etc.
+4. **components.css** — `--hero-hatch-*`, `--hero-backdrop-*`.
+5. **ds-token-map.njk** — Hero palette table shows current token **names** (not legacy `--h-*`).
 
 ## Impact assessment
 

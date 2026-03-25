@@ -3,12 +3,11 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Full project audit complete. Footer reorg planned. SPA fixes done.
-  Dashboard polished. Placeholder stubs identified. Dead data flagged.
-tags: [current, priorities, footer, audit, cleanup, remaining]
+  Full codebase audit 96/100. Footer + hero token migrations done on tree. P0 git commit, P1 lockfile + ESLint; dead paths verified absent Mar 25.
+tags: [current, priorities, audit, cleanup, remaining]
 source: claude-app
 created: 2026-03-24
-updated: 2026-03-25
+updated: 2026-03-26
 status: active
 expires: 2026-04-08
 ---
@@ -20,14 +19,15 @@ expires: 2026-04-08
 - **13 coming-soon stubs** (placeholder pages)
 - **11 custom data pages** (gates, reputation, templates, audit, webhooks, agent-guide, 7 CDS pages)
 - **181 total built pages** (includes paginated agent/job/user detail pages)
-- **Audit score:** 93/100
+- **Audit score:** 96/100 (`.agent-memory/audits/250325-full-codebase-audit.md`)
 - **SPA:** ~170 KB gzip (1645 KB raw), 53 static pages + JSON data
 - **Theme customizer:** 5 presets (Neometric, Claude, Cyberpunk, Twitter, Fubatalist)
 - **Color derivation:** 28 oklch relative-color expressions, 6 base accents → all fills/on-fills auto-derived
 
 ## Recently Completed (25 Mar)
 
-- Footer reorganization: 5 balanced columns, 4 new stub pages, footer.json synced
+- Footer reorganization: 5 columns in `footer-01.njk`; `footer.json` removed
+- Hero-04 palette: `--h-*` removed from runtime; `--gold`, `--hero-*`, shadcn aliases in `tokens.css` / hero / nav-03
 - Theme presets updated: Claude, Cyberpunk, Twitter (from tweakcn), Fubatalist (standard-only proof)
 - Color derivation wired into tokens.css (78→12 hand-tuned tokens)
 - ds-token-map.njk updated with derivation patterns, hue family map, live derivation chain
@@ -39,45 +39,44 @@ expires: 2026-04-08
 - tokens-neometric-backup.css created for rollback
 - Design system audit (71/100) and SPA design critique (74/100) completed
 
-## Gaps & Issues Found
+## Verified absent on tree (25 Mar 2026)
 
-### Dead Data / Orphaned Files
-1. **`footer.json`** — 3-group structure (Product/Resources/Company) with 4 broken links (/pricing/, /changelog/, /guides/, /blog/). Template `footer-01.njk` ignores this file entirely and hardcodes all links. Must update or remove.
-2. **`all-agents.json`** — Near-identical copy of `agents.json` (1 byte difference). Not referenced by any template. Safe to delete.
-3. **`reveal.js`** — Gutted placeholder ("REMOVED — observer.js is a strict superset"). Safe to delete from version control.
+Audit-listed **safe deletes** and **review-then-delete** sections are **not present** under `src/`:
 
-### Unused Section Templates
-4. **`features-01.njk`** — Not used by any page
-5. **`footer-02.njk`** — Minimal footer variant, never included
-6. **`hero-01.njk`** — Original hero, superseded by hero-02/03/04/05
-7. **`nav-02.njk`** — Centered logo variant, never included
+- `_data/activity-feed.json`, `audit-log.json`, `all-agents.json`, `pages/index-A.json`, `footer.json`
+- `assets/js/reveal.js`
+- `sections/features/features-01.njk`, `footer/footer-02.njk`, `hero/hero-01.njk`, `nav/nav-02.njk`
+- ~~`agents/_agent-card.njk`~~ — was missing and broke build; **restored** (required by `agent-registry-page.njk`, `agent-grid-01.njk`)
 
-### Footer Issues (Detailed in footer-reorg-plan.md)
-8. **Hardcoded footer** — footer-01.njk has 5 columns with randomly grouped links
-9. **Missing from footer:** /bookmarks/, /messages/, /notifications/, /settings/
-10. **"Register" link** is a dupe of Dashboard
-11. **No filler/corporate links** (Blog, Press, Partners, Status) for realism
+Root `wcag-before-after.html` — not in repo (artifact under `.agent-memory/audits/` if needed).
 
-### Build / Deploy
-12. **Uncommitted changes** — All work from recent sessions needs git commit
-13. **FUSE passthrough copy errors** persist (templates compile fine)
-14. **package-lock.json** — Has ARM64 binaries from Cowork VM; must regenerate on local machine before deploy
+## Remaining gaps
 
-### Missing Pages for Footer Plan
-15. **4 new stub pages needed:** /blog/, /press/, /partners/, /status/
+### Build / deploy
+1. **Uncommitted changes** — Commit from **IDE** only (`feedback/git-from-ide-only.md`)
+2. **FUSE passthrough copy errors** — may still occur in VM; templates compile locally
+3. **`package-lock.json`** — Regenerate on local machine before deploy (not Cowork ARM)
+
+### Design-system audit (96/100)
+4. Template **border widths** vs token scale; **reduced-motion** on additional keyframes
+5. **ESLint** — 31 warnings (optional cleanup)
+6. Root **`design-system-audit.md`** — remove or point to `.agent-memory/audits/250325-full-codebase-audit.md` if it still exists
+
+### Memory / docs drift
+7. Some `.agent-memory/*` prose still mentions **`--h-*`** historically — see `hero-token-migration.md` completion note
 
 ## Remaining To-Dos
 
 ### P0 — Blocking
-1. Git commit all outstanding changes
-2. ~~Footer reorganization~~ ✅ Complete — 5 columns, 4 stubs, footer.json synced
+1. Git commit all outstanding changes (IDE only)
+2. ~~Footer reorganization~~ ✅ See `context/footer-reorg-plan.md` (archived)
 3. ~~Build:all + SPA verification~~ ✅ All 3 outputs clean (181 pages, 170KB gzip SPA)
 
 ### P1 — Active
-4. Hero-04 token scoping — remap --h-* to shadcn canonical names (IN PROGRESS)
-5. Delete dead files: all-agents.json, reveal.js
-6. Decide on unused sections: archive or delete features-01, footer-02, hero-01, nav-02
-7. Regenerate package-lock.json on local machine
+4. ~~Hero-04 token migration~~ ✅ Runtime `--h-*` gone; CDS table aligned (`ds-token-map.njk`)
+5. ~~Dead file cleanup (audit list)~~ ✅ Paths verified absent — no action on this branch
+6. Regenerate **package-lock.json** on local machine before deploy
+7. Optional: sweep **ESLint warnings**; audit **border** / **reduced-motion** follow-ups
 
 ### P2 — Enhancements
 8. ~~Token redistribution plan (Fubatalist preset for CDS)~~ ✅ Complete

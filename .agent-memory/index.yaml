@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: '2.0'
-updated: 2026-03-25T23:45:00Z
+updated: 2026-03-26T00:00:00Z
 
 memories:
   # ── user ──
@@ -74,19 +74,19 @@ memories:
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: 'Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify.'
+    description: 'Audit 96/100. Footer + hero migrations done; audit dead paths absent on tree. P0 git (IDE); P1 lockfile, optional ESLint + border/reduced-motion.'
     expires: 2026-04-08
 
   - id: context/hero-token-migration
     type: context
     path: context/hero-token-migration.md
-    description: 'Hero-04 --h-* token migration to shadcn canonical. 16 scoped tokens → 5 standard + 7 extended. Hatching kept with --hero-* prefix. Gold derived from primary.'
+    description: '[ARCHIVED] --h-* removal complete; canonical + --gold/--hero-* in tokens.css. CDS table updated. Some older memory files may still mention --h-* historically.'
     expires: 2026-04-08
 
   - id: context/footer-reorg-plan
     type: context
     path: context/footer-reorg-plan.md
-    description: 'Footer reorg: 5 balanced columns (Platform, Resources, Explore, Admin, Company). 4 new stub pages needed. footer.json is dead data with 4 broken links.'
+    description: '[ARCHIVED] IA spec — implemented in footer-01.njk; footer.json removed; blog/press/partners/status stubs exist.'
     expires: 2026-04-08
 
   # ── reference ──
