@@ -37,7 +37,7 @@
   };
 
   /**
-   * Compute derivative proto-kit tokens that have no direct shadcn equivalent.
+   * Compute derivative atari-kit tokens that have no direct shadcn equivalent.
    * These are generated from the preset's core token values.
    * @param {Object} values - the light or dark token map from the preset
    * @returns {Object} additional token key→value pairs to apply
@@ -110,12 +110,16 @@
         var pH = parseFloat(pm[3]);
         if (isDark) {
           /* dark: deeper, richer version of primary hue */
-          extras['--hero-backdrop-right'] = 'oklch(0.50 ' + Math.min(0.30, pC * 1.3).toFixed(2) + ' ' + pH + ')';
-          extras['--hero-hatch-right'] = 'oklch(0.40 ' + Math.min(0.25, pC * 1.1).toFixed(2) + ' ' + pH + ' / 0.30)';
+          extras['--hero-backdrop-right'] =
+            'oklch(0.50 ' + Math.min(0.3, pC * 1.3).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] =
+            'oklch(0.40 ' + Math.min(0.25, pC * 1.1).toFixed(2) + ' ' + pH + ' / 0.30)';
         } else {
           /* light: muted darker version of primary hue */
-          extras['--hero-backdrop-right'] = 'oklch(0.58 ' + Math.min(0.25, pC).toFixed(2) + ' ' + pH + ')';
-          extras['--hero-hatch-right'] = 'oklch(0.50 ' + Math.min(0.22, pC * 0.9).toFixed(2) + ' ' + pH + ' / 0.30)';
+          extras['--hero-backdrop-right'] =
+            'oklch(0.58 ' + Math.min(0.25, pC).toFixed(2) + ' ' + pH + ')';
+          extras['--hero-hatch-right'] =
+            'oklch(0.50 ' + Math.min(0.22, pC * 0.9).toFixed(2) + ' ' + pH + ' / 0.30)';
         }
       }
     }
@@ -133,7 +137,7 @@
         '--shadow': '4px 4px 0 var(--border)',
         '--shadow-md': '3px 3px 0 var(--border)',
         '--shadow-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
-        /* ── Proto-kit canonical aliases (components.css reads these) ── */
+        /* ── Atari-kit canonical aliases (components.css reads these) ── */
         '--shadow-base': '4px 4px 0 var(--border)',
         '--shadow-hover': '6px 6px 0 var(--border)',
         '--shadow-neo-sm': '2px 2px 0 var(--border)',
@@ -1038,7 +1042,7 @@
     var isDark = document.documentElement.classList.contains('dark');
     var values = isDark ? preset.dark : preset.light;
 
-    /* 4. Apply all token values + propagate to canonical proto-kit tokens */
+    /* 4. Apply all token values + propagate to canonical atari-kit tokens */
     var overrides = {};
     if (values) {
       Object.keys(values).forEach(function (k) {
@@ -1055,7 +1059,7 @@
       });
     }
 
-    /* 4b. Compute and apply derivative proto-kit tokens */
+    /* 4b. Compute and apply derivative atari-kit tokens */
     if (values) {
       var derivatives = computeDerivativeTokens(values);
       Object.keys(derivatives).forEach(function (dk) {

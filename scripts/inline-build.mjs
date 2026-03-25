@@ -1099,7 +1099,7 @@ ${shellAfterHash}
       }
 
       // Dispatch custom event for any other listeners
-      document.dispatchEvent(new CustomEvent('proto-kit:page-loaded'));
+      document.dispatchEvent(new CustomEvent('atarikit:page-loaded'));
     }
 
     function navigate(route) {
