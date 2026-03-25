@@ -6,16 +6,27 @@
 
 {% set marqueeWords = marqueeWords or ['PROTO', '/', 'OBSERVE', '/', 'REASON', '/', 'ACT', '/', 'ITERATE'] %}
 
-<section id="marquee-bridge" class="bg-background transition-[background] duration-300 overflow-hidden">
+<section
+  id="marquee-bridge"
+  class="bg-background transition-[background] duration-300 overflow-hidden"
+>
   <div class="overflow-hidden py-5 border-y border-[oklch(0.5_0_0/0.06)]">
     <div class="marquee-track flex whitespace-nowrap" aria-hidden="true">
       {# Double the words for seamless loop #}
       {% for pass in range(0, 2) %}
         {% for word in marqueeWords %}
           {% if word == '/' %}
-            <span class="font-heading text-[clamp(2rem,4vw,3rem)] font-black text-primary px-3 leading-none">/</span>
+            <span
+              class="font-heading text-[clamp(2rem,4vw,3rem)] font-black text-primary px-3 leading-none"
+            >
+              /
+            </span>
           {% else %}
-            <span class="font-heading text-[clamp(3rem,6vw,4.5rem)] font-black uppercase px-4 leading-none transition-colors duration-300 {{ 'text-foreground/20' if loop.index0 % 2 == 1 else 'text-foreground' }}">{{ word }}</span>
+            <span
+              class="font-heading text-[clamp(3rem,6vw,4.5rem)] font-black uppercase px-4 leading-none transition-colors duration-300 {{ 'text-foreground/20' if loop.index0 % 2 == 1 else 'text-foreground' }}"
+            >
+              {{ word }}
+            </span>
           {% endif %}
         {% endfor %}
       {% endfor %}

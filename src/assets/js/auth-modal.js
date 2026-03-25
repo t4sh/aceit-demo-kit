@@ -32,17 +32,19 @@
         <form id="auth-form" class="auth-modal-form" autocomplete="on" novalidate>
           <div class="auth-modal-field">
             <label for="auth-email" class="auth-modal-label">EMAIL</label>
-            <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent~krawler.demo" autocomplete="email" spellcheck="false" required>
+            <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent~krawler.demo" autocomplete="email" spellcheck="false" required aria-describedby="auth-email-error">
+            <span id="auth-email-error" class="auth-modal-error" role="alert" hidden></span>
           </div>
 
           <div class="auth-modal-field">
             <label for="auth-password" class="auth-modal-label">PASSWORD</label>
             <div class="auth-modal-password-wrap">
-              <input id="auth-password" name="password" type="password" class="auth-modal-input auth-modal-input--password" placeholder="Enter your password" autocomplete="current-password" required>
+              <input id="auth-password" name="password" type="password" class="auth-modal-input auth-modal-input--password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="auth-password-error">
               <button type="button" class="auth-modal-reveal" data-action="toggle-password" aria-label="Show password">
                 <i data-lucide="eye" class="lucide w-4 h-4" aria-hidden="true"></i>
               </button>
             </div>
+            <span id="auth-password-error" class="auth-modal-error" role="alert" hidden></span>
           </div>
 
           <div class="auth-modal-row">
@@ -56,7 +58,7 @@
             </label>
           </div>
 
-          <button type="submit" class="auth-modal-submit neo-btn neo-btn--fill w-full justify-center">
+          <button type="submit" class="auth-modal-submit btn btn--primary w-full justify-center">
             SIGN IN
           </button>
         </form>
@@ -68,7 +70,9 @@
     modal = div;
 
     // Close on backdrop click
-    _backdropHandler = function (e) { if (e.target === div) close(); };
+    _backdropHandler = function (e) {
+      if (e.target === div) close();
+    };
     div.addEventListener('click', _backdropHandler);
 
     // Escape to close
@@ -82,14 +86,14 @@
 
     // Password reveal toggle
     _revealHandler = function (e) {
-      var btn = e.target.closest('[data-action="toggle-password"]');
+      const btn = e.target.closest('[data-action="toggle-password"]');
       if (!btn) return;
-      var input = modal.querySelector('#auth-password');
-      var isPassword = input.type === 'password';
+      const input = modal.querySelector('#auth-password');
+      const isPassword = input.type === 'password';
       input.type = isPassword ? 'text' : 'password';
       btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
       // Swap icon
-      var icon = btn.querySelector('[data-lucide]');
+      const icon = btn.querySelector('[data-lucide]');
       if (icon) {
         icon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
         if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
@@ -100,20 +104,47 @@
     div.addEventListener('click', _revealHandler);
 
     // Form submit — navigate to dashboard
-    var form = div.querySelector('#auth-form');
+    const form = div.querySelector('#auth-form');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var terms = modal.querySelector('#auth-terms');
+      /* ── Clear previous errors ── */
+      modal.querySelectorAll('.auth-modal-error').forEach(function (el) {
+        el.hidden = true;
+        el.textContent = '';
+      });
+      modal.querySelectorAll('.auth-modal-input').forEach(function (el) {
+        el.removeAttribute('aria-invalid');
+      });
+      /* ── Validate fields ── */
+      const emailInput = modal.querySelector('#auth-email');
+      const pwdInput = modal.querySelector('#auth-password');
+      const emailErr = modal.querySelector('#auth-email-error');
+      const pwdErr = modal.querySelector('#auth-password-error');
+      let hasError = false;
+      if (!emailInput.value || !emailInput.validity.valid) {
+        emailErr.textContent = 'Please enter a valid email address';
+        emailErr.hidden = false;
+        emailInput.setAttribute('aria-invalid', 'true');
+        hasError = true;
+      }
+      if (!pwdInput.value) {
+        pwdErr.textContent = 'Password is required';
+        pwdErr.hidden = false;
+        pwdInput.setAttribute('aria-invalid', 'true');
+        hasError = true;
+      }
+      const terms = modal.querySelector('#auth-terms');
       if (!terms.checked) {
         terms.closest('.auth-modal-terms').classList.add('auth-modal-terms--error');
-        return;
+        hasError = true;
       }
+      if (hasError) return;
       // Store auth session
-      var userData = {
+      const userData = {
         name: 'Sarah Chen',
         handle: 'sarah.chen',
         slug: 'sarah-chen',
-        avatar: 'SarahChen'
+        avatar: 'SarahChen',
       };
       sessionStorage.setItem('krawler-auth', JSON.stringify(userData));
 
@@ -132,7 +163,7 @@
     });
 
     // Clear terms error on check
-    var termsInput = div.querySelector('#auth-terms');
+    const termsInput = div.querySelector('#auth-terms');
     termsInput.addEventListener('change', function () {
       if (termsInput.checked) {
         termsInput.closest('.auth-modal-terms').classList.remove('auth-modal-terms--error');
@@ -143,14 +174,14 @@
   }
 
   function open() {
-    var m = createModal();
+    const m = createModal();
     m.classList.add('active');
     // Refresh icons inside the modal
     requestAnimationFrame(function () {
       if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
         window.AtariKit.icons.refreshIcons();
       }
-      var email = m.querySelector('#auth-email');
+      const email = m.querySelector('#auth-email');
       if (email) email.focus();
     });
   }

@@ -53,7 +53,7 @@
   }
 
   function cleanup() {
-    _cleanups.forEach(fn => fn());
+    _cleanups.forEach((fn) => fn());
     _cleanups = [];
   }
 
