@@ -546,32 +546,33 @@ permalink: /cds/token-map/
       </div>
     </section>
 
-    <!-- Section 3: Hero Custom Tokens -->
+    <!-- Section 3: Hero extended + canonical (legacy --h-* removed from tokens.css) -->
     {%
       set heroTokensLight = [
-        { name: "--h-bg", value: "oklch(0.96 0.008 75)" },
-        { name: "--h-sidebar", value: "oklch(0.93 0.01 75)" },
-        { name: "--h-text", value: "oklch(0.20 0 0)" },
-        { name: "--h-gold", value: "oklch(0.55 0.06 55)" },
-        { name: "--h-gold-50", value: "oklch(0.55 0.06 55 / 0.5)" },
-        { name: "--h-text-muted", value: "oklch(0.40 0 0)" },
-        { name: "--h-border", value: "oklch(0.88 0.012 75)" },
-        { name: "--h-ghost", value: "oklch(0 0 0 / 0.08)" },
-        { name: "--h-panel-text", value: "oklch(0.20 0 0)" },
-        { name: "--h-backdrop-left", value: "oklch(0.88 0.015 75)" },
-        { name: "--h-backdrop-right", value: "oklch(0.45 0.20 25)" },
-        { name: "--h-hatch-left", value: "oklch(0.80 0.025 75 / 0.45)" },
-        { name: "--h-hatch-right", value: "oklch(0.35 0.18 25 / 0.35)" },
-        { name: "--hero-flip-a", value: "oklch(0.38 0.15 264)" },
-        { name: "--hero-flip-b", value: "oklch(0.52 0.16 55)" }
+        { name: "--background", value: "var(--background)" },
+        { name: "--sidebar", value: "var(--sidebar)" },
+        { name: "--foreground", value: "var(--foreground)" },
+        { name: "--gold", value: "var(--gold)" },
+        { name: "--muted-foreground", value: "var(--muted-foreground)" },
+        { name: "--border", value: "var(--border)" },
+        { name: "--panel-overlay", value: "var(--panel-overlay)" },
+        { name: "--panel-foreground", value: "var(--panel-foreground)" },
+        { name: "--hero-backdrop-left", value: "var(--hero-backdrop-left)" },
+        { name: "--hero-backdrop-right", value: "var(--hero-backdrop-right)" },
+        { name: "--hero-hatch-left", value: "var(--hero-hatch-left)" },
+        { name: "--hero-hatch-right", value: "var(--hero-hatch-right)" },
+        { name: "--hero-flip-a", value: "var(--hero-flip-a)" },
+        { name: "--hero-flip-b", value: "var(--hero-flip-b)" }
       ]
     %}
 
     <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-2">Hero-04 — Krawler Custom Palette</h2>
+      <h2 class="text-3xl font-bold mb-2">Hero-04 — palette (canonical + extended)</h2>
       <p class="text-muted-foreground mb-8">
-        The hero section uses a hardcoded palette independent of the main theme. These tokens power
-        the 3-column hero layout.
+        Hero-04 / nav-03 use shadcn-aligned tokens plus <code class="font-mono text-xs">--gold</code>,
+        <code class="font-mono text-xs">--panel-*</code>, and <code class="font-mono text-xs">--hero-*</code>
+        (hatching / backdrops). Legacy <code class="font-mono text-xs">--h-*</code> names were removed —
+        see <code class="font-mono text-xs">.agent-memory/context/hero-token-migration.md</code> for the map.
       </p>
 
       <h3 class="text-xl font-semibold mb-4 text-foreground">Light Palette</h3>
@@ -887,8 +888,8 @@ permalink: /cds/token-map/
           <p class="text-sm text-muted-foreground">
             <strong>Exceptions (unique hue, not derived):</strong>
             --module-logistics (195 teal), --module-quality (350 magenta), --module-devops (240
-            desaturated blue), --module-analytics (darker blue variant). Hero-04 palette (--h-*) is
-            scoped and not theme-swappable.
+            desaturated blue), --module-analytics (darker blue variant). Hero extended tokens
+            (--gold, --hero-*) are scoped; base surfaces use the same shadcn stack as the rest of the site.
           </p>
         </div>
       </div>
