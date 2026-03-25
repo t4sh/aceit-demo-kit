@@ -40,7 +40,7 @@
                   <span class="hero-flip-strip" id="hero-flip-strip">
                     {%- for word in words -%}
                       <span
-                        class="hero-flip-face{% if loop.first %}hero-flip-visible{% endif %}"
+                        class="hero-flip-face{% if loop.first %} hero-flip-visible{% endif %}"
                         style="color: var({% if loop.index0 % 2 == 0 %}--hero-flip-a{% else %}--hero-flip-b{% endif %});"
                       >
                         {{ word }}

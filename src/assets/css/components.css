@@ -194,7 +194,7 @@
   /* ── BUTTON DESTRUCTIVE ────────────────────────────────────── */
   .btn--destructive {
     background: var(--destructive);
-    color: var(--chip-fg-on-light);
+    color: var(--destructive-foreground);
     border-color: var(--destructive);
     box-shadow: var(--shadow-neo-hover);
   }

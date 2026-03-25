@@ -12,7 +12,8 @@
       "Bash(node -e \"try { JSON.parse\\(require\\(''''fs''''\\).readFileSync\\(''''out/assets/js/search-index.json'''',''''utf8''''\\)\\); console.log\\(''''VALID JSON''''\\) } catch\\(e\\) { console.log\\(''''INVALID:'''', e.message\\) }\")",
       "Bash(node scripts/inline-build.mjs)",
       "Bash(git commit:*)",
-      "Bash(gh pr:*)"
+      "Bash(gh pr:*)",
+      "Bash(grep -E '\\\\.\\(json|yaml\\)$')"
     ]
   }
 }

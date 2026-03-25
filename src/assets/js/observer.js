@@ -70,7 +70,7 @@
     // ── Observer for below-fold elements ──
     if (!deferred.length) return;
 
-    var observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       function (entries) {
         // Collect only newly-intersecting entries this callback
         const entering = [];

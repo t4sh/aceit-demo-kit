@@ -82,7 +82,7 @@
   --primary-foreground: oklch(0.15 0.04 55); /* dark warm — WCAG AA 7.4:1 on primary */
 
   /* ── Extended accent colors + Destructive ─────────────────────────────────────────── */
-  --destructive: oklch(0.53 0.22 25); /* deepened for WCAG AA 5.3:1 w/ white fg */
+  --destructive: oklch(0.53 0.22 25); /* deepened for WCAG AA — uses destructive-foreground */
   --accent-orange: oklch(0.68 0.2 45);
   --accent-blue: oklch(0.55 0.2 264);
   --accent-amber: oklch(0.78 0.17 85);
