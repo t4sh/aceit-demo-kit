@@ -7,3 +7,7 @@ node_modules/
 .eleventy-cache/
 *.min.js
 *.min.css
+
+# Dynamic tag syntax confuses the Jinja template parser
+src/_includes/macros/button.njk
+src/_includes/sections/footer/footer-01.njk

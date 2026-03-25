@@ -6,10 +6,10 @@
  * Re-initializes on SPA page transitions via atarikit:page-loaded.
  */
 (function () {
-  var nav = document.getElementById('main-nav');
+  const nav = document.getElementById('main-nav');
   if (!nav) return;
 
-  var observer = null;
+  let observer = null;
 
   function init() {
     // Disconnect any previous observer
@@ -18,7 +18,7 @@
       observer = null;
     }
 
-    var hero = document.getElementById('hero');
+    const hero = document.getElementById('hero');
 
     if (!hero) {
       // No hero on this page — always show solid nav
@@ -29,13 +29,16 @@
     // Hero present — remove solid state and observe
     nav.classList.remove('nav-scrolled');
 
-    observer = new IntersectionObserver(function (entries) {
-      nav.classList.toggle('nav-scrolled', !entries[0].isIntersecting);
-    }, {
-      // Trigger when hero top passes the nav bottom (64px = nav height)
-      rootMargin: '-64px 0px 0px 0px',
-      threshold: 0
-    });
+    observer = new IntersectionObserver(
+      function (entries) {
+        nav.classList.toggle('nav-scrolled', !entries[0].isIntersecting);
+      },
+      {
+        // Trigger when hero top passes the nav bottom (64px = nav height)
+        rootMargin: '-64px 0px 0px 0px',
+        threshold: 0,
+      }
+    );
 
     observer.observe(hero);
   }

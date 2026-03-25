@@ -1,14 +1,20 @@
 /**
  * IntersectionObserver for .reveal elements.
- * Stagger-in animation (150ms delay per child index).
+ * Stagger-in animation per viewport batch (not absolute DOM index).
  * Adds .visible class on intersection.
  * One-shot by default.
  * Re-inits on `atarikit:page-loaded` event.
+ *
+ * Safety: elements already in the viewport on init are revealed
+ * immediately (staggered) via a sync getBoundingClientRect pass,
+ * so they never stay invisible if the observer callback is delayed.
  */
 (function () {
   if (!('IntersectionObserver' in window)) {
     // Fallback: show everything immediately
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      el.classList.add('visible');
+    });
     return;
   }
 
@@ -16,52 +22,95 @@
 
   function init() {
     // Disconnect any previous observer
-    if (_observer) { _observer.disconnect(); _observer = null; }
+    if (_observer) {
+      _observer.disconnect();
+      _observer = null;
+    }
 
-    const elements = document.querySelectorAll('.reveal');
+    const elements = document.querySelectorAll('.reveal:not(.visible)');
     if (!elements.length) return;
 
     // Check for prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      elements.forEach(el => el.classList.add('visible'));
+      elements.forEach(function (el) {
+        el.classList.add('visible');
+      });
       return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
+    // ── Immediate pass: reveal elements already in the viewport ──
+    // Uses sync getBoundingClientRect — reliable in all contexts.
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const deferred = []; // elements below the fold → hand off to observer
+    let batchIdx = 0;
 
-          // Get index of this element among .reveal siblings
-          const parent = el.parentElement;
-          let childIndex = 0;
-          if (parent) {
-            const revealSiblings = Array.from(parent.querySelectorAll('.reveal'));
-            childIndex = revealSiblings.indexOf(el);
-          }
+    elements.forEach(function (el) {
+      const rect = el.getBoundingClientRect();
+      // In viewport (with 120px look-ahead below fold)
+      if (rect.top < vh + 120 && rect.bottom > 0) {
+        const staggerMs = parseInt(el.dataset.staggerDelay || '80', 10);
+        const cappedIdx = Math.min(batchIdx, 6);
+        const delay = cappedIdx * staggerMs;
+        if (delay > 0) {
+          setTimeout(function () {
+            el.classList.add('visible');
+          }, delay);
+        } else {
+          el.classList.add('visible');
+        }
+        batchIdx++;
+      } else {
+        deferred.push(el);
+      }
+    });
 
-          // Stagger delay per child index — configurable via data-stagger-delay on .reveal element (default 150ms)
-          const staggerMs = parseInt(el.dataset.staggerDelay || '150', 10);
-          const delay = childIndex * staggerMs;
+    // ── Observer for below-fold elements ──
+    if (!deferred.length) return;
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        // Collect only newly-intersecting entries this callback
+        const entering = [];
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) entering.push(entries[i]);
+        }
+        if (!entering.length) return;
+
+        for (let j = 0; j < entering.length; j++) {
+          const el = entering[j].target;
+
+          // Stagger per batch position, NOT absolute sibling index.
+          // Cap at 6 items of stagger (480ms max).
+          const staggerMs = parseInt(el.dataset.staggerDelay || '80', 10);
+          const cappedIndex = Math.min(j, 6);
+          const delay = cappedIndex * staggerMs;
 
           if (delay > 0) {
-            setTimeout(() => el.classList.add('visible'), delay);
+            (function (target, d) {
+              setTimeout(function () {
+                target.classList.add('visible');
+              }, d);
+            })(el, delay);
           } else {
             el.classList.add('visible');
           }
 
-          // One-shot by default: unobserve after first trigger
+          // One-shot: unobserve after first trigger
           observer.unobserve(el);
         }
-      });
-    }, {
-      threshold: 0.05,
-      rootMargin: '0px 0px 120px 0px'
-    });
+      },
+      {
+        threshold: 0.05,
+        rootMargin: '0px 0px 120px 0px',
+      }
+    );
 
-    elements.forEach(el => observer.observe(el));
+    deferred.forEach(function (el) {
+      observer.observe(el);
+    });
     _observer = observer;
   }
 
@@ -77,10 +126,13 @@
 
   // Cleanup on page unload
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
-    if (_observer) { _observer.disconnect(); _observer = null; }
+    if (_observer) {
+      _observer.disconnect();
+      _observer = null;
+    }
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   window.AtariKit = window.AtariKit || {};
-  window.AtariKit.observer = { init };
+  window.AtariKit.observer = { init: init };
 })();

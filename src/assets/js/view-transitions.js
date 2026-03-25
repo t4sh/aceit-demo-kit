@@ -6,8 +6,8 @@
  * Forward clicks → scroll to top.  Back/forward → restore saved position.
  */
 (function () {
-  var STORAGE_KEY = '__scrollPositions';
-  var MAX_ENTRIES = 3;
+  const STORAGE_KEY = '__scrollPositions';
+  const MAX_ENTRIES = 3;
 
   function getStore() {
     try {
@@ -18,28 +18,30 @@
   }
 
   function saveScroll() {
-    var store = getStore();
+    const store = getStore();
     store[location.href] = window.scrollY;
 
     // Prune to last MAX_ENTRIES (keep most recently touched)
-    var keys = Object.keys(store);
+    const keys = Object.keys(store);
     if (keys.length > MAX_ENTRIES) {
       // Remove oldest entries (first inserted)
-      var excess = keys.length - MAX_ENTRIES;
-      for (var i = 0; i < excess; i++) {
+      const excess = keys.length - MAX_ENTRIES;
+      for (let i = 0; i < excess; i++) {
         delete store[keys[i]];
       }
     }
 
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch (e) { /* storage full — ignore */ }
+    } catch (e) {
+      /* storage full — ignore */
+    }
   }
 
   function isBackForward() {
     // Modern API
     if (performance && performance.getEntriesByType) {
-      var nav = performance.getEntriesByType('navigation');
+      const nav = performance.getEntriesByType('navigation');
       if (nav.length && nav[0].type === 'back_forward') return true;
     }
     // Fallback for older browsers
@@ -55,7 +57,7 @@
   });
 
   // Also save on scroll-end (debounced) so we don't lose position on sudden unload
-  var scrollTimer;
+  let scrollTimer;
   function handleScroll() {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(saveScroll, 150);
@@ -67,9 +69,9 @@
     if (location.hash) return; // let hash anchors work normally
 
     if (isBackForward()) {
-      var store = getStore();
-      var saved = store[location.href];
-      if (saved != null) {
+      const store = getStore();
+      const saved = store[location.href];
+      if (saved !== null && saved !== undefined) {
         // Small delay so layout settles (Tailwind CDN compile, etc.)
         requestAnimationFrame(function () {
           window.scrollTo(0, saved);

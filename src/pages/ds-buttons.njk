@@ -1,148 +1,199 @@
 ---
 layout: layouts/page.njk
-title: "Buttons — Design System"
+title: 'Buttons — Design System'
 navVariant: nav-01
 footerVariant: footer-01
 permalink: /cds/buttons/
 ---
 
 {# ════════════════════════════════════════════════════════════════
-   BUTTON SYSTEM DEMO — Exhaustive showcase of every neo-btn variant
+   BUTTON SYSTEM DEMO — Exhaustive showcase of every btn variant
+   Canonical naming: .btn, .btn--primary, .btn--outline, .btn--destructive,
+   .btn--secondary, .btn--ghost, .btn--link
    Used for accessibility audits and contrast verification.
    ════════════════════════════════════════════════════════════════ #}
 
 <section class="py-10">
   <div class="container mx-auto px-6">
-
-    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">&larr; Back to Crucent Design System</a>
+    <a
+      href="/cds/"
+      class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
+    >
+      &larr; Back to Crucent Design System
+    </a>
 
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Button System Demo</h1>
-      <p class="text-lg text-muted-foreground">Every button variant in the design system, shown on page background and card surfaces for contrast verification.</p>
+      <p class="text-lg text-muted-foreground">
+        Every button variant in the design system — primary, outline, secondary, ghost, link,
+        destructive — in all sizes (xs to lg, plus icon-only). Shown on page background and card
+        surfaces for contrast verification.
+      </p>
     </div>
 
     {# ── 1. DEFAULT (OUTLINE) — All Sizes ─────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Default / Outline</h2>
-    <p class="text-sm text-muted-foreground mb-4">Base <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn</code> — transparent background, border-colored text, offset shadow.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Base
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn</code>
+      — transparent background, border-colored text, offset shadow.
+    </p>
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
-      <button class="neo-btn" type="button">Base</button>
-      <button class="neo-btn neo-btn--sm" type="button">Small</button>
-      <button class="neo-btn neo-btn--xs" type="button">Extra-small</button>
+      <button class="btn" type="button">Base</button>
+      <button class="btn btn--sm" type="button">Small</button>
+      <button class="btn btn--xs" type="button">Extra-small</button>
     </div>
 
     <div class="neo-card p-6 mb-4">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-end gap-4">
-        <button class="neo-btn" type="button">Base</button>
-        <button class="neo-btn neo-btn--sm" type="button">Small</button>
-        <button class="neo-btn neo-btn--xs" type="button">Extra-small</button>
+        <button class="btn" type="button">Base</button>
+        <button class="btn btn--sm" type="button">Small</button>
+        <button class="btn btn--xs" type="button">Extra-small</button>
       </div>
     </div>
 
     {# Explicit outline class #}
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">Explicit <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--outline</code></p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      Explicit
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--outline</code>
+    </p>
     <div class="flex flex-wrap items-end gap-4 mb-12">
-      <button class="neo-btn neo-btn--outline" type="button">Outline Base</button>
-      <button class="neo-btn neo-btn--outline neo-btn--sm" type="button">Outline SM</button>
-      <button class="neo-btn neo-btn--outline neo-btn--xs" type="button">Outline XS</button>
+      <button class="btn btn--outline" type="button">Outline Base</button>
+      <button class="btn btn--outline btn--sm" type="button">Outline SM</button>
+      <button class="btn btn--outline btn--xs" type="button">Outline XS</button>
     </div>
 
-    {# ── 2. FILL VARIANT ──────────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Fill (Primary CTA)</h2>
-    <p class="text-sm text-muted-foreground mb-4">Uses <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--fill</code> — accent background, accent-fg text, heavier shadow.</p>
+    {# ── 2. PRIMARY VARIANT (was: Fill) ──────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Primary (CTA)</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Uses
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--primary</code>
+      — accent background, accent-fg text, heavier shadow.
+    </p>
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
-      <button class="neo-btn neo-btn--fill" type="button">Fill Base</button>
-      <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">Fill SM</button>
-      <button class="neo-btn neo-btn--fill neo-btn--xs" type="button">Fill XS</button>
+      <button class="btn btn--primary" type="button">Primary Base</button>
+      <button class="btn btn--primary btn--sm" type="button">Primary SM</button>
+      <button class="btn btn--primary btn--xs" type="button">Primary XS</button>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-end gap-4">
-        <button class="neo-btn neo-btn--fill" type="button">Fill Base</button>
-        <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">Fill SM</button>
-        <button class="neo-btn neo-btn--fill neo-btn--xs" type="button">Fill XS</button>
+        <button class="btn btn--primary" type="button">Primary Base</button>
+        <button class="btn btn--primary btn--sm" type="button">Primary SM</button>
+        <button class="btn btn--primary btn--xs" type="button">Primary XS</button>
       </div>
     </div>
 
     {# ── 3. STATES ────────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">3 — Interactive States</h2>
-    <p class="text-sm text-muted-foreground mb-4">Hover and active states are live — interact to test. Disabled state uses <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">disabled</code> attribute.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Hover and active states are live — interact to test. Disabled state uses
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">disabled</code>
+      attribute.
+    </p>
 
     <h3 class="text-lg font-bold mb-3">Default variant states</h3>
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap items-center gap-4 mb-4">
-      <button class="neo-btn" type="button">Default</button>
-      <button class="neo-btn" type="button" disabled>Disabled</button>
-      <button class="neo-btn" type="button" aria-disabled="true">aria-disabled</button>
+      <button class="btn" type="button">Default</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+      <button class="btn" type="button" aria-disabled="true">aria-disabled</button>
     </div>
 
     <div class="neo-card p-6 mb-6">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-center gap-4">
-        <button class="neo-btn" type="button">Default</button>
-        <button class="neo-btn" type="button" disabled>Disabled</button>
+        <button class="btn" type="button">Default</button>
+        <button class="btn" type="button" disabled>Disabled</button>
       </div>
     </div>
 
-    <h3 class="text-lg font-bold mb-3">Fill variant states</h3>
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <h3 class="text-lg font-bold mb-3">Primary variant states</h3>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap items-center gap-4 mb-4">
-      <button class="neo-btn neo-btn--fill" type="button">Fill Default</button>
-      <button class="neo-btn neo-btn--fill" type="button" disabled>Fill Disabled</button>
-      <button class="neo-btn neo-btn--fill" type="button" aria-disabled="true">Fill aria-disabled</button>
+      <button class="btn btn--primary" type="button">Primary Default</button>
+      <button class="btn btn--primary" type="button" disabled>Primary Disabled</button>
+      <button class="btn btn--primary" type="button" aria-disabled="true">
+        Primary aria-disabled
+      </button>
     </div>
 
     <div class="neo-card p-6 mb-6">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-center gap-4">
-        <button class="neo-btn neo-btn--fill" type="button">Fill Default</button>
-        <button class="neo-btn neo-btn--fill" type="button" disabled>Fill Disabled</button>
+        <button class="btn btn--primary" type="button">Primary Default</button>
+        <button class="btn btn--primary" type="button" disabled>Primary Disabled</button>
       </div>
     </div>
 
     <h3 class="text-lg font-bold mb-3">Outline variant states</h3>
     <div class="flex flex-wrap items-center gap-4 mb-12">
-      <button class="neo-btn neo-btn--outline" type="button">Outline Default</button>
-      <button class="neo-btn neo-btn--outline" type="button" disabled>Outline Disabled</button>
+      <button class="btn btn--outline" type="button">Outline Default</button>
+      <button class="btn btn--outline" type="button" disabled>Outline Disabled</button>
     </div>
 
     {# ── 4. WITH ICONS ────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">4 — With Icons</h2>
-    <p class="text-sm text-muted-foreground mb-4">Buttons contain a Lucide icon + text label. <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">gap: 8px</code> handles spacing.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Buttons contain a Lucide icon + text label.
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">gap: 8px</code>
+      handles spacing.
+    </p>
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap items-end gap-4 mb-4">
-      <button class="neo-btn neo-btn--fill" type="button">
+      <button class="btn btn--primary" type="button">
         <i data-lucide="plus" class="w-4 h-4"></i>
         Add New
       </button>
-      <button class="neo-btn neo-btn--sm" type="button">
+      <button class="btn btn--sm" type="button">
         <i data-lucide="download" class="w-4 h-4"></i>
         Export
       </button>
-      <button class="neo-btn neo-btn--xs" type="button">
+      <button class="btn btn--xs" type="button">
         <i data-lucide="settings" class="w-3.5 h-3.5"></i>
         Settings
       </button>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-end gap-4">
-        <button class="neo-btn neo-btn--fill" type="button">
+        <button class="btn btn--primary" type="button">
           <i data-lucide="rocket" class="w-4 h-4"></i>
           Deploy
         </button>
-        <button class="neo-btn" type="button">
+        <button class="btn" type="button">
           <i data-lucide="eye" class="w-4 h-4"></i>
           Preview
         </button>
-        <button class="neo-btn neo-btn--outline neo-btn--xs" type="button">
+        <button class="btn btn--outline btn--xs" type="button">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           Delete
         </button>
@@ -151,46 +202,58 @@ permalink: /cds/buttons/
 
     {# ── 5. AS LINKS ──────────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">5 — As Links (&lt;a&gt;)</h2>
-    <p class="text-sm text-muted-foreground mb-4">Buttons can be anchors for navigation actions. Same classes apply to <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">&lt;a&gt;</code> tags.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Buttons can be anchors for navigation actions. Same classes apply to
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">&lt;a&gt;</code>
+      tags.
+    </p>
 
     <div class="flex flex-wrap items-end gap-4 mb-4">
-      <a href="#" class="neo-btn neo-btn--fill" role="button">Link Fill</a>
-      <a href="#" class="neo-btn" role="button">Link Outline</a>
-      <a href="#" class="neo-btn neo-btn--sm" role="button">Link SM</a>
+      <a href="#" class="btn btn--primary" role="button">Link Primary</a>
+      <a href="#" class="btn" role="button">Link Outline</a>
+      <a href="#" class="btn btn--sm" role="button">Link SM</a>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-end gap-4">
-        <a href="#" class="neo-btn neo-btn--fill" role="button">Link Fill</a>
-        <a href="#" class="neo-btn" role="button">Link Default</a>
+        <a href="#" class="btn btn--primary" role="button">Link Primary</a>
+        <a href="#" class="btn" role="button">Link Default</a>
       </div>
     </div>
 
     {# ── 6. BUTTON GROUP CONTEXT ──────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">6 — Button Groups (Typical Usage)</h2>
-    <p class="text-sm text-muted-foreground mb-4">One fill CTA + one or more outline secondaries — the recommended pattern.</p>
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      6 — Button Groups (Typical Usage)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      One primary CTA + one or more outline/secondary — the recommended pattern.
+    </p>
 
     <div class="neo-card p-6 mb-4">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Form actions</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Form actions
+      </p>
       <div class="flex flex-wrap items-center gap-3">
-        <button class="neo-btn neo-btn--fill" type="button">Submit</button>
-        <button class="neo-btn" type="button">Cancel</button>
+        <button class="btn btn--primary" type="button">Submit</button>
+        <button class="btn" type="button">Cancel</button>
       </div>
     </div>
 
     <div class="neo-card p-6 mb-4">
       <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Toolbar</p>
       <div class="flex flex-wrap items-center gap-3">
-        <button class="neo-btn neo-btn--fill neo-btn--sm" type="button">
+        <button class="btn btn--primary btn--sm" type="button">
           <i data-lucide="plus" class="w-4 h-4"></i>
           New Agent
         </button>
-        <button class="neo-btn neo-btn--sm" type="button">
+        <button class="btn btn--sm" type="button">
           <i data-lucide="filter" class="w-4 h-4"></i>
           Filters
         </button>
-        <button class="neo-btn neo-btn--sm" type="button">
+        <button class="btn btn--sm" type="button">
           <i data-lucide="download" class="w-4 h-4"></i>
           Export
         </button>
@@ -198,68 +261,401 @@ permalink: /cds/buttons/
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">Destructive action</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Destructive action
+      </p>
       <div class="flex flex-wrap items-center gap-3">
-        <button class="neo-btn neo-btn--danger" type="button">Confirm Delete</button>
-        <button class="neo-btn" type="button">Keep</button>
+        <button class="btn btn--destructive" type="button">Confirm Delete</button>
+        <button class="btn" type="button">Keep</button>
       </div>
     </div>
 
-    {# ── 7. DANGER VARIANT ──────────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Danger (Destructive Actions)</h2>
-    <p class="text-sm text-muted-foreground mb-4"><code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--danger</code> — Red fill for irreversible / destructive actions. Hover inverts to dark bg with red text + shadow.</p>
+    {# ── 7. SECONDARY VARIANT ────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      7 — Secondary (Subdued Actions)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--secondary</code>
+      — Surface-tinted background for Cancel, Back, Dismiss. Sits alongside a primary CTA without
+      competing.
+    </p>
 
-    <div class="flex flex-wrap items-center gap-4 mb-4">
-      <button class="neo-btn neo-btn--danger" type="button">Delete Account</button>
-      <button class="neo-btn neo-btn--danger neo-btn--sm" type="button">Remove</button>
-      <button class="neo-btn neo-btn--danger neo-btn--xs" type="button">Revoke</button>
-      <button class="neo-btn neo-btn--danger" type="button" disabled>Disabled</button>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="flex flex-wrap items-end gap-4 mb-4">
+      <button class="btn btn--secondary" type="button">Cancel</button>
+      <button class="btn btn--secondary btn--sm" type="button">Back</button>
+      <button class="btn btn--secondary btn--xs" type="button">Dismiss</button>
+      <button class="btn btn--secondary" type="button" disabled>Disabled</button>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <button class="neo-btn neo-btn--danger" type="button">Permanently Remove</button>
-        <button class="neo-btn neo-btn--danger neo-btn--sm" type="button">Reject</button>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-end gap-4">
+        <button class="btn btn--secondary" type="button">Cancel</button>
+        <button class="btn btn--secondary btn--sm" type="button">Skip</button>
       </div>
     </div>
 
-    {# ── 8. LOADING STATE ───────────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Loading State</h2>
-    <p class="text-sm text-muted-foreground mb-4"><code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn--loading</code> — Spinner replaces label, pointer-events disabled. Wrap the text content in <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.neo-btn-label</code>.</p>
+    {# ── 8. GHOST VARIANT ──────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Ghost (Minimal Actions)</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--ghost</code>
+      — Borderless and shadowless. Only reveals background on hover. For toolbar actions, icon-only
+      buttons, inline actions.
+    </p>
 
-    <div class="flex flex-wrap items-center gap-4 mb-4">
-      <button class="neo-btn neo-btn--loading" type="button"><span class="neo-btn-label">Default Loading</span></button>
-      <button class="neo-btn neo-btn--fill neo-btn--loading" type="button"><span class="neo-btn-label">Submitting…</span></button>
-      <button class="neo-btn neo-btn--danger neo-btn--loading" type="button"><span class="neo-btn-label">Deleting…</span></button>
-      <button class="neo-btn neo-btn--outline neo-btn--loading" type="button"><span class="neo-btn-label">Saving…</span></button>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="flex flex-wrap items-end gap-4 mb-4">
+      <button class="btn btn--ghost" type="button">Ghost</button>
+      <button class="btn btn--ghost btn--sm" type="button">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        Settings
+      </button>
+      <button class="btn btn--ghost btn--xs" type="button">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        Close
+      </button>
+      <button class="btn btn--ghost" type="button" disabled>Disabled</button>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <button class="neo-btn neo-btn--fill neo-btn--loading neo-btn--sm" type="button"><span class="neo-btn-label">Processing</span></button>
-        <button class="neo-btn neo-btn--danger neo-btn--loading neo-btn--sm" type="button"><span class="neo-btn-label">Removing</span></button>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-end gap-4">
+        <button class="btn btn--ghost" type="button">
+          <i data-lucide="more-horizontal" class="w-4 h-4"></i>
+          More
+        </button>
+        <button class="btn btn--ghost btn--sm" type="button">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Copy
+        </button>
       </div>
     </div>
 
-    {# ── 9. FOCUS RING TEST ───────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">9 — Focus Ring (Tab to test)</h2>
-    <p class="text-sm text-muted-foreground mb-4">Tab through buttons to verify <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">:focus-visible</code> outline at 3px width, 2px offset.</p>
+    {# ── 9. LINK VARIANT ───────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      9 — Link (Inline Navigation)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--link</code>
+      — Text-only with underline. Primary-colored. No border or shadow. For inline navigation
+      actions.
+    </p>
 
-    <div class="flex flex-wrap items-center gap-4 mb-4">
-      <button class="neo-btn" type="button">Tab to me</button>
-      <button class="neo-btn neo-btn--fill" type="button">Then me</button>
-      <button class="neo-btn neo-btn--outline" type="button">And me</button>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="flex flex-wrap items-end gap-4 mb-4">
+      <button class="btn btn--link" type="button">Learn more</button>
+      <button class="btn btn--link btn--sm" type="button">View docs</button>
+      <button class="btn btn--link btn--xs" type="button">Details</button>
+      <button class="btn btn--link" type="button" disabled>Disabled</button>
     </div>
 
     <div class="neo-card p-6 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
-      <div class="flex flex-wrap items-center gap-4">
-        <button class="neo-btn" type="button">Focus here</button>
-        <button class="neo-btn neo-btn--fill" type="button">Focus here too</button>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-end gap-4">
+        <button class="btn btn--link" type="button">Read full article</button>
+        <button class="btn btn--link btn--sm" type="button">See all</button>
       </div>
     </div>
 
+    {# ── 10. SIZE VARIANTS ───────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">10 — All Sizes (XS to LG)</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Full size range:
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--xs</code>
+      ,
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--sm</code>
+      , default,
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--lg</code>
+      . Icon-only buttons:
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--icon</code>
+      ,
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--icon-sm</code>
+      ,
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--icon-xs</code>
+      .
+    </p>
+
+    <h3 class="text-lg font-bold mb-3">Text buttons — all sizes</h3>
+    <div class="flex flex-wrap items-end gap-4 mb-6">
+      <button class="btn btn--primary btn--xs" type="button">XS Primary</button>
+      <button class="btn btn--primary btn--sm" type="button">SM Primary</button>
+      <button class="btn btn--primary" type="button">Default Primary</button>
+      <button class="btn btn--primary btn--lg" type="button">LG Primary</button>
+    </div>
+
+    <h3 class="text-lg font-bold mb-3">Icon-only buttons</h3>
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <button class="btn btn--icon-xs" type="button">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+      <button class="btn btn--icon-sm" type="button">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+      </button>
+      <button class="btn btn--icon" type="button">
+        <i data-lucide="plus" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="neo-card p-6 mb-4">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Ghost icon buttons on card
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--ghost btn--icon-xs" type="button">
+          <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+        </button>
+        <button class="btn btn--ghost btn--icon-sm" type="button">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+        </button>
+        <button class="btn btn--ghost btn--icon" type="button">
+          <i data-lucide="share-2" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Primary icon buttons on card
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--primary btn--icon-xs" type="button">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+        </button>
+        <button class="btn btn--primary btn--icon-sm" type="button">
+          <i data-lucide="play" class="w-4 h-4"></i>
+        </button>
+        <button class="btn btn--primary btn--icon" type="button">
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    {# ── 11. UPDATED BUTTON GROUPS ─────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      11 — Button Groups (Updated Patterns)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Recommended combinations using the full variant set.
+    </p>
+
+    <div class="neo-card p-6 mb-4">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Form actions — primary + secondary
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--primary" type="button">Save Changes</button>
+        <button class="btn btn--secondary" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-4">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Toolbar — primary + ghost actions
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--primary btn--sm" type="button">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          New Agent
+        </button>
+        <button class="btn btn--ghost btn--sm" type="button">
+          <i data-lucide="filter" class="w-4 h-4"></i>
+          Filters
+        </button>
+        <button class="btn btn--ghost btn--sm" type="button">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-4">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Destructive confirmation — destructive + ghost
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--destructive" type="button">Confirm Delete</button>
+        <button class="btn btn--ghost" type="button">Keep</button>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        Inline — link + ghost
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="btn btn--link" type="button">View documentation</button>
+        <span class="text-muted-foreground">or</span>
+        <button class="btn btn--ghost btn--sm" type="button">Skip for now</button>
+      </div>
+    </div>
+
+    {# ── 12. DESTRUCTIVE VARIANT ──────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      12 — Destructive (Danger Actions)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--destructive</code>
+      — Red fill for irreversible / destructive actions. Hover inverts to dark bg with red text +
+      shadow.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <button class="btn btn--destructive" type="button">Delete Account</button>
+      <button class="btn btn--destructive btn--sm" type="button">Remove</button>
+      <button class="btn btn--destructive btn--xs" type="button">Revoke</button>
+      <button class="btn btn--destructive" type="button" disabled>Disabled</button>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <button class="btn btn--destructive" type="button">Permanently Remove</button>
+        <button class="btn btn--destructive btn--sm" type="button">Reject</button>
+      </div>
+    </div>
+
+    {# ── 13. LOADING STATE ───────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">13 — Loading State</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn--loading</code>
+      — Spinner replaces label, pointer-events disabled. Wrap the text content in
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">.btn-label</code>
+      .
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <button class="btn btn--loading" type="button">
+        <span class="btn-label">Default Loading</span>
+      </button>
+      <button class="btn btn--primary btn--loading" type="button">
+        <span class="btn-label">Submitting…</span>
+      </button>
+      <button class="btn btn--destructive btn--loading" type="button">
+        <span class="btn-label">Deleting…</span>
+      </button>
+      <button class="btn btn--outline btn--loading" type="button">
+        <span class="btn-label">Saving…</span>
+      </button>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <button class="btn btn--primary btn--loading btn--sm" type="button">
+          <span class="btn-label">Processing</span>
+        </button>
+        <button class="btn btn--destructive btn--loading btn--sm" type="button">
+          <span class="btn-label">Removing</span>
+        </button>
+      </div>
+    </div>
+
+    {# ── 14. FOCUS RING TEST ───────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      14 — Focus Ring (Tab to test)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Tab through buttons to verify
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">:focus-visible</code>
+      outline at 3px width, 2px offset.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      <button class="btn" type="button">Tab to me</button>
+      <button class="btn btn--primary" type="button">Then me</button>
+      <button class="btn btn--outline" type="button">And me</button>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <button class="btn" type="button">Focus here</button>
+        <button class="btn btn--primary" type="button">Focus here too</button>
+      </div>
+    </div>
+
+    {# ── 15. NAMING REFERENCE ─────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">15 — Naming Reference</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Canonical class names and their legacy equivalents (both work during migration).
+    </p>
+
+    <div class="neo-card p-6 mb-12 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-border text-left">
+            <th class="py-2 pr-4 font-bold">Canonical</th>
+            <th class="py-2 pr-4 font-bold">Legacy</th>
+            <th class="py-2 font-bold">Role</th>
+          </tr>
+        </thead>
+        <tbody class="font-mono text-xs">
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn</td>
+            <td class="py-2 font-sans text-sm">Base class</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--primary</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--fill</td>
+            <td class="py-2 font-sans text-sm">Primary CTA</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--outline</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--outline</td>
+            <td class="py-2 font-sans text-sm">Outline (default)</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--destructive</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--danger</td>
+            <td class="py-2 font-sans text-sm">Destructive/danger</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--secondary</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--secondary</td>
+            <td class="py-2 font-sans text-sm">Subdued surface</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--ghost</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--ghost</td>
+            <td class="py-2 font-sans text-sm">Borderless/invisible</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--link</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--link</td>
+            <td class="py-2 font-sans text-sm">Text-only underline</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">.btn--sm / --xs / --lg</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--sm / --xs / --lg</td>
+            <td class="py-2 font-sans text-sm">Size modifiers</td>
+          </tr>
+          <tr>
+            <td class="py-2 pr-4">.btn--icon / --icon-sm / --icon-xs</td>
+            <td class="py-2 pr-4 text-muted-foreground">.neo-btn--icon / --icon-sm / --icon-xs</td>
+            <td class="py-2 font-sans text-sm">Icon-only sizes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>

@@ -6,9 +6,9 @@ pagination:
   data: agents
   size: 1
   alias: agent
-permalink: "/agent/{{ agent.id }}/"
+permalink: '/agent/{{ agent.id }}/'
 eleventyComputed:
-  title: "{{ agent.name }} — Crucent"
+  title: '{{ agent.name }} — Crucent'
 ---
 
 {% include "sections/agents/agent-detail.njk" %}
