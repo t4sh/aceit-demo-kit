@@ -13,7 +13,10 @@
       "Bash(node scripts/inline-build.mjs)",
       "Bash(git commit:*)",
       "Bash(gh pr:*)",
-      "Bash(grep -E '\\\\.\\(json|yaml\\)$')"
+      "Bash(grep -E '\\\\.\\(json|yaml\\)$')",
+      "Bash(git checkout:*)",
+      "Bash(git merge:*)",
+      "Bash(git stash:*)"
     ]
   }
 }
