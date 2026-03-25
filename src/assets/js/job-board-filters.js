@@ -212,10 +212,9 @@
     return String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   }
 
-  /* ── Active filter chip markup (pre-version style) ───────── */
-  function chipMarkup(label, chipStyle, onclickJs, extraClass) {
+  /* ── Active filter chip markup (delegated — no inline onclick) ─ */
+  function chipMarkup(label, chipStyle, action, value, extraClass) {
     const xcls = extraClass ? ' ' + extraClass : '';
-    const onclickAttr = onclickJs.replace(/"/g, '&quot;');
     return (
       '<span class="job-board-filter-chip neo-chip neo-chip--md gap-1 pr-1 max-w-[min(100%,18rem)] border-2' +
       xcls +
@@ -225,9 +224,9 @@
       '<span class="truncate text-left normal-case tracking-normal font-semibold">' +
       escHtml(label) +
       '</span>' +
-      '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" onclick="' +
-      onclickAttr +
-      '">' +
+      '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" data-filter-action="' +
+      escHtml(action) +
+      '"' + (value != null ? ' data-filter-value="' + escHtml(value) + '"' : '') + '>' +
       '<i data-lucide="x" class="lucide w-3.5 h-3.5"></i>' +
       '</button></span>'
     );
@@ -246,7 +245,7 @@
         chipMarkup(
           'Search: ' + q,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          'event.preventDefault();event.stopPropagation();removeJobFilter("search")'
+          'remove-job-filter', 'search'
         )
       );
     }
@@ -266,9 +265,7 @@
         chipMarkup(
           modName,
           chipStyle,
-          "event.preventDefault();event.stopPropagation();removeJobFilter('module','" +
-            escJsStr(modId) +
-            "')"
+          'remove-job-filter', 'module:' + modId
         )
       );
     });
@@ -280,9 +277,7 @@
         chipMarkup(
           ps.label,
           'background:' + ps.bg + ';color:' + ps.fg + ';border-color:' + ps.bg,
-          "event.preventDefault();event.stopPropagation();removeJobFilter('priority','" +
-            escJsStr(pr) +
-            "')",
+          'remove-job-filter', 'priority:' + pr,
           'job-priority-filter-chip'
         )
       );
@@ -294,9 +289,7 @@
         chipMarkup(
           'Type: ' + t,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          "event.preventDefault();event.stopPropagation();removeJobFilter('type','" +
-            escJsStr(t) +
-            "')"
+          'remove-job-filter', 'type:' + t
         )
       );
     });
@@ -307,9 +300,7 @@
         chipMarkup(
           'Experience: ' + ex,
           'background:var(--job-filter-exp-bg);color:var(--job-filter-exp-fg);border-color:var(--job-filter-exp-border)',
-          "event.preventDefault();event.stopPropagation();removeJobFilter('exp','" +
-            escJsStr(ex) +
-            "')"
+          'remove-job-filter', 'exp:' + ex
         )
       );
     });
@@ -318,7 +309,7 @@
       parts.push(
         '<button type="button" class="job-board-filter-chip neo-chip neo-chip--md gap-1 max-w-[min(100%,18rem)] border-2 cursor-pointer transition-colors hover:bg-ink hover:text-surface hover:border-ink" ' +
           'style="min-height:30px;background:var(--secondary);border-color:var(--border);color:var(--muted-foreground)" ' +
-          'onclick="event.preventDefault();event.stopPropagation();clearAllJobFilters()">' +
+          'data-filter-action="clear-all-job-filters">' +
           '<span class="truncate text-left normal-case tracking-normal font-semibold">Clear all</span>' +
           '</button>'
       );
@@ -522,6 +513,23 @@
   /* ── Re-init on SPA page load ──────────────────────────── */
   document.addEventListener('atarikit:page-loaded', init);
 
+  /* ── Delegated chip action handler ───────────────────── */
+  function handleChipAction(e) {
+    var btn = e.target.closest('[data-filter-action]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var action = btn.getAttribute('data-filter-action');
+    var val = btn.getAttribute('data-filter-value') || '';
+    if (action === 'clear-all-job-filters') {
+      window.clearAllJobFilters();
+    } else if (action === 'remove-job-filter') {
+      var parts = val.split(':');
+      window.removeJobFilter(parts[0], parts.slice(1).join(':'));
+    }
+  }
+  document.addEventListener('click', handleChipAction);
+
   /* ── Cleanup on page unload ────────────────────────────── */
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
     if (closeClickHandler) {
@@ -530,13 +538,11 @@
     document.removeEventListener('keydown', handleEscape);
     document.removeEventListener('input', handleFilterInput);
     document.removeEventListener('change', handleFilterInput);
+    document.removeEventListener('click', handleChipAction);
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
   /* ── Namespace ────────────────────────────────────────── */
-  /* Global window.* functions are kept because dynamically generated
-     chip onclick handlers reference them by name. AtariKit namespace
-     mirrors them for programmatic access. */
   window.AtariKit = window.AtariKit || {};
   window.AtariKit.jobBoardFilters = {
     init,

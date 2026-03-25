@@ -14,14 +14,14 @@ expires: 2026-04-08
 
 ## Project Snapshot (25 Mar 2026)
 
-- **41 page templates** → 39 unique routes + search-index JSON
+- **47 page templates** → unique routes + search-index JSON
 - **17 real pages** with section compositions
 - **13 coming-soon stubs** (placeholder pages)
 - **11 custom data pages** (gates, reputation, templates, audit, webhooks, agent-guide, 7 CDS pages)
-- **181 total built pages** (includes paginated agent/job/user detail pages)
+- **184 total built pages** (includes paginated agent/job/user detail pages)
 - **Audit score:** 96/100 (`.agent-memory/audits/250325-full-codebase-audit.md`)
-- **SPA:** ~170 KB gzip (1645 KB raw), 53 static pages + JSON data
-- **Theme customizer:** 5 presets (Neometric, Claude, Cyberpunk, Twitter, Fubatalist)
+- **SPA:** ~191 KB gzip (1782 KB raw), 56 static pages + JSON data
+- **Theme customizer:** 4 presets (Neometric, Luminist, Dietro, Stammi)
 - **Color derivation:** 28 oklch relative-color expressions, 6 base accents → all fills/on-fills auto-derived
 
 ## Recently Completed (25 Mar)

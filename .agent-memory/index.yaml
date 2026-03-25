@@ -36,18 +36,18 @@ memories:
   - id: project/build-status
     type: project
     path: project/build-status.md
-    description: 'Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip.'
+    description: 'Five audits (95→78→93→92→96/100). Terser+LightningCSS. 3 build formats. 184 pages. SPA ~170 KB gzip. ESLint/Stylelint/Prettier clean.'
 
   - id: project/hero-v2-krawler
     type: project
     path: project/hero-v2-krawler.md
-    description: 'Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, backdrop fills. All bugs fixed. Theme Customizer UX overhaul complete.'
+    description: 'Hero V2 (Krawler design): hero-04/05, nav-03, canonical tokens (--hero-*, --gold — old --h-* removed). Flex layout, CSS pseudo bleed. All bugs fixed. Theme Customizer two-row bar complete.'
     status: active
 
   - id: project/theme-customizer
     type: project
     path: project/theme-customizer.md
-    description: 'Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle. UX overhaul complete: full-width bottom bar, inline close button.'
+    description: 'Theme customizer: 5 presets, shadow/border/radius controls, mode toggle. Two-row layout (controls + actions). WCAG right-aligned. 1099px responsive breakpoint.'
 
   - id: project/token-system
     type: project
@@ -93,7 +93,7 @@ memories:
   - id: reference/architecture
     type: reference
     path: reference/architecture.md
-    description: '11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 29 pages, 24 sections, 16 JS modules.'
+    description: '11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 47 pages, 42 sections, 20 JS modules, 3 macros. 333 tokens (220 light, 113 dark).'
 
   - id: reference/basecoat-compat
     type: reference

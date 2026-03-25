@@ -1,3 +1,16 @@
+---
+id: reference/theme-derivation-strategy
+type: reference
+title: "Theme Derivation Strategy: tweakcn → AtariKit"
+description: >-
+  Architecture spec v2: generic tweakcn→AtariKit derivation. 7 layers (surface, border, shadow, typography, buttons, WCAG). Chroma gate, accent exemption, surface ladder, font category detection.
+tags: [theme, derivation, tweakcn, tokens, wcag]
+source: claude-code
+created: 2026-03-25
+updated: 2026-03-25
+status: active
+---
+
 # Theme Derivation Strategy: tweakcn → AtariKit Material Surface Mapping
 
 **Date**: 25 March 2026

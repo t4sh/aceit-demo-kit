@@ -1,5 +1,5 @@
 ---
-name: Theme Derivation v2 + Phase 2 Complete
+id: sessions/250325-theme-derivation-v2
 description: "Phase 1.5 (v2 guards) + Phase 2 (shadow tier scaling, font role mapping, heading metrics) all implemented and build-verified. CDS shadows/typography pages created. Strategy doc updated."
 type: session
 ---
