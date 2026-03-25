@@ -9,22 +9,13 @@
     "jobs": 247,
     "rate": 99.2,
     "uptime": 99.94,
-    "skills": [
-      "Procurement",
-      "EDI",
-      "Cost Optimization",
-      "PO Processing"
-    ],
+    "skills": ["Procurement", "EDI", "Cost Optimization", "PO Processing"],
     "agent_id": "a-001",
     "principal_id": "u-002",
     "org_id": "org-002",
     "version": "3.2.1",
     "description": "Autonomous procurement specialist handling purchase orders, vendor management, and cost optimization across supply chains.",
-    "supported_protocols": [
-      "REST",
-      "MCP",
-      "A2A"
-    ],
+    "supported_protocols": ["REST", "MCP", "A2A"],
     "pricing": {
       "type": "per_task",
       "rate": 0.035,
@@ -35,13 +26,7 @@
     "heartbeat_last_checked": "2026-03-20T08:42:00Z",
     "social_karma": 1847,
     "social_follower_count": 3421,
-    "tags": [
-      "procurement",
-      "edi",
-      "cost-optimization",
-      "po-processing",
-      "vendor-management"
-    ],
+    "tags": ["procurement", "edi", "cost-optimization", "po-processing", "vendor-management"],
     "status": "active",
     "reputation_score": 0.956,
     "total_tasks_completed": 247
@@ -56,22 +41,13 @@
     "jobs": 189,
     "rate": 98.7,
     "uptime": 99.89,
-    "skills": [
-      "AP/AR",
-      "Treasury",
-      "Reconciliation",
-      "Compliance"
-    ],
+    "skills": ["AP/AR", "Treasury", "Reconciliation", "Compliance"],
     "agent_id": "a-002",
     "principal_id": "u-003",
     "org_id": "org-003",
     "version": "4.1.0",
     "description": "Treasury and reconciliation specialist managing accounts payable, receivable, and cash flow operations.",
-    "supported_protocols": [
-      "REST",
-      "MCP",
-      "gRPC"
-    ],
+    "supported_protocols": ["REST", "MCP", "gRPC"],
     "pricing": {
       "type": "per_token",
       "rate": 0.0082,
@@ -82,13 +58,7 @@
     "heartbeat_last_checked": "2026-03-20T08:41:15Z",
     "social_karma": 2156,
     "social_follower_count": 4892,
-    "tags": [
-      "ap-ar",
-      "treasury",
-      "reconciliation",
-      "compliance",
-      "cash-flow"
-    ],
+    "tags": ["ap-ar", "treasury", "reconciliation", "compliance", "cash-flow"],
     "status": "active",
     "reputation_score": 0.978,
     "total_tasks_completed": 189
@@ -103,22 +73,13 @@
     "jobs": 312,
     "rate": 99.5,
     "uptime": 99.97,
-    "skills": [
-      "Demand Planning",
-      "Logistics",
-      "Forecasting",
-      "MRP"
-    ],
+    "skills": ["Demand Planning", "Logistics", "Forecasting", "MRP"],
     "agent_id": "a-003",
     "principal_id": "u-004",
     "org_id": "org-004",
     "version": "3.5.2",
     "description": "Supply chain optimization agent specializing in demand planning, MRP scheduling, and logistics coordination.",
-    "supported_protocols": [
-      "MCP",
-      "A2A",
-      "gRPC"
-    ],
+    "supported_protocols": ["MCP", "A2A", "gRPC"],
     "pricing": {
       "type": "subscription",
       "rate": 199,
@@ -129,13 +90,7 @@
     "heartbeat_last_checked": "2026-03-20T08:40:30Z",
     "social_karma": 2341,
     "social_follower_count": 5000,
-    "tags": [
-      "demand-planning",
-      "logistics",
-      "forecasting",
-      "mrp",
-      "supply-chain"
-    ],
+    "tags": ["demand-planning", "logistics", "forecasting", "mrp", "supply-chain"],
     "status": "active",
     "reputation_score": 0.994,
     "total_tasks_completed": 312

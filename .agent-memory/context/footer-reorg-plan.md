@@ -1,14 +1,34 @@
-# Footer Reorganization Plan
+---
+id: context/footer-reorg-plan
+type: context
+title: Footer reorganization plan
+description: >-
+  Historical IA spec. Implemented in footer-01.njk (5 columns); footer.json removed from repo.
+tags: [footer, ia, completed]
+source: claude-app
+created: 2026-03-24
+updated: 2026-03-26
+status: archived
+expires: 2026-04-08
+---
 
-**Created:** 2026-03-24
-**Status:** Plan ready, not yet implemented
+## Status — **complete** (25 Mar 2026)
 
-## Problem
-- `footer-01.njk` has 5 hardcoded columns with links randomly spread across groups
-- `footer.json` exists with a different 3-group structure but is NOT used by footer-01
-- "Sample Pages" column has 8 links (unbalanced)
-- Several real pages missing from footer (bookmarks, messages, notifications, settings)
-- No filler/corporate links to make it feel like a real product site
+- **`src/_includes/sections/footer/footer-01.njk`** — Platform, Resources, Explore, Admin, Company columns match this plan (plus extra index-variant demo links).
+- **Stub pages** — `/blog/`, `/press/`, `/partners/`, `/status/` exist.
+- **`src/_data/footer.json`** — removed (hardcoded footer; no JSON source).
+- Use this file only for **history / rationale**; live navigation is the template.
+
+---
+
+# Footer Reorganization Plan (original brief)
+
+**Original created:** 2026-03-24
+
+## Problem (pre-fix)
+- `footer-01.njk` had ad hoc columns and grouping
+- `footer.json` duplicated structure and was unused
+- Missing key routes and corporate filler links
 
 ## Proposed 5-Column Layout
 
@@ -49,10 +69,10 @@
 - Careers → /careers/ (real, stub)
 - Contact → /contact/ (real, stub)
 - Legal → /legal/ (real, stub)
-- Blog → /blog/ (NEW filler stub page)
-- Press → /press/ (NEW filler stub page)
-- Partners → /partners/ (NEW filler stub page)
-- Status → /status/ (NEW filler stub page)
+- Blog → /blog/ (stub)
+- Press → /press/ (stub)
+- Partners → /partners/ (stub)
+- Status → /status/ (stub)
 
 ## Existing "Coming Soon" Stub Pages
 Many pages already exist as stub/coming-soon placeholders. No shared `/coming-soon/` route needed.
@@ -64,23 +84,11 @@ Many pages already exist as stub/coming-soon placeholders. No shared `/coming-so
 **Chip-badge stubs** (title + COMING SOON amber chip):
 /bookmarks/, /messages/, /notifications/, /settings/
 
-New filler pages (blog, press, partners, status) should follow the same
-stub pattern — each gets its own route so the footer links feel authentic.
-
-## Implementation Steps
-1. Create 4 new stub pages: blog.njk, press.njk, partners.njk, status.njk
-   (follow existing stub pattern from e.g. careers.njk)
-2. Rewrite `footer-01.njk` with new 5-column layout
-3. Update or remove `footer.json` (currently dead data)
-4. Verify column height balance (6-6-6-6-8 links)
-
-## Files to Modify
-- `src/_includes/sections/footer/footer-01.njk` — main template
-- `src/_data/footer.json` — either update to match or remove
-- `src/pages/blog.njk` — NEW stub page
-- `src/pages/press.njk` — NEW stub page
-- `src/pages/partners.njk` — NEW stub page
-- `src/pages/status.njk` — NEW stub page
+## Implementation Steps (all done)
+1. ~~Create 4 new stub pages: blog.njk, press.njk, partners.njk, status.njk~~
+2. ~~Rewrite `footer-01.njk` with new 5-column layout~~
+3. ~~Update or remove `footer.json`~~ → removed
+4. Column balance verified in implementation
 
 ## Pages NOT included in footer (intentional)
 - /index-B/ — alt homepage variant, not for navigation

@@ -8,38 +8,48 @@
    Only add custom utilities that don't exist in Tailwind.
    ================================================================ */
 @layer utilities {
+  /* ── Section separator ────────────────────────────────────── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: var(--space-16) 0;
+  }
 
-/* ── Section separator ────────────────────────────────────── */
-.section-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: var(--space-16) 0;
-}
+  /* ── Neo-brutalist section borders ───────────────────────── */
+  .neo-border-y {
+    border-top: var(--border-width-base) solid var(--border);
+    border-bottom: var(--border-width-base) solid var(--border);
+  }
+  .neo-border-t {
+    border-top: var(--border-width-base) solid var(--border);
+  }
+  .neo-border-b {
+    border-bottom: var(--border-width-base) solid var(--border);
+  }
 
-/* ── Neo-brutalist section borders ───────────────────────── */
-.neo-border-y {
-  border-top: var(--border-width-base) solid var(--border);
-  border-bottom: var(--border-width-base) solid var(--border);
-}
-.neo-border-t {
-  border-top: var(--border-width-base) solid var(--border);
-}
-.neo-border-b {
-  border-bottom: var(--border-width-base) solid var(--border);
-}
+  /* ── Neo border-width utilities (respond to theme customizer) ── */
+  .border-neo-base {
+    border-width: var(--border-width-base);
+  }
+  .border-neo-thin {
+    border-width: var(--border-width-thin);
+  }
+  .border-b-neo-base {
+    border-bottom-width: var(--border-width-base);
+  }
+  .border-t-neo-base {
+    border-top-width: var(--border-width-base);
+  }
+  .border-l-neo-base {
+    border-left-width: var(--border-width-base);
+  }
+  .border-r-neo-base {
+    border-right-width: var(--border-width-base);
+  }
 
-/* ── Neo border-width utilities (respond to theme customizer) ── */
-.border-neo-base { border-width: var(--border-width-base); }
-.border-neo-thin { border-width: var(--border-width-thin); }
-.border-b-neo-base { border-bottom-width: var(--border-width-base); }
-.border-t-neo-base { border-top-width: var(--border-width-base); }
-.border-l-neo-base { border-left-width: var(--border-width-base); }
-.border-r-neo-base { border-right-width: var(--border-width-base); }
-
-/* ── Avatar pullup (negative offset for overlapping cards) ── */
-.avatar-pullup {
-  margin-top: -4rem;
-  margin-bottom: 0.75rem;
-}
-
+  /* ── Avatar pullup (negative offset for overlapping cards) ── */
+  .avatar-pullup {
+    margin-top: -4rem;
+    margin-bottom: 0.75rem;
+  }
 } /* end @layer utilities */

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash /Users/ash/Projects/GenAI/atarikit/.agent-memory/bootstrap.sh fix)",
+      "Bash(npm run:*)",
+      "Bash(grep -c 'navVariant: nav-04' /Users/ash/Projects/GenAI/atarikit/src/pages/*.njk /Users/ash/Projects/GenAI/atarikit/src/pages/**/*.njk)",
+      "Bash(grep -v \":0$\")",
+      "Bash(node -e \"try { JSON.parse\\(require\\(''fs''\\).readFileSync\\(''/Users/ash/Projects/GenAI/atarikit/out/assets/js/search-index.json'',''utf8''\\)\\); console.log\\(''VALID JSON''\\) } catch\\(e\\) { console.log\\(''INVALID:'', e.message\\) }\")",
+      "Bash(ls /Users/ash/Projects/GenAI/atarikit/src/assets/js/*.js)",
+      "Bash(ls /Users/ash/Projects/GenAI/atarikit/src/_includes/sections/**/*.njk)",
+      "Bash(npx @11ty/eleventy)",
+      "Bash(node -e \"try { JSON.parse\\(require\\(''''fs''''\\).readFileSync\\(''''out/assets/js/search-index.json'''',''''utf8''''\\)\\); console.log\\(''''VALID JSON''''\\) } catch\\(e\\) { console.log\\(''''INVALID:'''', e.message\\) }\")",
+      "Bash(node scripts/inline-build.mjs)",
+      "Bash(git commit:*)",
+      "Bash(gh pr:*)",
+      "Bash(grep -E '\\\\.\\(json|yaml\\)$')",
+      "Bash(git checkout:*)",
+      "Bash(git merge:*)",
+      "Bash(git stash:*)"
+    ]
+  }
+}

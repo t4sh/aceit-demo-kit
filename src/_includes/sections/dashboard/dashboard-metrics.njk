@@ -4,12 +4,12 @@
    Heading + date sit BELOW the cards.
    ──────────────────────────────────────────────────────────────── #}
 
-<section class="shrink-0 relative z-[3] pt-8 md:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-secondary border-y-[3px] border-border">
+<section
+  class="shrink-0 relative z-[var(--z-content)] pt-8 md:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-secondary border-y-[3px] border-border"
+>
   <div class="container mx-auto px-6">
-
     {# ── Stats grid — negative margin overlaps hero/section above ── #}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 -mt-12 md:-mt-20 lg:-mt-28">
-
       <div class="stats-card bg-stats-card-1">
         <div class="stats-num">12,847</div>
         <div class="stats-label">Total Tasks</div>
@@ -29,13 +29,13 @@
         <div class="stats-num">96.4%</div>
         <div class="stats-label">Gate Pass Rate</div>
       </div>
-
     </div>
 
     {# ── Single-line label below the cards ──────────────────────── #}
-    <p class="font-mono text-label text-muted-foreground uppercase tracking-[0.12em] text-right mt-3">
+    <p
+      class="font-mono text-label text-muted-foreground uppercase tracking-[0.12em] text-right mt-3"
+    >
       Platform Metrics as on 24 Mar 2026
     </p>
-
   </div>
 </section>
