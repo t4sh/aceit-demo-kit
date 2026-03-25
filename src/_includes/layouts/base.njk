@@ -51,7 +51,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     /* @theme — maps :root CSS vars to Tailwind utility classes.
-       Registers both proto-kit canonical tokens AND Basecoat/shadcn
+       Registers both atari-kit canonical tokens AND Basecoat/shadcn
        aliases so Tailwind generates utilities for both systems.
        Compatible with: Basecoat, shadcn/ui, tweakcn theme editor. */
 
@@ -69,7 +69,7 @@
       /* ── Extended ink tokens (no standard equivalent) ── */
       --color-ink-subtle: var(--ink-subtle);
 
-      /* ── Proto-kit colors — border ── */
+      /* ── Atari-Kit colors — border ── */
       --color-border: var(--border);
       --color-border-subtle: var(--border-subtle);
       --color-border-fg: var(--border-fg);
@@ -81,10 +81,10 @@
       --color-accent-orange: var(--accent-orange);
       --color-accent-purple: var(--accent-purple);
 
-      /* ── Proto-kit colors — warm palette ── */
+      /* ── Atari-Kit colors — warm palette ── */
       --color-warm-200: var(--warm-200);
 
-      /* ── Proto-kit colors — stats cards ── */
+      /* ── Atari-Kit colors — stats cards ── */
       --color-stats-card-1: var(--stats-card-1);
       --color-stats-card-2: var(--stats-card-2);
       --color-stats-card-3: var(--stats-card-3);
@@ -153,6 +153,13 @@
       --text-section: var(--fs-section);
       --text-hero: var(--fs-hero);
       --text-ghost: var(--fs-ghost);
+
+      /* ── Breakpoints (Tailwind v4 defaults — required for responsive utilities) ── */
+      --breakpoint-sm: 40rem;   /*  640px */
+      --breakpoint-md: 48rem;   /*  768px */
+      --breakpoint-lg: 64rem;   /* 1024px */
+      --breakpoint-xl: 80rem;   /* 1280px */
+      --breakpoint-2xl: 96rem;  /* 1536px */
 
       /* ── Layout ── */
       --radius-neo: var(--radius);
