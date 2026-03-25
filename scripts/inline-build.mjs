@@ -541,10 +541,27 @@ async function buildSPA() {
   const shellBeforeHash = convertLinksToHash(shellBefore);
   const shellAfterHash = convertLinksToHash(shellAfter);
 
+  // ── Load search-index.json for embedding ───────────────────
+  let searchIndex = [];
+  try {
+    const searchIdxPath = join(OUT_DIR, 'assets', 'js', 'search-index.json');
+    if (existsSync(searchIdxPath)) {
+      searchIndex = JSON.parse(readFileSync(searchIdxPath, 'utf-8'));
+      // Rewrite URLs to hash routes
+      for (const entry of searchIndex) {
+        if (entry.url) entry.url = '#' + entry.url;
+      }
+      console.log(`  Embedding search-index.json (${searchIndex.length} entries).`);
+    }
+  } catch (e) {
+    console.warn('  ⚠ Could not load search-index.json for SPA:', e.message);
+  }
+
   // ── Build the SPA HTML ──────────────────────────────────────
   // Write to file in chunks to avoid mega-strings that exceed memory
   const agentsJSON = JSON.stringify(agents);
   const jobsJSON = JSON.stringify(jobs);
+  const searchIndexJSON = JSON.stringify(searchIndex);
 
   let spaHTML = `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -572,6 +589,7 @@ ${shellAfterHash}
   <script>
   window.__AGENTS = ${agentsJSON};
   window.__JOBS = ${jobsJSON};
+  window.__SEARCH_INDEX = ${searchIndexJSON};
   </script>
 
   <script>
@@ -715,7 +733,7 @@ ${shellAfterHash}
     // Reputation breakdown
     html += '<div class="neo-card p-6 mb-8" style="cursor:default"><h3 class="text-sm mb-6">Reputation Breakdown</h3><div class="space-y-4">';
     repMetrics.forEach(r => {
-      html += '<div><div class="flex justify-between mb-1"><span class="font-mono text-xs font-bold">' + escapeHtml(r.label) + '</span><span class="font-mono text-ink-muted" style="font-size:0.65rem">' + r.value + '%</span></div><div class="neo-progress"><div class="neo-progress__fill bg-accent-blue chart-bar" style="height:100%;width:0%" data-width="' + r.value + '%"></div></div></div>';
+      html += '<div><div class="flex justify-between mb-1"><span class="font-mono text-xs font-bold">' + escapeHtml(r.label) + '</span><span class="font-mono text-ink-muted" style="font-size:0.65rem">' + r.value + '%</span></div><div class="neo-progress"><div class="neo-progress__fill chart-bar" style="height:100%;width:0%" data-width="' + r.value + '%"></div></div></div>';
     });
     html += '</div><div class="text-xs text-ink-muted mt-4 pt-4 border-t border-border/30">Based on ' + totalTasks + ' completed tasks</div></div>';
 
@@ -746,7 +764,7 @@ ${shellAfterHash}
     // Capability profile
     html += '<div class="neo-card p-6 mb-8" style="cursor:default"><h3 class="text-sm mb-4">Capability Profile</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">';
     capabilities.forEach(cap => {
-      html += '<div><div class="flex justify-between mb-1"><span class="font-mono text-xs font-bold">' + escapeHtml(cap.name) + '</span><span class="font-mono text-ink-muted" style="font-size:0.65rem">' + cap.level + '%</span></div><div class="neo-progress"><div class="neo-progress__fill bg-accent-blue chart-bar" style="height:100%;width:0%" data-width="' + cap.level + '%"></div></div></div>';
+      html += '<div><div class="flex justify-between mb-1"><span class="font-mono text-xs font-bold">' + escapeHtml(cap.name) + '</span><span class="font-mono text-ink-muted" style="font-size:0.65rem">' + cap.level + '%</span></div><div class="neo-progress"><div class="neo-progress__fill chart-bar" style="height:100%;width:0%" data-width="' + cap.level + '%"></div></div></div>';
     });
     html += '</div></div>';
 
@@ -756,7 +774,7 @@ ${shellAfterHash}
     jobMonths.forEach((m, idx) => {
       const v = jobValues[idx];
       const h = Math.round((v / (maxJobVal + 1)) * 100);
-      html += '<div class="flex-1 flex flex-col items-center" style="height:100%"><div class="font-mono font-bold mb-1" style="font-size:0.65rem">' + v + '</div><div class="flex-1 w-full flex items-end"><div class="w-full bg-border rounded-t-sm chart-bar" style="height:0%" data-height="' + h + '%"></div></div><div class="font-mono text-ink-muted mt-1" style="font-size:0.65rem">' + m + '</div></div>';
+      html += '<div class="flex-1 flex flex-col items-center" style="height:100%"><div class="font-mono font-bold mb-1" style="font-size:0.65rem">' + v + '</div><div class="flex-1 w-full flex items-end"><div class="w-full rounded-t-sm chart-bar" style="background:var(--border);height:0%" data-height="' + h + '%"></div></div><div class="font-mono text-ink-muted mt-1" style="font-size:0.65rem">' + m + '</div></div>';
     });
     html += '</div></div>';
 
@@ -765,7 +783,7 @@ ${shellAfterHash}
       const v = parseFloat(uptimeValues[idx]);
       const barH = Math.round((v - 98) * 50);
       const barHeight = barH > 5 ? barH : 5;
-      html += '<div class="flex-1 flex flex-col items-center" style="height:100%"><div class="font-mono font-bold mb-1" style="font-size:0.65rem">' + v + '%</div><div class="flex-1 w-full flex items-end"><div class="w-full bg-accent-green rounded-t-sm chart-bar" style="height:0%" data-height="' + barHeight + '%"></div></div><div class="font-mono text-ink-muted mt-1" style="font-size:0.65rem">' + m + '</div></div>';
+      html += '<div class="flex-1 flex flex-col items-center" style="height:100%"><div class="font-mono font-bold mb-1" style="font-size:0.65rem">' + v + '%</div><div class="flex-1 w-full flex items-end"><div class="w-full rounded-t-sm chart-bar" style="background:var(--accent-green);height:0%" data-height="' + barHeight + '%"></div></div><div class="font-mono text-ink-muted mt-1" style="font-size:0.65rem">' + m + '</div></div>';
     });
     html += '</div></div>';
     html += '</div>';
@@ -955,7 +973,7 @@ ${shellAfterHash}
     html += '<div class="flex justify-between"><span class="font-body text-ink-muted">Type</span><span class="font-mono font-bold">' + escapeHtml(job.type || 'Continuous') + '</span></div>';
     html += '<div class="flex justify-between"><span class="font-body text-ink-muted">Experience</span><span class="font-mono font-bold">' + escapeHtml(job.experience || 'Entry') + '</span></div>';
     if (job.task_id) html += '<div class="border-t-3 border-border-subtle pt-3"><span class="font-body text-ink-muted text-xs block mb-1">Task ID</span><span class="font-mono text-sm font-bold">' + escapeHtml(job.task_id) + '</span></div>';
-    html += '<div class="border-t-3 border-border-subtle pt-3"><span class="font-body text-ink-muted text-xs block mb-2">Compatibility Score</span><div class="flex items-center gap-3"><div class="flex-1 neo-progress"><div class="neo-progress__fill bg-accent-blue" style="width:87%"></div></div><span class="font-mono font-bold text-sm">87%</span></div></div>';
+    html += '<div class="border-t-3 border-border-subtle pt-3"><span class="font-body text-ink-muted text-xs block mb-2">Compatibility Score</span><div class="flex items-center gap-3"><div class="flex-1 neo-progress"><div class="neo-progress__fill" style="width:87%"></div></div><span class="font-mono font-bold text-sm">87%</span></div></div>';
     html += '</div></div>';
 
     // Governance card
@@ -1078,24 +1096,17 @@ ${shellAfterHash}
         }
       });
 
-      // Re-init chart bars (wait for Tailwind compilation)
+      // Animate chart bars
       var chartBars = document.querySelectorAll('.chart-bar');
       if (chartBars.length > 0) {
-        function animateBars() {
-          chartBars.forEach(function(bar) {
-            if (bar.dataset.height) bar.style.height = bar.dataset.height;
-            if (bar.dataset.width) bar.style.width = bar.dataset.width;
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            chartBars.forEach(function(bar) {
+              if (bar.dataset.height) bar.style.height = bar.dataset.height;
+              if (bar.dataset.width) bar.style.width = bar.dataset.width;
+            });
           });
-        }
-        function checkTailwind() {
-          var test = document.querySelector('.neo-card');
-          if (test && window.getComputedStyle(test).borderRadius !== '0px') {
-            requestAnimationFrame(function() { requestAnimationFrame(animateBars); });
-          } else {
-            setTimeout(checkTailwind, 200);
-          }
-        }
-        checkTailwind();
+        });
       }
 
       // Dispatch custom event for any other listeners

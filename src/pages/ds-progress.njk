@@ -1,0 +1,232 @@
+---
+layout: layouts/page.njk
+title: 'Progress Bars — Design System'
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /cds/progress/
+---
+
+{# ════════════════════════════════════════════════════════════════
+   PROGRESS BAR DEMO — Showcase of neo-progress and chart-bar variants
+   Used for accessibility audits and visual verification.
+   ════════════════════════════════════════════════════════════════ #}
+
+<section class="py-10">
+  <div class="container mx-auto px-6">
+    <a
+      href="/cds/"
+      class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
+    >
+      &larr; Back to Crucent Design System
+    </a>
+
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Progress Bars</h1>
+      <p class="text-lg text-muted-foreground">
+        Horizontal progress bars and vertical chart bars used across agent detail, user detail, and
+        job detail pages. Animated on page load via
+        <code>chart-bar</code>
+        class.
+      </p>
+    </div>
+
+    {# ── HORIZONTAL PROGRESS — DEFAULT (accent-blue) ────────── #}
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Horizontal Progress (default fill)</h2>
+      <div class="neo-card p-6 cursor-default">
+        <div class="space-y-4">
+          {%
+            set bars = [
+              { label: "Gate Reviews", value: 94 },
+              { label: "Compliance", value: 92 },
+              { label: "Accuracy", value: 95 },
+              { label: "Timeliness", value: 73 },
+              { label: "Peer Rating", value: 50 },
+              { label: "Minimum", value: 10 }
+            ]
+          %}
+          {% for bar in bars %}
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-mono text-xs font-bold">{{ bar.label }}</span>
+                <span class="font-mono text-muted-foreground text-detail">{{ bar.value }}%</span>
+              </div>
+              <div
+                class="neo-progress"
+                role="progressbar"
+                aria-valuenow="{{ bar.value }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  class="neo-progress__fill chart-bar"
+                  style="height:100%;width:0%"
+                  data-width="{{ bar.value }}%"
+                ></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {# ── HORIZONTAL PROGRESS — CUSTOM COLORS ────────────────── #}
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Custom fill colors</h2>
+      <p class="text-sm text-muted-foreground mb-4">
+        Override via
+        <code>--progress-fill</code>
+        custom property or inline
+        <code>background</code>
+        .
+      </p>
+      <div class="neo-card p-6 cursor-default">
+        <div class="space-y-4">
+          {%
+            set colorBars = [
+              { label: "Blue (default)", value: 88, color: "var(--accent-blue)" },
+              { label: "Green", value: 95, color: "var(--accent-green)" },
+              { label: "Orange", value: 72, color: "var(--accent-orange)" },
+              { label: "Purple", value: 64, color: "var(--accent-purple)" },
+              { label: "Amber", value: 81, color: "var(--accent-amber)" },
+              { label: "Red", value: 35, color: "var(--destructive)" }
+            ]
+          %}
+          {% for bar in colorBars %}
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-mono text-xs font-bold">{{ bar.label }}</span>
+                <span class="font-mono text-muted-foreground text-detail">{{ bar.value }}%</span>
+              </div>
+              <div
+                class="neo-progress"
+                role="progressbar"
+                aria-valuenow="{{ bar.value }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div
+                  class="neo-progress__fill chart-bar"
+                  style="height:100%;width:0%;--progress-fill:{{ bar.color }}"
+                  data-width="{{ bar.value }}%"
+                ></div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {# ── VERTICAL CHART BARS ────────────────────────────────── #}
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Vertical chart bars</h2>
+      <p class="text-sm text-muted-foreground mb-4">
+        Used in agent-detail for jobs-per-month and uptime-trend charts.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div class="neo-card p-6 cursor-default">
+          <h3 class="font-heading font-bold text-sm mb-4">Jobs per month (border color)</h3>
+          <div class="flex items-end gap-2" style="height:160px">
+            {% set months = ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"] %}
+            {% set values = [42, 58, 71, 55, 80, 75] %}
+            {% for m in months %}
+              {% set v = values[loop.index0] %}
+              <div class="flex-1 flex flex-col items-center" style="height:100%">
+                <div class="font-mono font-bold mb-1 text-detail">{{ v }}</div>
+                <div class="flex-1 w-full flex items-end">
+                  <div
+                    class="w-full rounded-t-sm chart-bar"
+                    style="background:var(--border);height:0%"
+                    data-height="{{ ((v / 81) * 100) | round }}%"
+                  ></div>
+                </div>
+                <div class="font-mono text-muted-foreground mt-1 text-detail">{{ m }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="neo-card p-6 cursor-default">
+          <h3 class="font-heading font-bold text-sm mb-4">Uptime trend (green)</h3>
+          <div class="flex items-end gap-2" style="height:160px">
+            {% set uptimeValues = [99.5, 99.8, 99.9, 99.7, 99.95, 99.9] %}
+            {% for m in months %}
+              {% set v = uptimeValues[loop.index0] %}
+              {% set barH = ((v - 99) * 100) | round %}
+              {% set barHeight = barH if barH > 5 else 5 %}
+              <div class="flex-1 flex flex-col items-center" style="height:100%">
+                <div class="font-mono font-bold mb-1 text-detail">{{ v }}%</div>
+                <div class="flex-1 w-full flex items-end">
+                  <div
+                    class="w-full rounded-t-sm chart-bar"
+                    style="background:var(--accent-green);height:0%"
+                    data-height="{{ barHeight }}%"
+                  ></div>
+                </div>
+                <div class="font-mono text-muted-foreground mt-1 text-detail">{{ m }}</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# ── ON CARD VS PAGE BACKGROUND ─────────────────────────── #}
+    <div class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">On page background</h2>
+      <p class="text-sm text-muted-foreground mb-4">
+        Progress bars rendered directly on the page surface (not inside a card).
+      </p>
+      <div class="space-y-4 max-w-lg">
+        {%
+          set pageBars = [
+            { label: "Completion", value: 78 },
+            { label: "SLA", value: 91 }
+          ]
+        %}
+        {% for bar in pageBars %}
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="font-mono text-xs font-bold">{{ bar.label }}</span>
+              <span class="font-mono text-muted-foreground text-detail">{{ bar.value }}%</span>
+            </div>
+            <div
+              class="neo-progress"
+              role="progressbar"
+              aria-valuenow="{{ bar.value }}"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div
+                class="neo-progress__fill chart-bar"
+                style="height:100%;width:0%"
+                data-width="{{ bar.value }}%"
+              ></div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function animateBars() {
+      document.querySelectorAll('.chart-bar').forEach(function (bar) {
+        if (bar.dataset.height) bar.style.height = bar.dataset.height;
+        if (bar.dataset.width) bar.style.width = bar.dataset.width;
+      });
+    }
+    function run() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(animateBars);
+      });
+    }
+    if (document.readyState === 'complete') {
+      run();
+    } else {
+      window.addEventListener('load', run);
+    }
+  })();
+</script>

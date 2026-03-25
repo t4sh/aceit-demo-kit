@@ -3,9 +3,9 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  Full codebase audit 96/100. Footer + hero token migrations done on tree. P0 git commit, P1 lockfile + ESLint; dead paths verified absent Mar 25.
-tags: [current, priorities, audit, cleanup, remaining]
-source: claude-app
+  v4-Polish merged to release (26 Mar). Event delegation complete — zero inline handlers. PR reviewed, 10 issues fixed. P1 lockfile + ESLint; P2 enhancements.
+tags: [current, priorities, merged, cleanup, remaining]
+source: claude-code
 created: 2026-03-24
 updated: 2026-03-26
 status: active
@@ -24,7 +24,17 @@ expires: 2026-04-08
 - **Theme customizer:** 4 presets (Neometric, Luminist, Dietro, Stammi)
 - **Color derivation:** 28 oklch relative-color expressions, 6 base accents → all fills/on-fills auto-derived
 
-## Recently Completed (25 Mar)
+## Recently Completed (26 Mar)
+
+- **v4-Polish branch merged to release** — 8 commits, 150 files, +13k/-10k lines
+- PR #1 reviewed: 14 issues found, 10 fixed (1 critical class bug, inline handlers, contrast, dead code)
+- Event delegation migration complete — **zero inline onclick/onerror handlers** remain in `src/`
+- `btn--destructive` contrast fixed: uses `--destructive-foreground` (white light / dark dark) instead of `--chip-fg-on-light`
+- `escJsStr()` dead code removed from both filter files
+- `closeClickHandler` guarded against swallowing `data-filter-action` clicks
+- `var` → `const` consistency in handleChipAction and observer.js
+
+## Previously Completed (25 Mar)
 
 - Footer reorganization: 5 columns in `footer-01.njk`; `footer.json` removed
 - Hero-04 palette: `--h-*` removed from runtime; `--gold`, `--hero-*`, shadcn aliases in `tokens.css` / hero / nav-03
@@ -67,8 +77,8 @@ Root `wcag-before-after.html` — not in repo (artifact under `.agent-memory/aud
 
 ## Remaining To-Dos
 
-### P0 — Blocking
-1. Git commit all outstanding changes (IDE only)
+### P0 — Complete
+1. ~~Git commit all outstanding changes~~ ✅ v4-Polish merged to release (26 Mar)
 2. ~~Footer reorganization~~ ✅ See `context/footer-reorg-plan.md` (archived)
 3. ~~Build:all + SPA verification~~ ✅ All 3 outputs clean (181 pages, 170KB gzip SPA)
 

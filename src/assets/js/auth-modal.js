@@ -30,37 +30,56 @@
         </div>
 
         <form id="auth-form" class="auth-modal-form" autocomplete="on" novalidate>
-          <div class="auth-modal-field">
-            <label for="auth-email" class="auth-modal-label">EMAIL</label>
-            <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent~krawler.demo" autocomplete="email" spellcheck="false" required aria-describedby="auth-email-error">
-            <span id="auth-email-error" class="auth-modal-error" role="alert" hidden></span>
-          </div>
 
-          <div class="auth-modal-field">
-            <label for="auth-password" class="auth-modal-label">PASSWORD</label>
-            <div class="auth-modal-password-wrap">
-              <input id="auth-password" name="password" type="password" class="auth-modal-input auth-modal-input--password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="auth-password-error">
-              <button type="button" class="auth-modal-reveal" data-action="toggle-password" aria-label="Show password">
-                <i data-lucide="eye" class="lucide w-4 h-4" aria-hidden="true"></i>
-              </button>
+          <!-- Step 1: Email + Terms -->
+          <div id="auth-step-1" class="auth-step auth-step--active">
+            <div class="auth-modal-field">
+              <label for="auth-email" class="auth-modal-label">EMAIL</label>
+              <input id="auth-email" name="email" type="email" class="auth-modal-input" placeholder="agent~krawler.demo" autocomplete="email" spellcheck="false" required aria-describedby="auth-email-error">
+              <span id="auth-email-error" class="auth-modal-error" role="alert" hidden></span>
             </div>
-            <span id="auth-password-error" class="auth-modal-error" role="alert" hidden></span>
+
+            <div class="auth-modal-terms">
+              <label class="auth-modal-checkbox-label">
+                <input type="checkbox" id="auth-terms" class="auth-modal-checkbox" required>
+                <span>I accept the <a href="/terms/" class="auth-modal-terms-link">Terms &amp; Conditions</a></span>
+              </label>
+            </div>
+
+            <button type="button" id="auth-next-btn" class="auth-modal-submit btn btn--primary w-full justify-center">
+              NEXT
+            </button>
           </div>
 
-          <div class="auth-modal-row">
-            <a href="#" class="auth-modal-forgot">Forgot password?</a>
+          <!-- Step 2: Read-only email + Password -->
+          <div id="auth-step-2" class="auth-step">
+            <p class="auth-modal-email-display">
+              <span class="auth-modal-email-value"></span>
+              <button type="button" class="auth-modal-edit-email" data-action="back-to-email" aria-label="Change email">
+                <i data-lucide="pencil" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
+              </button>
+            </p>
+
+            <div class="auth-modal-field">
+              <label for="auth-password" class="auth-modal-label">PASSWORD</label>
+              <div class="auth-modal-password-wrap">
+                <input id="auth-password" name="password" type="password" class="auth-modal-input auth-modal-input--password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="auth-password-error">
+                <button type="button" class="auth-modal-reveal" data-action="toggle-password" aria-label="Show password">
+                  <i data-lucide="eye" class="lucide w-4 h-4" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span id="auth-password-error" class="auth-modal-error" role="alert" hidden></span>
+            </div>
+
+            <div class="auth-modal-row">
+              <a href="#" class="auth-modal-forgot">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-modal-submit btn btn--primary w-full justify-center">
+              SIGN IN
+            </button>
           </div>
 
-          <div class="auth-modal-terms">
-            <label class="auth-modal-checkbox-label">
-              <input type="checkbox" id="auth-terms" class="auth-modal-checkbox" required>
-              <span>I accept the <a href="/terms/" class="auth-modal-terms-link">Terms &amp; Conditions</a></span>
-            </label>
-          </div>
-
-          <button type="submit" class="auth-modal-submit btn btn--primary w-full justify-center">
-            SIGN IN
-          </button>
         </form>
 
       </div>
@@ -103,11 +122,14 @@
     };
     div.addEventListener('click', _revealHandler);
 
-    // Form submit — navigate to dashboard
+    // Step references
+    const step1 = div.querySelector('#auth-step-1');
+    const step2 = div.querySelector('#auth-step-2');
+    const nextBtn = div.querySelector('#auth-next-btn');
+    const emailDisplay = div.querySelector('.auth-modal-email-value');
     const form = div.querySelector('#auth-form');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      /* ── Clear previous errors ── */
+
+    function clearErrors() {
       modal.querySelectorAll('.auth-modal-error').forEach(function (el) {
         el.hidden = true;
         el.textContent = '';
@@ -115,11 +137,13 @@
       modal.querySelectorAll('.auth-modal-input').forEach(function (el) {
         el.removeAttribute('aria-invalid');
       });
-      /* ── Validate fields ── */
+    }
+
+    function goToStep2() {
+      clearErrors();
       const emailInput = modal.querySelector('#auth-email');
-      const pwdInput = modal.querySelector('#auth-password');
       const emailErr = modal.querySelector('#auth-email-error');
-      const pwdErr = modal.querySelector('#auth-password-error');
+      const terms = modal.querySelector('#auth-terms');
       let hasError = false;
       if (!emailInput.value || !emailInput.validity.valid) {
         emailErr.textContent = 'Please enter a valid email address';
@@ -127,15 +151,60 @@
         emailInput.setAttribute('aria-invalid', 'true');
         hasError = true;
       }
+      if (!terms.checked) {
+        terms.closest('.auth-modal-terms').classList.add('auth-modal-terms--error');
+        hasError = true;
+      }
+      if (hasError) return;
+
+      // Show email in read-only display
+      emailDisplay.textContent = emailInput.value;
+      step1.classList.remove('auth-step--active');
+      step1.classList.add('auth-step--exit');
+      step2.classList.add('auth-step--active');
+
+      // Refresh icons & focus password
+      requestAnimationFrame(function () {
+        if (window.AtariKit && window.AtariKit.icons && window.AtariKit.icons.refreshIcons) {
+          window.AtariKit.icons.refreshIcons();
+        }
+        const pwd = modal.querySelector('#auth-password');
+        if (pwd) pwd.focus();
+      });
+    }
+
+    function goToStep1() {
+      step2.classList.remove('auth-step--active');
+      step1.classList.remove('auth-step--exit');
+      step1.classList.add('auth-step--active');
+      requestAnimationFrame(function () {
+        const email = modal.querySelector('#auth-email');
+        if (email) email.focus();
+      });
+    }
+
+    // Next button — advance to step 2
+    nextBtn.addEventListener('click', goToStep2);
+
+    // Back to email (pencil icon)
+    div.addEventListener('click', function (e) {
+      if (e.target.closest('[data-action="back-to-email"]')) {
+        e.preventDefault();
+        goToStep1();
+      }
+    });
+
+    // Form submit (step 2) — navigate to dashboard
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors();
+      const pwdInput = modal.querySelector('#auth-password');
+      const pwdErr = modal.querySelector('#auth-password-error');
+      let hasError = false;
       if (!pwdInput.value) {
         pwdErr.textContent = 'Password is required';
         pwdErr.hidden = false;
         pwdInput.setAttribute('aria-invalid', 'true');
-        hasError = true;
-      }
-      const terms = modal.querySelector('#auth-terms');
-      if (!terms.checked) {
-        terms.closest('.auth-modal-terms').classList.add('auth-modal-terms--error');
         hasError = true;
       }
       if (hasError) return;
@@ -175,6 +244,12 @@
 
   function open() {
     const m = createModal();
+    // Reset to step 1
+    const s1 = m.querySelector('#auth-step-1');
+    const s2 = m.querySelector('#auth-step-2');
+    s1.classList.add('auth-step--active');
+    s1.classList.remove('auth-step--exit');
+    s2.classList.remove('auth-step--active');
     m.classList.add('active');
     // Refresh icons inside the modal
     requestAnimationFrame(function () {

@@ -11,3 +11,7 @@ node_modules/
 # Dynamic tag syntax confuses the Jinja template parser
 src/_includes/macros/button.njk
 src/_includes/sections/footer/footer-01.njk
+src/_includes/sections/hero/hero-02.njk
+
+# JSON template — must stay single-line to avoid whitespace in output
+src/pages/search-index.njk
