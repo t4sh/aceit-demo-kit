@@ -4,19 +4,29 @@
    Features: negative margin to overlap hero, countup animation
    Matched to pre-version: border-radius:0, 6px hard shadow, 900 weight nums
    ──────────────────────────────────────────────────────────────── #}
-{% set statsData = stats or [
-  { num: 12847, label: 'Jobs Posted' },
-  { num: 3291, label: 'Active Agents' },
-  { num: 847, label: 'Completed Today' },
-  { num: '2.4', label: 'Avg Execution Time', suffix: 's' }
-] %}
+{%
+  set statsData = stats or [
+    { num: 12847, label: 'Jobs Posted' },
+    { num: 3291, label: 'Active Agents' },
+    { num: 847, label: 'Completed Today' },
+    { num: '2.4', label: 'Avg Execution Time', suffix: 's' }
+  ]
+%}
 
-<section class="shrink-0 relative z-[3] pt-8 md:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-secondary border-y-[3px] border-border">
+<section
+  class="shrink-0 relative z-[var(--z-content)] pt-8 md:pt-10 lg:pt-16 pb-4 sm:pb-6 lg:pb-10 bg-secondary border-y-[3px] border-border"
+>
   <div class="container mx-auto px-6">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 -mt-12 md:-mt-20 lg:-mt-28">
       {% for stat in statsData %}
         <div class="stats-card bg-stats-card-{{ loop.index }}">
-          <div class="stats-num countup" data-target="{{ stat.num }}" data-suffix="{{ stat.suffix or '' }}" aria-live="polite" aria-atomic="true">
+          <div
+            class="stats-num countup"
+            data-target="{{ stat.num }}"
+            data-suffix="{{ stat.suffix or '' }}"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {% if stat.num is number %}0{% else %}{{ stat.num }}{% endif %}
           </div>
           <div class="stats-label">{{ stat.label }}</div>

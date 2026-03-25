@@ -7,8 +7,17 @@
   {% set size = opts.size or 'md' %}
   {% set intent = opts.intent or 'outline' %}
   {% set color = opts.color or 'primary' %}
-  <span class="neo-chip neo-chip-{{ size }} neo-chip--{{ intent }}{% if opts.color %} neo-chip--{{ color }}{% endif %}{% if opts.cls %} {{ opts.cls }}{% endif %}"{% if opts.title %} title="{{ opts.title }}"{% endif %}>
-    {% if opts.icon %}<i data-lucide="{{ opts.icon }}" class="lucide w-3.5 h-3.5 inline mr-1" aria-hidden="true"></i>{% endif %}
+  <span
+    class="neo-chip neo-chip--{{ size }} neo-chip--{{ intent }}{% if opts.color %}neo-chip--{{ color }}{% endif %}{% if opts.cls %}{{ opts.cls }}{% endif %}"
+    {% if opts.title %}title="{{ opts.title }}"{% endif %}
+  >
+    {% if opts.icon %}
+      <i
+        data-lucide="{{ opts.icon }}"
+        class="lucide w-3.5 h-3.5 inline mr-1"
+        aria-hidden="true"
+      ></i>
+    {% endif %}
     {{ label }}
   </span>
 {% endmacro %}

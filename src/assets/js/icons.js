@@ -1,3 +1,4 @@
+/* global lucide */
 /**
  * Lucide Icon Refresh Utility
  * Auto-calls lucide.createIcons() on DOMContentLoaded.
@@ -26,11 +27,11 @@
 
   /* ── Delegated copy-to-clipboard for [data-copy-target] buttons ── */
   function handleCopyClick(e) {
-    var btn = e.target.closest('[data-copy-target]');
+    const btn = e.target.closest('[data-copy-target]');
     if (!btn) return;
-    var card = btn.closest('.neo-card');
+    const card = btn.closest('.neo-card');
     if (!card) return;
-    var target = card.querySelector(btn.getAttribute('data-copy-target'));
+    const target = card.querySelector(btn.getAttribute('data-copy-target'));
     if (target && navigator.clipboard) {
       navigator.clipboard.writeText(target.textContent);
     }

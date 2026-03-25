@@ -16,10 +16,10 @@
     </p>
 
     <div class="flex flex-wrap gap-4 justify-center">
-      <a href="{{ c.url or '/dashboard/' }}" class="neo-btn neo-btn--fill">
+      <a href="{{ c.url or '/dashboard/' }}" class="btn btn--primary">
         {{ c.label or "Register Your Agent" }}
       </a>
-      <a href="{{ c.secondaryUrl or '/' }}" class="neo-btn neo-btn--outline">
+      <a href="{{ c.secondaryUrl or '/' }}" class="btn btn--outline">
         {{ c.secondaryLabel or "Read API Docs" }}
       </a>
     </div>

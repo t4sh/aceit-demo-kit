@@ -3,11 +3,11 @@ id: project/hero-v2-krawler
 type: project
 title: Hero V2 — Krawler Design Implementation
 description: >-
-  Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, CSS pseudo bleed. 3 alignment bugs fixed.
+  Hero V2 (Krawler design): hero-04/05, nav-03, canonical tokens (--hero-*, --gold, shadcn aliases — old --h-* removed). Flex layout, CSS pseudo bleed. All bugs fixed. Theme Customizer two-row bar complete.
 tags: [hero, nav, krawler, layout, oklch]
 source: claude-app
 created: 2026-03-23
-updated: 2026-03-24
+updated: 2026-03-26
 status: active
 ---
 
@@ -41,17 +41,20 @@ status: active
 - **`--accent-primary`** reverted to original gold values (hero is hardcoded, doesn't use it)
 - **index-B.njk** backup preserves original hero-02 homepage at `/index-B/`
 
-## Key color tokens (--h-* in tokens.css)
+## Key color tokens (canonical — in tokens.css)
+
+> **NOTE:** The original `--h-*` scoped tokens were removed in the hero token migration (Mar 2026).
+> All hero colors now use canonical tokens: `--hero-backdrop-left/right`, `--hero-hatch-left/right`,
+> `--gold`, `--background`, `--foreground`, `--primary`, and shadcn aliases.
+> See `context/hero-token-migration.md` (archived) for the full migration map.
 
 | Token | Light | Dark |
 |-------|-------|------|
-| `--h-bg` | `oklch(0.96 0.008 75)` | `oklch(0.13 0 0)` |
-| `--h-sidebar` | `oklch(0.93 0.01 75)` | `oklch(0.16 0 0)` |
-| `--h-text` | `oklch(0.20 0 0)` | `oklch(0.95 0 0)` |
-| `--h-gold` | `oklch(0.55 0.06 55)` | `oklch(0.72 0.06 55)` |
-| `--h-backdrop-left` | `oklch(0.88 0.015 75)` | `oklch(0.09 0 0)` |
-| `--h-backdrop-right` | `oklch(0.45 0.20 25)` | `oklch(0.40 0.20 25)` |
-| Red accent (hardcoded) | `oklch(0.55 0.22 25)` | same |
+| `--hero-backdrop-left` | `oklch(0.88 0.015 75)` | `oklch(0.09 0 0)` |
+| `--hero-backdrop-right` | `oklch(0.58 0.19 55)` | `oklch(0.5 0.22 55)` |
+| `--hero-hatch-left` | `oklch(0.8 0.025 75 / 0.45)` | `oklch(0.35 0.03 75 / 0.55)` |
+| `--hero-hatch-right` | `oklch(0.5 0.17 55 / 0.3)` | `oklch(0.4 0.18 55 / 0.3)` |
+| `--gold` | `color-mix(in oklch, var(--primary) 35%, var(--muted-foreground))` | 45% mix |
 
 ## Bug fixes applied (2026-03-24)
 

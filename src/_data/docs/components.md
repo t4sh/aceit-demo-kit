@@ -58,7 +58,7 @@ Cards are purely visual containers. Interactive cards should be wrapped in an `<
 
 ---
 
-## Component: neo-btn
+## Component: btn
 
 ### Description
 
@@ -68,17 +68,17 @@ Primary interactive button. Neo-brutalist offset shadow, bold type, lift-on-pres
 
 | Variant | Class | Use When |
 |---------|-------|----------|
-| Default (outline) | `.neo-btn` | Secondary actions, navigation |
-| Fill | `.neo-btn--fill` | Primary CTA, form submit |
-| Outline | `.neo-btn--outline` | Explicit outline-only (same as default) |
+| Default (outline) | `.btn` | Secondary actions, navigation |
+| Primary | `.btn--primary` | Primary CTA, form submit |
+| Outline | `.btn--outline` | Explicit outline-only (same as default) |
 
 ### Sizes
 
 | Size | Class | Padding | Font |
 |------|-------|---------|------|
-| Base | `.neo-btn` | 12px 24px | `--fs-btn` (14px) |
-| Small | `.neo-btn--sm` | 8px 16px | `--fs-btn` (14px) |
-| Extra-small | `.neo-btn--xs` | 8px 12px | `--fs-xs` (12px) |
+| Base | `.btn` | 12px 24px | `--fs-btn` (14px) |
+| Small | `.btn--sm` | 8px 16px | `--fs-btn` (14px) |
+| Extra-small | `.btn--xs` | 8px 12px | `--fs-xs` (12px) |
 
 ### Tokens Used
 
@@ -88,10 +88,10 @@ Primary interactive button. Neo-brutalist offset shadow, bold type, lift-on-pres
 | `--border` | Border + default text color |
 | `--radius-neo` | Corner radius |
 | `--shadow-neo` | Resting shadow |
-| `--shadow-neo-hover` | Fill variant resting shadow |
-| `--shadow-hard-accent` | Fill variant hover shadow |
-| `--accent-primary` | Fill background, hover text/shadow |
-| `--accent-primary-fg` | Fill text color |
+| `--shadow-neo-hover` | Primary variant resting shadow |
+| `--shadow-hard-accent` | Primary variant hover shadow |
+| `--accent-primary` | Primary background, hover text/shadow |
+| `--accent-primary-fg` | Primary text color |
 | `--fs-btn`, `--fs-xs` | Font sizes |
 | `--font-body` | Font family |
 
@@ -100,7 +100,7 @@ Primary interactive button. Neo-brutalist offset shadow, bold type, lift-on-pres
 | State | Visual | Behavior |
 |-------|--------|----------|
 | Default | 3px border, 4px offset shadow | Cursor: pointer |
-| Hover (fill) | Background flips to `--ink`, text to `--accent-primary`, shadow turns accent-colored | Smooth 150ms transition |
+| Hover (primary) | Background flips to `--ink`, text to `--accent-primary`, shadow turns accent-colored | Smooth 150ms transition |
 | Active | Shadow collapses, button drops 2px | `transform: translate(2px, 2px)` |
 | Disabled | 50% opacity, no shadow | `pointer-events: none` |
 | Focus-visible | 3px outline at 2px offset | Browser default focus ring |
@@ -115,7 +115,7 @@ Primary interactive button. Neo-brutalist offset shadow, bold type, lift-on-pres
 
 | Do | Don't |
 |----|-------|
-| Use `--fill` for the primary page action | Put more than one `--fill` button in a single view |
+| Use `--primary` for the primary page action | Put more than one `--primary` button in a single view |
 | Include icon + label for clarity | Use color alone to convey meaning |
 | Use `--xs` for tight spaces like table rows | Override border with Tailwind — use token overrides |
 
@@ -133,7 +133,7 @@ Compact label for tags, statuses, filters, badges, and metadata. Supports four s
 |------|-------|--------|---------|------|
 | XS | `.neo-chip-xs` | 16px | 1px 6px | `--fs-micro` (8px) |
 | SM | `.neo-chip-sm` | 20px | 2px 8px | `--fs-caption` (9px) |
-| MD | `.neo-chip-md` (default) | 24px | 4px 10px | `--fs-label` (10px) |
+| MD | `.neo-chip--md` (default) | 24px | 4px 10px | `--fs-label` (10px) |
 | LG | `.neo-chip-lg` | 28px | 6px 12px | `--fs-chip` (11px) |
 
 ### Intents
@@ -192,4 +192,4 @@ Chips are presentational labels by default. If a chip is interactive (filter tog
 | Use semantic color classes for meaning | Set `--chip-color` to a raw oklch value — use tokens |
 | Use `.font-mono` for version numbers, codes | Override `--chip-fg` manually — the WCAG system handles it |
 | Let shadow suppression work inside cards | Add `box-shadow` overrides on chips inside cards |
-| Use `neo-chip-md` as default | Mix intent classes (`.neo-chip--tinted.neo-chip--solid`) |
+| Use `neo-chip--md` as default | Mix intent classes (`.neo-chip--tinted.neo-chip--solid`) |
