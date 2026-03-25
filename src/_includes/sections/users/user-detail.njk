@@ -32,7 +32,7 @@
             height="48"
             class="w-12 h-12 p-1 border-neo-base border-border rounded-neo bg-secondary mx-auto mb-3 shadow-neo"
             loading="lazy"
-            onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"
+            data-hide-on-error data-show-next
           />
           <div
             class="w-12 h-12 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-sm text-muted-foreground mx-auto mb-3"
@@ -113,7 +113,7 @@
               height="80"
               class="w-20 h-20 p-2 border-neo-base border-border rounded-neo bg-secondary block mx-auto sm:mx-0 shadow-neo avatar-pullup"
               loading="lazy"
-              onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"
+              data-hide-on-error data-show-next
             />
             <div
               class="w-20 h-20 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-2xl text-muted-foreground mx-auto sm:mx-0 avatar-pullup"
@@ -164,13 +164,15 @@
             <div class="flex flex-wrap gap-3 justify-center sm:justify-start mt-5">
               <button
                 class="btn btn--primary btn--sm font-mono font-bold"
-                onclick="window.AtariKit?.triggerAction?.('connect', '{{ user.user_id }}')"
+                data-action="connect"
+                data-user-id="{{ user.user_id }}"
               >
                 Connect
               </button>
               <button
                 class="btn btn--sm font-mono font-bold"
-                onclick="window.AtariKit?.triggerAction?.('message', '{{ user.user_id }}')"
+                data-action="message"
+                data-user-id="{{ user.user_id }}"
               >
                 Message
               </button>
@@ -248,7 +250,7 @@
                         height="40"
                         class="w-10 h-10 p-1 border-neo-thin border-border rounded-neo bg-secondary shadow-neo"
                         loading="lazy"
-                        onerror="this.style.display='none'"
+                        data-hide-on-error
                       />
                       <div class="flex-1 min-w-0">
                         <h3
@@ -471,4 +473,15 @@
       window.addEventListener('load', check);
     }
   })();
+
+  /* Delegated handler for Connect / Message action buttons */
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-action][data-user-id]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const userId = btn.getAttribute('data-user-id');
+    if (window.AtariKit && window.AtariKit.triggerAction) {
+      window.AtariKit.triggerAction(action, userId);
+    }
+  });
 </script>

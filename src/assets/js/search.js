@@ -135,7 +135,7 @@
       container.innerHTML = results
         .map(
           (r, i) => `
-        <a href="${escHtml(r.url)}" class="cmd-item ${i === 0 ? 'active' : ''}" id="cmd-opt-${i}" role="option" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-url="${escHtml(r.url)}" data-index="${i}" onclick="document.getElementById('command-palette').classList.remove('active');">
+        <a href="${escHtml(r.url)}" class="cmd-item ${i === 0 ? 'active' : ''}" id="cmd-opt-${i}" role="option" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-url="${escHtml(r.url)}" data-index="${i}" data-action="close-palette">
           <span class="cmd-type">${escHtml(r.type)}</span>
           <div>
             <div class="cmd-label">${escHtml(r.label)}</div>
@@ -217,6 +217,10 @@
     if (e.target.closest('.search-trigger')) {
       e.preventDefault();
       open();
+      return;
+    }
+    if (e.target.closest('[data-action="close-palette"]')) {
+      close();
     }
   };
   document.addEventListener('click', _clickHandler);

@@ -26,6 +26,8 @@
 
   /* ── Delegated click: filter buttons + panel stop-propagation ── */
   closeClickHandler = function (e) {
+    /* Let chip action handler deal with filter-action clicks */
+    if (e.target.closest('[data-filter-action]')) return;
     /* Filter button toggle — matches [id^="agent-filter-btn-"] */
     const btn = e.target.closest('[id^="agent-filter-btn-"]');
     if (btn) {
@@ -208,10 +210,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
-  function escJsStr(v) {
-    return String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-  }
-
   /* ── Active filter chip markup (delegated — no inline onclick) ─ */
   function chipMarkup(label, chipStyle, action, value) {
     return (
@@ -508,6 +506,9 @@
   document.addEventListener('error', function (e) {
     if (e.target.hasAttribute && e.target.hasAttribute('data-hide-on-error')) {
       e.target.style.display = 'none';
+      if (e.target.hasAttribute('data-show-next') && e.target.nextElementSibling) {
+        e.target.nextElementSibling.style.display = 'flex';
+      }
     }
   }, true);
 
@@ -535,16 +536,16 @@
 
   /* ── Delegated chip action handler ───────────────────── */
   function handleChipAction(e) {
-    var btn = e.target.closest('[data-filter-action]');
+    const btn = e.target.closest('[data-filter-action]');
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    var action = btn.getAttribute('data-filter-action');
-    var val = btn.getAttribute('data-filter-value') || '';
+    const action = btn.getAttribute('data-filter-action');
+    const val = btn.getAttribute('data-filter-value') || '';
     if (action === 'clear-all-agent-filters') {
       window.clearAllAgentFilters();
     } else if (action === 'remove-agent-filter') {
-      var parts = val.split(':');
+      const parts = val.split(':');
       window.removeAgentFilter(parts[0], parts.slice(1).join(':'));
     }
   }
