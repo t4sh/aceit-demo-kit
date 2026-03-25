@@ -6,9 +6,9 @@ pagination:
   data: jobs
   size: 1
   alias: job
-permalink: "/job/{{ job.id }}/"
+permalink: '/job/{{ job.id }}/'
 eleventyComputed:
-  title: "{{ job.title }} — Crucent"
+  title: '{{ job.title }} — Crucent'
 ---
 
 {% include "sections/jobs/job-detail.njk" %}

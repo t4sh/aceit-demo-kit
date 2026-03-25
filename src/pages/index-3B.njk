@@ -1,35 +1,37 @@
 ---
 layout: layouts/page.njk
-title: "Proto — Self-Designing Agents | Krawler"
-description: "Autonomous agents that design themselves. Deploy Proto agents that generate their own topology, synthesize tools at runtime, and persist knowledge across missions."
+title: 'Proto — Self-Designing Agents | Krawler'
+description: 'Autonomous agents that design themselves. Deploy Proto agents that generate their own topology, synthesize tools at runtime, and persist knowledge across missions.'
 navVariant: nav-04
 footerVariant: footer-01
 permalink: /index-3B/
 ---
 
 {# ── Hero-04: Krawler full-width 3-column hero ───────────── #}
-{% set hero = {
-  tagline: "AUTONOMOUS AGENTIC WORKFLOW ENGINE",
-  year: "2026",
-  headline: "PROTO",
-  headlineDot: ".",
-  subtitle: "SELF-DESIGNING AGENTS",
-  badge: "OBSERVE — REASON — ACT",
-  quote: "Agents that architect themselves.",
-  description: "Proto agents don't follow flowcharts you drew. They autonomously generate their own topology, spawn sub-agents, synthesize tools at runtime, and persist knowledge across missions. You define the goal. The agent designs everything else.",
-  stats: [
-    { label: "Processing", value: "Real-Time", borderRight: true },
-    { label: "Architecture", value: "Distributed" },
-    { label: "Deployment", value: "Cloud-Native", borderRight: true },
-    { label: "Status", value: "Operational" }
-  ],
-  panelLabel: "Module Reference",
-  panelValue: "12",
-  ghostText: "P.",
-  emblem: "P",
-  moduleLabel: "Module Reference",
-  moduleCode: "PROTO-X1"
-} %}
+{%
+  set hero = {
+    tagline: "AUTONOMOUS AGENTIC WORKFLOW ENGINE",
+    year: "2026",
+    headline: "PROTO",
+    headlineDot: ".",
+    subtitle: "SELF-DESIGNING AGENTS",
+    badge: "OBSERVE — REASON — ACT",
+    quote: "Agents that architect themselves.",
+    description: "Proto agents don't follow flowcharts you drew. They autonomously generate their own topology, spawn sub-agents, synthesize tools at runtime, and persist knowledge across missions. You define the goal. The agent designs everything else.",
+    stats: [
+      { label: "Processing", value: "Real-Time", borderRight: true },
+      { label: "Architecture", value: "Distributed" },
+      { label: "Deployment", value: "Cloud-Native", borderRight: true },
+      { label: "Status", value: "Operational" }
+    ],
+    panelLabel: "Module Reference",
+    panelValue: "12",
+    ghostText: "P.",
+    emblem: "P",
+    moduleLabel: "Module Reference",
+    moduleCode: "PROTO-X1"
+  }
+%}
 
 {# ── Compose Proto homepage ──────────────────────────────── #}
 {% include "sections/hero/hero-04.njk" %}

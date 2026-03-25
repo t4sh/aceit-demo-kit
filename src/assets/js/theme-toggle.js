@@ -29,15 +29,19 @@
     if (meta) {
       // Read from CSS custom properties or meta tag instead of hardcoding
       const style = getComputedStyle(document.documentElement);
-      const darkColor = style.getPropertyValue('--meta-theme-color-dark').trim() || 'oklch(0.27 0.02 30)';
-      const lightColor = style.getPropertyValue('--meta-theme-color-light').trim() || 'oklch(0.985 0.002 85)';
+      const darkColor =
+        style.getPropertyValue('--meta-theme-color-dark').trim() || 'oklch(0.27 0.02 30)';
+      const lightColor =
+        style.getPropertyValue('--meta-theme-color-light').trim() || 'oklch(0.985 0.002 85)';
       meta.content = resolved === 'dark' ? darkColor : lightColor;
     }
-    document.dispatchEvent(new CustomEvent('site-theme-change', { detail: { resolved: resolved } }));
+    document.dispatchEvent(
+      new CustomEvent('site-theme-change', { detail: { resolved: resolved } })
+    );
   }
 
   function updateToggleUI(pref) {
-    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.theme === pref);
       btn.setAttribute('aria-checked', btn.dataset.theme === pref);
     });
@@ -49,7 +53,9 @@
 
     try {
       localStorage.setItem(STORAGE_KEY, newPref);
-    } catch {}
+    } catch (e) {
+      /* intentionally empty */
+    }
 
     updateToggleUI(newPref);
 
@@ -62,7 +68,8 @@
     // Use View Transition API if available
     if (document.startViewTransition) {
       // Get click coordinates for circular reveal origin
-      let x = window.innerWidth / 2, y = 0;
+      let x = window.innerWidth / 2,
+        y = 0;
       if (clickEvent) {
         const rect = clickEvent.currentTarget.getBoundingClientRect();
         x = rect.left + rect.width / 2;
@@ -102,7 +109,7 @@
     _btnHandlers = [];
 
     // Bind click handlers on all toggle buttons (desktop + mobile)
-    document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+    document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
       const handler = (e) => setTheme(btn.dataset.theme, e);
       btn.addEventListener('click', handler);
       _btnHandlers.push({ el: btn, fn: handler });

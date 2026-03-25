@@ -10,18 +10,18 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'krawler-auth';
+  const STORAGE_KEY = 'krawler-auth';
 
-  var dropdownElement = null;
-  var badgeElement = null;
-  var _clickHandler = null;
-  var _keyHandler = null;
-  var _originalSlotHTML = null;
+  let dropdownElement = null;
+  let badgeElement = null;
+  let _clickHandler = null;
+  let _keyHandler = null;
+  let _originalSlotHTML = null;
 
   /* ── Inject dropdown + badge styles ────────────────────────── */
   function injectStyles() {
     if (document.getElementById('nav-profile-styles')) return;
-    var style = document.createElement('style');
+    const style = document.createElement('style');
     style.id = 'nav-profile-styles';
     style.textContent = [
       '.nav-profile-dropdown {',
@@ -30,7 +30,7 @@
       '  background: var(--card, oklch(1 0 0));',
       '  border: var(--border-width-md, 2px) solid var(--border, oklch(0.145 0 0));',
       '  box-shadow: var(--shadow-neo-hover, 6px 6px 0 oklch(0.145 0 0));',
-      '  z-index: 9999;',
+      '  z-index: var(--z-skip);',
       '  display: none;',
       '  flex-direction: column;',
       '  border-radius: var(--radius-neo, 2px);',
@@ -78,15 +78,17 @@
       '  color: var(--foreground, oklch(0.18 0 0)); white-space: nowrap; text-transform: uppercase;',
       '  letter-spacing: 0.08em;',
       '}',
-      '.nav-profile-badge .lucide-chevron { width: 14px; height: 14px; color: var(--foreground, oklch(0.18 0 0)); }'
+      '.nav-profile-badge .lucide-chevron { width: 14px; height: 14px; color: var(--foreground, oklch(0.18 0 0)); }',
     ].join('\n');
     document.head.appendChild(style);
   }
 
   /* ── Helpers ──────────────────────────────────────────────── */
   function escapeHtml(text) {
-    var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-    return text.replace(/[&<>"']/g, function (m) { return map[m]; });
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+    return text.replace(/[&<>"']/g, function (m) {
+      return map[m];
+    });
   }
 
   function refreshIcons() {
@@ -100,21 +102,27 @@
   /* ── Session helpers ─────────────────────────────────────── */
   function getSession() {
     try {
-      var raw = sessionStorage.getItem(STORAGE_KEY);
+      const raw = sessionStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch (e) { return null; }
+    } catch (e) {
+      return null;
+    }
   }
 
   function clearSession() {
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* noop */ }
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      /* noop */
+    }
   }
 
   /* ── Position the dropdown below the badge ─────────────── */
   function positionDropdown() {
     if (!badgeElement || !dropdownElement) return;
-    var rect = badgeElement.getBoundingClientRect();
-    dropdownElement.style.top = (rect.bottom + 8) + 'px';
-    dropdownElement.style.right = (window.innerWidth - rect.right) + 'px';
+    const rect = badgeElement.getBoundingClientRect();
+    dropdownElement.style.top = rect.bottom + 8 + 'px';
+    dropdownElement.style.right = window.innerWidth - rect.right + 'px';
     dropdownElement.style.left = 'auto';
   }
 
@@ -125,23 +133,34 @@
       dropdownElement = null;
     }
 
-    var avatarUrl = 'https://api.dicebear.com/9.x/dylan/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
+    const avatarUrl =
+      'https://api.dicebear.com/9.x/dylan/svg?seed=' +
+      encodeURIComponent(userData.avatar) +
+      '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
 
-    var div = document.createElement('div');
+    const div = document.createElement('div');
     div.className = 'nav-profile-dropdown';
     div.id = 'nav-profile-dropdown';
     div.innerHTML = [
       '<div class="nav-profile-dropdown-header">',
-      '  <img src="' + avatarUrl + '" alt="' + escapeHtml(userData.name) + '" class="nav-profile-dropdown-avatar">',
+      '  <img src="' +
+        avatarUrl +
+        '" alt="' +
+        escapeHtml(userData.name) +
+        '" class="nav-profile-dropdown-avatar">',
       '  <div>',
       '    <div class="nav-profile-dropdown-name">' + escapeHtml(userData.name) + '</div>',
-      '    <div class="nav-profile-dropdown-handle font-mono">@' + escapeHtml(userData.handle) + '</div>',
+      '    <div class="nav-profile-dropdown-handle font-mono">@' +
+        escapeHtml(userData.handle) +
+        '</div>',
       '  </div>',
       '</div>',
       '<a href="/dashboard/" class="nav-profile-dropdown-item">',
       '  <i data-lucide="layout-dashboard" class="lucide"></i> <span>My Dashboard</span>',
       '</a>',
-      '<a href="/user/' + encodeURIComponent(userData.slug) + '/" class="nav-profile-dropdown-item">',
+      '<a href="/user/' +
+        encodeURIComponent(userData.slug) +
+        '/" class="nav-profile-dropdown-item">',
       '  <i data-lucide="user" class="lucide"></i> <span>View Profile</span>',
       '</a>',
       '<a href="/settings/" class="nav-profile-dropdown-item">',
@@ -156,16 +175,19 @@
       '<div class="nav-profile-dropdown-divider"></div>',
       '<button type="button" data-action="sign-out" class="nav-profile-dropdown-item nav-profile-dropdown-item--danger">',
       '  <i data-lucide="log-out" class="lucide"></i> <span>Sign Out</span>',
-      '</button>'
+      '</button>',
     ].join('\n');
 
     return div;
   }
 
   function createBadge(userData) {
-    var avatarUrl = 'https://api.dicebear.com/9.x/dylan/svg?seed=' + encodeURIComponent(userData.avatar) + '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
+    const avatarUrl =
+      'https://api.dicebear.com/9.x/dylan/svg?seed=' +
+      encodeURIComponent(userData.avatar) +
+      '&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy';
 
-    var div = document.createElement('div');
+    const div = document.createElement('div');
     div.className = 'nav-profile-badge';
     div.setAttribute('data-action', 'toggle-profile-menu');
     div.setAttribute('role', 'button');
@@ -173,9 +195,13 @@
     div.setAttribute('aria-haspopup', 'true');
     div.setAttribute('aria-expanded', 'false');
     div.innerHTML = [
-      '<img src="' + avatarUrl + '" alt="' + escapeHtml(userData.name) + '" class="nav-profile-avatar">',
+      '<img src="' +
+        avatarUrl +
+        '" alt="' +
+        escapeHtml(userData.name) +
+        '" class="nav-profile-avatar">',
       '<span class="nav-profile-name">' + escapeHtml(userData.name) + '</span>',
-      '<i data-lucide="chevron-down" class="lucide lucide-chevron" style="width:14px;height:14px;"></i>'
+      '<i data-lucide="chevron-down" class="lucide lucide-chevron" style="width:14px;height:14px;"></i>',
     ].join('');
 
     return div;
@@ -185,7 +211,7 @@
   function setLoggedIn(userData) {
     injectStyles();
 
-    var profileSlot = document.getElementById('nav-profile-slot');
+    const profileSlot = document.getElementById('nav-profile-slot');
     if (!profileSlot) return;
 
     // Save original slot content for logout restore (works across nav variants)
@@ -210,7 +236,7 @@
     clearSession();
     detachEventListeners();
 
-    var profileSlot = document.getElementById('nav-profile-slot');
+    const profileSlot = document.getElementById('nav-profile-slot');
     if (!profileSlot) return;
 
     // Restore original slot content (works across nav-01, nav-03, etc.)
@@ -218,9 +244,10 @@
       profileSlot.innerHTML = _originalSlotHTML;
     } else {
       // Fallback: generic auth-modal button
-      profileSlot.innerHTML = '<button type="button" data-action="open-auth-modal"'
-        + ' class="btn btn--primary btn--sm text-xs gap-1">'
-        + 'Dashboard</button>';
+      profileSlot.innerHTML =
+        '<button type="button" data-action="open-auth-modal"' +
+        ' class="btn btn--primary btn--sm text-xs gap-1">' +
+        'Dashboard</button>';
     }
 
     badgeElement = null;
@@ -264,7 +291,7 @@
 
     _clickHandler = function (e) {
       // Toggle on badge click
-      var badge = e.target.closest('[data-action="toggle-profile-menu"]');
+      const badge = e.target.closest('[data-action="toggle-profile-menu"]');
       if (badge) {
         e.preventDefault();
         e.stopPropagation();
@@ -273,7 +300,7 @@
       }
 
       // Sign-out
-      var signOut = e.target.closest('[data-action="sign-out"]');
+      const signOut = e.target.closest('[data-action="sign-out"]');
       if (signOut) {
         e.preventDefault();
         setLoggedOut();
@@ -299,13 +326,19 @@
   }
 
   function detachEventListeners() {
-    if (_clickHandler) { document.removeEventListener('click', _clickHandler, true); _clickHandler = null; }
-    if (_keyHandler) { document.removeEventListener('keydown', _keyHandler); _keyHandler = null; }
+    if (_clickHandler) {
+      document.removeEventListener('click', _clickHandler, true);
+      _clickHandler = null;
+    }
+    if (_keyHandler) {
+      document.removeEventListener('keydown', _keyHandler);
+      _keyHandler = null;
+    }
   }
 
   /* ── Init — check session on every page load ───────────── */
   function init() {
-    var session = getSession();
+    const session = getSession();
     if (session) {
       setLoggedIn(session);
     }
@@ -318,7 +351,10 @@
 
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
     detachEventListeners();
-    if (dropdownElement) { dropdownElement.remove(); dropdownElement = null; }
+    if (dropdownElement) {
+      dropdownElement.remove();
+      dropdownElement = null;
+    }
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
@@ -329,7 +365,7 @@
     setLoggedOut: setLoggedOut,
     toggle: toggleDropdown,
     close: closeDropdown,
-    init: init
+    init: init,
   };
 
   // Auto-init

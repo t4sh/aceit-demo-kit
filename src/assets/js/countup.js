@@ -8,7 +8,7 @@
 (function () {
   if (!('IntersectionObserver' in window)) {
     // Fallback: set to target immediately
-    document.querySelectorAll('.countup').forEach(el => {
+    document.querySelectorAll('.countup').forEach((el) => {
       const target = parseFloat(el.dataset.target || 0);
       const suffix = el.dataset.suffix || '';
       const isFloat = String(target).includes('.');
@@ -21,50 +21,57 @@
 
   function init() {
     // Disconnect any previous observer
-    if (_observer) { _observer.disconnect(); _observer = null; }
+    if (_observer) {
+      _observer.disconnect();
+      _observer = null;
+    }
 
     const elements = document.querySelectorAll('.countup');
     if (!elements.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
 
-          // Skip if already animated
-          if (el.dataset.animated === 'true') return;
-          el.dataset.animated = 'true';
+            // Skip if already animated
+            if (el.dataset.animated === 'true') return;
+            el.dataset.animated = 'true';
 
-          const target = parseFloat(el.dataset.target || 0);
-          const suffix = el.dataset.suffix || '';
-          const isFloat = String(target).includes('.');
-          const duration = parseInt(el.dataset.duration || '2000', 10);
-          const start = performance.now();
+            const target = parseFloat(el.dataset.target || 0);
+            const suffix = el.dataset.suffix || '';
+            const isFloat = String(target).includes('.');
+            const duration = parseInt(el.dataset.duration || '2000', 10);
+            const start = performance.now();
 
-          function step(now) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
+            function step(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
 
-            // easeOutQuart easing
-            const eased = 1 - Math.pow(1 - progress, 4);
-            const current = eased * target;
+              // easeOutQuart easing
+              const eased = 1 - Math.pow(1 - progress, 4);
+              const current = eased * target;
 
-            el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString()) + suffix;
+              el.textContent =
+                (isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString()) + suffix;
 
-            if (progress < 1) {
-              requestAnimationFrame(step);
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              }
             }
+
+            requestAnimationFrame(step);
+            observer.unobserve(el);
           }
+        });
+      },
+      {
+        threshold: 0.5,
+      }
+    );
 
-          requestAnimationFrame(step);
-          observer.unobserve(el);
-        }
-      });
-    }, {
-      threshold: 0.5
-    });
-
-    elements.forEach(el => observer.observe(el));
+    elements.forEach((el) => observer.observe(el));
     _observer = observer;
   }
 
@@ -80,7 +87,10 @@
 
   // Cleanup on page unload
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
-    if (_observer) { _observer.disconnect(); _observer = null; }
+    if (_observer) {
+      _observer.disconnect();
+      _observer = null;
+    }
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 

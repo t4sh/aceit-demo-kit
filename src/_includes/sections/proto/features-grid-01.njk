@@ -3,23 +3,33 @@
    Each cell: module number, name, description, Active dot.
    ──────────────────────────────────────────────────────── #}
 
-{% set modules = [
-  { num: "01", name: "Auto Topology",            desc: "Self-generating execution graphs that adapt in real time to data shape and task complexity." },
-  { num: "02", name: "Runtime Tool Synthesis",    desc: "Proto writes, tests, and deploys its own API connectors on the fly — no pre-built integrations needed." },
-  { num: "03", name: "Knowledge Graph Memory",    desc: "Persistent, queryable memory that links entities, events, and outcomes across every agent run." },
-  { num: "04", name: "Multi-Agent Coordination",  desc: "Spawn sub-agents, delegate tasks, merge results — orchestrated by a single mission prompt." },
-  { num: "05", name: "Self-Programming",          desc: "Agents author and refine their own micro-programs to handle edge cases that emerge at runtime." },
-  { num: "06", name: "720+ App Fabric",           desc: "Native connectors to Deskera ERP, CRM, HRMS, Books, and hundreds of third-party SaaS tools." },
-  { num: "07", name: "Human Override",            desc: "Configurable approval gates let humans intercept, modify, or cancel any agent action before execution." },
-  { num: "08", name: "Sandboxed Everything",      desc: "Every tool call runs in an isolated sandbox with budget caps, token limits, and automatic rollback." },
-  { num: "09", name: "Full Topology Trace",       desc: "Complete audit trail of every decision, tool call, and state mutation — exportable to your compliance stack." }
-] %}
+{%
+  set modules = [
+    { num: "01", name: "Auto Topology",            desc: "Self-generating execution graphs that adapt in real time to data shape and task complexity." },
+    { num: "02", name: "Runtime Tool Synthesis",    desc: "Proto writes, tests, and deploys its own API connectors on the fly — no pre-built integrations needed." },
+    { num: "03", name: "Knowledge Graph Memory",    desc: "Persistent, queryable memory that links entities, events, and outcomes across every agent run." },
+    { num: "04", name: "Multi-Agent Coordination",  desc: "Spawn sub-agents, delegate tasks, merge results — orchestrated by a single mission prompt." },
+    { num: "05", name: "Self-Programming",          desc: "Agents author and refine their own micro-programs to handle edge cases that emerge at runtime." },
+    { num: "06", name: "720+ App Fabric",           desc: "Native connectors to Deskera ERP, CRM, HRMS, Books, and hundreds of third-party SaaS tools." },
+    { num: "07", name: "Human Override",            desc: "Configurable approval gates let humans intercept, modify, or cancel any agent action before execution." },
+    { num: "08", name: "Sandboxed Everything",      desc: "Every tool call runs in an isolated sandbox with budget caps, token limits, and automatic rollback." },
+    { num: "09", name: "Full Topology Trace",       desc: "Complete audit trail of every decision, tool call, and state mutation — exportable to your compliance stack." }
+  ]
+%}
 
 <section class="section-clear bg-border/10 transition-[background] duration-300">
   {# Section header #}
-  <div class="bg-background px-8 lg:px-12 py-8 border-b border-border/10 transition-[background,color] duration-300">
-    <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-2 transition-colors duration-300">System Modules</div>
-    <h2 class="font-display text-[clamp(2rem,4vw,3rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300">
+  <div
+    class="bg-background px-8 lg:px-12 py-8 border-b border-border/10 transition-[background,color] duration-300"
+  >
+    <div
+      class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-2 transition-colors duration-300"
+    >
+      System Modules
+    </div>
+    <h2
+      class="font-display text-[clamp(2rem,4vw,3rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300"
+    >
       Capability Modules
     </h2>
   </div>
@@ -27,22 +37,36 @@
   {# 3-col grid with 1px gap (bg bleeds through as border) #}
   <div class="grid grid-cols-3 max-md:grid-cols-1 gap-px">
     {% for mod in modules %}
-    <div class="bg-background px-6 py-6 flex flex-col transition-[background,color] duration-300">
-      {# Module number #}
-      <div class="font-mono text-[9px] font-medium text-gold tracking-wide">MODULE {{ mod.num }}</div>
+      <div class="bg-background px-6 py-6 flex flex-col transition-[background,color] duration-300">
+        {# Module number #}
+        <div class="font-mono text-[9px] font-medium text-gold tracking-wide">
+          MODULE {{ mod.num }}
+        </div>
 
-      {# Module name #}
-      <h3 class="font-display text-sm font-extrabold text-foreground uppercase -tracking-tight mt-2 transition-colors duration-300">{{ mod.name }}</h3>
+        {# Module name #}
+        <h3
+          class="font-display text-sm font-extrabold text-foreground uppercase -tracking-tight mt-2 transition-colors duration-300"
+        >
+          {{ mod.name }}
+        </h3>
 
-      {# Description #}
-      <p class="font-mono text-[10px] leading-relaxed text-muted-foreground mt-2 flex-1 transition-colors duration-300">{{ mod.desc }}</p>
+        {# Description #}
+        <p
+          class="font-mono text-[10px] leading-relaxed text-muted-foreground mt-2 flex-1 transition-colors duration-300"
+        >
+          {{ mod.desc }}
+        </p>
 
-      {# Active status dot #}
-      <div class="flex items-center gap-1.5 mt-4">
-        <div class="w-1.5 h-1.5 rounded-full bg-accent-green"></div>
-        <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-wide transition-colors duration-300">Active</span>
+        {# Active status dot #}
+        <div class="flex items-center gap-1.5 mt-4">
+          <div class="w-1.5 h-1.5 rounded-full bg-accent-green"></div>
+          <span
+            class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-wide transition-colors duration-300"
+          >
+            Active
+          </span>
+        </div>
       </div>
-    </div>
     {% endfor %}
   </div>
 </section>

@@ -9,11 +9,11 @@
 
   /* ── Scroll-aware sidebar ─────────────────────────────────── */
   function initScrollObserver() {
-    var hero = document.getElementById('hero');
-    var nav = document.querySelector('.nav-04-inner');
+    const hero = document.getElementById('hero');
+    const nav = document.querySelector('.nav-04-inner');
     if (!hero || !nav) return;
 
-    var observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           nav.classList.toggle('nav-04-scrolled', !entry.isIntersecting);
@@ -26,13 +26,13 @@
 
   /* ── Theme toggle (sidebar buttons) ───────────────────────── */
   function initThemeToggle() {
-    var container = document.querySelector('.nav-04-theme-toggle');
+    const container = document.querySelector('.nav-04-theme-toggle');
     if (!container) return;
 
-    var buttons = container.querySelectorAll('.nav-04-theme-btn');
+    const buttons = container.querySelectorAll('.nav-04-theme-btn');
 
     function applyTheme(mode) {
-      var resolved = mode;
+      let resolved = mode;
       if (mode === 'system') {
         resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
@@ -43,7 +43,7 @@
         document.documentElement.classList.remove('dark');
       }
       // Update meta theme-color
-      var meta = document.querySelector('#meta-theme-color');
+      const meta = document.querySelector('#meta-theme-color');
       if (meta) {
         meta.content = resolved === 'dark' ? 'oklch(0.27 0.02 30)' : 'oklch(0.985 0.002 85)';
       }
@@ -58,21 +58,21 @@
     }
 
     // Read stored preference
-    var stored = localStorage.getItem('theme-preference') || 'system';
+    const stored = localStorage.getItem('theme-preference') || 'system';
     updateActiveState(stored);
 
     // Event delegation on the container
     container.addEventListener('click', function (e) {
-      var btn = e.target.closest('.nav-04-theme-btn');
+      const btn = e.target.closest('.nav-04-theme-btn');
       if (!btn) return;
-      var mode = btn.getAttribute('data-theme');
+      const mode = btn.getAttribute('data-theme');
       applyTheme(mode);
       updateActiveState(mode);
     });
 
     // Watch system preference changes when in system mode
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-      var current = localStorage.getItem('theme-preference') || 'system';
+      const current = localStorage.getItem('theme-preference') || 'system';
       if (current === 'system') applyTheme('system');
     });
   }

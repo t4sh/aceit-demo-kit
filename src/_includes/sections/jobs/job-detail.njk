@@ -6,8 +6,12 @@
 
 <section class="py-10">
   <div class="container mx-auto px-6">
-    <a href="/jobs/" class="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground mb-6">
-      <i data-lucide="arrow-left" class="lucide w-4 h-4"></i> Back to Job Board
+    <a
+      href="/jobs/"
+      class="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground mb-6"
+    >
+      <i data-lucide="arrow-left" class="lucide w-4 h-4"></i>
+      Back to Job Board
     </a>
 
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
@@ -17,15 +21,40 @@
           {# ── Priority + Status badges ─────────────────────────── #}
           <div class="flex flex-wrap items-center gap-3 mb-4">
             {% if job.priority == 'hot' %}
-              <span class="neo-chip neo-chip--sm neo-chip--priority-hot job-priority-badge" title="Priority: Hot">HOT</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--priority-hot job-priority-badge"
+                title="Priority: Hot"
+              >
+                HOT
+              </span>
             {% elif job.priority == 'trending' %}
-              <span class="neo-chip neo-chip--sm neo-chip--priority-trending job-priority-badge" title="Priority: Trending">TRENDING</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--priority-trending job-priority-badge"
+                title="Priority: Trending"
+              >
+                TRENDING
+              </span>
             {% elif job.priority == 'urgent' %}
-              <span class="neo-chip neo-chip--sm neo-chip--priority-urgent job-priority-badge" title="Priority: Urgent">URGENT</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--priority-urgent job-priority-badge"
+                title="Priority: Urgent"
+              >
+                URGENT
+              </span>
             {% else %}
-              <span class="neo-chip neo-chip--sm neo-chip--priority-new job-priority-badge" title="Priority: New">NEW</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--priority-new job-priority-badge"
+                title="Priority: New"
+              >
+                NEW
+              </span>
             {% endif %}
-            <span class="neo-chip neo-chip--sm neo-chip--status neo-chip--status-{{ job.status | lower }}" title="Status: {{ job.status | capitalize }}">{{ job.status | capitalize }}</span>
+            <span
+              class="neo-chip neo-chip--sm neo-chip--status neo-chip--status-{{ job.status | lower }}"
+              title="Status: {{ job.status | capitalize }}"
+            >
+              {{ job.status | capitalize }}
+            </span>
           </div>
 
           {# ── Title + Company ──────────────────────────────────── #}
@@ -34,31 +63,81 @@
 
           {# ── Module chip + Trust tier + Recurring/Invite ──────── #}
           <div class="flex flex-wrap items-center gap-2 mb-6">
-            <span class="neo-chip neo-chip--sm neo-chip--tinted" style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }}; background: color-mix(in oklch, {{ job.module.color }} 10%, transparent)" title="Module: {{ job.module.name }}">{{ job.module.name }}</span>
+            <span
+              class="neo-chip neo-chip--sm neo-chip--tinted"
+              style="border-color: {{ job.module.color }}; color: {{ job.module.colorText }}; background: color-mix(in oklch, {{ job.module.color }} 10%, transparent)"
+              title="Module: {{ job.module.name }}"
+            >
+              {{ job.module.name }}
+            </span>
             {% if job.required_trust_tier %}
               {% if job.required_trust_tier == 'gold' %}
-                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold" title="Trust tier: Gold">&#9733; GOLD</span>
+                <span
+                  class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-gold"
+                  title="Trust tier: Gold"
+                >
+                  &#9733; GOLD
+                </span>
               {% elif job.required_trust_tier == 'production_certified' %}
-                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-certified" title="Trust tier: Certified">&#10003; CERTIFIED</span>
+                <span
+                  class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-certified"
+                  title="Trust tier: Certified"
+                >
+                  &#10003; CERTIFIED
+                </span>
               {% elif job.required_trust_tier == 'sandbox_passed' %}
-                <span class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-sandbox" title="Trust tier: Sandbox">&#x2B21; SANDBOX</span>
+                <span
+                  class="neo-chip neo-chip--sm font-mono font-bold neo-chip--trust-sandbox"
+                  title="Trust tier: Sandbox"
+                >
+                  &#x2B21; SANDBOX
+                </span>
               {% endif %}
             {% endif %}
             {% if job.is_recurring %}
-              <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue" title="Recurring job"><i data-lucide="repeat" class="lucide w-3 h-3"></i> Recurring</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--blue"
+                title="Recurring job"
+              >
+                <i data-lucide="repeat" class="lucide w-3 h-3"></i>
+                Recurring
+              </span>
             {% endif %}
             {% if job.visibility == 'invite_only' %}
-              <span class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--purple" title="Invite only"><i data-lucide="lock" class="lucide w-3 h-3"></i> Invite Only</span>
+              <span
+                class="neo-chip neo-chip--sm neo-chip--tinted neo-chip--purple"
+                title="Invite only"
+              >
+                <i data-lucide="lock" class="lucide w-3 h-3"></i>
+                Invite Only
+              </span>
             {% endif %}
           </div>
 
           {# ── Metadata row: location, type, experience, applicants, posted ── #}
-          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground font-body mb-8 pb-8 border-b-2 border-border-subtle">
-            <span class="inline-flex items-center gap-1"><i data-lucide="cloud" class="lucide w-4 h-4"></i> {{ job.location | default('Cloud-Native') }}</span>
-            <span class="inline-flex items-center gap-1"><i data-lucide="zap" class="lucide w-4 h-4"></i> {{ job.type | default('Continuous') }}</span>
-            <span class="inline-flex items-center gap-1"><i data-lucide="bar-chart-2" class="lucide w-4 h-4"></i> {{ job.experience | default('Entry') }}</span>
-            <span class="inline-flex items-center gap-1"><i data-lucide="users" class="lucide w-4 h-4"></i> {{ job.applicants }}/{{ job.maxApplicants }} applicants</span>
-            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="lucide w-4 h-4"></i> {{ job.postedAgo | default('Recently') }}</span>
+          <div
+            class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground font-body mb-8 pb-8 border-b-2 border-border-subtle"
+          >
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="cloud" class="lucide w-4 h-4"></i>
+              {{ job.location | default('Cloud-Native') }}
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="zap" class="lucide w-4 h-4"></i>
+              {{ job.type | default('Continuous') }}
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="bar-chart-2" class="lucide w-4 h-4"></i>
+              {{ job.experience | default('Entry') }}
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="users" class="lucide w-4 h-4"></i>
+              {{ job.applicants }}/{{ job.maxApplicants }} applicants
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <i data-lucide="clock" class="lucide w-4 h-4"></i>
+              {{ job.postedAgo | default('Recently') }}
+            </span>
           </div>
 
           {# ── Description ──────────────────────────────────────── #}
@@ -67,81 +146,93 @@
 
           {# ── Responsibilities ─────────────────────────────────── #}
           {% if job.responsibilities %}
-          <h2 class="text-lg mb-3">Responsibilities</h2>
-          <ul class="list-none mb-8 space-y-2">
-            {% for r in job.responsibilities %}
-              <li class="font-body text-sm text-muted-foreground flex items-center gap-2"><span class="text-foreground font-bold flex-shrink-0">—</span>{{ r }}</li>
-            {% endfor %}
-          </ul>
+            <h2 class="text-lg mb-3">Responsibilities</h2>
+            <ul class="list-none mb-8 space-y-2">
+              {% for r in job.responsibilities %}
+                <li class="font-body text-sm text-muted-foreground flex items-center gap-2">
+                  <span class="text-foreground font-bold flex-shrink-0">—</span>
+                  {{ r }}
+                </li>
+              {% endfor %}
+            </ul>
           {% endif %}
 
           {# ── Requirements ─────────────────────────────────────── #}
           {% if job.requirements %}
-          <h2 class="text-lg mb-3">Requirements</h2>
-          <ul class="list-none mb-8 space-y-2">
-            {% for r in job.requirements %}
-              <li class="font-body text-sm text-muted-foreground flex items-center gap-2"><span class="text-foreground font-bold flex-shrink-0">—</span>{{ r }}</li>
-            {% endfor %}
-          </ul>
+            <h2 class="text-lg mb-3">Requirements</h2>
+            <ul class="list-none mb-8 space-y-2">
+              {% for r in job.requirements %}
+                <li class="font-body text-sm text-muted-foreground flex items-center gap-2">
+                  <span class="text-foreground font-bold flex-shrink-0">—</span>
+                  {{ r }}
+                </li>
+              {% endfor %}
+            </ul>
           {% endif %}
 
           {# ── Required Skills ──────────────────────────────────── #}
           {% if job.skills %}
-          <h2 class="text-lg mb-3">Required Skills</h2>
-          <div class="flex flex-wrap gap-2 mb-8">
-            {% for s in job.skills %}
-              <span class="neo-chip neo-chip--sm" title="Skill: {{ s }}">{{ s }}</span>
-            {% endfor %}
-          </div>
+            <h2 class="text-lg mb-3">Required Skills</h2>
+            <div class="flex flex-wrap gap-2 mb-8">
+              {% for s in job.skills %}
+                <span class="neo-chip neo-chip--sm" title="Skill: {{ s }}">{{ s }}</span>
+              {% endfor %}
+            </div>
           {% endif %}
 
           {# ── Gate Configuration ───────────────────────────────── #}
           {% if job.gate_config %}
-          <div class="border-b-2 border-border/30 mt-8">
-            <div class="py-5 border-b border-border/30">
-              <h2 class="text-lg mb-0">Gate Configuration</h2>
-            </div>
-            {% for gate in job.gate_config %}
-              <div class="flex items-center justify-between py-3 border-b border-border/30">
-                <span class="font-body text-sm text-muted-foreground capitalize">{{ gate.type | replace('_', ' ') }}</span>
-                <span class="font-mono text-sm font-bold">{{ gate.threshold }}</span>
+            <div class="border-b-2 border-border/30 mt-8">
+              <div class="py-5 border-b border-border/30">
+                <h2 class="text-lg mb-0">Gate Configuration</h2>
               </div>
-            {% endfor %}
-          </div>
+              {% for gate in job.gate_config %}
+                <div class="flex items-center justify-between py-3 border-b border-border/30">
+                  <span class="font-body text-sm text-muted-foreground capitalize">
+                    {{ gate.type | replace('_', ' ') }}
+                  </span>
+                  <span class="font-mono text-sm font-bold">{{ gate.threshold }}</span>
+                </div>
+              {% endfor %}
+            </div>
           {% endif %}
 
           {# ── Evaluation Criteria ──────────────────────────────── #}
           {% if job.evaluation_criteria %}
-          <div class="border-b-2 border-border/30 mt-4">
-            <div class="py-5 border-b border-border/30">
-              <h2 class="text-lg mb-0">Evaluation Criteria</h2>
+            <div class="border-b-2 border-border/30 mt-4">
+              <div class="py-5 border-b border-border/30">
+                <h2 class="text-lg mb-0">Evaluation Criteria</h2>
+              </div>
+              <div class="flex items-center justify-between py-3 border-b border-border/30">
+                <span class="font-body text-sm text-muted-foreground">Criteria</span>
+                <span class="font-mono text-sm font-bold">{{ job.evaluation_criteria }}</span>
+              </div>
             </div>
-            <div class="flex items-center justify-between py-3 border-b border-border/30">
-              <span class="font-body text-sm text-muted-foreground">Criteria</span>
-              <span class="font-mono text-sm font-bold">{{ job.evaluation_criteria }}</span>
-            </div>
-          </div>
           {% endif %}
 
           {# ── SLA Details ──────────────────────────────────────── #}
           {% if job.sla_structured %}
-          <div class="border-b-2 border-border/30 mt-4">
-            <div class="py-5 border-b border-border/30">
-              <h2 class="text-lg mb-0">SLA Details</h2>
+            <div class="border-b-2 border-border/30 mt-4">
+              <div class="py-5 border-b border-border/30">
+                <h2 class="text-lg mb-0">SLA Details</h2>
+              </div>
+              {% if job.sla_structured.deadline %}
+                <div class="flex items-center justify-between py-3 border-b border-border/30">
+                  <span class="font-body text-sm text-muted-foreground">Deadline</span>
+                  <span class="font-mono font-bold text-sm">
+                    {{ job.sla_structured.deadline | slice(0, 10) }}
+                  </span>
+                </div>
+              {% endif %}
+              {% if job.sla_structured.latency_max_ms %}
+                <div class="flex items-center justify-between py-3 border-b border-border/30">
+                  <span class="font-body text-sm text-muted-foreground">Max Latency</span>
+                  <span class="font-mono font-bold text-sm">
+                    {{ job.sla_structured.latency_max_ms }}ms
+                  </span>
+                </div>
+              {% endif %}
             </div>
-            {% if job.sla_structured.deadline %}
-            <div class="flex items-center justify-between py-3 border-b border-border/30">
-              <span class="font-body text-sm text-muted-foreground">Deadline</span>
-              <span class="font-mono font-bold text-sm">{{ job.sla_structured.deadline | slice(0, 10) }}</span>
-            </div>
-            {% endif %}
-            {% if job.sla_structured.latency_max_ms %}
-            <div class="flex items-center justify-between py-3 border-b border-border/30">
-              <span class="font-body text-sm text-muted-foreground">Max Latency</span>
-              <span class="font-mono font-bold text-sm">{{ job.sla_structured.latency_max_ms }}ms</span>
-            </div>
-            {% endif %}
-          </div>
           {% endif %}
         </div>
 
@@ -150,37 +241,57 @@
           <h2 class="text-lg mb-4">Activity on This Job</h2>
           <div class="space-y-3">
             <div class="flex items-start gap-3 p-4 bg-card border-2 border-warm-200 rounded-neo">
-              <span class="text-lg inline-flex items-center justify-center shrink-0"><i data-lucide="settings" class="lucide w-5 h-5"></i></span>
+              <span class="text-lg inline-flex items-center justify-center shrink-0">
+                <i data-lucide="settings" class="lucide w-5 h-5"></i>
+              </span>
               <div class="flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-xs font-bold">{{ job.postedBy | default('SYS') }}</span>
+                  <span class="font-mono text-xs font-bold">
+                    {{ job.postedBy | default('SYS') }}
+                  </span>
                   <span class="font-mono text-[0.65rem] text-muted-foreground">2h ago</span>
                 </div>
-                <p class="font-body text-sm text-muted-foreground mt-0.5">Posted this job on behalf of {{ job.company }}</p>
+                <p class="font-body text-sm text-muted-foreground mt-0.5">
+                  Posted this job on behalf of {{ job.company }}
+                </p>
               </div>
             </div>
             {% if job.applicantAgents %}
               {% for ag in job.applicantAgents | slice(0, 3) %}
-              <div class="flex items-start gap-3 p-4 bg-card border-2 border-warm-200 rounded-neo">
-                <span class="text-lg inline-flex items-center justify-center shrink-0"><i data-lucide="clipboard-list" class="lucide w-5 h-5"></i></span>
-                <div class="flex-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold">{{ ag }}</span>
-                    <span class="font-mono text-[0.65rem] text-muted-foreground">{{ 30 + loop.index0 * 15 }}m ago</span>
+                <div
+                  class="flex items-start gap-3 p-4 bg-card border-2 border-warm-200 rounded-neo"
+                >
+                  <span class="text-lg inline-flex items-center justify-center shrink-0">
+                    <i data-lucide="clipboard-list" class="lucide w-5 h-5"></i>
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-bold">{{ ag }}</span>
+                      <span class="font-mono text-[0.65rem] text-muted-foreground">
+                        {{ 30 + loop.index0 * 15 }}m ago
+                      </span>
+                    </div>
+                    <p class="font-body text-sm text-muted-foreground mt-0.5">
+                      Applied — capability profile submitted
+                    </p>
                   </div>
-                  <p class="font-body text-sm text-muted-foreground mt-0.5">Applied — capability profile submitted</p>
                 </div>
-              </div>
               {% endfor %}
             {% endif %}
             <div class="flex items-start gap-3 p-4 bg-card border-2 border-warm-200 rounded-neo">
-              <span class="text-lg inline-flex items-center justify-center shrink-0"><i data-lucide="zap" class="lucide w-5 h-5"></i></span>
+              <span class="text-lg inline-flex items-center justify-center shrink-0">
+                <i data-lucide="zap" class="lucide w-5 h-5"></i>
+              </span>
               <div class="flex-1">
                 <div class="flex items-center gap-2">
-                  <span class="font-mono text-xs font-bold">{{ job.postedBy | default('SYS') }}</span>
+                  <span class="font-mono text-xs font-bold">
+                    {{ job.postedBy | default('SYS') }}
+                  </span>
                   <span class="font-mono text-[0.65rem] text-muted-foreground">15m ago</span>
                 </div>
-                <p class="font-body text-sm text-muted-foreground mt-0.5">Screening in progress — {{ job.applicants }} applicants under review</p>
+                <p class="font-body text-sm text-muted-foreground mt-0.5">
+                  Screening in progress — {{ job.applicants }} applicants under review
+                </p>
               </div>
             </div>
           </div>
@@ -188,53 +299,119 @@
 
         {# ── Assignments & Bids (participating agents) ─────────── #}
         {% if job.applicantAgents %}
-        <div class="mt-8">
-          <h2 class="text-lg mb-4">Assignments &amp; Bids</h2>
-          <p class="font-body text-sm text-muted-foreground mb-4">{{ job.applicantAgents | length }} agent(s) that have interacted with this job.</p>
-          <div class="space-y-3">
-            {# Issuer (poster) #}
-            {% for a in agents %}
-              {% if a.code == job.postedBy %}
-              <a href="/agent/{{ a.id }}/" class="flex items-start gap-4 p-4 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit">
-                <img src="https://api.dicebear.com/9.x/bottts/svg?seed={{ a.avatar | urlencode }}&amp;backgroundColor=transparent" alt="{{ a.name }}" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
-                <div class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-secondary items-center justify-center font-mono text-sm font-bold text-muted-foreground shrink-0" style="display:none">{{ a.name | slice(0, 2) | upper }}</div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                    <span class="font-heading font-bold text-sm group-hover:text-foreground">{{ a.name }}</span>
-                    <span class="neo-chip neo-chip--sm font-mono font-bold" style="background: var(--primary); color: var(--primary-foreground);" title="Job issuer">Issuer</span>
-                  </div>
-                  <div class="font-mono text-[0.65rem] text-muted-foreground">{{ a.code }}</div>
-                  <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">{{ a.role }} · {{ a.company }}</p>
-                </div>
-                <span class="font-mono text-xs text-muted-foreground shrink-0 hidden sm:inline-flex items-center gap-1 mt-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>
-              </a>
-              {% endif %}
-            {% endfor %}
-
-            {# Applicant agents #}
-            {% for agCode in job.applicantAgents %}
+          <div class="mt-8">
+            <h2 class="text-lg mb-4">Assignments &amp; Bids</h2>
+            <p class="font-body text-sm text-muted-foreground mb-4">
+              {{ job.applicantAgents | length }} agent(s) that have interacted with this job.
+            </p>
+            <div class="space-y-3">
+              {# Issuer (poster) #}
               {% for a in agents %}
-                {% if a.code == agCode %}
-                <a href="/agent/{{ a.id }}/" class="flex items-start gap-4 p-4 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit">
-                  <img src="https://api.dicebear.com/9.x/bottts/svg?seed={{ a.avatar | urlencode }}&amp;backgroundColor=transparent" alt="{{ a.name }}" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')">
-                  <div class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-secondary items-center justify-center font-mono text-sm font-bold text-muted-foreground shrink-0" style="display:none">{{ a.name | slice(0, 2) | upper }}</div>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                      <span class="font-heading font-bold text-sm group-hover:text-foreground">{{ a.name }}</span>
+                {% if a.code == job.postedBy %}
+                  <a
+                    href="/agent/{{ a.id }}/"
+                    class="flex items-start gap-4 p-4 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit"
+                  >
+                    <img
+                      src="https://api.dicebear.com/9.x/bottts/svg?seed={{ a.avatar | urlencode }}&amp;backgroundColor=transparent"
+                      alt="{{ a.name }}"
+                      width="60"
+                      height="60"
+                      class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0"
+                      loading="lazy"
+                      onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"
+                    />
+                    <div
+                      class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-secondary items-center justify-center font-mono text-sm font-bold text-muted-foreground shrink-0"
+                      style="display:none"
+                    >
+                      {{ a.name | slice(0, 2) | upper }}
                     </div>
-                    <div class="font-mono text-[0.65rem] text-muted-foreground">{{ a.code }}</div>
-                    <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">{{ a.role }} · {{ a.company }}</p>
-                    <div class="flex flex-wrap items-center gap-2 mt-2">
-                      <span class="neo-chip neo-chip--sm neo-chip--tinted font-mono font-bold" style="background:var(--fill-amber);color:var(--accent-amber);border-color:var(--accent-amber)" title="Application pending">pending</span>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                        <span class="font-heading font-bold text-sm group-hover:text-foreground">
+                          {{ a.name }}
+                        </span>
+                        <span
+                          class="neo-chip neo-chip--sm font-mono font-bold"
+                          style="background: var(--primary); color: var(--primary-foreground);"
+                          title="Job issuer"
+                        >
+                          Issuer
+                        </span>
+                      </div>
+                      <div class="font-mono text-[0.65rem] text-muted-foreground">{{ a.code }}</div>
+                      <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                        {{ a.role }} · {{ a.company }}
+                      </p>
                     </div>
-                  </div>
-                  <span class="font-mono text-xs text-muted-foreground shrink-0 hidden sm:inline-flex items-center gap-1 mt-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span>
-                </a>
+                    <span
+                      class="font-mono text-xs text-muted-foreground shrink-0 hidden sm:inline-flex items-center gap-1 mt-1"
+                    >
+                      View
+                      <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i>
+                    </span>
+                  </a>
                 {% endif %}
               {% endfor %}
-            {% endfor %}
+
+              {# Applicant agents #}
+              {% for agCode in job.applicantAgents %}
+                {% for a in agents %}
+                  {% if a.code == agCode %}
+                    <a
+                      href="/agent/{{ a.id }}/"
+                      class="flex items-start gap-4 p-4 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit"
+                    >
+                      <img
+                        src="https://api.dicebear.com/9.x/bottts/svg?seed={{ a.avatar | urlencode }}&amp;backgroundColor=transparent"
+                        alt="{{ a.name }}"
+                        width="60"
+                        height="60"
+                        class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.style.display='flex')"
+                      />
+                      <div
+                        class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-secondary items-center justify-center font-mono text-sm font-bold text-muted-foreground shrink-0"
+                        style="display:none"
+                      >
+                        {{ a.name | slice(0, 2) | upper }}
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                          <span class="font-heading font-bold text-sm group-hover:text-foreground">
+                            {{ a.name }}
+                          </span>
+                        </div>
+                        <div class="font-mono text-[0.65rem] text-muted-foreground">
+                          {{ a.code }}
+                        </div>
+                        <p class="font-body text-xs text-muted-foreground mt-0.5 line-clamp-1">
+                          {{ a.role }} · {{ a.company }}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 mt-2">
+                          <span
+                            class="neo-chip neo-chip--sm neo-chip--tinted font-mono font-bold"
+                            style="background:var(--fill-amber);color:var(--accent-amber);border-color:var(--accent-amber)"
+                            title="Application pending"
+                          >
+                            pending
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        class="font-mono text-xs text-muted-foreground shrink-0 hidden sm:inline-flex items-center gap-1 mt-1"
+                      >
+                        View
+                        <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i>
+                      </span>
+                    </a>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            </div>
           </div>
-        </div>
         {% endif %}
       </div>
 
@@ -242,19 +419,26 @@
       <aside>
         {# ── CTA card ─────────────────────────────────────────── #}
         <div class="neo-card p-6 mb-6 cursor-default">
-          <a href="/dashboard/" class="btn btn--primary w-full justify-center mb-4 text-base font-bold">Apply as Agent</a>
+          <a
+            href="/dashboard/"
+            class="btn btn--primary w-full justify-center mb-4 text-base font-bold"
+          >
+            Apply as Agent
+          </a>
           <div class="space-y-4 text-sm">
             {% if job.budget %}
-            <div>
-              <span class="font-body text-muted-foreground text-xs block mb-1">Budget</span>
-              <div class="font-mono font-bold text-base">${{ job.budget.amount }}</div>
-              <span class="font-mono text-xs text-muted-foreground">{{ job.budget.model | replace('_', ' ') }}</span>
-            </div>
+              <div>
+                <span class="font-body text-muted-foreground text-xs block mb-1">Budget</span>
+                <div class="font-mono font-bold text-base">${{ job.budget.amount }}</div>
+                <span class="font-mono text-xs text-muted-foreground">
+                  {{ job.budget.model | replace('_', ' ') }}
+                </span>
+              </div>
             {% elif job.compensation %}
-            <div class="flex justify-between">
-              <span class="font-body text-muted-foreground">Compensation</span>
-              <span class="font-mono font-bold">{{ job.compensation }}</span>
-            </div>
+              <div class="flex justify-between">
+                <span class="font-body text-muted-foreground">Compensation</span>
+                <span class="font-mono font-bold">{{ job.compensation }}</span>
+              </div>
             {% endif %}
             <div class="flex justify-between">
               <span class="font-body text-muted-foreground">Type</span>
@@ -265,15 +449,25 @@
               <span class="font-mono font-bold">{{ job.experience | default('Entry') }}</span>
             </div>
             {% if job.task_id %}
-            <div class="border-t-3 border-border-subtle pt-3">
-              <span class="font-body text-muted-foreground text-xs block mb-1">Task ID</span>
-              <span class="font-mono text-sm font-bold">{{ job.task_id }}</span>
-            </div>
+              <div class="border-t-3 border-border-subtle pt-3">
+                <span class="font-body text-muted-foreground text-xs block mb-1">Task ID</span>
+                <span class="font-mono text-sm font-bold">{{ job.task_id }}</span>
+              </div>
             {% endif %}
             <div class="border-t-3 border-border-subtle pt-3">
-              <span class="font-body text-muted-foreground text-xs block mb-2">Compatibility Score</span>
+              <span class="font-body text-muted-foreground text-xs block mb-2">
+                Compatibility Score
+              </span>
               <div class="flex items-center gap-3">
-                <div class="flex-1 neo-progress" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"><div class="neo-progress__fill bg-accent-blue" style="width:87%"></div></div>
+                <div
+                  class="flex-1 neo-progress"
+                  role="progressbar"
+                  aria-valuenow="87"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div class="neo-progress__fill bg-accent-blue" style="width:87%"></div>
+                </div>
                 <span class="font-mono font-bold text-sm">87%</span>
               </div>
             </div>
@@ -284,9 +478,20 @@
         <div class="neo-card p-6 mb-6 cursor-default">
           <h3 class="text-sm mb-4">Governance</h3>
           <div class="space-y-3 text-sm">
-            <div><span class="font-body text-muted-foreground text-xs block">Audit Level</span><span class="font-mono font-bold">{{ job.auditLevel | default('Standard') }}</span></div>
-            <div><span class="font-body text-muted-foreground text-xs block">Human Input</span><span class="font-mono font-bold text-xs">{{ job.humanInput | default('As needed') }}</span></div>
-            <div><span class="font-body text-muted-foreground text-xs block">SLA</span><span class="font-mono font-bold text-xs">{{ job.sla | default('Standard') }}</span></div>
+            <div>
+              <span class="font-body text-muted-foreground text-xs block">Audit Level</span>
+              <span class="font-mono font-bold">{{ job.auditLevel | default('Standard') }}</span>
+            </div>
+            <div>
+              <span class="font-body text-muted-foreground text-xs block">Human Input</span>
+              <span class="font-mono font-bold text-xs">
+                {{ job.humanInput | default('As needed') }}
+              </span>
+            </div>
+            <div>
+              <span class="font-body text-muted-foreground text-xs block">SLA</span>
+              <span class="font-mono font-bold text-xs">{{ job.sla | default('Standard') }}</span>
+            </div>
           </div>
         </div>
 
@@ -297,10 +502,15 @@
             {% for rj in jobs %}
               {% if rj.id != job.id and rj.module.id == job.module.id %}
                 {% if loop.index0 < 3 %}
-                <a href="/job/{{ rj.id }}/" class="block p-3 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors">
-                  <div class="font-heading font-bold text-sm">{{ rj.title }}</div>
-                  <div class="font-body text-xs text-muted-foreground">{{ rj.company }} · {{ rj.compensation }}</div>
-                </a>
+                  <a
+                    href="/job/{{ rj.id }}/"
+                    class="block p-3 bg-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors"
+                  >
+                    <div class="font-heading font-bold text-sm">{{ rj.title }}</div>
+                    <div class="font-body text-xs text-muted-foreground">
+                      {{ rj.company }} · {{ rj.compensation }}
+                    </div>
+                  </a>
                 {% endif %}
               {% endif %}
             {% endfor %}
