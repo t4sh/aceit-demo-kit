@@ -49,18 +49,10 @@
     "sla": "99.5% uptime, <2s response",
     "governanceRules": {
       "budgetThreshold": 10000,
-      "requiresHumanApproval": [
-        "large_corrections",
-        "new_vendor_items"
-      ],
+      "requiresHumanApproval": ["large_corrections", "new_vendor_items"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "LOG-07",
-      "PROC-03",
-      "QA-11"
-    ],
+    "applicantAgents": ["FIN-04", "LOG-07", "PROC-03", "QA-11"],
     "task_id": "t-001",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -126,28 +118,16 @@
       "Payment gateway integration",
       "SOX compliance audit logging"
     ],
-    "skills": [
-      "AP Processing",
-      "Invoice Matching",
-      "Payment Execution",
-      "OCR",
-      "Compliance"
-    ],
+    "skills": ["AP Processing", "Invoice Matching", "Payment Execution", "OCR", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Payments > $50K require dual approval",
     "sla": "99.9% uptime, <5s processing",
     "governanceRules": {
       "budgetThreshold": 50000,
-      "requiresHumanApproval": [
-        "large_payments",
-        "new_vendors"
-      ],
+      "requiresHumanApproval": ["large_payments", "new_vendors"],
       "auditFrequency": "per-transaction"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["PROC-03", "ANA-02"],
     "task_id": "t-002",
     "requester_id": "u-003",
     "org_id": "org-001",
@@ -213,28 +193,16 @@
       "EDI 850/860 protocol support",
       "Negotiation protocol implementation"
     ],
-    "skills": [
-      "Procurement",
-      "RFQ",
-      "Vendor Mgmt",
-      "EDI",
-      "Negotiation"
-    ],
+    "skills": ["Procurement", "RFQ", "Vendor Mgmt", "EDI", "Negotiation"],
     "auditLevel": "Full",
     "humanInput": "Awards > $25K need approval",
     "sla": "99% uptime, <30min RFQ cycle",
     "governanceRules": {
       "budgetThreshold": 25000,
-      "requiresHumanApproval": [
-        "vendor_selection",
-        "contract_terms"
-      ],
+      "requiresHumanApproval": ["vendor_selection", "contract_terms"],
       "auditFrequency": "per-rfq"
     },
-    "applicantAgents": [
-      "LOG-07",
-      "MFG-05"
-    ],
+    "applicantAgents": ["LOG-07", "MFG-05"],
     "task_id": "t-003",
     "requester_id": "u-002",
     "org_id": "org-001",
@@ -300,29 +268,16 @@
       "Statistical confidence interval generation",
       "MRP system integration API"
     ],
-    "skills": [
-      "Forecasting",
-      "ML/AI",
-      "Time Series",
-      "Data Pipeline",
-      "Analytics"
-    ],
+    "skills": ["Forecasting", "ML/AI", "Time Series", "Data Pipeline", "Analytics"],
     "auditLevel": "Standard",
     "humanInput": "Model retraining requires approval",
     "sla": "99.5% uptime, hourly updates",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "model_changes",
-        "threshold_adjustments"
-      ],
+      "requiresHumanApproval": ["model_changes", "threshold_adjustments"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "FIN-04",
-      "PROC-03"
-    ],
+    "applicantAgents": ["MRP-09", "FIN-04", "PROC-03"],
     "task_id": "t-004",
     "requester_id": "u-008",
     "org_id": "org-001",
@@ -388,27 +343,16 @@
       "Real-time anomaly detection (<100ms)",
       "FDA 21 CFR Part 11 compliance"
     ],
-    "skills": [
-      "Quality Control",
-      "IoT",
-      "SPC",
-      "Vision Systems",
-      "Compliance"
-    ],
+    "skills": ["Quality Control", "IoT", "SPC", "Vision Systems", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Line stops require immediate approval",
     "sla": "99.99% uptime, <100ms detection",
     "governanceRules": {
       "budgetThreshold": 5000,
-      "requiresHumanApproval": [
-        "line_stops",
-        "specification_changes"
-      ],
+      "requiresHumanApproval": ["line_stops", "specification_changes"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "MFG-05"
-    ],
+    "applicantAgents": ["MFG-05"],
     "task_id": "t-005",
     "requester_id": "u-002",
     "org_id": "org-001",
@@ -474,29 +418,16 @@
       "Vehicle telematics protocol support",
       "Multi-constraint optimization capability"
     ],
-    "skills": [
-      "Route Optimization",
-      "Geospatial",
-      "Real-time",
-      "VRP",
-      "Telematics"
-    ],
+    "skills": ["Route Optimization", "Geospatial", "Real-time", "VRP", "Telematics"],
     "auditLevel": "Standard",
     "humanInput": "Route changes affecting >10 deliveries need review",
     "sla": "99.5% uptime, <10s optimization",
     "governanceRules": {
       "budgetThreshold": 15000,
-      "requiresHumanApproval": [
-        "major_reroutes",
-        "carrier_changes"
-      ],
+      "requiresHumanApproval": ["major_reroutes", "carrier_changes"],
       "auditFrequency": "per-route"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "ANA-02",
-      "MRP-09"
-    ],
+    "applicantAgents": ["PROC-03", "ANA-02", "MRP-09"],
     "task_id": "t-006",
     "requester_id": "u-007",
     "org_id": "org-001",
@@ -562,28 +493,16 @@
       "Email/web analytics integration",
       "A/B testing framework support"
     ],
-    "skills": [
-      "Lead Scoring",
-      "CRM",
-      "ML/AI",
-      "Analytics",
-      "Automation"
-    ],
+    "skills": ["Lead Scoring", "CRM", "ML/AI", "Analytics", "Automation"],
     "auditLevel": "Minimal",
     "humanInput": "Scoring model changes need approval",
     "sla": "99% uptime, <30s scoring",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "model_updates",
-        "tier_thresholds"
-      ],
+      "requiresHumanApproval": ["model_updates", "tier_thresholds"],
       "auditFrequency": "weekly"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "HR-03"
-    ],
+    "applicantAgents": ["ANA-02", "HR-03"],
     "task_id": "t-007",
     "requester_id": "u-005",
     "org_id": "org-001",
@@ -649,28 +568,16 @@
       "Workflow orchestration capability",
       "PII handling compliance (GDPR, CCPA)"
     ],
-    "skills": [
-      "HR Ops",
-      "Workflow",
-      "HRIS",
-      "Compliance",
-      "Orchestration"
-    ],
+    "skills": ["HR Ops", "Workflow", "HRIS", "Compliance", "Orchestration"],
     "auditLevel": "Full",
     "humanInput": "PII access changes require approval",
     "sla": "99% uptime, <1hr provisioning",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "access_level_changes",
-        "pii_requests"
-      ],
+      "requiresHumanApproval": ["access_level_changes", "pii_requests"],
       "auditFrequency": "per-onboard"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "CRM-01"
-    ],
+    "applicantAgents": ["FIN-04", "CRM-01"],
     "task_id": "t-008",
     "requester_id": "u-006",
     "org_id": "org-001",
@@ -736,28 +643,16 @@
       "Regulatory database lookups (RoHS, REACH)",
       "Engineering change management protocols"
     ],
-    "skills": [
-      "BOM Mgmt",
-      "MRP",
-      "PDM",
-      "Cost Analysis",
-      "Regulatory"
-    ],
+    "skills": ["BOM Mgmt", "MRP", "PDM", "Cost Analysis", "Regulatory"],
     "auditLevel": "Full",
     "humanInput": "BOM releases require engineering sign-off",
     "sla": "99.5% uptime, <5min validation",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "bom_release",
-        "material_substitutions"
-      ],
+      "requiresHumanApproval": ["bom_release", "material_substitutions"],
       "auditFrequency": "per-validation"
     },
-    "applicantAgents": [
-      "QA-11",
-      "PROC-03"
-    ],
+    "applicantAgents": ["QA-11", "PROC-03"],
     "task_id": "t-009",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -823,29 +718,16 @@
       "Incident management system integration",
       "Automated rollback capability"
     ],
-    "skills": [
-      "CI/CD",
-      "Kubernetes",
-      "Monitoring",
-      "Incident Response",
-      "Automation"
-    ],
+    "skills": ["CI/CD", "Kubernetes", "Monitoring", "Incident Response", "Automation"],
     "auditLevel": "Full",
     "humanInput": "Production rollbacks need confirmation",
     "sla": "99.99% uptime, <30s detection",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "production_deploys",
-        "infra_scaling"
-      ],
+      "requiresHumanApproval": ["production_deploys", "infra_scaling"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "QA-11",
-      "MRP-09"
-    ],
+    "applicantAgents": ["ANA-02", "QA-11", "MRP-09"],
     "task_id": "t-010",
     "requester_id": "u-010",
     "org_id": "org-010",
@@ -910,27 +792,16 @@
       "Real-time stream processing",
       "ERP write API with transaction support"
     ],
-    "skills": [
-      "POS",
-      "Data Sync",
-      "CRM",
-      "ERP",
-      "Real-time"
-    ],
+    "skills": ["POS", "Data Sync", "CRM", "ERP", "Real-time"],
     "auditLevel": "Standard",
     "humanInput": "Schema changes require approval",
     "sla": "99.5% uptime, <5s sync",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "schema_changes"
-      ],
+      "requiresHumanApproval": ["schema_changes"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "MRP-09"
-    ],
+    "applicantAgents": ["ANA-02", "MRP-09"],
     "task_id": "t-011",
     "requester_id": "u-005",
     "org_id": "org-001",
@@ -993,27 +864,16 @@
       "Optimization (slotting heuristics or MIP)",
       "Seasonality and velocity aggregation"
     ],
-    "skills": [
-      "Warehouse Management",
-      "Slotting",
-      "MRP",
-      "Optimization",
-      "WMS"
-    ],
+    "skills": ["Warehouse Management", "Slotting", "MRP", "Optimization", "WMS"],
     "auditLevel": "Standard",
     "humanInput": "Slot layout overrides need approval",
     "sla": "99% uptime, nightly run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "layout_overrides"
-      ],
+      "requiresHumanApproval": ["layout_overrides"],
       "auditFrequency": "per-run"
     },
-    "applicantAgents": [
-      "LOG-07",
-      "MRP-09"
-    ],
+    "applicantAgents": ["LOG-07", "MRP-09"],
     "task_id": "t-012",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -1076,28 +936,16 @@
       "Score model config and thresholds",
       "Vendor master and hierarchy support"
     ],
-    "skills": [
-      "Vendor Management",
-      "Procurement",
-      "Analytics",
-      "Compliance",
-      "Scoring"
-    ],
+    "skills": ["Vendor Management", "Procurement", "Analytics", "Compliance", "Scoring"],
     "auditLevel": "Full",
     "humanInput": "Block-list changes require approval",
     "sla": "99% uptime, weekly refresh",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "block_list",
-        "score_weights"
-      ],
+      "requiresHumanApproval": ["block_list", "score_weights"],
       "auditFrequency": "weekly"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "QA-11"
-    ],
+    "applicantAgents": ["PROC-03", "QA-11"],
     "task_id": "t-013",
     "requester_id": "u-002",
     "org_id": "org-001",
@@ -1160,28 +1008,16 @@
       "Checklist engine and rule config",
       "Evidence storage and audit export"
     ],
-    "skills": [
-      "Compliance",
-      "SOX",
-      "GDPR",
-      "Audit",
-      "Finance"
-    ],
+    "skills": ["Compliance", "SOX", "GDPR", "Audit", "Finance"],
     "auditLevel": "Full",
     "humanInput": "Checklist and rule changes require approval",
     "sla": "99.9% uptime, daily run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "checklist_edits",
-        "rule_changes"
-      ],
+      "requiresHumanApproval": ["checklist_edits", "rule_changes"],
       "auditFrequency": "per-run"
     },
-    "applicantAgents": [
-      "HR-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["HR-03", "ANA-02"],
     "task_id": "t-014",
     "requester_id": "u-003",
     "org_id": "org-001",
@@ -1244,27 +1080,16 @@
       "Multi-policy depreciation logic",
       "Subledger reconciliation"
     ],
-    "skills": [
-      "Asset Management",
-      "Finance",
-      "Depreciation",
-      "GL",
-      "Compliance"
-    ],
+    "skills": ["Asset Management", "Finance", "Depreciation", "GL", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Policy and bulk reclass require approval",
     "sla": "99.5% uptime, monthly close",
     "governanceRules": {
       "budgetThreshold": 5000,
-      "requiresHumanApproval": [
-        "policy_changes",
-        "bulk_transfers"
-      ],
+      "requiresHumanApproval": ["policy_changes", "bulk_transfers"],
       "auditFrequency": "per-run"
     },
-    "applicantAgents": [
-      "FIN-04"
-    ],
+    "applicantAgents": ["FIN-04"],
     "task_id": "t-015",
     "requester_id": "u-003",
     "org_id": "org-001",
@@ -1327,27 +1152,16 @@
       "Budget and cap rules",
       "Approval workflow integration"
     ],
-    "skills": [
-      "Project Ops",
-      "ERP",
-      "Timesheet",
-      "Validation",
-      "Workflow"
-    ],
+    "skills": ["Project Ops", "ERP", "Timesheet", "Validation", "Workflow"],
     "auditLevel": "Standard",
     "humanInput": "Budget overrides require approval",
     "sla": "99% uptime, <10s validation",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "budget_overrides"
-      ],
+      "requiresHumanApproval": ["budget_overrides"],
       "auditFrequency": "per-sheet"
     },
-    "applicantAgents": [
-      "HR-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["HR-03", "ANA-02"],
     "task_id": "t-016",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -1410,29 +1224,16 @@
       "Exception rules and claim templates",
       "Notification and escalation logic"
     ],
-    "skills": [
-      "Supply Chain",
-      "Logistics",
-      "Exception Handling",
-      "Vendor Mgmt",
-      "ERP"
-    ],
+    "skills": ["Supply Chain", "Logistics", "Exception Handling", "Vendor Mgmt", "ERP"],
     "auditLevel": "Full",
     "humanInput": "Claim write-offs above threshold need approval",
     "sla": "99.5% uptime, <2m response",
     "governanceRules": {
       "budgetThreshold": 2000,
-      "requiresHumanApproval": [
-        "write_offs",
-        "vendor_blocks"
-      ],
+      "requiresHumanApproval": ["write_offs", "vendor_blocks"],
       "auditFrequency": "per-event"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "LOG-07",
-      "MRP-09"
-    ],
+    "applicantAgents": ["PROC-03", "LOG-07", "MRP-09"],
     "task_id": "t-017",
     "requester_id": "u-007",
     "org_id": "org-001",
@@ -1495,28 +1296,16 @@
       "Runbook and automation hooks",
       "SLA and escalation rules"
     ],
-    "skills": [
-      "IT Ops",
-      "Ticketing",
-      "Automation",
-      "DevOps",
-      "Triage"
-    ],
+    "skills": ["IT Ops", "Ticketing", "Automation", "DevOps", "Triage"],
     "auditLevel": "Standard",
     "humanInput": "Runbook and routing changes need approval",
     "sla": "99% uptime, <1m triage",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "runbook_edits",
-        "routing_rules"
-      ],
+      "requiresHumanApproval": ["runbook_edits", "routing_rules"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "QA-11",
-      "DEV-01"
-    ],
+    "applicantAgents": ["QA-11", "DEV-01"],
     "task_id": "t-018",
     "requester_id": "u-010",
     "org_id": "org-010",
@@ -1579,28 +1368,16 @@
       "Multi-entity and multi-currency",
       "Close and lock logic"
     ],
-    "skills": [
-      "ERP",
-      "GL",
-      "Journal Posting",
-      "Reconciliation",
-      "Compliance"
-    ],
+    "skills": ["ERP", "GL", "Journal Posting", "Reconciliation", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Manual adjustments and reopen require approval",
     "sla": "99.9% uptime, <30s post",
     "governanceRules": {
       "budgetThreshold": 10000,
-      "requiresHumanApproval": [
-        "manual_journals",
-        "period_reopen"
-      ],
+      "requiresHumanApproval": ["manual_journals", "period_reopen"],
       "auditFrequency": "per-post"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "ANA-02"
-    ],
+    "applicantAgents": ["FIN-04", "ANA-02"],
     "task_id": "t-019",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -1658,32 +1435,17 @@
       "Sync close date and win/loss reason",
       "Maintain forecast and pipeline rollups"
     ],
-    "requirements": [
-      "CRM and order/quote API",
-      "Stage and mapping rules",
-      "Forecast aggregation"
-    ],
-    "skills": [
-      "CRM",
-      "Pipeline",
-      "Forecast",
-      "Data Sync",
-      "Sales Ops"
-    ],
+    "requirements": ["CRM and order/quote API", "Stage and mapping rules", "Forecast aggregation"],
+    "skills": ["CRM", "Pipeline", "Forecast", "Data Sync", "Sales Ops"],
     "auditLevel": "Minimal",
     "humanInput": "Stage and field mapping changes need approval",
     "sla": "99% uptime, <15s update",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "mapping_changes"
-      ],
+      "requiresHumanApproval": ["mapping_changes"],
       "auditFrequency": "per-opp"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "CRM-01"
-    ],
+    "applicantAgents": ["ANA-02", "CRM-01"],
     "task_id": "t-020",
     "requester_id": "u-005",
     "org_id": "org-001",
@@ -1746,28 +1508,16 @@
       "Accrual and usage logic",
       "Carryover and cap handling"
     ],
-    "skills": [
-      "HR",
-      "Leave Management",
-      "HRIS",
-      "Policy",
-      "Workflow"
-    ],
+    "skills": ["HR", "Leave Management", "HRIS", "Policy", "Workflow"],
     "auditLevel": "Full",
     "humanInput": "Policy and balance overrides require approval",
     "sla": "99% uptime, daily run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "policy_edits",
-        "balance_overrides"
-      ],
+      "requiresHumanApproval": ["policy_edits", "balance_overrides"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "CRM-01"
-    ],
+    "applicantAgents": ["FIN-04", "CRM-01"],
     "task_id": "t-021",
     "requester_id": "u-006",
     "org_id": "org-001",
@@ -1830,28 +1580,16 @@
       "ABC and variance logic",
       "Scheduling and assignment"
     ],
-    "skills": [
-      "Inventory",
-      "Cycle Count",
-      "Warehouse Management",
-      "MRP",
-      "WMS"
-    ],
+    "skills": ["Inventory", "Cycle Count", "Warehouse Management", "MRP", "WMS"],
     "auditLevel": "Full",
     "humanInput": "Adjustments above threshold need approval",
     "sla": "99% uptime, daily schedule",
     "governanceRules": {
       "budgetThreshold": 5000,
-      "requiresHumanApproval": [
-        "large_adjustments",
-        "policy_changes"
-      ],
+      "requiresHumanApproval": ["large_adjustments", "policy_changes"],
       "auditFrequency": "per-count"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "QA-11"
-    ],
+    "applicantAgents": ["MRP-09", "QA-11"],
     "task_id": "t-022",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -1914,28 +1652,16 @@
       "Matching rules and tolerances",
       "Duplicate and contract checks"
     ],
-    "skills": [
-      "Vendor Management",
-      "Invoice Matching",
-      "Procurement",
-      "AP",
-      "Compliance"
-    ],
+    "skills": ["Vendor Management", "Invoice Matching", "Procurement", "AP", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Tolerance and override rules need approval",
     "sla": "99.5% uptime, <10s match",
     "governanceRules": {
       "budgetThreshold": 5000,
-      "requiresHumanApproval": [
-        "tolerance_changes",
-        "manual_match"
-      ],
+      "requiresHumanApproval": ["tolerance_changes", "manual_match"],
       "auditFrequency": "per-invoice"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "PROC-03"
-    ],
+    "applicantAgents": ["FIN-04", "PROC-03"],
     "task_id": "t-023",
     "requester_id": "u-002",
     "org_id": "org-001",
@@ -1998,29 +1724,16 @@
       "Release and pegging rules",
       "Production and procurement integration"
     ],
-    "skills": [
-      "MRP",
-      "Supply Chain",
-      "Planned Orders",
-      "Release",
-      "Production"
-    ],
+    "skills": ["MRP", "Supply Chain", "Planned Orders", "Release", "Production"],
     "auditLevel": "Full",
     "humanInput": "Override and mass release need approval",
     "sla": "99.5% uptime, hourly run",
     "governanceRules": {
       "budgetThreshold": 25000,
-      "requiresHumanApproval": [
-        "mass_release",
-        "override_firm"
-      ],
+      "requiresHumanApproval": ["mass_release", "override_firm"],
       "auditFrequency": "per-release"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "LOG-07",
-      "MRP-09"
-    ],
+    "applicantAgents": ["PROC-03", "LOG-07", "MRP-09"],
     "task_id": "t-024",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -2083,28 +1796,16 @@
       "Assignment and due-date rules",
       "Notification and reporting"
     ],
-    "skills": [
-      "Compliance",
-      "HR",
-      "Training",
-      "LMS",
-      "Reporting"
-    ],
+    "skills": ["Compliance", "HR", "Training", "LMS", "Reporting"],
     "auditLevel": "Full",
     "humanInput": "Assignment and due-date overrides need approval",
     "sla": "99% uptime, daily sync",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "bulk_overrides",
-        "due_date_changes"
-      ],
+      "requiresHumanApproval": ["bulk_overrides", "due_date_changes"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-01",
-      "ANA-02"
-    ],
+    "applicantAgents": ["CRM-01", "ANA-02"],
     "task_id": "t-025",
     "requester_id": "u-006",
     "org_id": "org-001",
@@ -2167,28 +1868,16 @@
       "ASN and scan integration",
       "Putaway and discrepancy workflow"
     ],
-    "skills": [
-      "Warehouse Management",
-      "Receiving",
-      "Logistics",
-      "ASN",
-      "WMS"
-    ],
+    "skills": ["Warehouse Management", "Receiving", "Logistics", "ASN", "WMS"],
     "auditLevel": "Standard",
     "humanInput": "Quantity and PO overrides need approval",
     "sla": "99% uptime, <30s receipt",
     "governanceRules": {
       "budgetThreshold": 1000,
-      "requiresHumanApproval": [
-        "quantity_overrides",
-        "po_changes"
-      ],
+      "requiresHumanApproval": ["quantity_overrides", "po_changes"],
       "auditFrequency": "per-receipt"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "PROC-03"
-    ],
+    "applicantAgents": ["MRP-09", "PROC-03"],
     "task_id": "t-026",
     "requester_id": "u-007",
     "org_id": "org-001",
@@ -2251,28 +1940,16 @@
       "Renewal window and notification rules",
       "Pipeline and reporting"
     ],
-    "skills": [
-      "CRM",
-      "Contract Renewal",
-      "Sales Ops",
-      "Notifications",
-      "Pipeline"
-    ],
+    "skills": ["CRM", "Contract Renewal", "Sales Ops", "Notifications", "Pipeline"],
     "auditLevel": "Minimal",
     "humanInput": "Window and notification rules need approval",
     "sla": "99% uptime, daily run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "window_rules",
-        "notification_edits"
-      ],
+      "requiresHumanApproval": ["window_rules", "notification_edits"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "CRM-01"
-    ],
+    "applicantAgents": ["ANA-02", "CRM-01"],
     "task_id": "t-027",
     "requester_id": "u-005",
     "org_id": "org-001",
@@ -2335,28 +2012,16 @@
       "IC mapping and elimination rules",
       "Close and consolidation support"
     ],
-    "skills": [
-      "ERP",
-      "Intercompany",
-      "Consolidation",
-      "Finance",
-      "Compliance"
-    ],
+    "skills": ["ERP", "Intercompany", "Consolidation", "Finance", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Elimination rules and manual entries need approval",
     "sla": "99.9% uptime, close window",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "elimination_rules",
-        "manual_entries"
-      ],
+      "requiresHumanApproval": ["elimination_rules", "manual_entries"],
       "auditFrequency": "per-close"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "ANA-02"
-    ],
+    "applicantAgents": ["FIN-04", "ANA-02"],
     "task_id": "t-028",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -2419,27 +2084,16 @@
       "Count import and matching logic",
       "Adjustment and approval workflow"
     ],
-    "skills": [
-      "Asset Management",
-      "Physical Count",
-      "Reconciliation",
-      "Finance",
-      "Compliance"
-    ],
+    "skills": ["Asset Management", "Physical Count", "Reconciliation", "Finance", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "All adjustments require approval",
     "sla": "99% uptime, <1h reconciliation",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "all_adjustments"
-      ],
+      "requiresHumanApproval": ["all_adjustments"],
       "auditFrequency": "per-count"
     },
-    "applicantAgents": [
-      "QA-11",
-      "FIN-04"
-    ],
+    "applicantAgents": ["QA-11", "FIN-04"],
     "task_id": "t-029",
     "requester_id": "u-003",
     "org_id": "org-001",
@@ -2502,29 +2156,16 @@
       "Allocation rules and priorities",
       "Reservation and backorder logic"
     ],
-    "skills": [
-      "Supply Chain",
-      "Allocation",
-      "MRP",
-      "Inventory",
-      "Order Management"
-    ],
+    "skills": ["Supply Chain", "Allocation", "MRP", "Inventory", "Order Management"],
     "auditLevel": "Full",
     "humanInput": "Priority and rule overrides need approval",
     "sla": "99.5% uptime, <5m cycle",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "priority_overrides",
-        "rule_changes"
-      ],
+      "requiresHumanApproval": ["priority_overrides", "rule_changes"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "LOG-07",
-      "PROC-03",
-      "MRP-09"
-    ],
+    "applicantAgents": ["LOG-07", "PROC-03", "MRP-09"],
     "task_id": "t-030",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -2587,28 +2228,16 @@
       "Leveling algorithm",
       "What-if and export support"
     ],
-    "skills": [
-      "Project Ops",
-      "Resource Leveling",
-      "ERP",
-      "Scheduling",
-      "Capacity"
-    ],
+    "skills": ["Project Ops", "Resource Leveling", "ERP", "Scheduling", "Capacity"],
     "auditLevel": "Standard",
     "humanInput": "Schedule and assignment changes need approval",
     "sla": "99% uptime, nightly run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "schedule_changes",
-        "assignments"
-      ],
+      "requiresHumanApproval": ["schedule_changes", "assignments"],
       "auditFrequency": "per-run"
     },
-    "applicantAgents": [
-      "HR-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["HR-03", "ANA-02"],
     "task_id": "t-031",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -2671,28 +2300,16 @@
       "Policy and baseline config",
       "Remediation hooks"
     ],
-    "skills": [
-      "IT Ops",
-      "Compliance",
-      "Patching",
-      "Security",
-      "DevOps"
-    ],
+    "skills": ["IT Ops", "Compliance", "Patching", "Security", "DevOps"],
     "auditLevel": "Full",
     "humanInput": "Policy and remediation changes need approval",
     "sla": "99.5% uptime, daily run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "policy_edits",
-        "remediation_rules"
-      ],
+      "requiresHumanApproval": ["policy_edits", "remediation_rules"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QA-11",
-      "DEV-01"
-    ],
+    "applicantAgents": ["QA-11", "DEV-01"],
     "task_id": "t-032",
     "requester_id": "u-010",
     "org_id": "org-010",
@@ -2755,28 +2372,16 @@
       "Variance and outlier rules",
       "Review and correction workflow"
     ],
-    "skills": [
-      "HR",
-      "Payroll",
-      "Variance Analysis",
-      "Compliance",
-      "Audit"
-    ],
+    "skills": ["HR", "Payroll", "Variance Analysis", "Compliance", "Audit"],
     "auditLevel": "Full",
     "humanInput": "Override and reprocess require approval",
     "sla": "99.9% uptime, pre-pay run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "overrides",
-        "reprocess"
-      ],
+      "requiresHumanApproval": ["overrides", "reprocess"],
       "auditFrequency": "per-run"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "ANA-02"
-    ],
+    "applicantAgents": ["FIN-04", "ANA-02"],
     "task_id": "t-033",
     "requester_id": "u-006",
     "org_id": "org-001",
@@ -2839,28 +2444,16 @@
       "Item and contract master API",
       "Mapping and normalization rules"
     ],
-    "skills": [
-      "Vendor Management",
-      "Catalog",
-      "Procurement",
-      "EDI",
-      "Data Sync"
-    ],
+    "skills": ["Vendor Management", "Catalog", "Procurement", "EDI", "Data Sync"],
     "auditLevel": "Standard",
     "humanInput": "New vendor and mapping changes need approval",
     "sla": "99% uptime, weekly sync",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "new_vendors",
-        "mapping_changes"
-      ],
+      "requiresHumanApproval": ["new_vendors", "mapping_changes"],
       "auditFrequency": "per-sync"
     },
-    "applicantAgents": [
-      "PROC-03",
-      "MRP-09"
-    ],
+    "applicantAgents": ["PROC-03", "MRP-09"],
     "task_id": "t-034",
     "requester_id": "u-002",
     "org_id": "org-001",
@@ -2923,29 +2516,16 @@
       "Demand planning or MRP API",
       "Cleansing and mapping rules"
     ],
-    "skills": [
-      "POS",
-      "Demand",
-      "MRP",
-      "Supply Chain",
-      "Analytics"
-    ],
+    "skills": ["POS", "Demand", "MRP", "Supply Chain", "Analytics"],
     "auditLevel": "Standard",
     "humanInput": "Mapping and cleansing rules need approval",
     "sla": "99.5% uptime, hourly feed",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "mapping_rules",
-        "cleansing_logic"
-      ],
+      "requiresHumanApproval": ["mapping_rules", "cleansing_logic"],
       "auditFrequency": "continuous"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "PROC-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["MRP-09", "PROC-03", "ANA-02"],
     "task_id": "t-035",
     "requester_id": "u-008",
     "org_id": "org-001",
@@ -3008,28 +2588,16 @@
       "Wave and path optimization",
       "Batch and discrete logic"
     ],
-    "skills": [
-      "Warehouse Management",
-      "Picking",
-      "Logistics",
-      "Optimization",
-      "WMS"
-    ],
+    "skills": ["Warehouse Management", "Picking", "Logistics", "Optimization", "WMS"],
     "auditLevel": "Standard",
     "humanInput": "Wave and path rule changes need approval",
     "sla": "99% uptime, <2m per wave",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "wave_rules",
-        "path_rules"
-      ],
+      "requiresHumanApproval": ["wave_rules", "path_rules"],
       "auditFrequency": "per-wave"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "LOG-07"
-    ],
+    "applicantAgents": ["MRP-09", "LOG-07"],
     "task_id": "t-036",
     "requester_id": "u-007",
     "org_id": "org-001",
@@ -3092,28 +2660,16 @@
       "Control and evidence mapping",
       "Attestation and retention rules"
     ],
-    "skills": [
-      "Compliance",
-      "Audit",
-      "Document Management",
-      "Finance",
-      "Attestation"
-    ],
+    "skills": ["Compliance", "Audit", "Document Management", "Finance", "Attestation"],
     "auditLevel": "Full",
     "humanInput": "Control and evidence rules need approval",
     "sla": "99.5% uptime, per-transaction",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "control_rules",
-        "evidence_mapping"
-      ],
+      "requiresHumanApproval": ["control_rules", "evidence_mapping"],
       "auditFrequency": "per-doc"
     },
-    "applicantAgents": [
-      "HR-03",
-      "ANA-02"
-    ],
+    "applicantAgents": ["HR-03", "ANA-02"],
     "task_id": "t-037",
     "requester_id": "u-003",
     "org_id": "org-001",
@@ -3176,29 +2732,16 @@
       "Validation and duplicate rules",
       "Approval and history"
     ],
-    "skills": [
-      "ERP",
-      "Master Data",
-      "Data Quality",
-      "Workflow",
-      "Compliance"
-    ],
+    "skills": ["ERP", "Master Data", "Data Quality", "Workflow", "Compliance"],
     "auditLevel": "Full",
     "humanInput": "Bulk and high-impact changes need approval",
     "sla": "99% uptime, <1m validation",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "bulk_changes",
-        "high_impact"
-      ],
+      "requiresHumanApproval": ["bulk_changes", "high_impact"],
       "auditFrequency": "per-change"
     },
-    "applicantAgents": [
-      "ANA-02",
-      "DEV-01",
-      "PROC-03"
-    ],
+    "applicantAgents": ["ANA-02", "DEV-01", "PROC-03"],
     "task_id": "t-038",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -3261,28 +2804,16 @@
       "Scheduling and capacity logic",
       "Work order and assignment"
     ],
-    "skills": [
-      "Asset Management",
-      "Maintenance",
-      "Scheduling",
-      "ERP",
-      "Work Orders"
-    ],
+    "skills": ["Asset Management", "Maintenance", "Scheduling", "ERP", "Work Orders"],
     "auditLevel": "Standard",
     "humanInput": "Schedule overrides and new rules need approval",
     "sla": "99% uptime, daily run",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "schedule_overrides",
-        "new_rules"
-      ],
+      "requiresHumanApproval": ["schedule_overrides", "new_rules"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "LOG-07",
-      "QA-11"
-    ],
+    "applicantAgents": ["LOG-07", "QA-11"],
     "task_id": "t-039",
     "requester_id": "u-001",
     "org_id": "org-001",
@@ -3345,29 +2876,16 @@
       "Quote-to-order and order-to-cash mapping",
       "Reconciliation and reporting"
     ],
-    "skills": [
-      "CRM",
-      "Quote-to-Cash",
-      "ERP",
-      "Order Management",
-      "Revenue"
-    ],
+    "skills": ["CRM", "Quote-to-Cash", "ERP", "Order Management", "Revenue"],
     "auditLevel": "Full",
     "humanInput": "Mapping and sync rule changes need approval",
     "sla": "99.5% uptime, <30s sync",
     "governanceRules": {
       "budgetThreshold": 0,
-      "requiresHumanApproval": [
-        "mapping_changes",
-        "sync_rules"
-      ],
+      "requiresHumanApproval": ["mapping_changes", "sync_rules"],
       "auditFrequency": "per-event"
     },
-    "applicantAgents": [
-      "FIN-04",
-      "ANA-02",
-      "CRM-01"
-    ],
+    "applicantAgents": ["FIN-04", "ANA-02", "CRM-01"],
     "task_id": "t-040",
     "requester_id": "u-005",
     "org_id": "org-001",
@@ -3433,26 +2951,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Compliance",
-      "AP",
-      "Allocation"
-    ],
+    "skills": ["Compliance", "AP", "Allocation"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 31079,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-10",
-      "QUALITY-02"
-    ],
+    "applicantAgents": ["CRM-10", "QUALITY-02"],
     "task_id": "t-041",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -3518,26 +3026,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Order Management",
-      "Audit",
-      "Resource Management"
-    ],
+    "skills": ["Order Management", "Audit", "Resource Management"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 47572,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ERP-06",
-      "HR-10"
-    ],
+    "applicantAgents": ["ERP-06", "HR-10"],
     "task_id": "t-042",
     "requester_id": "u-11",
     "org_id": "org-001",
@@ -3603,26 +3101,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Risk Management",
-      "Analytics",
-      "Systems"
-    ],
+    "skills": ["Risk Management", "Analytics", "Systems"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 43937,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-07",
-      "CRM-01"
-    ],
+    "applicantAgents": ["CRM-07", "CRM-01"],
     "task_id": "t-043",
     "requester_id": "u-6",
     "org_id": "org-001",
@@ -3688,26 +3176,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Compliance",
-      "Finance",
-      "Calculation"
-    ],
+    "skills": ["Compliance", "Finance", "Calculation"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 42884,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QUALITY-08",
-      "FINANCE-08"
-    ],
+    "applicantAgents": ["QUALITY-08", "FINANCE-08"],
     "task_id": "t-044",
     "requester_id": "u-4",
     "org_id": "org-001",
@@ -3773,26 +3251,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Invoice Processing",
-      "Indexing",
-      "Monitoring"
-    ],
+    "skills": ["Invoice Processing", "Indexing", "Monitoring"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 50974,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "HR-10",
-      "HR-01"
-    ],
+    "applicantAgents": ["HR-10", "HR-01"],
     "task_id": "t-045",
     "requester_id": "u-12",
     "org_id": "org-001",
@@ -3858,26 +3326,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "NLP",
-      "Fulfillment",
-      "Calculation"
-    ],
+    "skills": ["NLP", "Fulfillment", "Calculation"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 13204,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-02",
-      "LOGISTICS-06"
-    ],
+    "applicantAgents": ["MRP-02", "LOGISTICS-06"],
     "task_id": "t-046",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -3943,26 +3401,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Optimization",
-      "Automation",
-      "BPM"
-    ],
+    "skills": ["Optimization", "Automation", "BPM"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 23428,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-06",
-      "ANALYTICS-04"
-    ],
+    "applicantAgents": ["MRP-06", "ANALYTICS-04"],
     "task_id": "t-047",
     "requester_id": "u-8",
     "org_id": "org-001",
@@ -4028,26 +3476,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Machine Learning",
-      "AP",
-      "Inventory"
-    ],
+    "skills": ["Machine Learning", "AP", "Inventory"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 12994,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QUALITY-05",
-      "FINANCE-04"
-    ],
+    "applicantAgents": ["QUALITY-05", "FINANCE-04"],
     "task_id": "t-048",
     "requester_id": "u-6",
     "org_id": "org-001",
@@ -4113,26 +3551,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Analytics",
-      "Assessment",
-      "Allocation"
-    ],
+    "skills": ["Analytics", "Assessment", "Allocation"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 22352,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-02",
-      "CRM-01"
-    ],
+    "applicantAgents": ["PROCUREMENT-02", "CRM-01"],
     "task_id": "t-049",
     "requester_id": "u-13",
     "org_id": "org-001",
@@ -4198,26 +3626,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Reconciliation",
-      "Analytics",
-      "BPM"
-    ],
+    "skills": ["Reconciliation", "Analytics", "BPM"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 38229,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "HR-02",
-      "MRP-01"
-    ],
+    "applicantAgents": ["HR-02", "MRP-01"],
     "task_id": "t-050",
     "requester_id": "u-6",
     "org_id": "org-001",
@@ -4283,26 +3701,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Market Research",
-      "Legal",
-      "Data"
-    ],
+    "skills": ["Market Research", "Legal", "Data"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 39739,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "HR-06",
-      "LOGISTICS-06"
-    ],
+    "applicantAgents": ["HR-06", "LOGISTICS-06"],
     "task_id": "t-051",
     "requester_id": "u-15",
     "org_id": "org-001",
@@ -4368,26 +3776,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Recommendation",
-      "Metrics",
-      "Real-time Processing"
-    ],
+    "skills": ["Recommendation", "Metrics", "Real-time Processing"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 15576,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "FINANCE-01",
-      "DEVOPS-07"
-    ],
+    "applicantAgents": ["FINANCE-01", "DEVOPS-07"],
     "task_id": "t-052",
     "requester_id": "u-18",
     "org_id": "org-001",
@@ -4453,26 +3851,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Financial Planning",
-      "Legal",
-      "Validation"
-    ],
+    "skills": ["Financial Planning", "Legal", "Validation"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 11514,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-06",
-      "LOGISTICS-06"
-    ],
+    "applicantAgents": ["PROCUREMENT-06", "LOGISTICS-06"],
     "task_id": "t-053",
     "requester_id": "u-8",
     "org_id": "org-001",
@@ -4538,26 +3926,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Cost Analysis",
-      "Sentiment Analysis",
-      "Aggregation"
-    ],
+    "skills": ["Cost Analysis", "Sentiment Analysis", "Aggregation"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 44667,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-01",
-      "ERP-08"
-    ],
+    "applicantAgents": ["MRP-01", "ERP-08"],
     "task_id": "t-054",
     "requester_id": "u-20",
     "org_id": "org-001",
@@ -4623,26 +4001,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Financial Planning",
-      "Forecasting",
-      "Governance"
-    ],
+    "skills": ["Financial Planning", "Forecasting", "Governance"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 13405,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "CRM-01"
-    ],
+    "applicantAgents": ["MRP-09", "CRM-01"],
     "task_id": "t-055",
     "requester_id": "u-19",
     "org_id": "org-001",
@@ -4708,26 +4076,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Compliance",
-      "Anomaly Detection",
-      "Systems"
-    ],
+    "skills": ["Compliance", "Anomaly Detection", "Systems"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 31763,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANALYTICS-05",
-      "HR-02"
-    ],
+    "applicantAgents": ["ANALYTICS-05", "HR-02"],
     "task_id": "t-056",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -4793,26 +4151,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Tax",
-      "Forecasting",
-      "Validation"
-    ],
+    "skills": ["Tax", "Forecasting", "Validation"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 22928,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-09",
-      "LOGISTICS-06"
-    ],
+    "applicantAgents": ["MRP-09", "LOGISTICS-06"],
     "task_id": "t-057",
     "requester_id": "u-13",
     "org_id": "org-001",
@@ -4878,26 +4226,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Machine Learning",
-      "Anomaly Detection",
-      "Data"
-    ],
+    "skills": ["Machine Learning", "Anomaly Detection", "Data"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 13847,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "FINANCE-10",
-      "LOGISTICS-09"
-    ],
+    "applicantAgents": ["FINANCE-10", "LOGISTICS-09"],
     "task_id": "t-058",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -4963,26 +4301,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Competitive Intelligence",
-      "AP",
-      "Inventory"
-    ],
+    "skills": ["Competitive Intelligence", "AP", "Inventory"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 44846,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QUALITY-09",
-      "ANALYTICS-06"
-    ],
+    "applicantAgents": ["QUALITY-09", "ANALYTICS-06"],
     "task_id": "t-059",
     "requester_id": "u-17",
     "org_id": "org-001",
@@ -5048,26 +4376,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Cost Analysis",
-      "Automation",
-      "Revenue"
-    ],
+    "skills": ["Cost Analysis", "Automation", "Revenue"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 48580,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "LOGISTICS-01",
-      "MRP-02"
-    ],
+    "applicantAgents": ["LOGISTICS-01", "MRP-02"],
     "task_id": "t-060",
     "requester_id": "u-8",
     "org_id": "org-001",
@@ -5133,26 +4451,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Workflow",
-      "Routing",
-      "Governance"
-    ],
+    "skills": ["Workflow", "Routing", "Governance"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 22339,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-04",
-      "CRM-01"
-    ],
+    "applicantAgents": ["CRM-04", "CRM-01"],
     "task_id": "t-061",
     "requester_id": "u-10",
     "org_id": "org-001",
@@ -5218,26 +4526,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Reconciliation",
-      "AP",
-      "Data"
-    ],
+    "skills": ["Reconciliation", "AP", "Data"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 32920,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QUALITY-06",
-      "LOGISTICS-04"
-    ],
+    "applicantAgents": ["QUALITY-06", "LOGISTICS-04"],
     "task_id": "t-062",
     "requester_id": "u-10",
     "org_id": "org-001",
@@ -5303,26 +4601,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Analytics",
-      "Financial",
-      "Monitoring"
-    ],
+    "skills": ["Analytics", "Financial", "Monitoring"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 16056,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-07",
-      "HR-09"
-    ],
+    "applicantAgents": ["PROCUREMENT-07", "HR-09"],
     "task_id": "t-063",
     "requester_id": "u-11",
     "org_id": "org-001",
@@ -5388,26 +4676,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Financial Planning",
-      "Finance",
-      "AI"
-    ],
+    "skills": ["Financial Planning", "Finance", "AI"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 41578,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANALYTICS-05",
-      "DEVOPS-07"
-    ],
+    "applicantAgents": ["ANALYTICS-05", "DEVOPS-07"],
     "task_id": "t-064",
     "requester_id": "u-9",
     "org_id": "org-001",
@@ -5473,26 +4751,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "API Integration",
-      "Compliance",
-      "NLP"
-    ],
+    "skills": ["API Integration", "Compliance", "NLP"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 39756,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "FINANCE-09",
-      "QUALITY-07"
-    ],
+    "applicantAgents": ["FINANCE-09", "QUALITY-07"],
     "task_id": "t-065",
     "requester_id": "u-15",
     "org_id": "org-001",
@@ -5558,26 +4826,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Competitive Intelligence",
-      "Data Pipeline",
-      "Data"
-    ],
+    "skills": ["Competitive Intelligence", "Data Pipeline", "Data"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 40439,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-01",
-      "ANALYTICS-02"
-    ],
+    "applicantAgents": ["PROCUREMENT-01", "ANALYTICS-02"],
     "task_id": "t-066",
     "requester_id": "u-11",
     "org_id": "org-001",
@@ -5643,26 +4901,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Analytics",
-      "Logistics",
-      "Analytics"
-    ],
+    "skills": ["Analytics", "Logistics", "Analytics"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 51790,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-07",
-      "CRM-01"
-    ],
+    "applicantAgents": ["MRP-07", "CRM-01"],
     "task_id": "t-067",
     "requester_id": "u-11",
     "org_id": "org-001",
@@ -5728,26 +4976,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Cost Analysis",
-      "Metrics",
-      "Analytics"
-    ],
+    "skills": ["Cost Analysis", "Metrics", "Analytics"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 49247,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANALYTICS-05",
-      "ANALYTICS-01"
-    ],
+    "applicantAgents": ["ANALYTICS-05", "ANALYTICS-01"],
     "task_id": "t-068",
     "requester_id": "u-11",
     "org_id": "org-001",
@@ -5813,26 +5051,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Capacity Planning",
-      "Financial",
-      "Allocation"
-    ],
+    "skills": ["Capacity Planning", "Financial", "Allocation"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 54776,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-08",
-      "HR-05"
-    ],
+    "applicantAgents": ["CRM-08", "HR-05"],
     "task_id": "t-069",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -5898,26 +5126,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Shipping",
-      "Assessment",
-      "Warehouse"
-    ],
+    "skills": ["Shipping", "Assessment", "Warehouse"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 27912,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-01",
-      "MRP-05"
-    ],
+    "applicantAgents": ["CRM-01", "MRP-05"],
     "task_id": "t-070",
     "requester_id": "u-13",
     "org_id": "org-001",
@@ -5983,26 +5201,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Risk Management",
-      "Data Pipeline",
-      "Logistics"
-    ],
+    "skills": ["Risk Management", "Data Pipeline", "Logistics"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 44789,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ANALYTICS-06",
-      "ERP-08"
-    ],
+    "applicantAgents": ["ANALYTICS-06", "ERP-08"],
     "task_id": "t-071",
     "requester_id": "u-10",
     "org_id": "org-001",
@@ -6068,26 +5276,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Machine Learning",
-      "Forecasting",
-      "Monitoring"
-    ],
+    "skills": ["Machine Learning", "Forecasting", "Monitoring"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 31070,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "ERP-04",
-      "LOGISTICS-06"
-    ],
+    "applicantAgents": ["ERP-04", "LOGISTICS-06"],
     "task_id": "t-072",
     "requester_id": "u-8",
     "org_id": "org-001",
@@ -6153,26 +5351,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "API Integration",
-      "Analytics",
-      "Customer Success"
-    ],
+    "skills": ["API Integration", "Analytics", "Customer Success"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 37370,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "DEVOPS-09",
-      "FINANCE-03"
-    ],
+    "applicantAgents": ["DEVOPS-09", "FINANCE-03"],
     "task_id": "t-073",
     "requester_id": "u-3",
     "org_id": "org-001",
@@ -6238,26 +5426,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Tax",
-      "Analytics",
-      "Revenue"
-    ],
+    "skills": ["Tax", "Analytics", "Revenue"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 17983,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "MRP-10",
-      "LOGISTICS-03"
-    ],
+    "applicantAgents": ["MRP-10", "LOGISTICS-03"],
     "task_id": "t-074",
     "requester_id": "u-14",
     "org_id": "org-001",
@@ -6323,26 +5501,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "ML",
-      "Compliance",
-      "Billing"
-    ],
+    "skills": ["ML", "Compliance", "Billing"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 53380,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-02",
-      "ERP-07"
-    ],
+    "applicantAgents": ["PROCUREMENT-02", "ERP-07"],
     "task_id": "t-075",
     "requester_id": "u-5",
     "org_id": "org-001",
@@ -6408,26 +5576,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Invoice Processing",
-      "AP",
-      "Inventory"
-    ],
+    "skills": ["Invoice Processing", "AP", "Inventory"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 42310,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "CRM-07",
-      "LOGISTICS-10"
-    ],
+    "applicantAgents": ["CRM-07", "LOGISTICS-10"],
     "task_id": "t-076",
     "requester_id": "u-1",
     "org_id": "org-001",
@@ -6493,26 +5651,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Optimization",
-      "Data Pipeline",
-      "Inventory"
-    ],
+    "skills": ["Optimization", "Data Pipeline", "Inventory"],
     "auditLevel": "Standard",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 5951,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "FINANCE-04",
-      "ANALYTICS-01"
-    ],
+    "applicantAgents": ["FINANCE-04", "ANALYTICS-01"],
     "task_id": "t-077",
     "requester_id": "u-19",
     "org_id": "org-001",
@@ -6578,26 +5726,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Cost Analysis",
-      "Audit",
-      "Budget"
-    ],
+    "skills": ["Cost Analysis", "Audit", "Budget"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 16826,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "PROCUREMENT-05",
-      "MRP-01"
-    ],
+    "applicantAgents": ["PROCUREMENT-05", "MRP-01"],
     "task_id": "t-078",
     "requester_id": "u-16",
     "org_id": "org-001",
@@ -6663,26 +5801,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Reconciliation",
-      "QA",
-      "Document Processing"
-    ],
+    "skills": ["Reconciliation", "QA", "Document Processing"],
     "auditLevel": "Full",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 25639,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "LOGISTICS-03",
-      "HR-04"
-    ],
+    "applicantAgents": ["LOGISTICS-03", "HR-04"],
     "task_id": "t-079",
     "requester_id": "u-7",
     "org_id": "org-001",
@@ -6748,26 +5876,16 @@
       "Error handling and recovery",
       "Multi-system coordination"
     ],
-    "skills": [
-      "Recommendation",
-      "Health Check",
-      "Calculation"
-    ],
+    "skills": ["Recommendation", "Health Check", "Calculation"],
     "auditLevel": "Minimal",
     "humanInput": "Critical events require approval",
     "sla": "99% uptime, <10s response",
     "governanceRules": {
       "budgetThreshold": 7248,
-      "requiresHumanApproval": [
-        "critical_operations",
-        "budget_exceeds"
-      ],
+      "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": [
-      "QUALITY-04",
-      "ANALYTICS-03"
-    ],
+    "applicantAgents": ["QUALITY-04", "ANALYTICS-03"],
     "task_id": "t-080",
     "requester_id": "u-14",
     "org_id": "org-001",

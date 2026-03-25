@@ -5,24 +5,24 @@
 (function () {
   /* ── Dark-mode aware label color for selected (solid bg) chips ── */
   function moduleFilterSelectedLabel(btn) {
-    var id = btn.getAttribute('data-module-filter');
-    var isDark = document.documentElement.classList.contains('dark');
+    const id = btn.getAttribute('data-module-filter');
+    const isDark = document.documentElement.classList.contains('dark');
     /* Some module colors are light enough that they need dark text even in dark mode */
-    var lightSolidInDarkTheme = isDark && (id === 'finance' || id === 'crm' || id === 'hr');
+    const lightSolidInDarkTheme = isDark && (id === 'finance' || id === 'crm' || id === 'hr');
     if (lightSolidInDarkTheme) return 'var(--dark, #1a1a1a)';
     return isDark ? 'var(--foreground)' : 'var(--card)';
   }
 
   /* ── Refresh visual styling of all filter chips from aria-pressed state ── */
   function refreshChipStyles() {
-    var bar = document.getElementById('module-filters');
+    const bar = document.getElementById('module-filters');
     if (!bar) return;
-    var allBtn = bar.querySelector('[data-module-filter="all"]');
+    const allBtn = bar.querySelector('[data-module-filter="all"]');
     if (!allBtn) return;
-    var modBtns = bar.querySelectorAll('[data-module-filter]:not([data-module-filter="all"])');
+    const modBtns = bar.querySelectorAll('[data-module-filter]:not([data-module-filter="all"])');
 
     modBtns.forEach(function (btn) {
-      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
       if (!pressed) {
         /* Unselected — tinted/transparent look */
         btn.style.background = btn.getAttribute('data-color-bg') || '';
@@ -49,27 +49,37 @@
 
   /* ── Initialize module filters ────────────────────────────── */
   function initModuleFilters() {
-    var filterBar = document.getElementById('module-filters');
-    var feed = document.getElementById('module-feed');
+    const filterBar = document.getElementById('module-filters');
+    const feed = document.getElementById('module-feed');
     if (!filterBar || !feed) return;
 
-    var allBtn = filterBar.querySelector('[data-module-filter="all"]');
-    var modBtns = filterBar.querySelectorAll('[data-module-filter]:not([data-module-filter="all"])');
-    var items = feed.querySelectorAll('.feed-item');
-    var active = new Set();
+    const allBtn = filterBar.querySelector('[data-module-filter="all"]');
+    const modBtns = filterBar.querySelectorAll(
+      '[data-module-filter]:not([data-module-filter="all"])'
+    );
+    const items = feed.querySelectorAll('.feed-item');
+    const active = new Set();
 
     function syncChipStateFromActive() {
       allBtn.setAttribute('aria-pressed', active.size === 0 ? 'true' : 'false');
       modBtns.forEach(function (b) {
-        b.setAttribute('aria-pressed', active.has(b.getAttribute('data-module-filter')) ? 'true' : 'false');
+        b.setAttribute(
+          'aria-pressed',
+          active.has(b.getAttribute('data-module-filter')) ? 'true' : 'false'
+        );
       });
       refreshChipStyles();
     }
 
     function updateFeed() {
       items.forEach(function (item) {
-        var mods = (item.getAttribute('data-modules') || '').split(' ');
-        if (active.size === 0 || mods.some(function (m) { return active.has(m); })) {
+        const mods = (item.getAttribute('data-modules') || '').split(' ');
+        if (
+          active.size === 0 ||
+          mods.some(function (m) {
+            return active.has(m);
+          })
+        ) {
           item.style.display = '';
           item.classList.remove('opacity-30');
         } else {
@@ -87,7 +97,7 @@
 
     modBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var mod = btn.getAttribute('data-module-filter');
+        const mod = btn.getAttribute('data-module-filter');
         if (active.has(mod)) {
           active.delete(mod);
         } else {

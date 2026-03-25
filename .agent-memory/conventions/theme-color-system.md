@@ -81,7 +81,41 @@ Each preset was manually shifted warmer (not a mechanical formula):
 
 **Pattern**: ~13° warmer in light, ~11° in dark. Chroma/lightness hand-tuned per theme.
 
+## Border Contrast Boost (25 Mar 2026)
+
+tweakcn themes have soft borders (L close to background), unlike Neometric's high-contrast borders.
+`computeDerivativeTokens()` auto-boosts border contrast when `|bgL - borderL| < 0.35`:
+
+- Lerps all three oklch channels (L, C, H) toward `--foreground`
+- **Light mode intensity**: 0.45 (moderate — keeps borders as mid-tones, not near-black)
+- **Dark mode intensity**: 0.75 (stronger — borders need to pop on dark backgrounds)
+- Neometric is unaffected (gap ~0.84 light, ~0.40 dark — both above threshold)
+- `--border-subtle` is re-derived from the boosted border value
+
+## Surface Sanity Pass (25 Mar 2026)
+
+Some tweakcn themes use surface tokens as contrast/button colors (e.g. Stammi `--secondary` = same as `--foreground`).
+`computeDerivativeTokens()` checks surface tokens and fixes any that are closer to fg than bg:
+
+**Tokens checked**: `--secondary`, `--muted`, `--accent`, `--card`, `--popover`
+
+**Detection**: `|tokenL - fgL| < |tokenL - bgL|` → token is on the "wrong side"
+
+**Fix**: derive a proper surface tint:
+- Lightness: `bgL ± 0.04` (offset from background)
+- Chroma: `min(original, 0.02)` (low tint, keeps token's hue)
+- Hue: preserved from original token
+- Paired `-foreground` token is also flipped if needed
+
+**Corrections applied**:
+| Theme | Token | Before | After |
+|-------|-------|--------|-------|
+| Stammi light | --secondary | 0.188 (=fg) | 0.960 (surface) |
+| Stammi dark | --secondary | 0.962 (=fg) | 0.040 (surface) |
+| Luminist dark | --secondary | 0.982 (white) | 0.308 (surface) |
+| Dietro dark | --accent | 0.89 (bright teal) | 0.205 (surface) |
+
 ## Files
 
 - `src/assets/css/tokens.css` — lines ~81 (light primary), ~170 (hover), ~175-178 (hero backdrop), ~323 (dark primary), ~368 (dark hover), ~373-376 (dark hero backdrop)
-- `src/assets/js/theme-customizer.js` — PRESETS object (all four), `computeDerivativeTokens()` for auto-derive
+- `src/assets/js/theme-customizer.js` — PRESETS object (all four), `computeDerivativeTokens()` for auto-derive, border boost, surface sanity pass
