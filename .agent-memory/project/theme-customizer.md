@@ -3,10 +3,10 @@ id: project/theme-customizer
 type: project
 title: Theme Customizer System
 description: >-
-  Complete theme customizer architecture — presets (Neometric/Claude/Cyberpunk/Twitter/Fubatalist), shadow styles/depth, border scale, mode toggle, all localStorage keys, UI layout. UX overhaul complete: full-width bar, bottom slide animation, close button inline at left.
+  Complete theme customizer architecture — 4 presets (Neometric/Luminist/Dietro/Stammi), shadow styles/depth, border scale, mode toggle, all localStorage keys, UI layout. UX overhaul complete: full-width bar, bottom slide animation, close button inline at left.
 tags: [atari-kit, theme-customizer, presets, shadows, borders, ux-overhaul]
 created: 2026-03-23
-updated: 2026-03-24
+updated: 2026-03-25
 status: active
 ---
 
@@ -65,11 +65,10 @@ status: active
 
 ## Preset Names & Keys
 ```
-neometric  → "Neometric"   — shadow: neo,  radius: 2px,     fonts: default (Inter/Hubot)
-claude     → "Claude"      — shadow: soft, radius: 0.5rem,  fonts: system sans
-cyberpunk  → "Cyberpunk"   — shadow: neo,  radius: 0.5rem,  fonts: Outfit + Fira Code
-twitter    → "Twitter"     — shadow: soft, radius: 1.3rem,  fonts: Open Sans
-fubatalist → "Fubatalist"  — shadow: soft, radius: 0.5rem,  fonts: system sans (shadcn zinc baseline, standard-only proof)
+neometric  → "Neometric"  — shadow: neo,  radius: 2px,     fonts: default (Inter/Hubot)
+claude     → "Luminist"   — shadow: soft, radius: 0.5rem,  fonts: system sans
+cyberpunk  → "Dietro"     — shadow: neo,  radius: 0.5rem,  fonts: Outfit + Fira Code
+twitter    → "Stammi"     — shadow: soft, radius: 1.3rem,  fonts: Open Sans
 ```
 
 ## localStorage Keys (all prefixed `neo-`)
