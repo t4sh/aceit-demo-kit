@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: '2.0'
-updated: 2026-03-26T00:00:00Z
+updated: 2026-03-26T12:00:00Z
 
 memories:
   # ── user ──
@@ -221,6 +221,11 @@ memories:
     type: session
     path: sessions/250325-agent-memory-sync.md
     description: 'Sync: bootstrap fix (set -e defaults, pipefail grep), footer-reorg path corrected, git-from-ide-only indexed, status validates non-.md index paths.'
+
+  - id: sessions/260326-agent-memory-sync
+    type: session
+    path: sessions/260326-agent-memory-sync.md
+    description: 'Sync: index clean. Recap — footer/hero memory archived, _agent-card restored, current-work refreshed; P0 IDE git, P1 lockfile.'
 
   - id: feedback/git-from-ide-only
     type: feedback
