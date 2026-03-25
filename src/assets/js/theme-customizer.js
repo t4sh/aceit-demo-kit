@@ -74,15 +74,37 @@
       }
     }
 
-    /* ── Border subtle: lighter variant of border ── */
-    if (border) {
+    /* ── Border contrast boost ─────────────────────────────────────
+       If the theme's --border is too close to --background (soft tweakcn
+       themes), lerp it toward --foreground to match Neometric's high-
+       contrast feel.  Preserves the border's original hue & chroma.
+       Threshold 0.35 = minimum bg↔border lightness gap before boost.
+       Intensity  0.75 = how far toward foreground lightness we pull.
+       ────────────────────────────────────────────────────────────── */
+    var MIN_BORDER_CONTRAST = 0.35;
+    var BORDER_BOOST_INTENSITY = 0.75;
+
+    if (border && bg && fg) {
       var bL = parseLightness(border);
-      if (bL !== null) {
-        /* For light mode, subtle = lighter; for dark mode, subtle = darker */
-        var subtleL = isDark ? Math.max(0.15, bL - 0.1) : Math.min(0.95, bL + 0.45);
+      var fgL = parseLightness(fg);
+      if (bL !== null && bgL !== null && fgL !== null) {
         var borderParts = border.match(/oklch\([\d.]+ ([\d.]+) ([\d.]+)/);
         var bC = borderParts ? borderParts[1] : '0';
         var bH = borderParts ? borderParts[2] : '0';
+
+        var gap = Math.abs(bgL - bL);
+        if (gap < MIN_BORDER_CONTRAST) {
+          /* Lerp border lightness toward foreground */
+          var boostedL = bL + (fgL - bL) * BORDER_BOOST_INTENSITY;
+          /* Clamp to [0.05, 0.95] */
+          boostedL = Math.max(0.05, Math.min(0.95, boostedL));
+          extras['--border'] = 'oklch(' + boostedL.toFixed(3) + ' ' + bC + ' ' + bH + ')';
+          /* Use boosted value for subtle derivation below */
+          bL = boostedL;
+        }
+
+        /* ── Border subtle: lighter variant of border ── */
+        var subtleL = isDark ? Math.max(0.15, bL - 0.1) : Math.min(0.95, bL + 0.45);
         extras['--border-subtle'] = 'oklch(' + subtleL.toFixed(3) + ' ' + bC + ' ' + bH + ')';
       }
     }
