@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: '2.0'
-updated: 2026-03-26T12:00:00Z
+updated: 2026-03-26T18:00:00Z
 
 memories:
   # ── user ──
@@ -231,3 +231,8 @@ memories:
     type: feedback
     path: feedback/git-from-ide-only.md
     description: "Never run git commit/push/reset from Cowork — causes index locks and HEAD conflicts on FUSE mounts. All git operations should be done from IDE."
+
+  - id: sessions/260326-pr-review-merge
+    type: session
+    path: sessions/260326-pr-review-merge.md
+    description: 'PR #1 review (v4-Polish→release): 14 issues found, 10 fixed (class bug, inline handlers, contrast, dead code). Merged to release.'

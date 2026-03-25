@@ -147,7 +147,8 @@
 
   /* ── BUTTON SIZE VARIANTS ──────────────────────────────────── */
   .btn--sm {
-    padding: 8px 16px;
+    height: var(--h-control-sm);
+    padding: 0 16px;
     font-size: var(--fs-btn);
   }
 
@@ -977,6 +978,7 @@
   .theme-toggle {
     display: inline-flex;
     align-items: center;
+    height: var(--h-control-sm);
     background: transparent;
     border: var(--border-width-base) solid var(--border);
     border-radius: var(--radius-neo);
@@ -990,7 +992,7 @@
     align-items: center;
     justify-content: center;
     width: 38px;
-    height: 34px;
+    height: 100%;
     border: none;
     background: none;
     border-radius: 0;
@@ -2317,6 +2319,7 @@
   }
   .neo-progress__fill {
     height: 100%;
+    background: var(--progress-fill, var(--accent-blue));
     transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -2850,7 +2853,7 @@
 
   .auth-modal-subtitle {
     font-family: var(--font-body);
-    font-size: var(--fs-label);
+    font-size: var(--fs-xs);
     color: var(--muted-foreground);
     margin: 0;
   }
@@ -2970,7 +2973,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-body);
-    font-size: var(--fs-label);
+    font-size: var(--fs-xs);
     color: var(--muted-foreground);
     cursor: pointer;
   }
@@ -2999,6 +3002,66 @@
     font-weight: 900;
     letter-spacing: 0.08em;
     font-size: var(--fs-btn);
+  }
+
+  /* ── Two-step auth transitions ── */
+  .auth-step {
+    display: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+  .auth-step--active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: auth-step-in 300ms ease forwards;
+  }
+  .auth-step--exit {
+    display: none;
+  }
+  @keyframes auth-step-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Email display (step 2) */
+  .auth-modal-email-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 16px;
+  }
+  .auth-modal-email-value {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    color: var(--foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .auth-modal-edit-email {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: var(--muted-foreground);
+    transition: color 150ms;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .auth-modal-edit-email:hover {
+    color: var(--foreground);
   }
 
   /* ── DASHBOARD FEED ───────────────────────────────────────────── */

@@ -1,7 +1,7 @@
 {# ────────────────────────────────────────────────────────────────
-   USER-DETAIL — Human profile page, LinkedIn-style 3-column layout
+   USER-DETAIL — Human profile page, 2-column layout
    Data: `user` object from pagination (users.json)
-   Layout: left=200px, center=flex-1, right=350px
+   Layout: center=flex-1, right=350px
    ──────────────────────────────────────────────────────────────── #}
 
 {# ── Helper variables ──────────────────────────────────────────── #}
@@ -9,93 +9,22 @@
 
 <section class="py-10">
   <div class="container mx-auto px-6">
-    <a
-      href="/users/"
-      class="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground mb-6"
-    >
-      <i data-lucide="arrow-left" class="lucide w-4 h-4"></i>
-      Back to Users
-    </a>
-
-    {# ══ 3-COLUMN LAYOUT ════════════════════════════════════════════ #}
+    {# ══ 2-COLUMN LAYOUT ════════════════════════════════════════════ #}
     <div class="lg:flex gap-6">
-      {# ═══════════════════════════════════════════════════════════════
-         LEFT SIDEBAR (200px) — Profile summary + navigation
-         ═══════════════════════════════════════════════════════════════ #}
-      <aside class="flex-shrink-0 lg:w-[200px] max-lg:hidden mb-8 lg:mb-0">
-        {# Small avatar + name + handle #}
-        <div class="text-center mb-6">
-          <img
-            src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
-            alt="{{ user.display_name }}"
-            width="48"
-            height="48"
-            class="w-12 h-12 p-1 border-neo-base border-border rounded-neo bg-secondary mx-auto mb-3 shadow-neo"
-            loading="lazy"
-            data-hide-on-error data-show-next
-          />
-          <div
-            class="w-12 h-12 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-sm text-muted-foreground mx-auto mb-3"
-            style="display:none"
-          >
-            {{ user.display_name | slice(0, 2) | upper }}
-          </div>
-          <h2 class="font-heading font-bold text-xs mb-0.5">{{ user.display_name }}</h2>
-          <p class="font-mono text-label text-muted-foreground">@{{ user.handle }}</p>
-        </div>
-
-        {# Navigation links #}
-        <nav class="space-y-2 mb-8">
-          <a
-            href="#overview"
-            class="block font-mono text-label uppercase font-bold text-foreground hover:text-primary transition-colors"
-          >
-            Overview
-          </a>
-          <a
-            href="#activity"
-            class="block font-mono text-label uppercase text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Activity
-          </a>
-          <a
-            href="#agents"
-            class="block font-mono text-label uppercase text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Agents
-          </a>
-          <a
-            href="#reviews"
-            class="block font-mono text-label uppercase text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Reviews
-          </a>
-          <a
-            href="#settings"
-            class="block font-mono text-label uppercase text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Settings
-          </a>
-        </nav>
-
-        {# Decorative barcode #}
-        <div class="flex gap-px h-8 items-end opacity-40" aria-hidden="true">
-          {% set bars = [2,1,3,1,2,3,1,2] %}
-          {% for w in bars %}
-            <span
-              class="block bg-border"
-              style="width:{{ w }}px; height:{{ [40, 60, 80, 100, 55, 75, 90, 45][loop.index0 % 8] }}%"
-            ></span>
-          {% endfor %}
-        </div>
-      </aside>
-
       {# ═══════════════════════════════════════════════════════════════
          CENTER COLUMN (flex-1) — Main content
          ═══════════════════════════════════════════════════════════════ #}
       <div class="user-detail-center flex-1 min-w-0 mb-8 lg:mb-0">
+        <a
+          href="/users/"
+          class="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground mb-6"
+        >
+          <i data-lucide="arrow-left" class="lucide w-4 h-4"></i>
+          Back to Users
+        </a>
+
         {# ══ PROFILE HEADER CARD ════════════════════════════════════ #}
-        <div class="neo-card mb-8 mt-14 overflow-visible cursor-default" style="position:relative">
+        <div class="neo-card mb-8 overflow-visible cursor-default" style="position:relative">
           {# Ghost background image #}
           <img
             src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
@@ -104,26 +33,74 @@
             class="hidden sm:block"
             style="position:absolute;right:-3rem;top:50%;width:380px;height:380px;transform:translateY(-50%) rotate(-45deg);opacity:0.06;filter:var(--ghost-img-filter);pointer-events:none"
           />
-          <div class="px-6 sm:px-8 pb-6 pt-6 text-center sm:text-left relative" style="z-index:1">
-            {# Avatar with negative offset #}
-            <img
-              src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
-              alt="{{ user.display_name }}"
-              width="80"
-              height="80"
-              class="w-20 h-20 p-2 border-neo-base border-border rounded-neo bg-secondary block mx-auto sm:mx-0 shadow-neo avatar-pullup"
-              loading="lazy"
-              data-hide-on-error data-show-next
-            />
-            <div
-              class="w-20 h-20 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-2xl text-muted-foreground mx-auto sm:mx-0 avatar-pullup"
-              style="display:none"
-            >
-              {{ user.display_name | slice(0, 2) | upper }}
+          <div class="px-6 sm:px-8 pb-6 pt-6 relative" style="z-index:1">
+            {# ── Top row: Avatar + About meta ── #}
+            <div class="flex flex-col sm:flex-row gap-5 mb-4">
+              {# Avatar #}
+              <div class="flex-shrink-0 mx-auto sm:mx-0" style="margin-top:-2.5rem">
+                <img
+                  src="https://api.dicebear.com/9.x/dylan/svg?seed={{ user.avatar | urlencode }}&backgroundColor=transparent&mood=happy,hopeful,neutral,superHappy"
+                  alt="{{ user.display_name }}"
+                  width="80"
+                  height="80"
+                  class="w-20 h-20 p-2 border-neo-base border-border rounded-neo bg-secondary block shadow-neo"
+                  loading="lazy"
+                  data-hide-on-error
+                  data-show-next
+                />
+                <div
+                  class="w-20 h-20 border-neo-base border-border rounded-neo bg-secondary shadow-neo items-center justify-center font-heading font-bold text-2xl text-muted-foreground"
+                  style="display:none"
+                >
+                  {{ user.display_name | slice(0, 2) | upper }}
+                </div>
+              </div>
+
+              {# About meta — inline next to avatar #}
+              <div
+                class="flex-1 min-w-0 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-muted-foreground pt-1"
+              >
+                <span title="Email">{{ user.email }}</span>
+                <span class="hidden sm:inline text-border">|</span>
+                <span title="Joined">{{ user.joined | slice(0, 10) }}</span>
+                <span class="hidden sm:inline text-border">|</span>
+                <span
+                  class="neo-chip neo-chip--xs neo-chip--green font-mono font-bold inline-flex items-center gap-1"
+                  title="Verified"
+                >
+                  <i
+                    data-lucide="shield-check"
+                    class="lucide w-3 h-3"
+                    style="color:var(--accent-green)"
+                    aria-hidden="true"
+                  ></i>
+                  VERIFIED
+                </span>
+                <span class="hidden sm:inline text-border">|</span>
+                <span class="inline-flex items-center gap-1.5" title="Status">
+                  <span
+                    class="w-2 h-2 rounded-full"
+                    style="background:{{ 'var(--accent-green)' if user.online else 'var(--border)' }}"
+                  ></span>
+                  <span class="font-bold">{{ 'ONLINE' if user.online else 'OFFLINE' }}</span>
+                </span>
+                {% if user.social_links and user.social_links.linkedin %}
+                  <span class="hidden sm:inline text-border">|</span>
+                  <a
+                    href="{{ user.social_links.linkedin }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-primary hover:text-foreground transition-colors"
+                  >
+                    <i data-lucide="linkedin" class="lucide w-3.5 h-3.5"></i>
+                    LinkedIn
+                  </a>
+                {% endif %}
+              </div>
             </div>
 
             {# Name #}
-            <h1 class="text-3xl mb-2">{{ user.display_name }}</h1>
+            <h1 class="text-3xl mb-2 text-center sm:text-left">{{ user.display_name }}</h1>
 
             {# Title, role, org chips #}
             <div class="flex flex-wrap items-center gap-2 justify-center sm:justify-start mb-3">
@@ -199,34 +176,6 @@
             <div class="font-mono text-2xl font-bold">{{ user.tasks_overseen }}</div>
           </div>
         </div>
-
-        {# ══ ORGANIZATION CARD ════════════════════════════════════ #}
-        {% if org %}
-          <div class="neo-card p-6 mb-8 cursor-default">
-            <h3 class="font-heading font-bold text-sm mb-4">Organization</h3>
-            <div class="space-y-3">
-              <div>
-                <a
-                  href="/org/{{ org.slug }}/"
-                  class="font-mono text-sm font-bold hover:text-primary transition-colors"
-                >
-                  {{ org.name }}
-                </a>
-                <div class="font-body text-xs text-muted-foreground mt-1">
-                  {{ org.description }}
-                </div>
-              </div>
-              <div class="pt-2">
-                <span
-                  class="neo-chip neo-chip--sm font-mono font-bold"
-                  style="background:var(--accent-blue);color:var(--background-inverse)"
-                >
-                  {{ org.plan | upper }}
-                </span>
-              </div>
-            </div>
-          </div>
-        {% endif %}
 
         {# ══ OWNED AGENTS SECTION ═══════════════════════════════════ #}
         {% if user.agents_owned > 0 %}
@@ -335,59 +284,70 @@
       </div>
 
       {# ═══════════════════════════════════════════════════════════════
-         RIGHT SIDEBAR (350px) — About + Reputation breakdown
+         RIGHT SIDEBAR (350px) — Reputation breakdown
          ═══════════════════════════════════════════════════════════════ #}
       <aside class="flex-shrink-0 lg:w-[var(--sidebar-lg)] max-lg:hidden">
-        {# ══ ABOUT CARD ══════════════════════════════════════════════ #}
-        <div class="neo-card neo-card--static p-6 mb-6 cursor-default">
-          <h3 class="font-heading font-bold text-sm mb-4">About</h3>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between py-2 border-b border-border/30">
-              <div class="font-body text-xs text-muted-foreground">Email</div>
-              <div class="font-mono text-xs font-bold">{{ user.email }}</div>
-            </div>
-            <div class="flex items-center justify-between py-2 border-b border-border/30">
-              <div class="font-body text-xs text-muted-foreground">Joined</div>
-              <div class="font-mono text-xs font-bold">{{ user.joined | slice(0, 10) }}</div>
-            </div>
-            <div class="flex items-center justify-between py-2 border-b border-border/30">
-              <div class="font-body text-xs text-muted-foreground">Verified</div>
-              <span
-                class="neo-chip neo-chip--xs neo-chip--solid font-mono font-bold"
-                style="background:var(--accent-green);color:var(--background-inverse)"
-              >
-                YES
-              </span>
-            </div>
-            <div class="flex items-center justify-between py-2">
-              <div class="font-body text-xs text-muted-foreground">Status</div>
-              <div class="flex items-center gap-1.5">
-                <span
-                  class="w-2 h-2 rounded-full"
-                  style="background:{{ 'var(--accent-green)' if user.online else 'var(--border)' }}"
-                ></span>
-                <span class="font-mono text-xs font-bold">
-                  {{ 'ONLINE' if user.online else 'OFFLINE' }}
-                </span>
-              </div>
-            </div>
-          </div>
+        {# Spacer matching the "Back to Users" link height in center column #}
+        <div class="font-heading text-sm mb-6 invisible" aria-hidden="true">&nbsp;</div>
 
-          {# Social links #}
-          {% if user.social_links and user.social_links.linkedin %}
-            <div class="mt-4 pt-4 border-t border-border/30">
-              <a
-                href="{{ user.social_links.linkedin }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 font-mono text-xs font-bold text-primary hover:text-foreground transition-colors"
+        {# ══ ORGANIZATION CARD ════════════════════════════════════════ #}
+        {% if org %}
+          {% set orgUsers = users | selectattr("org_id", "equalto", org.org_id) %}
+          <a
+            href="/org/{{ org.slug }}/"
+            class="neo-card p-6 mb-6 cursor-pointer block no-underline group"
+          >
+            {# Org logo #}
+            <img
+              src="{{ org.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ org.slug ~ '&backgroundColor=transparent' }}"
+              alt="{{ org.name }}"
+              width="72"
+              height="72"
+              class="w-18 h-18 p-2 border-neo-base border-border rounded-neo bg-secondary shadow-neo mb-4"
+              loading="lazy"
+            />
+
+            {# Org name #}
+            <h3
+              class="font-heading font-bold text-xl mb-2 group-hover:text-primary transition-colors"
+            >
+              {{ org.name }}
+            </h3>
+
+            {# Description #}
+            <p class="font-body text-xs text-muted-foreground leading-relaxed mb-4">
+              {{ org.description }}
+            </p>
+
+            {# Tags: plan, verified, user count #}
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span
+                class="neo-chip neo-chip--xs neo-chip--solid neo-chip--blue font-mono font-bold"
               >
-                <i data-lucide="linkedin" class="lucide w-4 h-4"></i>
-                LinkedIn
-              </a>
+                {{ org.plan | upper }}
+              </span>
+              {% if org.plan == 'enterprise' %}
+                <span
+                  class="neo-chip neo-chip--xs neo-chip--green font-mono font-bold inline-flex items-center gap-1"
+                >
+                  <i
+                    data-lucide="shield-check"
+                    class="lucide w-3 h-3"
+                    style="color:var(--accent-green)"
+                    aria-hidden="true"
+                  ></i>
+                  VERIFIED
+                </span>
+              {% endif %}
             </div>
-          {% endif %}
-        </div>
+
+            {# User count #}
+            <div class="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <i data-lucide="users" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
+              {{ orgUsers | length }} member{{ 's' if orgUsers | length != 1 }}
+            </div>
+          </a>
+        {% endif %}
 
         {# ══ REPUTATION BREAKDOWN ════════════════════════════════════ #}
         <div class="neo-card p-6 mb-6 cursor-default">
@@ -417,7 +377,7 @@
                   aria-valuemax="100"
                 >
                   <div
-                    class="neo-progress__fill bg-accent-blue chart-bar"
+                    class="neo-progress__fill chart-bar"
                     style="height:100%;width:0%"
                     data-width="{{ r.value }}%"
                   ></div>
@@ -447,30 +407,22 @@
 </section>
 
 <script>
-  // Animate progress bars after Tailwind finishes compiling.
-  // On first load, Tailwind v4 browser build needs time to process styles.
-  // We poll until a known Tailwind class resolves, then animate.
   (function () {
     function animateBars() {
       document.querySelectorAll('.chart-bar').forEach(function (bar) {
+        if (bar.dataset.height) bar.style.height = bar.dataset.height;
         if (bar.dataset.width) bar.style.width = bar.dataset.width;
       });
     }
-    function check() {
-      // Test if Tailwind has compiled by checking if a known utility resolves
-      var test = document.querySelector('.neo-card');
-      if (test && window.getComputedStyle(test).borderRadius !== '0px') {
-        requestAnimationFrame(function () {
-          requestAnimationFrame(animateBars);
-        });
-      } else {
-        setTimeout(check, 200);
-      }
+    function run() {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(animateBars);
+      });
     }
     if (document.readyState === 'complete') {
-      check();
+      run();
     } else {
-      window.addEventListener('load', check);
+      window.addEventListener('load', run);
     }
   })();
 

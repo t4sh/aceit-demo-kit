@@ -224,7 +224,9 @@
       '</span>' +
       '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" data-filter-action="' +
       escHtml(action) +
-      '"' + (value != null ? ' data-filter-value="' + escHtml(value) + '"' : '') + '>' +
+      '"' +
+      (value !== null && value !== undefined ? ' data-filter-value="' + escHtml(value) + '"' : '') +
+      '>' +
       '<i data-lucide="x" class="lucide w-3.5 h-3.5"></i>' +
       '</button></span>'
     );
@@ -243,7 +245,8 @@
         chipMarkup(
           'Search: ' + q,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          'remove-job-filter', 'search'
+          'remove-job-filter',
+          'search'
         )
       );
     }
@@ -259,13 +262,7 @@
           'background:var(--secondary);color:var(--foreground);border-color:var(--border)';
       }
       const modName = modChip ? modChip.textContent.trim() : modId;
-      parts.push(
-        chipMarkup(
-          modName,
-          chipStyle,
-          'remove-job-filter', 'module:' + modId
-        )
-      );
+      parts.push(chipMarkup(modName, chipStyle, 'remove-job-filter', 'module:' + modId));
     });
 
     document.querySelectorAll('.filter-priority:checked').forEach(function (cb) {
@@ -275,7 +272,8 @@
         chipMarkup(
           ps.label,
           'background:' + ps.bg + ';color:' + ps.fg + ';border-color:' + ps.bg,
-          'remove-job-filter', 'priority:' + pr,
+          'remove-job-filter',
+          'priority:' + pr,
           'job-priority-filter-chip'
         )
       );
@@ -287,7 +285,8 @@
         chipMarkup(
           'Type: ' + t,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          'remove-job-filter', 'type:' + t
+          'remove-job-filter',
+          'type:' + t
         )
       );
     });
@@ -298,7 +297,8 @@
         chipMarkup(
           'Experience: ' + ex,
           'background:var(--job-filter-exp-bg);color:var(--job-filter-exp-fg);border-color:var(--job-filter-exp-border)',
-          'remove-job-filter', 'exp:' + ex
+          'remove-job-filter',
+          'exp:' + ex
         )
       );
     });
