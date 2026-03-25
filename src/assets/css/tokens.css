@@ -45,6 +45,9 @@
   --border-width-thin: var(--border-width-md); /* alias → md (2px) */
   --border-width-base: var(--border-width-lg); /* alias → lg (3px) */
 
+  /* ── Control heights ────────────────────────────────────────────────── */
+  --h-control-sm: 34px; /* nav buttons, theme toggle, small inputs */
+
   /* ── Radius ─────────────────────────────────────────────────────────── */
   --radius: 2px;
   --radius-neo: var(--radius);

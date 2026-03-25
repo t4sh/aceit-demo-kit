@@ -221,7 +221,9 @@
       '</span>' +
       '<button type="button" class="job-board-filter-chip-remove inline-flex items-center justify-center rounded-neo p-0.5 shrink-0 opacity-90 hover:opacity-100" aria-label="Remove this filter" data-filter-action="' +
       escHtml(action) +
-      '"' + (value != null ? ' data-filter-value="' + escHtml(value) + '"' : '') + '>' +
+      '"' +
+      (value !== null && value !== undefined ? ' data-filter-value="' + escHtml(value) + '"' : '') +
+      '>' +
       '<i data-lucide="x" class="lucide w-3.5 h-3.5"></i>' +
       '</button></span>'
     );
@@ -267,7 +269,8 @@
         chipMarkup(
           'Search: ' + q,
           'background:var(--job-filter-neutral-bg);color:var(--job-filter-neutral-fg);border-color:var(--job-filter-neutral-border)',
-          'remove-agent-filter', 'search'
+          'remove-agent-filter',
+          'search'
         )
       );
     }
@@ -278,7 +281,8 @@
         chipMarkup(
           ts.label,
           'background:' + ts.bg + ';color:' + ts.fg + ';border-color:' + ts.border,
-          'remove-agent-filter', 'trust:' + cb.value
+          'remove-agent-filter',
+          'trust:' + cb.value
         )
       );
     });
@@ -294,7 +298,8 @@
         chipMarkup(
           'Health: ' + cb.value,
           'background:' + hc.bg + ';color:' + hc.fg + ';border-color:' + hc.fg,
-          'remove-agent-filter', 'health:' + cb.value
+          'remove-agent-filter',
+          'health:' + cb.value
         )
       );
     });
@@ -304,7 +309,8 @@
         chipMarkup(
           cb.value,
           'background:var(--fill-blue);color:var(--trust-sandbox-fg);border-color:var(--trust-sandbox-border)',
-          'remove-agent-filter', 'protocol:' + cb.value
+          'remove-agent-filter',
+          'protocol:' + cb.value
         )
       );
     });
@@ -503,14 +509,18 @@
   document.addEventListener('change', handleFilterInput);
 
   /* ── Delegated image error handler (hides broken avatars) ── */
-  document.addEventListener('error', function (e) {
-    if (e.target.hasAttribute && e.target.hasAttribute('data-hide-on-error')) {
-      e.target.style.display = 'none';
-      if (e.target.hasAttribute('data-show-next') && e.target.nextElementSibling) {
-        e.target.nextElementSibling.style.display = 'flex';
+  document.addEventListener(
+    'error',
+    function (e) {
+      if (e.target.hasAttribute && e.target.hasAttribute('data-hide-on-error')) {
+        e.target.style.display = 'none';
+        if (e.target.hasAttribute('data-show-next') && e.target.nextElementSibling) {
+          e.target.nextElementSibling.style.display = 'flex';
+        }
       }
-    }
-  }, true);
+    },
+    true
+  );
 
   /* ── Init: restore from URL or show total count ──────────── */
   function init() {

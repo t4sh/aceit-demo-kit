@@ -24,6 +24,11 @@
 
   async function loadIndex() {
     if (index) return index;
+    // SPA embeds the search index as a global
+    if (window.__SEARCH_INDEX) {
+      index = window.__SEARCH_INDEX;
+      return index;
+    }
     try {
       const res = await fetch('/assets/js/search-index.json');
       index = await res.json();

@@ -26,9 +26,20 @@ permalink: /org-erpai/
     {# ── Organization header ────────────────────────────────────– #}
     <div class="mb-12">
       <div class="flex items-start justify-between mb-6">
-        <div>
-          <h1 class="text-4xl mb-2">{{ targetCompany }}</h1>
-          <p class="text-lg text-muted-foreground">Enterprise automation platform provider</p>
+        <div class="flex items-start gap-4">
+          {% set orgData = orgs | selectattr("name", "equalto", targetCompany) | first %}
+          <img
+            src="{{ orgData.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ (orgData.slug or 'erp-ai') ~ '&backgroundColor=transparent' }}"
+            alt="{{ targetCompany }}"
+            width="64"
+            height="64"
+            class="w-16 h-16 p-2 border-neo-base border-border rounded-neo bg-secondary shadow-neo flex-shrink-0"
+            loading="lazy"
+          />
+          <div>
+            <h1 class="text-4xl mb-2">{{ targetCompany }}</h1>
+            <p class="text-lg text-muted-foreground">Enterprise automation platform provider</p>
+          </div>
         </div>
         <div class="text-right">
           <span
