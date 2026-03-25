@@ -79,10 +79,10 @@
 
   /* ── Primary (Standard Default) ─────────────────────────────────────────────────── */
   --primary: oklch(0.7 0.19 55.15);        /* warm muted amber */
-  --primary-foreground: oklch(1 0 0);          /* white — WCAG fix for red primary */
+  --primary-foreground: oklch(0.15 0.04 55);  /* dark warm — WCAG AA 7.4:1 on primary */
 
   /* ── Extended accent colors + Destructive ─────────────────────────────────────────── */
-  --destructive: oklch(0.63 0.22 25);
+  --destructive: oklch(0.53 0.22 25);         /* deepened for WCAG AA 5.3:1 w/ white fg */
   --accent-orange: oklch(0.68 0.2 45);
   --accent-blue: oklch(0.55 0.2 264);
   --accent-amber: oklch(0.78 0.17 85);
@@ -311,7 +311,7 @@ html.dark {
   --muted: oklch(0.22 0.012 50);
 
   --foreground: oklch(0.97 0.002 85);
-  --muted-foreground: oklch(0.63 0.01 90.4);
+  --muted-foreground: oklch(0.66 0.01 90.4);  /* bumped L 0.63→0.66 for WCAG AA 4.8:1 */
   --ink-subtle: oklch(0.65 0.01 75);
 
   --border: oklch(0.58 0.09 78.67);
@@ -321,7 +321,7 @@ html.dark {
   --dark: oklch(0.11 0.005 50);
 
   --primary: oklch(0.82 0.35 39);           /* dark-mode warm orange-red (was red 0.84 0.2 25) */
-  --primary-foreground: oklch(1 0 0);          /* white — matches all other presets */
+  --primary-foreground: oklch(0.15 0.04 39);  /* dark warm — WCAG AA 11.3:1 on primary */
 
   --overlay-backdrop: oklch(0 0 0 / 0.65);
   --tap-highlight: oklch(1 0 0 / 0.08);

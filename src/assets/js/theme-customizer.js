@@ -2,7 +2,7 @@
  * Theme Customizer — slide-out sheet with presets + live token editing
  *
  * Architecture:
- *   - Fixed neo-btn trigger on right viewport edge
+ *   - Fixed btn trigger on right viewport edge
  *   - Right-edge sheet panel (320px) with backdrop
  *   - Preset themes (Neometric default + Basecoat: Luminist, Dietro, Stammi)
  *   - Mode toggle (light / dark / system)
@@ -36,6 +36,28 @@
     '--chart-5': ['--stats-bar'],
   };
 
+  /* ================================================================
+     SHARED OKLCH UTILITIES — used by derivation (L6) AND WCAG panel
+     ================================================================ */
+
+  /** Parse oklch(L C H) string → { l, c, h } or null */
+  function parseOklch(v) {
+    var m = v.match(/oklch\(([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+    return m ? { l: parseFloat(m[1]), c: parseFloat(m[2]), h: parseFloat(m[3]) } : null;
+  }
+
+  /** oklch L → approximate relative luminance (Y ≈ L³) */
+  function oklchLToLuminance(L) {
+    return L * L * L;
+  }
+
+  /** WCAG 2.x contrast ratio from two relative luminances */
+  function contrastRatio(Y1, Y2) {
+    var lighter = Math.max(Y1, Y2);
+    var darker = Math.min(Y1, Y2);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+
   /**
    * Compute derivative atari-kit tokens that have no direct shadcn equivalent.
    * These are generated from the preset's core token values.
@@ -51,6 +73,14 @@
     var muted = values['--muted'] || '';
     var card = values['--card'] || '';
 
+    /* v2: set a derived token only if the preset doesn't explicitly provide it.
+       Explicit preset values always win over derivations.  Use this for
+       non-critical tokens (headers, inverse, border-fg, dark base).
+       L1 surface sanity and L2 border boost MUST override — they fix broken values. */
+    function setIfMissing(key, value) {
+      if (!values[key]) extras[key] = value;
+    }
+
     /* Parse oklch lightness from a token value */
     function parseLightness(v) {
       var m = v.match(/oklch\(([\d.]+)/);
@@ -60,67 +90,335 @@
     var bgL = parseLightness(bg);
     var isDark = bgL !== null && bgL < 0.5;
 
-    /* ── Surface header variants ── */
+    /* ── Surface header variants (non-critical: setIfMissing) ── */
     /* surface-header-warm: background tinted slightly toward primary hue */
     if (bg) {
       if (isDark) {
         /* dark mode: slightly lighter than bg with subtle tint */
-        extras['--surface-header-warm'] = muted || bg;
-        extras['--surface-header-alt'] = card || bg;
+        setIfMissing('--surface-header-warm', muted || bg);
+        setIfMissing('--surface-header-alt', card || bg);
       } else {
         /* light mode: very subtle tint of background */
-        extras['--surface-header-warm'] = muted || bg;
-        extras['--surface-header-alt'] = muted || bg;
+        setIfMissing('--surface-header-warm', muted || bg);
+        setIfMissing('--surface-header-alt', muted || bg);
       }
     }
 
     /* ── Border contrast boost ─────────────────────────────────────
        If the theme's --border is too close to --background (soft tweakcn
-       themes), lerp it toward --foreground to match Neometric's high-
-       contrast feel.  Preserves the border's original hue & chroma.
+       themes), lerp ALL three oklch channels (L, C, H) toward --foreground
+       so the border becomes the theme's own "dark" / "light" rather than
+       a generic near-black/gray.
        Threshold 0.35 = minimum bg↔border lightness gap before boost.
-       Intensity  0.75 = how far toward foreground lightness we pull.
+       Light intensity 0.45 = moderate pull (border stays mid-tone, not near-black).
+       Dark  intensity 0.75 = stronger pull (borders need to pop on dark bg).
        ────────────────────────────────────────────────────────────── */
     var MIN_BORDER_CONTRAST = 0.35;
-    var BORDER_BOOST_INTENSITY = 0.75;
+    var BORDER_BOOST_LIGHT = 0.45;
+    var BORDER_BOOST_DARK = 0.75;
+
+    /* parseOklch() hoisted to IIFE scope — shared with WCAG preview panel */
+
+    /* Lerp with shortest-arc hue interpolation (0–360) */
+    function lerpHue(a, b, t) {
+      var d = b - a;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      var h = a + d * t;
+      return ((h % 360) + 360) % 360;
+    }
 
     if (border && bg && fg) {
-      var bL = parseLightness(border);
-      var fgL = parseLightness(fg);
-      if (bL !== null && bgL !== null && fgL !== null) {
-        var borderParts = border.match(/oklch\([\d.]+ ([\d.]+) ([\d.]+)/);
-        var bC = borderParts ? borderParts[1] : '0';
-        var bH = borderParts ? borderParts[2] : '0';
+      var bParsed = parseOklch(border);
+      var fgParsed = parseOklch(fg);
+      if (bParsed && bgL !== null && fgParsed) {
+        var bL = bParsed.l, bC = bParsed.c, bH = bParsed.h;
 
         var gap = Math.abs(bgL - bL);
         if (gap < MIN_BORDER_CONTRAST) {
-          /* Lerp border lightness toward foreground */
-          var boostedL = bL + (fgL - bL) * BORDER_BOOST_INTENSITY;
-          /* Clamp to [0.05, 0.95] */
-          boostedL = Math.max(0.05, Math.min(0.95, boostedL));
-          extras['--border'] = 'oklch(' + boostedL.toFixed(3) + ' ' + bC + ' ' + bH + ')';
-          /* Use boosted value for subtle derivation below */
-          bL = boostedL;
+          /* Lerp all three channels toward foreground */
+          var t = isDark ? BORDER_BOOST_DARK : BORDER_BOOST_LIGHT;
+          var boostedL = Math.max(0.05, Math.min(0.95, bL + (fgParsed.l - bL) * t));
+          var boostedC = Math.max(0, bC + (fgParsed.c - bC) * t);
+          var boostedH = lerpHue(bH, fgParsed.h, t);
+          extras['--border'] = 'oklch(' + boostedL.toFixed(3) + ' ' + boostedC.toFixed(3) + ' ' + boostedH.toFixed(2) + ')';
+          /* Feed boosted values into subtle derivation below */
+          bL = boostedL; bC = boostedC; bH = boostedH;
         }
 
         /* ── Border subtle: lighter variant of border ── */
         var subtleL = isDark ? Math.max(0.15, bL - 0.1) : Math.min(0.95, bL + 0.45);
-        extras['--border-subtle'] = 'oklch(' + subtleL.toFixed(3) + ' ' + bC + ' ' + bH + ')';
+        extras['--border-subtle'] = 'oklch(' + subtleL.toFixed(3) + ' ' + bC.toFixed(3) + ' ' + bH.toFixed(2) + ')';
       }
     }
 
-    /* ── Surface inverse: derive from foreground ── */
-    if (fg) {
-      extras['--background-inverse'] = fg;
+    /* ── L1: Surface sanity pass ──────────────────────────────────────
+       Some tweakcn themes use surface tokens as contrast/button colors
+       rather than background surfaces.  If a surface token's lightness
+       is closer to --foreground than --background, it's on the wrong
+       side and will produce a dark block when used as bg-secondary, etc.
+       Fix: derive a proper surface tint from --background, keeping the
+       token's original hue at low chroma.
+
+       v2 guards:
+       • Chroma gate (C > 0.08) — intentionally colored tokens are
+         accents/highlights, not misplaced neutrals.  Skip correction.
+       • Accent exemption — --accent is the most commonly repurposed
+         token in tweakcn (designer's signature color).  Trust it.
+
+       SURFACE_OFFSET = how far from bg lightness the surface sits.
+       SURFACE_CHROMA  = max chroma for the derived surface tint.
+       SURFACE_CHROMA_GATE = chroma above which the token is considered
+                            intentionally colored and left untouched.
+       ────────────────────────────────────────────────────────────── */
+    var SURFACE_TOKENS = ['--secondary', '--muted', '--accent', '--card', '--popover'];
+    var SURFACE_OFFSET = 0.04;
+    var SURFACE_CHROMA = 0.02;
+    var SURFACE_CHROMA_GATE = 0.08;
+
+    if (bg && fg && bgL !== null) {
+      var fgLs = parseLightness(fg);
+      if (fgLs !== null) {
+        SURFACE_TOKENS.forEach(function(tok) {
+          var raw = values[tok];
+          if (!raw) return;
+          var parsed = parseOklch(raw);
+          if (!parsed) return;
+
+          /* v2: accent is designer's signature — trust it */
+          if (tok === '--accent') return;
+
+          /* v2: high-chroma tokens are intentional highlights, not misplaced */
+          if (parsed.c > SURFACE_CHROMA_GATE) return;
+
+          var distBg = Math.abs(parsed.l - bgL);
+          var distFg = Math.abs(parsed.l - fgLs);
+
+          /* Only fix if clearly on the fg side */
+          if (distFg < distBg) {
+            /* Derive a surface tint: slight offset from bg, token's hue, low chroma */
+            var surfL = isDark
+              ? Math.min(0.95, bgL + SURFACE_OFFSET)
+              : Math.max(0.05, bgL - SURFACE_OFFSET);
+            var surfC = Math.min(parsed.c, SURFACE_CHROMA);
+            var surfH = parsed.h;
+            extras[tok] = 'oklch(' + surfL.toFixed(3) + ' ' + surfC.toFixed(3) + ' ' + surfH.toFixed(2) + ')';
+
+            /* Also fix the paired -foreground token: flip to fg side */
+            var fgTok = tok + '-foreground';
+            if (values[fgTok]) {
+              var fgParsedTok = parseOklch(values[fgTok]);
+              if (fgParsedTok) {
+                var fgDistBg = Math.abs(fgParsedTok.l - bgL);
+                var fgDistFg = Math.abs(fgParsedTok.l - fgLs);
+                /* If the foreground token is also on the bg side, flip it */
+                if (fgDistBg < fgDistFg) {
+                  extras[fgTok] = fg;
+                }
+              }
+            }
+          }
+        });
+      }
     }
 
-    /* ── Border foreground: always white or contrasting ── */
-    extras['--border-fg'] = isDark ? 'oklch(0 0 0)' : 'oklch(1 0 0)';
+    /* ── L1b: Surface ladder ─────────────────────────────────────────
+       After L1 normalization, light-mode themes often collapse to 2-3
+       perceptually identical surface tiers (all within bgL ±0.04).
+       Dashboard UIs need 5+ distinct surface levels.
+       If the total lightness range across surface tokens is less than
+       SURFACE_LADDER_MIN_RANGE, redistribute them along fixed offsets
+       from --background.
+       ────────────────────────────────────────────────────────────── */
+    var SURFACE_LADDER_MIN_RANGE = 0.15;
+    var SURFACE_LADDER = {
+      /* token:        [light offset, dark offset] */
+      '--card':      [-0.02, 0.03],
+      '--popover':   [-0.03, 0.05],
+      '--accent':    [-0.04, 0.06],
+      '--secondary': [-0.06, 0.07],
+      '--muted':     [-0.10, 0.10]
+    };
 
-    /* ── Dark base ── */
+    if (bg && bgL !== null) {
+      var surfEntries = [];
+      SURFACE_TOKENS.forEach(function(tok) {
+        var val = extras[tok] || values[tok];
+        if (!val) return;
+        var p = parseOklch(val);
+        if (p) surfEntries.push({ tok: tok, l: p.l, c: p.c, h: p.h });
+      });
+
+      if (surfEntries.length >= 3) {
+        var surfLs = surfEntries.map(function(e) { return e.l; });
+        var surfMin = Math.min.apply(null, surfLs);
+        var surfMax = Math.max.apply(null, surfLs);
+
+        if ((surfMax - surfMin) < SURFACE_LADDER_MIN_RANGE) {
+          surfEntries.forEach(function(entry) {
+            var offsets = SURFACE_LADDER[entry.tok];
+            if (!offsets) return;
+            var offset = isDark ? offsets[1] : offsets[0];
+            var newL = Math.max(0.05, Math.min(0.97, bgL + offset));
+            /* Cap chroma low for surface tints, preserve hue */
+            var newC = Math.min(entry.c, 0.03);
+            extras[entry.tok] = 'oklch(' + newL.toFixed(3) + ' ' + newC.toFixed(3) + ' ' + entry.h.toFixed(2) + ')';
+          });
+        }
+      }
+    }
+
+    /* ── L4: Font role mapping ─────────────────────────────────────────
+       tweakcn gives 3 category stacks (sans/serif/mono).  AtariKit needs
+       2 role stacks (heading/body).  Detect if font-sans is actually
+       monospace, serif, or script and assign roles accordingly.
+       80% case: sans → unified (both heading and body).
+       Outliers: mono/serif/script → smart split.
+
+       SYSTEM_FALLBACK is used when the theme font isn't suitable for a role.
+       ────────────────────────────────────────────────────────────── */
+    var SYSTEM_FALLBACK = 'ui-sans-serif, system-ui, -apple-system, sans-serif';
+
+    var MONO_KEYWORDS = ['mono', 'consolas', 'courier', 'fira code', 'jetbrains', 'source code', 'cascadia'];
+    var SERIF_KEYWORDS = ['serif', 'georgia', 'playfair', 'merriweather', 'lora', 'crimson', 'garamond', 'baskerville', 'dm serif', 'noto serif', 'source serif'];
+    var SCRIPT_KEYWORDS = ['caveat', 'patrick hand', 'indie flower', 'kalam', 'dancing script', 'pacifico', 'satisfy', 'cursive', 'handwriting', 'comic'];
+    var DISPLAY_SERIF = ['playfair', 'dm serif display', 'abril fatface', 'cormorant'];
+
+    function fontContains(stack, keywords) {
+      if (!stack) return false;
+      var lower = stack.toLowerCase();
+      return keywords.some(function(kw) { return lower.indexOf(kw) !== -1; });
+    }
+
+    var fontSans = values['--font-sans'] || '';
+
+    if (fontSans) {
+      if (fontContains(fontSans, MONO_KEYWORDS)) {
+        /* Mono-as-sans: system headings, mono body */
+        setIfMissing('--font-heading', SYSTEM_FALLBACK);
+        setIfMissing('--font-body', fontSans);
+      } else if (fontContains(fontSans, SCRIPT_KEYWORDS)) {
+        /* Script-as-sans: script headings (decorative), system body */
+        setIfMissing('--font-heading', fontSans);
+        setIfMissing('--font-body', SYSTEM_FALLBACK);
+        /* Guard: script/handwriting fonts are illegible below ~20px.
+           Set --heading-min-size so CSS can enforce a floor. */
+        setIfMissing('--heading-min-size', '1.25rem');
+      } else if (fontContains(fontSans, SERIF_KEYWORDS)) {
+        /* Serif-as-sans: serif headings always; body depends on display vs text */
+        setIfMissing('--font-heading', fontSans);
+        if (fontContains(fontSans, DISPLAY_SERIF)) {
+          setIfMissing('--font-body', SYSTEM_FALLBACK);
+        } else {
+          setIfMissing('--font-body', fontSans);
+        }
+      } else {
+        /* Standard sans: unified — both heading and body */
+        setIfMissing('--font-heading', fontSans);
+        setIfMissing('--font-body', fontSans);
+      }
+    }
+
+    /* If theme provides a separate serif, expose it for editorial use */
+    var fontSerif = values['--font-serif'] || '';
+    if (fontSerif) {
+      setIfMissing('--font-stack-serif', fontSerif);
+    }
+
+    /* ── L4b: Heading metrics adjustment ─────────────────────────────
+       Detect font classification and adjust heading weight/tracking.
+       Geometric (default) = no adjustment (matches Neometric baseline).
+       Humanist = wider tracking, lighter weight.
+       Mono heading (system fallback) = tighter tracking.
+       ────────────────────────────────────────────────────────────── */
+    var HUMANIST_KEYWORDS = ['open sans', 'lato', 'source sans', 'merriweather', 'lora', 'noto sans', 'pt sans', 'fira sans'];
+    var GROTESQUE_KEYWORDS = ['helvetica', 'roboto', 'sf pro', 'arial'];
+
+    if (fontSans) {
+      if (fontContains(fontSans, HUMANIST_KEYWORDS) || fontContains(fontSans, SERIF_KEYWORDS)) {
+        /* Humanist / serif: open tracking, step down weight */
+        setIfMissing('--heading-weight-1', '800');
+        setIfMissing('--heading-weight-2', '700');
+        setIfMissing('--heading-weight-3', '800');
+        setIfMissing('--heading-tracking-1', '-0.03em');
+        setIfMissing('--heading-tracking-2', '-0.025em');
+        setIfMissing('--heading-tracking-3', '-0.01em');
+        setIfMissing('--heading-tracking-4', '-0.005em');
+        setIfMissing('--heading-tracking-5', '0em');
+      } else if (fontContains(fontSans, GROTESQUE_KEYWORDS)) {
+        /* Neo-grotesque: slightly tighter tracking */
+        setIfMissing('--heading-tracking-1', '-0.045em');
+        setIfMissing('--heading-tracking-2', '-0.04em');
+        setIfMissing('--heading-tracking-3', '-0.025em');
+      } else if (fontContains(fontSans, MONO_KEYWORDS)) {
+        /* Mono theme: headings use system fallback, tighten tracking */
+        setIfMissing('--heading-tracking-1', '-0.05em');
+        setIfMissing('--heading-tracking-2', '-0.045em');
+        setIfMissing('--heading-tracking-3', '-0.03em');
+      }
+      /* Geometric / display sans = no adjustment needed (matches baseline) */
+    }
+
+    /* ── L3: Shadow tier scaling ──────────────────────────────────────
+       If the theme provides a base shadow (--shadow), derive the full
+       shadow ladder by scaling it.  The theme's shadow personality
+       (hard offset, classic drop, diffuse float) is preserved at every
+       tier because we scale geometry proportionally.
+
+       Uses scaleShadowValue() which already handles multi-layer shadows,
+       negative spread, and px rounding.
+
+       Tier multipliers (relative to base):
+         sm=0.5  md=0.75  base=1.0  hover=1.5  lg=2.0  hard=1.5
+       ────────────────────────────────────────────────────────────── */
+    var baseShadow = values['--shadow'] || '';
+    if (baseShadow && baseShadow !== 'none') {
+      var SHADOW_TIERS = {
+        '--shadow-sm':         0.5,
+        '--shadow-md':         0.75,
+        '--shadow':            1.0,
+        '--shadow-base':       1.0,
+        '--shadow-hover':      1.5,
+        '--shadow-lg':         2.0,
+        '--shadow-hard':       1.5,
+        /* neo-* aliases */
+        '--shadow-neo-sm':     0.5,
+        '--shadow-neo':        1.0,
+        '--shadow-neo-md':     0.75,
+        '--shadow-neo-hover':  1.5,
+        '--shadow-neo-lg':     2.0,
+      };
+
+      Object.keys(SHADOW_TIERS).forEach(function(tok) {
+        var mult = SHADOW_TIERS[tok];
+        setIfMissing(tok, scaleShadowValue(baseShadow, mult, 1));
+      });
+
+      /* Accent shadow: same geometry as hard, but swap color to primary */
+      if (primary) {
+        var hardShadow = scaleShadowValue(baseShadow, 1.5, 1);
+        /* Replace the color portion: last color-like segment in the shadow string.
+           For solid shadows "Xpx Ypx 0 var(--border)" → swap last token.
+           For soft shadows "0 Ypx Bpx Spx oklch(...)" → swap the oklch portion. */
+        var accentShadow = hardShadow
+          .replace(/var\(--border\)/g, 'var(--primary)')
+          .replace(/oklch\([^)]+\)/g, 'var(--primary)');
+        setIfMissing('--shadow-hard-accent', accentShadow);
+      }
+    }
+
+    /* ── Surface inverse (non-critical: setIfMissing) ── */
+    if (fg) {
+      setIfMissing('--background-inverse', fg);
+    }
+
+    /* ── Border foreground (non-critical: setIfMissing) ── */
+    setIfMissing('--border-fg', isDark ? 'oklch(0 0 0)' : 'oklch(1 0 0)');
+
+    /* ── Dark base (non-critical: setIfMissing) ── */
     if (isDark && bg) {
       var darkL = Math.max(0.08, (bgL || 0.18) - 0.06);
-      extras['--dark'] = 'oklch(' + darkL.toFixed(2) + ' 0 0)';
+      setIfMissing('--dark', 'oklch(' + darkL.toFixed(2) + ' 0 0)');
     }
 
     /* ── Hero backdrop/hatch: derive from primary hue ── */
@@ -145,6 +443,83 @@
         }
       }
     }
+
+    /* ── L6: WCAG Contrast Post-pass ────────────────────────────────
+       Validates every text-on-surface pair meets WCAG AA:
+       - 4.5:1 for normal text
+       - 3:1 for large text / UI components
+       If a pair fails, adjusts the text token's lightness until it passes.
+       Preserves hue and chroma; only shifts L.
+       ────────────────────────────────────────────────────────────── */
+
+    /* oklchLToLuminance() + contrastRatio() hoisted to IIFE scope */
+
+    /* Adjust text lightness to meet target contrast against surface.
+       Returns new oklch L value, or null if already passing. */
+    function fixContrast(textL, surfaceL, targetRatio) {
+      var textY = oklchLToLuminance(textL);
+      var surfaceY = oklchLToLuminance(surfaceL);
+      var ratio = contrastRatio(textY, surfaceY);
+      if (ratio >= targetRatio) return null; /* already passes */
+
+      /* Decide direction: push text lighter or darker for maximum separation */
+      var step = (textL > surfaceL) ? 0.02 : -0.02;
+      var newL = textL;
+      for (var i = 0; i < 50; i++) {
+        newL = newL + step;
+        if (newL > 1) newL = 1;
+        if (newL < 0) newL = 0;
+        var newY = oklchLToLuminance(newL);
+        if (contrastRatio(newY, surfaceY) >= targetRatio) {
+          return Math.round(newL * 100) / 100;
+        }
+        /* If we hit the boundary and still fail, try the opposite direction */
+        if ((newL <= 0 || newL >= 1) && contrastRatio(oklchLToLuminance(newL), surfaceY) < targetRatio) {
+          step = -step;
+          newL = textL;
+        }
+      }
+      return null; /* couldn't fix (shouldn't happen for reasonable inputs) */
+    }
+
+    /* Replace lightness in an oklch string */
+    function replaceOklchLightness(str, newL) {
+      return str.replace(/oklch\(([\d.]+)/, 'oklch(' + newL.toFixed(2));
+    }
+
+    /* Check pairs and fix. Each entry: [textToken, surfaceToken, ratio] */
+    var WCAG_PAIRS = [
+      ['--foreground',            '--background',    4.5],
+      ['--card-foreground',       '--card',          4.5],
+      ['--primary-foreground',    '--primary',       4.5],
+      ['--muted-foreground',      '--background',    4.5],
+      ['--destructive-foreground','--destructive',   4.5],
+      ['--border',                '--background',    3.0],  /* UI component threshold */
+    ];
+
+    WCAG_PAIRS.forEach(function(pair) {
+      var textKey = pair[0];
+      var surfKey = pair[1];
+      var target = pair[2];
+      /* Use derived value if available, otherwise original */
+      var textVal = extras[textKey] || values[textKey] || '';
+      var surfVal = extras[surfKey] || values[surfKey] || '';
+      if (!textVal || !surfVal) return;
+
+      var textParsed = parseOklch(textVal);
+      var surfParsed = parseOklch(surfVal);
+      if (!textParsed || !surfParsed) return;
+
+      var fixedL = fixContrast(textParsed.l, surfParsed.l, target);
+      if (fixedL !== null) {
+        extras[textKey] = replaceOklchLightness(textVal, fixedL);
+        if (typeof console !== 'undefined' && console.log) {
+          console.log('[AtariKit WCAG] Fixed ' + textKey + ' on ' + surfKey +
+            ': L ' + textParsed.l.toFixed(2) + ' → ' + fixedL.toFixed(2) +
+            ' (target ratio ' + target + ':1)');
+        }
+      }
+    });
 
     return extras;
   }
@@ -526,7 +901,7 @@
   function buildTrigger() {
     if (trigger) return trigger;
     trigger = document.createElement('button');
-    trigger.className = 'theme-customizer-trigger neo-btn';
+    trigger.className = 'theme-customizer-trigger btn';
     trigger.setAttribute('aria-label', 'Open theme customizer');
     trigger.title = 'Theme Customizer';
     trigger.innerHTML = '<i data-lucide="paintbrush" style="width:16px;height:16px"></i>';
@@ -551,7 +926,7 @@
 
     /* ── Close (left side — matches trigger button position) ── */
     html +=
-      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-bar-close" aria-label="Close"><span class"tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
+      '<button class="btn btn--xs btn--outline tc-bar-close" aria-label="Close"><span class"tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
     html += '<div class="tc-divider"></div>';
 
     /* ── Mode (grouped toggle) ── */
@@ -633,9 +1008,17 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
+    /* ── WCAG Preview ── */
+    html += '<div class="tc-section tc-wcag-section">';
+    html += '  <span class="tc-section__title">WCAG</span>';
+    html += '  <div class="tc-wcag-grid" id="tc-wcag-grid">';
+    html += '  </div>';
+    html += '</div>';
+    html += '<div class="tc-divider"></div>';
+
     /* ── Reset ── */
     html +=
-      '<button class="neo-btn neo-btn--xs neo-btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
+      '<button class="btn btn--xs btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
 
     html += '</div>'; /* end tc-bar-inner */
 
@@ -654,6 +1037,8 @@
           window.AtariKit.theme.setTheme(mode);
         }
         updateModeUI();
+        /* Delay WCAG update so computed styles reflect mode switch */
+        setTimeout(updateWcagUI, 50);
       });
     });
 
@@ -715,6 +1100,7 @@
     updateShadowUI();
     updateDepthUI();
     updateBorderUI();
+    updateWcagUI();
     sheet.setAttribute('aria-hidden', 'false');
     sheet.classList.add('is-open');
     if (trigger) trigger.style.display = 'none';
@@ -937,6 +1323,51 @@
     });
   }
 
+  /* ── WCAG Preview panel ─────────────────────────────────────────────
+     Reads live computed token values from :root and displays contrast
+     ratios for the 6 key text-on-surface pairs.  Updates on open and
+     after every preset / mode change.
+     ──────────────────────────────────────────────────────────────────── */
+  var WCAG_PANEL_PAIRS = [
+    { text: '--foreground',             surface: '--background',  label: 'fg / bg',     target: 4.5 },
+    { text: '--card-foreground',        surface: '--card',        label: 'card-fg / card', target: 4.5 },
+    { text: '--primary-foreground',     surface: '--primary',     label: 'pri-fg / pri', target: 4.5 },
+    { text: '--muted-foreground',       surface: '--background',  label: 'muted / bg',  target: 4.5 },
+    { text: '--destructive-foreground', surface: '--destructive', label: 'destr-fg / destr', target: 4.5 },
+    { text: '--border',                 surface: '--background',  label: 'border / bg', target: 3.0 },
+  ];
+
+  function updateWcagUI() {
+    if (!sheet) return;
+    var grid = sheet.querySelector('#tc-wcag-grid');
+    if (!grid) return;
+
+    var cs = getComputedStyle(document.documentElement);
+    var rows = '';
+
+    WCAG_PANEL_PAIRS.forEach(function (pair) {
+      var textVal  = cs.getPropertyValue(pair.text).trim();
+      var surfVal  = cs.getPropertyValue(pair.surface).trim();
+      var textP  = parseOklch(textVal);
+      var surfP  = parseOklch(surfVal);
+
+      var ratio = '—';
+      var pass  = false;
+      if (textP && surfP) {
+        var r = contrastRatio(oklchLToLuminance(textP.l), oklchLToLuminance(surfP.l));
+        ratio = r.toFixed(1) + ':1';
+        pass = r >= pair.target;
+      }
+
+      rows += '<div class="tc-wcag-row">';
+      rows += '  <span class="tc-wcag-label">' + pair.label + '</span>';
+      rows += '  <span class="tc-wcag-ratio ' + (pass ? 'tc-wcag-pass' : 'tc-wcag-fail') + '">' + ratio + '</span>';
+      rows += '</div>';
+    });
+
+    grid.innerHTML = rows;
+  }
+
   /* ================================================================
      TOKEN OVERRIDES — apply / persist / clear
      ================================================================ */
@@ -1057,6 +1488,7 @@
       updateShadowUI();
       updateDepthUI();
       updateBorderUI();
+      updateWcagUI();
       return;
     }
 
@@ -1081,9 +1513,14 @@
       });
     }
 
-    /* 4b. Compute and apply derivative atari-kit tokens */
+    /* 4b. Compute and apply derivative atari-kit tokens.
+           Merge font info into values so L4 font role mapping can see it. */
     if (values) {
-      var derivatives = computeDerivativeTokens(values);
+      var derivInput = {};
+      Object.keys(values).forEach(function(k) { derivInput[k] = values[k]; });
+      if (preset.fonts && preset.fonts.sans) derivInput['--font-sans'] = preset.fonts.sans;
+      if (preset.fonts && preset.fonts.serif) derivInput['--font-serif'] = preset.fonts.serif;
+      var derivatives = computeDerivativeTokens(derivInput);
       Object.keys(derivatives).forEach(function (dk) {
         document.documentElement.style.setProperty(dk, derivatives[dk]);
         overrides[dk] = derivatives[dk];
@@ -1143,6 +1580,7 @@
     updateShadowUI();
     updateDepthUI();
     updateBorderUI();
+    updateWcagUI();
   }
 
   function injectFontLink(href) {

@@ -18,11 +18,11 @@
     </p>
 
     <div class="flex flex-wrap items-center justify-center gap-4">
-      <a href="{{ h.primaryCta.url or '#' }}" class="neo-btn neo-btn--fill neo-btn--sm">
+      <a href="{{ h.primaryCta.url or '#' }}" class="btn btn--primary btn--sm">
         {{ h.primaryCta.label or "Get Started" }}
       </a>
       {% if h.secondaryCta %}
-        <a href="{{ h.secondaryCta.url or '#' }}" class="neo-btn neo-btn--outline neo-btn--sm">
+        <a href="{{ h.secondaryCta.url or '#' }}" class="btn btn--outline btn--sm">
           {{ h.secondaryCta.label or "Learn More" }}
         </a>
       {% endif %}

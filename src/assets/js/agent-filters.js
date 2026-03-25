@@ -70,14 +70,14 @@
       if (!btn || !badge) return;
       var n = document.querySelectorAll(cfg.selector).length;
       if (n > 0) {
-        btn.classList.remove('neo-btn--outline');
-        btn.classList.add('neo-btn--fill');
+        btn.classList.remove('btn--outline');
+        btn.classList.add('btn--primary');
         badge.textContent = String(n);
         badge.classList.add('is-visible');
         btn.setAttribute('aria-label', cfg.label + ' filters, ' + n + ' selected');
       } else {
-        btn.classList.add('neo-btn--outline');
-        btn.classList.remove('neo-btn--fill');
+        btn.classList.add('btn--outline');
+        btn.classList.remove('btn--primary');
         badge.textContent = '';
         badge.classList.remove('is-visible');
         btn.setAttribute('aria-label', cfg.label);

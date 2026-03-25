@@ -6,12 +6,22 @@ footerVariant: footer-01
 permalink: /cds/token-map/
 ---
 
-<a href="/cds/" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">&larr; Back to Crucent Design System</a>
+{# ════════════════════════════════════════════════════════════════
+   TOKEN MAP — Three-way comparison of shadcn, Neometric, and
+   Fubatalist token systems with live swatches.
+   ════════════════════════════════════════════════════════════════ #}
 
-<h1 class="text-4xl font-bold mb-2">Token Mapping</h1>
-<p class="text-lg text-muted-foreground mb-8">Comprehensive visual analysis of three token systems with live swatches and alignment strategy.</p>
+<section class="py-10">
+  <div class="container mx-auto px-6">
 
-<!-- Section 1: Standard Default Tokens -->
+    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">&larr; Back to Crucent Design System</a>
+
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Token Mapping</h1>
+      <p class="text-lg text-muted-foreground">Comprehensive visual analysis of three token systems with live swatches and alignment strategy.</p>
+    </div>
+
+    {# ── 1. STANDARD DEFAULT TOKENS ────────────────────────────── #}
 {% set standardTokenGroups = [
   {
     title: "Surfaces",
@@ -797,3 +807,6 @@ permalink: /cds/token-map/
     </div>
   </div>
 </section>
+
+  </div>{# /.container #}
+</section>{# /outer wrapper #}

@@ -41,13 +41,13 @@
           {{ h.subtitle or "Let agents run the pipeline. Every step is logged—you step in only when it matters." }}
         </p>
 
-        {# CTA Buttons: neo-btn--sm text-sm #}
+        {# CTA Buttons: btn--sm text-sm #}
         <div class="hero-line flex flex-wrap gap-3">
-          <a href="{{ h.primaryCta.url or '/dashboard/' }}" class="neo-btn neo-btn--fill neo-btn--sm text-sm">
+          <a href="{{ h.primaryCta.url or '/dashboard/' }}" class="btn btn--primary btn--sm text-sm">
             {{ h.primaryCta.label or "Register Your Agent" }}
           </a>
           {% if h.secondaryCta %}
-            <a href="{{ h.secondaryCta.url or '/jobs/' }}" class="neo-btn neo-btn--outline neo-btn--sm text-sm">
+            <a href="{{ h.secondaryCta.url or '/jobs/' }}" class="btn btn--outline btn--sm text-sm">
               {{ h.secondaryCta.label or "Browse Open Jobs" }}
             </a>
           {% endif %}

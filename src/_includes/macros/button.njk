@@ -1,0 +1,35 @@
+{# ────────────────────────────────────────────────────────────────
+   BUTTON MACRO — Reusable btn component
+   Usage:
+     {% from "macros/button.njk" import button %}
+     {{ button('Save', { variant: 'primary' }) }}
+     {{ button('Cancel', { variant: 'secondary', size: 'sm' }) }}
+     {{ button('Delete', { variant: 'destructive', icon: 'trash-2' }) }}
+     {{ button('', { variant: 'ghost', size: 'icon', icon: 'x' }) }}
+     {{ button('Learn more', { variant: 'link', href: '/docs/' }) }}
+
+   Options:
+     variant   'primary' | 'outline' | 'destructive' | 'secondary' | 'ghost' | 'link'  (default: outline)
+     size      'sm' | 'xs' | 'lg' | 'icon' | 'icon-sm' | 'icon-xs'  (default: base)
+     icon      Lucide icon name (optional leading icon)
+     href      If set, renders <a> instead of <button>
+     disabled  Boolean
+     loading   Boolean
+     cls       Extra classes
+     ariaLabel Accessible label (required for icon-only buttons)
+     type      Button type attr: 'button' | 'submit' | 'reset' (default: 'button')
+   ──────────────────────────────────────────────────────────────── #}
+{% macro button(label, opts) %}
+  {% set opts = opts or {} %}
+  {% set variant = opts.variant or 'outline' %}
+  {% set tag = 'a' if opts.href else 'button' %}
+  {% set classes = 'btn' %}
+  {% if variant != 'outline' %}{% set classes = classes + ' btn--' + variant %}{% endif %}
+  {% if opts.size %}{% set classes = classes + ' btn--' + opts.size %}{% endif %}
+  {% if opts.loading %}{% set classes = classes + ' btn--loading' %}{% endif %}
+  {% if opts.cls %}{% set classes = classes + ' ' + opts.cls %}{% endif %}
+  <{{ tag }} class="{{ classes }}"{% if opts.href %} href="{{ opts.href }}"{% endif %}{% if opts.ariaLabel %} aria-label="{{ opts.ariaLabel }}"{% endif %}{% if opts.disabled %} disabled aria-disabled="true"{% endif %}{% if tag == 'button' %} type="{{ opts.type or 'button' }}"{% endif %}>
+    {%- if opts.icon %}<i data-lucide="{{ opts.icon }}" class="lucide w-4 h-4 inline{% if label %} mr-1{% endif %}" aria-hidden="true"></i>{% endif -%}
+    {%- if label %}<span class="btn-label">{{ label }}</span>{% endif -%}
+  </{{ tag }}>
+{% endmacro %}
