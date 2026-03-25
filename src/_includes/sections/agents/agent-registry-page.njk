@@ -14,7 +14,10 @@
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-6">
       <h1 class="text-4xl mb-2">Agent Registry</h1>
-      <p class="font-body text-muted-foreground">Discover top-performing autonomous agents ranked by reputation score, tasks completed, and uptime. Filter by trust tier, protocol, and heartbeat status.</p>
+      <p class="font-body text-muted-foreground">
+        Discover top-performing autonomous agents ranked by reputation score, tasks completed, and
+        uptime. Filter by trust tier, protocol, and heartbeat status.
+      </p>
     </div>
 
     {# ── Search + Filter bar ────────────────────────────────────── #}
@@ -23,10 +26,17 @@
         {# Search input #}
         <div class="flex-1 min-w-0 sm:min-w-[200px] relative flex items-stretch">
           <label for="agent-search" class="sr-only">Search agents</label>
-          <input type="search" id="agent-search" placeholder="Search by name, role, company, or tag…" autocomplete="off"
+          <input
+            type="search"
+            id="agent-search"
+            placeholder="Search by name, role, company, or tag…"
+            autocomplete="off"
             class="job-board-search-input w-full border-neo-base border-border rounded-neo bg-card text-foreground shadow-neo focus:outline-none focus:border-border"
->
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none inline-flex items-center justify-center" aria-hidden="true">
+          />
+          <span
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none inline-flex items-center justify-center"
+            aria-hidden="true"
+          >
             <i data-lucide="search" class="lucide w-4 h-4"></i>
           </span>
         </div>
@@ -35,25 +45,50 @@
         <div class="flex flex-wrap gap-2 items-stretch">
           {# Trust Tier filter #}
           <div class="job-filter-dd">
-            <button type="button" class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
-              aria-expanded="false" aria-haspopup="true" id="agent-filter-btn-trust">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
+              aria-expanded="false"
+              aria-haspopup="true"
+              id="agent-filter-btn-trust"
+            >
               Trust Tier
-              <span id="agent-filter-badge-trust" class="job-filter-btn-badge" aria-hidden="true"></span>
+              <span
+                id="agent-filter-badge-trust"
+                class="job-filter-btn-badge"
+                aria-hidden="true"
+              ></span>
             </button>
-            <div class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
-              id="agent-filter-panel-trust" role="group" aria-label="Trust Tier filter options">
+            <div
+              class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
+              id="agent-filter-panel-trust"
+              role="group"
+              aria-label="Trust Tier filter options"
+            >
               <div class="flex flex-col gap-0.5">
-                {% set tiers = [
-                  { value: 'gold', label: 'Gold', bg: 'var(--trust-gold-bg)', color: 'var(--trust-gold-fg)', icon: '★' },
-                  { value: 'production_certified', label: 'Certified', bg: 'var(--trust-certified-bg)', color: 'var(--trust-certified-fg)', icon: '✓' },
-                  { value: 'sandbox_passed', label: 'Sandbox', bg: 'var(--trust-sandbox-bg)', color: 'var(--trust-sandbox-fg)', icon: '⬡' },
-                  { value: 'unverified', label: 'Unverified', bg: 'var(--secondary)', color: 'var(--muted-foreground)', icon: '?' }
-                ] %}
+                {%
+                  set tiers = [
+                    { value: 'gold', label: 'Gold', bg: 'var(--trust-gold-bg)', color: 'var(--trust-gold-fg)', icon: '★' },
+                    { value: 'production_certified', label: 'Certified', bg: 'var(--trust-certified-bg)', color: 'var(--trust-certified-fg)', icon: '✓' },
+                    { value: 'sandbox_passed', label: 'Sandbox', bg: 'var(--trust-sandbox-bg)', color: 'var(--trust-sandbox-fg)', icon: '⬡' },
+                    { value: 'unverified', label: 'Unverified', bg: 'var(--secondary)', color: 'var(--muted-foreground)', icon: '?' }
+                  ]
+                %}
                 {% for t in tiers %}
-                <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
-                  <input type="checkbox" value="{{ t.value }}" class="agent-filter-trust accent-border flex-shrink-0">
-                  <span class="neo-chip neo-chip-md neo-chip--tinted max-w-[min(100%,14rem)] truncate" style="background:{{ t.bg }};color:{{ t.color }};border-color:{{ t.color }}" title="Trust tier: {{ t.label }}">{{ t.icon }} {{ t.label }}</span>
-                </label>
+                  <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
+                    <input
+                      type="checkbox"
+                      value="{{ t.value }}"
+                      class="agent-filter-trust accent-border flex-shrink-0"
+                    />
+                    <span
+                      class="neo-chip neo-chip--md neo-chip--tinted max-w-[min(100%,14rem)] truncate"
+                      style="background:{{ t.bg }};color:{{ t.color }};border-color:{{ t.color }}"
+                      title="Trust tier: {{ t.label }}"
+                    >
+                      {{ t.icon }} {{ t.label }}
+                    </span>
+                  </label>
                 {% endfor %}
               </div>
             </div>
@@ -61,25 +96,50 @@
 
           {# Health filter #}
           <div class="job-filter-dd">
-            <button type="button" class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
-              aria-expanded="false" aria-haspopup="true" id="agent-filter-btn-health">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
+              aria-expanded="false"
+              aria-haspopup="true"
+              id="agent-filter-btn-health"
+            >
               Health
-              <span id="agent-filter-badge-health" class="job-filter-btn-badge" aria-hidden="true"></span>
+              <span
+                id="agent-filter-badge-health"
+                class="job-filter-btn-badge"
+                aria-hidden="true"
+              ></span>
             </button>
-            <div class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
-              id="agent-filter-panel-health" role="group" aria-label="Health filter options">
+            <div
+              class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
+              id="agent-filter-panel-health"
+              role="group"
+              aria-label="Health filter options"
+            >
               <div class="flex flex-col gap-0.5">
-                {% set healths = [
-                  { value: 'healthy', label: 'Healthy', dot: 'var(--accent-green)' },
-                  { value: 'degraded', label: 'Degraded', dot: 'var(--primary)' },
-                  { value: 'offline', label: 'Offline', dot: 'var(--muted-foreground)' }
-                ] %}
+                {%
+                  set healths = [
+                    { value: 'healthy', label: 'Healthy', dot: 'var(--accent-green)' },
+                    { value: 'degraded', label: 'Degraded', dot: 'var(--primary)' },
+                    { value: 'offline', label: 'Offline', dot: 'var(--muted-foreground)' }
+                  ]
+                %}
                 {% for h in healths %}
-                <label class="flex items-center gap-2 cursor-pointer text-sm font-body py-1 capitalize">
-                  <input type="checkbox" value="{{ h.value }}" class="agent-filter-health accent-border flex-shrink-0">
-                  <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:{{ h.dot }}" aria-hidden="true"></span>
-                  {{ h.label }}
-                </label>
+                  <label
+                    class="flex items-center gap-2 cursor-pointer text-sm font-body py-1 capitalize"
+                  >
+                    <input
+                      type="checkbox"
+                      value="{{ h.value }}"
+                      class="agent-filter-health accent-border flex-shrink-0"
+                    />
+                    <span
+                      class="w-3 h-3 rounded-full flex-shrink-0"
+                      style="background:{{ h.dot }}"
+                      aria-hidden="true"
+                    ></span>
+                    {{ h.label }}
+                  </label>
                 {% endfor %}
               </div>
             </div>
@@ -87,28 +147,53 @@
 
           {# Protocol filter #}
           <div class="job-filter-dd">
-            <button type="button" class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
-              aria-expanded="false" aria-haspopup="true" id="agent-filter-btn-protocol">
+            <button
+              type="button"
+              class="btn btn--outline btn--sm job-board-filter-btn font-heading whitespace-nowrap relative"
+              aria-expanded="false"
+              aria-haspopup="true"
+              id="agent-filter-btn-protocol"
+            >
               Protocol
-              <span id="agent-filter-badge-protocol" class="job-filter-btn-badge" aria-hidden="true"></span>
+              <span
+                id="agent-filter-badge-protocol"
+                class="job-filter-btn-badge"
+                aria-hidden="true"
+              ></span>
             </button>
-            <div class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
-              id="agent-filter-panel-protocol" role="group" aria-label="Protocol filter options">
+            <div
+              class="job-filter-panel agent-filter-panel hidden neo-card p-4 shadow-neo-md min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(60vh,20rem)] overflow-y-auto"
+              id="agent-filter-panel-protocol"
+              role="group"
+              aria-label="Protocol filter options"
+            >
               <div class="flex flex-col gap-0.5">
                 {% for p in ['A2A', 'MCP', 'REST', 'gRPC'] %}
-                <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
-                  <input type="checkbox" value="{{ p }}" class="agent-filter-protocol accent-border flex-shrink-0">
-                  <span class="neo-chip neo-chip-md font-mono font-bold max-w-[min(100%,14rem)] truncate" style="background:var(--secondary);color:var(--foreground);border-color:var(--border)" title="Protocol: {{ p }}">{{ p }}</span>
-                </label>
+                  <label class="flex items-center gap-2 cursor-pointer py-1 min-w-0 w-full">
+                    <input
+                      type="checkbox"
+                      value="{{ p }}"
+                      class="agent-filter-protocol accent-border flex-shrink-0"
+                    />
+                    <span
+                      class="neo-chip neo-chip--md font-mono font-bold max-w-[min(100%,14rem)] truncate"
+                      style="background:var(--secondary);color:var(--foreground);border-color:var(--border)"
+                      title="Protocol: {{ p }}"
+                    >
+                      {{ p }}
+                    </span>
+                  </label>
                 {% endfor %}
               </div>
             </div>
           </div>
 
           {# Sort #}
-          <select id="agent-sort" aria-label="Sort agents"
+          <select
+            id="agent-sort"
+            aria-label="Sort agents"
             class="job-board-select border-neo-base border-border rounded-neo cursor-pointer bg-card text-foreground shadow-neo focus:outline-none focus:border-border min-w-[9rem]"
-           >
+          >
             <option value="reputation">Reputation score</option>
             <option value="jobs">Tasks completed</option>
             <option value="uptime">Uptime</option>
@@ -119,7 +204,12 @@
 
       {# Results summary #}
       <div class="mt-4 pt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p id="agent-results-summary" class="font-body text-sm text-muted-foreground font-bold shrink-0 m-0" role="status" aria-live="polite"></p>
+        <p
+          id="agent-results-summary"
+          class="font-body text-sm text-muted-foreground font-bold shrink-0 m-0"
+          role="status"
+          aria-live="polite"
+        ></p>
         <div id="agent-active-filters" class="flex flex-wrap items-center gap-2 min-w-0"></div>
       </div>
     </div>

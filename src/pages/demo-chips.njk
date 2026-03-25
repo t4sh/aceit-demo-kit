@@ -1,6 +1,6 @@
 ---
 layout: layouts/page.njk
-title: "Chips — Design System"
+title: 'Chips — Design System'
 navVariant: nav-01
 footerVariant: footer-01
 permalink: /cds/chips/
@@ -10,108 +10,136 @@ permalink: /cds/chips/
    CHIP SYSTEM DEMO — Exhaustive showcase of every chip variant
    Used for accessibility audits and contrast verification.
    ════════════════════════════════════════════════════════════════ #}
-
 {% from "macros/chip.njk" import chip %}
 
 <section class="py-10">
   <div class="container mx-auto px-6">
-
-    <a href="/cds/" class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6">&larr; Back to Crucent Design System</a>
+    <a
+      href="/cds/"
+      class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
+    >
+      &larr; Back to Crucent Design System
+    </a>
 
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Chip System Demo</h1>
-      <p class="text-lg text-muted-foreground">Every chip variant in the design system, shown on page background and card surfaces for contrast verification.</p>
+      <p class="text-lg text-muted-foreground">
+        Every chip variant in the design system, shown on page background and card surfaces for
+        contrast verification.
+      </p>
     </div>
 
     {# ── 1. SIZES ──────────────────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Sizes (default outline intent)</h2>
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      1 — Sizes (default outline intent)
+    </h2>
     <div class="flex flex-wrap items-end gap-4 mb-4">
       <span class="neo-chip neo-chip--xs">XS chip</span>
       <span class="neo-chip neo-chip--sm">SM chip</span>
-      <span class="neo-chip neo-chip-md">MD chip</span>
+      <span class="neo-chip neo-chip--md">MD chip</span>
       <span class="neo-chip neo-chip--lg">LG chip</span>
       <span class="neo-chip">Default (no size)</span>
     </div>
     <div class="neo-card p-4 mb-12">
-      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap items-end gap-4">
         <span class="neo-chip neo-chip--xs">XS chip</span>
         <span class="neo-chip neo-chip--sm">SM chip</span>
-        <span class="neo-chip neo-chip-md">MD chip</span>
+        <span class="neo-chip neo-chip--md">MD chip</span>
         <span class="neo-chip neo-chip--lg">LG chip</span>
       </div>
     </div>
 
     {# ── 2. INTENTS × COLORS ──────────────────────────────────── #}
     {% set colors = ['red', 'orange', 'amber', 'yellow', 'green', 'blue', 'purple'] %}
-    {% set intents = [
-      { name: 'outline (default)', cls: '' },
-      { name: 'tinted', cls: 'neo-chip--tinted' },
-      { name: 'solid', cls: 'neo-chip--solid' }
-    ] %}
+    {%
+      set intents = [
+        { name: 'outline (default)', cls: '' },
+        { name: 'tinted', cls: 'neo-chip--tinted' },
+        { name: 'solid', cls: 'neo-chip--solid' }
+      ]
+    %}
 
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Intents × Colors</h2>
 
     {% for intent in intents %}
-    <h3 class="text-lg font-bold mb-3 mt-8">{{ intent.name | capitalize }}</h3>
+      <h3 class="text-lg font-bold mb-3 mt-8">{{ intent.name | capitalize }}</h3>
 
-    {# — On page background — #}
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
-    <div class="flex flex-wrap gap-3 mb-4">
-      {% for color in colors %}
-        <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">{{ color }}</span>
-      {% endfor %}
-    </div>
-
-    {# — On card surface — #}
-    <div class="neo-card p-4 mb-4">
-      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On card surface</p>
-      <div class="flex flex-wrap gap-3">
+      {# — On page background — #}
+      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+        On page background
+      </p>
+      <div class="flex flex-wrap gap-3 mb-4">
         {% for color in colors %}
-          <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">{{ color }}</span>
+          <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">
+            {{ color }}
+          </span>
         {% endfor %}
       </div>
-    </div>
 
-    {# — All sizes for each color (xs through lg) — #}
-    <details class="mb-6">
-      <summary class="cursor-pointer text-sm text-muted-foreground hover:text-foreground">Show all sizes for {{ intent.name }}</summary>
-      <div class="mt-3 space-y-3">
-        {% for color in colors %}
-        <div class="flex flex-wrap items-end gap-2">
-          <span class="text-xs text-muted-foreground w-16 font-mono">{{ color }}</span>
-          <span class="neo-chip neo-chip--xs {{ intent.cls }} neo-chip--{{ color }}">XS</span>
-          <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">SM</span>
-          <span class="neo-chip neo-chip-md {{ intent.cls }} neo-chip--{{ color }}">MD</span>
-          <span class="neo-chip neo-chip--lg {{ intent.cls }} neo-chip--{{ color }}">LG</span>
+      {# — On card surface — #}
+      <div class="neo-card p-4 mb-4">
+        <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+          On card surface
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {% for color in colors %}
+            <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">
+              {{ color }}
+            </span>
+          {% endfor %}
         </div>
-        {% endfor %}
       </div>
-    </details>
+
+      {# — All sizes for each color (xs through lg) — #}
+      <details class="mb-6">
+        <summary class="cursor-pointer text-sm text-muted-foreground hover:text-foreground">
+          Show all sizes for {{ intent.name }}
+        </summary>
+        <div class="mt-3 space-y-3">
+          {% for color in colors %}
+            <div class="flex flex-wrap items-end gap-2">
+              <span class="text-xs text-muted-foreground w-16 font-mono">{{ color }}</span>
+              <span class="neo-chip neo-chip--xs {{ intent.cls }} neo-chip--{{ color }}">XS</span>
+              <span class="neo-chip neo-chip--sm {{ intent.cls }} neo-chip--{{ color }}">SM</span>
+              <span class="neo-chip neo-chip--md {{ intent.cls }} neo-chip--{{ color }}">MD</span>
+              <span class="neo-chip neo-chip--lg {{ intent.cls }} neo-chip--{{ color }}">LG</span>
+            </div>
+          {% endfor %}
+        </div>
+      </details>
     {% endfor %}
 
     {# ── 3. STATUS BADGES ──────────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 mt-12 border-b border-border pb-2">3 — Status Badges</h2>
-    <p class="text-sm text-muted-foreground mb-4">Solid-fill status chips used in tables and audit logs.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Solid-fill status chips used in tables and audit logs.
+    </p>
 
-    {% set statuses = [
-      { label: 'Open', cls: 'neo-chip--status-open' },
-      { label: 'Active', cls: 'neo-chip--status-active' },
-      { label: 'Completed', cls: 'neo-chip--status-completed' },
-      { label: 'Approved', cls: 'neo-chip--status-approved' },
-      { label: 'Scheduled', cls: 'neo-chip--status-scheduled' },
-      { label: 'Pending', cls: 'neo-chip--status-pending' },
-      { label: 'Applied', cls: 'neo-chip--status-applied' },
-      { label: 'Interviewing', cls: 'neo-chip--status-interviewing' },
-      { label: 'Review', cls: 'neo-chip--status-review' },
-      { label: 'Awarded', cls: 'neo-chip--status-awarded' },
-      { label: 'Rejected', cls: 'neo-chip--status-rejected' },
-      { label: 'Success', cls: 'neo-chip--status-success' },
-      { label: 'Warning', cls: 'neo-chip--status-warning' },
-      { label: 'Error', cls: 'neo-chip--status-error' }
-    ] %}
+    {%
+      set statuses = [
+        { label: 'Open', cls: 'neo-chip--status-open' },
+        { label: 'Active', cls: 'neo-chip--status-active' },
+        { label: 'Completed', cls: 'neo-chip--status-completed' },
+        { label: 'Approved', cls: 'neo-chip--status-approved' },
+        { label: 'Scheduled', cls: 'neo-chip--status-scheduled' },
+        { label: 'Pending', cls: 'neo-chip--status-pending' },
+        { label: 'Applied', cls: 'neo-chip--status-applied' },
+        { label: 'Interviewing', cls: 'neo-chip--status-interviewing' },
+        { label: 'Review', cls: 'neo-chip--status-review' },
+        { label: 'Awarded', cls: 'neo-chip--status-awarded' },
+        { label: 'Rejected', cls: 'neo-chip--status-rejected' },
+        { label: 'Success', cls: 'neo-chip--status-success' },
+        { label: 'Warning', cls: 'neo-chip--status-warning' },
+        { label: 'Error', cls: 'neo-chip--status-error' }
+      ]
+    %}
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap gap-3 mb-4">
       {% for s in statuses %}
         <span class="neo-chip neo-chip--xs neo-chip--status {{ s.cls }}">{{ s.label }}</span>
@@ -119,7 +147,9 @@ permalink: /cds/chips/
     </div>
 
     <div class="neo-card p-4 mb-4">
-      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap gap-3">
         {% for s in statuses %}
           <span class="neo-chip neo-chip--xs neo-chip--status {{ s.cls }}">{{ s.label }}</span>
@@ -129,16 +159,18 @@ permalink: /cds/chips/
 
     {# Show status badges at all sizes #}
     <details class="mb-6">
-      <summary class="cursor-pointer text-sm text-muted-foreground hover:text-foreground">Show all sizes for status badges</summary>
+      <summary class="cursor-pointer text-sm text-muted-foreground hover:text-foreground">
+        Show all sizes for status badges
+      </summary>
       <div class="mt-3 space-y-3">
         {% for s in statuses %}
-        <div class="flex flex-wrap items-end gap-2">
-          <span class="text-xs text-muted-foreground w-24 font-mono">{{ s.label | lower }}</span>
-          <span class="neo-chip neo-chip--xs neo-chip--status {{ s.cls }}">XS</span>
-          <span class="neo-chip neo-chip--sm neo-chip--status {{ s.cls }}">SM</span>
-          <span class="neo-chip neo-chip-md neo-chip--status {{ s.cls }}">MD</span>
-          <span class="neo-chip neo-chip--lg neo-chip--status {{ s.cls }}">LG</span>
-        </div>
+          <div class="flex flex-wrap items-end gap-2">
+            <span class="text-xs text-muted-foreground w-24 font-mono">{{ s.label | lower }}</span>
+            <span class="neo-chip neo-chip--xs neo-chip--status {{ s.cls }}">XS</span>
+            <span class="neo-chip neo-chip--sm neo-chip--status {{ s.cls }}">SM</span>
+            <span class="neo-chip neo-chip--md neo-chip--status {{ s.cls }}">MD</span>
+            <span class="neo-chip neo-chip--lg neo-chip--status {{ s.cls }}">LG</span>
+          </div>
         {% endfor %}
       </div>
     </details>
@@ -146,14 +178,18 @@ permalink: /cds/chips/
     {# ── 4. PRIORITY BADGES ───────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 mt-12 border-b border-border pb-2">4 — Priority Badges</h2>
 
-    {% set priorities = [
-      { label: 'Hot', cls: 'neo-chip--priority-hot' },
-      { label: 'Trending', cls: 'neo-chip--priority-trending' },
-      { label: 'New', cls: 'neo-chip--priority-new' },
-      { label: 'Urgent', cls: 'neo-chip--priority-urgent' }
-    ] %}
+    {%
+      set priorities = [
+        { label: 'Hot', cls: 'neo-chip--priority-hot' },
+        { label: 'Trending', cls: 'neo-chip--priority-trending' },
+        { label: 'New', cls: 'neo-chip--priority-new' },
+        { label: 'Urgent', cls: 'neo-chip--priority-urgent' }
+      ]
+    %}
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap gap-3 mb-4">
       {% for p in priorities %}
         <span class="neo-chip neo-chip--sm neo-chip--status {{ p.cls }}">{{ p.label }}</span>
@@ -161,7 +197,9 @@ permalink: /cds/chips/
     </div>
 
     <div class="neo-card p-4 mb-12">
-      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap gap-3">
         {% for p in priorities %}
           <span class="neo-chip neo-chip--sm neo-chip--status {{ p.cls }}">{{ p.label }}</span>
@@ -172,7 +210,9 @@ permalink: /cds/chips/
     {# ── 5. TRUST TIER BADGES ─────────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">5 — Trust Tier Badges</h2>
 
-    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On page background</p>
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
     <div class="flex flex-wrap gap-3 mb-4">
       <span class="neo-chip neo-chip--sm neo-chip--trust-gold">Gold</span>
       <span class="neo-chip neo-chip--sm neo-chip--trust-certified">Certified</span>
@@ -180,7 +220,9 @@ permalink: /cds/chips/
     </div>
 
     <div class="neo-card p-4 mb-12">
-      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap gap-3">
         <span class="neo-chip neo-chip--sm neo-chip--trust-gold">Gold</span>
         <span class="neo-chip neo-chip--sm neo-chip--trust-certified">Certified</span>
@@ -190,7 +232,11 @@ permalink: /cds/chips/
 
     {# ── 6. MACRO-GENERATED CHIPS ─────────────────────────────── #}
     <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">6 — Macro-Generated Chips</h2>
-    <p class="text-sm text-muted-foreground mb-4">Generated via <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">chip.njk</code> macro.</p>
+    <p class="text-sm text-muted-foreground mb-4">
+      Generated via
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">chip.njk</code>
+      macro.
+    </p>
 
     <div class="flex flex-wrap gap-3 mb-4">
       {{ chip('Outline Green', { size: 'sm', intent: 'outline', color: 'green' }) }}
@@ -201,7 +247,9 @@ permalink: /cds/chips/
     </div>
 
     <div class="neo-card p-4 mb-12">
-      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">On card surface</p>
+      <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
       <div class="flex flex-wrap gap-3">
         {{ chip('Outline Orange', { size: 'sm', intent: 'outline', color: 'orange' }) }}
         {{ chip('Tinted Yellow', { size: 'sm', intent: 'tinted', color: 'yellow' }) }}
@@ -211,8 +259,14 @@ permalink: /cds/chips/
     </div>
 
     {# ── 7. AUDIT LOG CONTEXT ─────────────────────────────────── #}
-    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Audit Log Context (Reported Issue)</h2>
-    <p class="text-sm text-muted-foreground mb-4">Replicates the exact chip usage from <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">/admin-audit</code> for side-by-side verification.</p>
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">
+      7 — Audit Log Context (Reported Issue)
+    </h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Replicates the exact chip usage from
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">/admin-audit</code>
+      for side-by-side verification.
+    </p>
 
     <div class="neo-card overflow-hidden mb-12">
       <table class="w-full border-collapse text-sm">
@@ -226,24 +280,29 @@ permalink: /cds/chips/
           <tr class="border-b border-border">
             <td class="p-4">Agent Deployed</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success">Success</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success">
+                Success
+              </span>
             </td>
           </tr>
           <tr class="border-b border-border">
             <td class="p-4">Compliance Check Failed</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning">Warning</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning">
+                Warning
+              </span>
             </td>
           </tr>
           <tr class="border-b border-border">
             <td class="p-4">Agent Quarantined</td>
             <td class="p-4 text-center">
-              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error">Error</span>
+              <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error">
+                Error
+              </span>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
-
   </div>
 </section>

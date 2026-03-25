@@ -48,7 +48,9 @@
     modal = div;
 
     // Close on backdrop click
-    _backdropHandler = (e) => { if (e.target === div) close(); };
+    _backdropHandler = (e) => {
+      if (e.target === div) close();
+    };
     div.addEventListener('click', _backdropHandler);
 
     // Search on input with debounce
@@ -81,7 +83,7 @@
   async function handleSearch(e) {
     const query = (e.target.value || '').toLowerCase().trim();
     const data = await loadIndex();
-    let results = [];
+    let results;
 
     // Map raw type to display label
     function typeLabel(t) {
@@ -93,25 +95,29 @@
     // Filter results
     if (!query) {
       // Show a mix of pages, agents, jobs as suggestions
-      var pages = data.filter(i => i.type === 'page').slice(0, 3);
-      var agents = data.filter(i => i.type === 'agent').slice(0, 3);
-      var jobs = data.filter(i => i.type === 'job').slice(0, 3);
-      results = pages.concat(agents, jobs).map(item => ({
+      const pages = data.filter((i) => i.type === 'page').slice(0, 3);
+      const agents = data.filter((i) => i.type === 'agent').slice(0, 3);
+      const jobs = data.filter((i) => i.type === 'job').slice(0, 3);
+      results = pages.concat(agents, jobs).map((item) => ({
         type: typeLabel(item.type),
         label: item.title,
         description: item.description || '',
-        url: item.url
+        url: item.url,
       }));
     } else {
-      results = data.filter(item =>
-        item.title.toLowerCase().includes(query) ||
-        (item.description || '').toLowerCase().includes(query)
-      ).slice(0, 12).map(item => ({
-        type: typeLabel(item.type),
-        label: item.title,
-        description: item.description || '',
-        url: item.url
-      }));
+      results = data
+        .filter(
+          (item) =>
+            item.title.toLowerCase().includes(query) ||
+            (item.description || '').toLowerCase().includes(query)
+        )
+        .slice(0, 12)
+        .map((item) => ({
+          type: typeLabel(item.type),
+          label: item.title,
+          description: item.description || '',
+          url: item.url,
+        }));
     }
 
     paletteIdx = 0;
@@ -126,7 +132,9 @@
         </div>
       `;
     } else {
-      container.innerHTML = results.map((r, i) => `
+      container.innerHTML = results
+        .map(
+          (r, i) => `
         <a href="${escHtml(r.url)}" class="cmd-item ${i === 0 ? 'active' : ''}" id="cmd-opt-${i}" role="option" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-url="${escHtml(r.url)}" data-index="${i}" onclick="document.getElementById('command-palette').classList.remove('active');">
           <span class="cmd-type">${escHtml(r.type)}</span>
           <div>
@@ -134,7 +142,9 @@
             <div class="cmd-description">${escHtml(r.description)}</div>
           </div>
         </a>
-      `).join('');
+      `
+        )
+        .join('');
       document.getElementById('cmd-input').setAttribute('aria-activedescendant', 'cmd-opt-0');
     }
 

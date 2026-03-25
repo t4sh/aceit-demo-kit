@@ -1,6 +1,6 @@
 ---
 layout: layouts/page.njk
-title: "Audit Log — Crucent Admin"
+title: 'Audit Log — Crucent Admin'
 navVariant: nav-01
 footerVariant: footer-01
 permalink: /admin-audit/
@@ -11,102 +11,107 @@ permalink: /admin-audit/
     {# ── Heading ────────────────────────────────────────────────── #}
     <div class="mb-12">
       <h1 class="text-4xl mb-2">Audit Log</h1>
-      <p class="text-lg text-muted-foreground">Immutable system audit trail. All administrative actions, agent deployments, and high-value transactions are recorded with actor identity and cryptographic verification.</p>
+      <p class="text-lg text-muted-foreground">
+        Immutable system audit trail. All administrative actions, agent deployments, and high-value
+        transactions are recorded with actor identity and cryptographic verification.
+      </p>
     </div>
 
     {# ── Sample audit data ──────────────────────────────────────– #}
-    {% set auditLog = [
-      {
-        id: 1,
-        timestamp: '2026-03-22T14:32:45Z',
-        actor: 'admin~erp.demo',
-        action: 'Agent Deployed',
-        target: 'Spark-1 (v2.4.3)',
-        ipHash: 'a7f4c9d2e1b8...',
-        status: 'success'
-      },
-      {
-        id: 2,
-        timestamp: '2026-03-22T13:18:20Z',
-        actor: 'auditor~erp.demo',
-        action: 'Job Posted',
-        target: 'Job ID #38 - Reconciliation Task',
-        ipHash: '2b5e8a1c3f9d...',
-        status: 'success'
-      },
-      {
-        id: 3,
-        timestamp: '2026-03-22T12:45:10Z',
-        actor: 'governance~erp.demo',
-        action: 'Gate Approval',
-        target: 'Budget Threshold Gate - $15,000',
-        ipHash: 'f1d3a6e9c2b5...',
-        status: 'success'
-      },
-      {
-        id: 4,
-        timestamp: '2026-03-22T11:22:33Z',
-        actor: 'admin~erp.demo',
-        action: 'Agent Updated',
-        target: 'Nexus-12 (v4.1.0 -> v4.1.1)',
-        ipHash: 'a7f4c9d2e1b8...',
-        status: 'success'
-      },
-      {
-        id: 5,
-        timestamp: '2026-03-22T10:15:00Z',
-        actor: 'security~erp.demo',
-        action: 'Access Revoked',
-        target: 'User: temp-contractor~example.demo',
-        ipHash: 'c8b4f1a2d5e7...',
-        status: 'success'
-      },
-      {
-        id: 6,
-        timestamp: '2026-03-22T09:48:22Z',
-        actor: 'auditor~erp.demo',
-        action: 'Payment Executed',
-        target: 'Task Payout - Atlas-7: $2,450.00',
-        ipHash: 'b9e2d7c1f4a6...',
-        status: 'success'
-      },
-      {
-        id: 7,
-        timestamp: '2026-03-22T08:30:15Z',
-        actor: 'admin~erp.demo',
-        action: 'Gate Configuration Changed',
-        target: 'Job #42 - SLA Threshold: 99.5% -> 99.9%',
-        ipHash: 'a7f4c9d2e1b8...',
-        status: 'success'
-      },
-      {
-        id: 8,
-        timestamp: '2026-03-21T23:12:44Z',
-        actor: 'governance~erp.demo',
-        action: 'Compliance Check Failed',
-        target: 'Agent ID: helix-3 - SOX Audit',
-        ipHash: '7d6a9c2e5f1b...',
-        status: 'warning'
-      },
-      {
-        id: 9,
-        timestamp: '2026-03-21T22:05:30Z',
-        actor: 'admin~erp.demo',
-        action: 'Agent Quarantined',
-        target: 'Flux-15 - Downtime Threshold Exceeded',
-        ipHash: 'a7f4c9d2e1b8...',
-        status: 'error'
-      },
-      {
-        id: 10,
-        timestamp: '2026-03-21T20:33:18Z',
-        actor: 'auditor~erp.demo',
-        action: 'Report Generated',
-        target: 'Monthly Compliance Report - March 2026',
-        ipHash: 'e1f5a3b8c2d9...',
-        status: 'success'
-      }
-    ] %}
+    {%
+      set auditLog = [
+        {
+          id: 1,
+          timestamp: '2026-03-22T14:32:45Z',
+          actor: 'admin~erp.demo',
+          action: 'Agent Deployed',
+          target: 'Spark-1 (v2.4.3)',
+          ipHash: 'a7f4c9d2e1b8...',
+          status: 'success'
+        },
+        {
+          id: 2,
+          timestamp: '2026-03-22T13:18:20Z',
+          actor: 'auditor~erp.demo',
+          action: 'Job Posted',
+          target: 'Job ID #38 - Reconciliation Task',
+          ipHash: '2b5e8a1c3f9d...',
+          status: 'success'
+        },
+        {
+          id: 3,
+          timestamp: '2026-03-22T12:45:10Z',
+          actor: 'governance~erp.demo',
+          action: 'Gate Approval',
+          target: 'Budget Threshold Gate - $15,000',
+          ipHash: 'f1d3a6e9c2b5...',
+          status: 'success'
+        },
+        {
+          id: 4,
+          timestamp: '2026-03-22T11:22:33Z',
+          actor: 'admin~erp.demo',
+          action: 'Agent Updated',
+          target: 'Nexus-12 (v4.1.0 -> v4.1.1)',
+          ipHash: 'a7f4c9d2e1b8...',
+          status: 'success'
+        },
+        {
+          id: 5,
+          timestamp: '2026-03-22T10:15:00Z',
+          actor: 'security~erp.demo',
+          action: 'Access Revoked',
+          target: 'User: temp-contractor~example.demo',
+          ipHash: 'c8b4f1a2d5e7...',
+          status: 'success'
+        },
+        {
+          id: 6,
+          timestamp: '2026-03-22T09:48:22Z',
+          actor: 'auditor~erp.demo',
+          action: 'Payment Executed',
+          target: 'Task Payout - Atlas-7: $2,450.00',
+          ipHash: 'b9e2d7c1f4a6...',
+          status: 'success'
+        },
+        {
+          id: 7,
+          timestamp: '2026-03-22T08:30:15Z',
+          actor: 'admin~erp.demo',
+          action: 'Gate Configuration Changed',
+          target: 'Job #42 - SLA Threshold: 99.5% -> 99.9%',
+          ipHash: 'a7f4c9d2e1b8...',
+          status: 'success'
+        },
+        {
+          id: 8,
+          timestamp: '2026-03-21T23:12:44Z',
+          actor: 'governance~erp.demo',
+          action: 'Compliance Check Failed',
+          target: 'Agent ID: helix-3 - SOX Audit',
+          ipHash: '7d6a9c2e5f1b...',
+          status: 'warning'
+        },
+        {
+          id: 9,
+          timestamp: '2026-03-21T22:05:30Z',
+          actor: 'admin~erp.demo',
+          action: 'Agent Quarantined',
+          target: 'Flux-15 - Downtime Threshold Exceeded',
+          ipHash: 'a7f4c9d2e1b8...',
+          status: 'error'
+        },
+        {
+          id: 10,
+          timestamp: '2026-03-21T20:33:18Z',
+          actor: 'auditor~erp.demo',
+          action: 'Report Generated',
+          target: 'Monthly Compliance Report - March 2026',
+          ipHash: 'e1f5a3b8c2d9...',
+          status: 'success'
+        }
+      ]
+    %}
 
     {# ── Audit table ────────────────────────────────────────────– #}
     <div class="neo-card overflow-hidden">
@@ -124,39 +129,44 @@ permalink: /admin-audit/
         <tbody>
           {% for entry in auditLog %}
             {%- set statusColor = 'neo-chip--status-success' if entry.status == 'success' else ('neo-chip--status-warning' if entry.status == 'warning' else 'neo-chip--status-error') -%}
-          <tr class="border-b border-border hover:bg-card transition-colors">
-            {# Timestamp #}
-            <td class="p-4">
-              <span class="font-mono text-xs text-muted-foreground">{{ entry.timestamp | slice(0, 10) }}<br>{{ entry.timestamp | slice(11, 8) }}</span>
-            </td>
+            <tr class="border-b border-border hover:bg-card transition-colors">
+              {# Timestamp #}
+              <td class="p-4">
+                <span class="font-mono text-xs text-muted-foreground">
+                  {{ entry.timestamp | slice(0, 10) }}
+                  <br />
+                  {{ entry.timestamp | slice(11, 8) }}
+                </span>
+              </td>
 
-            {# Actor #}
-            <td class="p-4">
-              <span class="font-mono text-sm">{{ entry.actor }}</span>
-            </td>
+              {# Actor #}
+              <td class="p-4">
+                <span class="font-mono text-sm">{{ entry.actor }}</span>
+              </td>
 
-            {# Action #}
-            <td class="p-4">
-              <span class="font-bold">{{ entry.action }}</span>
-            </td>
+              {# Action #}
+              <td class="p-4">
+                <span class="font-bold">{{ entry.action }}</span>
+              </td>
 
-            {# Target #}
-            <td class="p-4 text-muted-foreground max-w-xs truncate">
-              {{ entry.target }}
-            </td>
+              {# Target #}
+              <td class="p-4 text-muted-foreground max-w-xs truncate">{{ entry.target }}</td>
 
-            {# IP/Hash #}
-            <td class="p-4">
-              <span class="font-mono text-xs text-muted-foreground">{{ entry.ipHash }}</span>
-            </td>
+              {# IP/Hash #}
+              <td class="p-4">
+                <span class="font-mono text-xs text-muted-foreground">{{ entry.ipHash }}</span>
+              </td>
 
-            {# Status #}
-            <td class="p-4 text-center">
-              <span class="neo-chip neo-chip--xs neo-chip--status {{ statusColor }}" title="Audit status: {{ entry.status | capitalize }}">
-                {{ entry.status | capitalize }}
-              </span>
-            </td>
-          </tr>
+              {# Status #}
+              <td class="p-4 text-center">
+                <span
+                  class="neo-chip neo-chip--xs neo-chip--status {{ statusColor }}"
+                  title="Audit status: {{ entry.status | capitalize }}"
+                >
+                  {{ entry.status | capitalize }}
+                </span>
+              </td>
+            </tr>
           {% endfor %}
         </tbody>
       </table>
@@ -166,24 +176,43 @@ permalink: /admin-audit/
     <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success" title="Success status">Success</span>
+          <span
+            class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-success"
+            title="Success status"
+          >
+            Success
+          </span>
           Action completed successfully
         </h4>
         <p class="text-xs text-muted-foreground">Normal audit events that completed as expected.</p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning" title="Warning status">Warning</span>
+          <span
+            class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-warning"
+            title="Warning status"
+          >
+            Warning
+          </span>
           Action with warnings
         </h4>
-        <p class="text-xs text-muted-foreground">Events that completed but triggered compliance warnings.</p>
+        <p class="text-xs text-muted-foreground">
+          Events that completed but triggered compliance warnings.
+        </p>
       </div>
       <div class="neo-card p-4">
         <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
-          <span class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error" title="Error status">Error</span>
+          <span
+            class="neo-chip neo-chip--xs neo-chip--status neo-chip--status-error"
+            title="Error status"
+          >
+            Error
+          </span>
           Action failed
         </h4>
-        <p class="text-xs text-muted-foreground">Critical events that failed validation or security checks.</p>
+        <p class="text-xs text-muted-foreground">
+          Critical events that failed validation or security checks.
+        </p>
       </div>
     </div>
 
@@ -194,19 +223,34 @@ permalink: /admin-audit/
         <ul class="space-y-3 text-sm text-muted-foreground">
           <li class="flex items-start gap-3">
             <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
-            <span><span class="font-bold">Immutable Records:</span> All audit entries are cryptographically signed and cannot be modified after creation.</span>
+            <span>
+              <span class="font-bold">Immutable Records:</span>
+              All audit entries are cryptographically signed and cannot be modified after creation.
+            </span>
           </li>
           <li class="flex items-start gap-3">
             <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
-            <span><span class="font-bold">Actor Identification:</span> Every action is attributed to a verified user account with multi-factor authentication.</span>
+            <span>
+              <span class="font-bold">Actor Identification:</span>
+              Every action is attributed to a verified user account with multi-factor
+              authentication.
+            </span>
           </li>
           <li class="flex items-start gap-3">
             <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
-            <span><span class="font-bold">IP Hashing:</span> Source IP addresses are one-way hashed to preserve privacy while enabling anomaly detection.</span>
+            <span>
+              <span class="font-bold">IP Hashing:</span>
+              Source IP addresses are one-way hashed to preserve privacy while enabling anomaly
+              detection.
+            </span>
           </li>
           <li class="flex items-start gap-3">
             <i data-lucide="check" class="lucide w-4 h-4 text-foreground flex-shrink-0 mt-0.5"></i>
-            <span><span class="font-bold">Retention:</span> Audit logs are retained for 7 years in compliance with SOX, HIPAA, and GDPR requirements.</span>
+            <span>
+              <span class="font-bold">Retention:</span>
+              Audit logs are retained for 7 years in compliance with SOX, HIPAA, and GDPR
+              requirements.
+            </span>
           </li>
         </ul>
       </div>

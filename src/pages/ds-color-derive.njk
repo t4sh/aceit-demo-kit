@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: "Color Derivation — Before / After"
+title: 'Color Derivation — Before / After'
 permalink: /cds/color-derive/
 ---
 
@@ -14,77 +14,136 @@ permalink: /cds/color-derive/
   /* ── Derived tokens using CSS Relative Color Syntax ──────────────── */
   :root {
     /* Fill tints — derived from accent base */
-    --d-fill-blue:    oklch(from var(--accent-blue)   0.97 0.015 h);
-    --d-fill-green:   oklch(from var(--accent-green)  0.97 0.015 h);
-    --d-fill-amber:   oklch(from var(--accent-amber)  0.97 0.02  h);
-    --d-fill-orange:  oklch(from var(--accent-orange) 0.97 0.02  h);
-    --d-fill-purple:  oklch(from var(--accent-purple) 0.97 0.015 h);
-    --d-fill-yellow:  oklch(from var(--accent-yellow) 0.97 0.02  h);
-    --d-fill-red:     oklch(from var(--destructive)   0.97 0.015 h);
+    --d-fill-blue: oklch(from var(--accent-blue) 0.97 0.015 h);
+    --d-fill-green: oklch(from var(--accent-green) 0.97 0.015 h);
+    --d-fill-amber: oklch(from var(--accent-amber) 0.97 0.02 h);
+    --d-fill-orange: oklch(from var(--accent-orange) 0.97 0.02 h);
+    --d-fill-purple: oklch(from var(--accent-purple) 0.97 0.015 h);
+    --d-fill-yellow: oklch(from var(--accent-yellow) 0.97 0.02 h);
+    --d-fill-red: oklch(from var(--destructive) 0.97 0.015 h);
 
     /* On-fill text — WCAG-safe dark text on light tint bg */
-    --d-on-fill-blue:    oklch(from var(--accent-blue)   calc(l - 0.20) calc(c - 0.05) h);
-    --d-on-fill-green:   oklch(from var(--accent-green)  calc(l - 0.25) calc(c - 0.04) h);
-    --d-on-fill-amber:   oklch(from var(--accent-amber)  calc(l - 0.30) calc(c - 0.05) h);
-    --d-on-fill-orange:  oklch(from var(--accent-orange) calc(l - 0.18) calc(c - 0.05) h);
-    --d-on-fill-purple:  oklch(from var(--accent-purple) calc(l - 0.17) calc(c - 0.08) h);
+    --d-on-fill-blue: oklch(from var(--accent-blue) calc(l - 0.2) calc(c - 0.05) h);
+    --d-on-fill-green: oklch(from var(--accent-green) calc(l - 0.25) calc(c - 0.04) h);
+    --d-on-fill-amber: oklch(from var(--accent-amber) calc(l - 0.3) calc(c - 0.05) h);
+    --d-on-fill-orange: oklch(from var(--accent-orange) calc(l - 0.18) calc(c - 0.05) h);
+    --d-on-fill-purple: oklch(from var(--accent-purple) calc(l - 0.17) calc(c - 0.08) h);
 
     /* Module aliases — point to accent base */
-    --d-module-mrp:         var(--accent-blue);
-    --d-module-erp:         var(--accent-purple);
-    --d-module-crm:         var(--accent-orange);
-    --d-module-hr:          var(--accent-green);
-    --d-module-finance:     var(--accent-amber);
+    --d-module-mrp: var(--accent-blue);
+    --d-module-erp: var(--accent-purple);
+    --d-module-crm: var(--accent-orange);
+    --d-module-hr: var(--accent-green);
+    --d-module-finance: var(--accent-amber);
     --d-module-procurement: var(--destructive);
 
     /* Module text — derived */
-    --d-module-mrp-text:         var(--d-on-fill-blue);
-    --d-module-erp-text:         var(--d-on-fill-purple);
-    --d-module-crm-text:         var(--d-on-fill-orange);
-    --d-module-hr-text:          var(--d-on-fill-green);
-    --d-module-finance-text:     var(--d-on-fill-amber);
+    --d-module-mrp-text: var(--d-on-fill-blue);
+    --d-module-erp-text: var(--d-on-fill-purple);
+    --d-module-crm-text: var(--d-on-fill-orange);
+    --d-module-hr-text: var(--d-on-fill-green);
+    --d-module-finance-text: var(--d-on-fill-amber);
     --d-module-procurement-text: oklch(from var(--destructive) calc(l - 0.15) calc(c - 0.04) h);
   }
 
   html.dark {
-    --d-fill-blue:    oklch(from var(--accent-blue)   0.22 0.02 h);
-    --d-fill-green:   oklch(from var(--accent-green)  0.22 0.02 h);
-    --d-fill-amber:   oklch(from var(--accent-amber)  0.22 0.02 h);
-    --d-fill-orange:  oklch(from var(--accent-orange) 0.22 0.02 h);
-    --d-fill-purple:  oklch(from var(--accent-purple) 0.22 0.02 h);
-    --d-fill-yellow:  oklch(from var(--accent-yellow) 0.22 0.02 h);
-    --d-fill-red:     oklch(from var(--destructive)   0.22 0.02 h);
+    --d-fill-blue: oklch(from var(--accent-blue) 0.22 0.02 h);
+    --d-fill-green: oklch(from var(--accent-green) 0.22 0.02 h);
+    --d-fill-amber: oklch(from var(--accent-amber) 0.22 0.02 h);
+    --d-fill-orange: oklch(from var(--accent-orange) 0.22 0.02 h);
+    --d-fill-purple: oklch(from var(--accent-purple) 0.22 0.02 h);
+    --d-fill-yellow: oklch(from var(--accent-yellow) 0.22 0.02 h);
+    --d-fill-red: oklch(from var(--destructive) 0.22 0.02 h);
 
-    --d-on-fill-blue:    oklch(from var(--accent-blue)   calc(l + 0.30) calc(c - 0.10) h);
-    --d-on-fill-green:   oklch(from var(--accent-green)  calc(l + 0.20) calc(c - 0.09) h);
-    --d-on-fill-amber:   oklch(from var(--accent-amber)  calc(l + 0.10) calc(c - 0.05) h);
-    --d-on-fill-orange:  oklch(from var(--accent-orange) calc(l + 0.15) calc(c - 0.05) h);
-    --d-on-fill-purple:  oklch(from var(--accent-purple) calc(l + 0.35) calc(c - 0.10) h);
+    --d-on-fill-blue: oklch(from var(--accent-blue) calc(l + 0.3) calc(c - 0.1) h);
+    --d-on-fill-green: oklch(from var(--accent-green) calc(l + 0.2) calc(c - 0.09) h);
+    --d-on-fill-amber: oklch(from var(--accent-amber) calc(l + 0.1) calc(c - 0.05) h);
+    --d-on-fill-orange: oklch(from var(--accent-orange) calc(l + 0.15) calc(c - 0.05) h);
+    --d-on-fill-purple: oklch(from var(--accent-purple) calc(l + 0.35) calc(c - 0.1) h);
 
-    --d-module-procurement-text: oklch(from var(--destructive) calc(l + 0.20) calc(c - 0.08) h);
+    --d-module-procurement-text: oklch(from var(--destructive) calc(l + 0.2) calc(c - 0.08) h);
   }
 
-  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .compare-label { font-size: 0.625rem; font-family: var(--font-mono); opacity: 0.7; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .swatch-row { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .swatch-half { flex: 1; padding: 12px 10px; min-height: 48px; display: flex; flex-direction: column; justify-content: center; }
-  .swatch-half span { font-size: 0.5625rem; font-family: var(--font-mono); line-height: 1.3; }
-  .swatch-divider { width: 1px; background: var(--border); }
-  .match-badge { display: inline-block; font-size: 0.5rem; padding: 1px 4px; border-radius: 2px; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; }
-  .match-yes { background: var(--fill-green); color: var(--accent-green); }
-  .match-close { background: var(--fill-amber); color: var(--accent-amber); }
-  .section-card { border: var(--border-width-base) solid var(--border); border-radius: var(--radius); padding: 1.5rem; background: var(--card); box-shadow: var(--shadow-neo-sm); margin-bottom: 1.5rem; }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .compare-label {
+    font-size: 0.625rem;
+    font-family: var(--font-mono);
+    opacity: 0.7;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .swatch-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .swatch-half {
+    flex: 1;
+    padding: 12px 10px;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .swatch-half span {
+    font-size: 0.5625rem;
+    font-family: var(--font-mono);
+    line-height: 1.3;
+  }
+  .swatch-divider {
+    width: 1px;
+    background: var(--border);
+  }
+  .match-badge {
+    display: inline-block;
+    font-size: 0.5rem;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .match-yes {
+    background: var(--fill-green);
+    color: var(--accent-green);
+  }
+  .match-close {
+    background: var(--fill-amber);
+    color: var(--accent-amber);
+  }
+  .section-card {
+    border: var(--border-width-base) solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    background: var(--card);
+    box-shadow: var(--shadow-neo-sm);
+    margin-bottom: 1.5rem;
+  }
 </style>
 
 <main class="max-w-6xl mx-auto px-4 py-12">
-
   {# ── Header ── #}
   <div class="mb-10">
-    <a href="/cds/" class="text-muted-foreground text-xs font-mono uppercase tracking-wider hover:text-foreground mb-2 inline-block">← CDS Index</a>
+    <a
+      href="/cds/"
+      class="text-muted-foreground text-xs font-mono uppercase tracking-wider hover:text-foreground mb-2 inline-block"
+    >
+      ← CDS Index
+    </a>
     <h1 class="text-3xl font-bold font-heading mb-2">Color Derivation — Before / After</h1>
     <p class="text-muted-foreground font-body max-w-2xl">
-      Side-by-side comparison of hardcoded token values (before) vs CSS relative color syntax derived values (after).
-      Left swatch = current hardcoded. Right swatch = <code class="text-xs bg-secondary px-1 rounded">oklch(from ...)</code> derived.
+      Side-by-side comparison of hardcoded token values (before) vs CSS relative color syntax
+      derived values (after). Left swatch = current hardcoded. Right swatch =
+      <code class="text-xs bg-secondary px-1 rounded">oklch(from ...)</code>
+      derived.
     </p>
   </div>
 
@@ -93,22 +152,30 @@ permalink: /cds/color-derive/
      ═══════════════════════════════════════════════════════════════ #}
   <section class="section-card">
     <h2 class="text-xl font-bold font-heading mb-1">1. Accent Base Colors</h2>
-    <p class="text-muted-foreground text-sm mb-4">These 6 base accents are the source of truth. They stay hand-tuned — everything below derives from them.</p>
+    <p class="text-muted-foreground text-sm mb-4">
+      These 6 base accents are the source of truth. They stay hand-tuned — everything below derives
+      from them.
+    </p>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-      {% set bases = [
-        { name: "blue",   var: "--accent-blue" },
-        { name: "green",  var: "--accent-green" },
-        { name: "amber",  var: "--accent-amber" },
-        { name: "orange", var: "--accent-orange" },
-        { name: "purple", var: "--accent-purple" },
-        { name: "red",    var: "--destructive" }
-      ] %}
+      {%
+        set bases = [
+          { name: "blue",   var: "--accent-blue" },
+          { name: "green",  var: "--accent-green" },
+          { name: "amber",  var: "--accent-amber" },
+          { name: "orange", var: "--accent-orange" },
+          { name: "purple", var: "--accent-purple" },
+          { name: "red",    var: "--destructive" }
+        ]
+      %}
       {% for b in bases %}
-      <div>
-        <div class="compare-label">{{ b.name }}</div>
-        <div class="h-16 rounded border border-border" style="background: var({{ b.var }});"></div>
-        <div class="text-xs font-mono text-muted-foreground mt-1">{{ b.var }}</div>
-      </div>
+        <div>
+          <div class="compare-label">{{ b.name }}</div>
+          <div
+            class="h-16 rounded border border-border"
+            style="background: var({{ b.var }});"
+          ></div>
+          <div class="text-xs font-mono text-muted-foreground mt-1">{{ b.var }}</div>
+        </div>
       {% endfor %}
     </div>
   </section>
@@ -118,31 +185,41 @@ permalink: /cds/color-derive/
      ═══════════════════════════════════════════════════════════════ #}
   <section class="section-card">
     <h2 class="text-xl font-bold font-heading mb-1">2. Fill Tints — Before vs After</h2>
-    <p class="text-muted-foreground text-sm mb-1">Recipe: <code class="text-xs bg-secondary px-1 rounded">oklch(from base 0.97 0.015 h)</code></p>
-    <p class="text-muted-foreground text-xs mb-4">Left = hardcoded <code class="bg-secondary px-1 rounded">--fill-*</code> · Right = derived <code class="bg-secondary px-1 rounded">--d-fill-*</code></p>
+    <p class="text-muted-foreground text-sm mb-1">
+      Recipe:
+      <code class="text-xs bg-secondary px-1 rounded">oklch(from base 0.97 0.015 h)</code>
+    </p>
+    <p class="text-muted-foreground text-xs mb-4">
+      Left = hardcoded
+      <code class="bg-secondary px-1 rounded">--fill-*</code>
+      · Right = derived
+      <code class="bg-secondary px-1 rounded">--d-fill-*</code>
+    </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-      {% set fills = [
-        { name: "blue",   before: "--fill-blue",   after: "--d-fill-blue" },
-        { name: "green",  before: "--fill-green",  after: "--d-fill-green" },
-        { name: "amber",  before: "--fill-amber",  after: "--d-fill-amber" },
-        { name: "orange", before: "--fill-orange", after: "--d-fill-orange" },
-        { name: "purple", before: "--fill-purple", after: "--d-fill-purple" },
-        { name: "red",    before: "--fill-red",    after: "--d-fill-red" }
-      ] %}
+      {%
+        set fills = [
+          { name: "blue",   before: "--fill-blue",   after: "--d-fill-blue" },
+          { name: "green",  before: "--fill-green",  after: "--d-fill-green" },
+          { name: "amber",  before: "--fill-amber",  after: "--d-fill-amber" },
+          { name: "orange", before: "--fill-orange", after: "--d-fill-orange" },
+          { name: "purple", before: "--fill-purple", after: "--d-fill-purple" },
+          { name: "red",    before: "--fill-red",    after: "--d-fill-red" }
+        ]
+      %}
       {% for f in fills %}
-      <div>
-        <div class="compare-label">fill-{{ f.name }}</div>
-        <div class="swatch-row">
-          <div class="swatch-half" style="background: var({{ f.before }});">
-            <span style="color: var(--foreground);">Before</span>
-          </div>
-          <div class="swatch-divider"></div>
-          <div class="swatch-half" style="background: var({{ f.after }});">
-            <span style="color: var(--foreground);">After</span>
+        <div>
+          <div class="compare-label">fill-{{ f.name }}</div>
+          <div class="swatch-row">
+            <div class="swatch-half" style="background: var({{ f.before }});">
+              <span style="color: var(--foreground);">Before</span>
+            </div>
+            <div class="swatch-divider"></div>
+            <div class="swatch-half" style="background: var({{ f.after }});">
+              <span style="color: var(--foreground);">After</span>
+            </div>
           </div>
         </div>
-      </div>
       {% endfor %}
     </div>
   </section>
@@ -152,30 +229,40 @@ permalink: /cds/color-derive/
      ═══════════════════════════════════════════════════════════════ #}
   <section class="section-card">
     <h2 class="text-xl font-bold font-heading mb-1">3. Module Base Colors — Before vs After</h2>
-    <p class="text-muted-foreground text-xs mb-4">6 of 10 modules are identical to an accent base. Left = hardcoded <code class="bg-secondary px-1 rounded">--module-*</code> · Right = derived alias <code class="bg-secondary px-1 rounded">--d-module-*</code></p>
+    <p class="text-muted-foreground text-xs mb-4">
+      6 of 10 modules are identical to an accent base. Left = hardcoded
+      <code class="bg-secondary px-1 rounded">--module-*</code>
+      · Right = derived alias
+      <code class="bg-secondary px-1 rounded">--d-module-*</code>
+    </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-      {% set mods = [
-        { name: "MRP",         before: "--module-mrp",         after: "--d-module-mrp",         match: "= accent-blue" },
-        { name: "ERP",         before: "--module-erp",         after: "--d-module-erp",         match: "= accent-purple" },
-        { name: "CRM",         before: "--module-crm",         after: "--d-module-crm",         match: "= accent-orange" },
-        { name: "HR",          before: "--module-hr",          after: "--d-module-hr",           match: "= accent-green" },
-        { name: "Finance",     before: "--module-finance",     after: "--d-module-finance",     match: "= accent-amber" },
-        { name: "Procurement", before: "--module-procurement", after: "--d-module-procurement", match: "= destructive" }
-      ] %}
+      {%
+        set mods = [
+          { name: "MRP",         before: "--module-mrp",         after: "--d-module-mrp",         match: "= accent-blue" },
+          { name: "ERP",         before: "--module-erp",         after: "--d-module-erp",         match: "= accent-purple" },
+          { name: "CRM",         before: "--module-crm",         after: "--d-module-crm",         match: "= accent-orange" },
+          { name: "HR",          before: "--module-hr",          after: "--d-module-hr",           match: "= accent-green" },
+          { name: "Finance",     before: "--module-finance",     after: "--d-module-finance",     match: "= accent-amber" },
+          { name: "Procurement", before: "--module-procurement", after: "--d-module-procurement", match: "= destructive" }
+        ]
+      %}
       {% for m in mods %}
-      <div>
-        <div class="compare-label">{{ m.name }} <span class="match-badge match-yes">{{ m.match }}</span></div>
-        <div class="swatch-row">
-          <div class="swatch-half" style="background: var({{ m.before }});">
-            <span style="color: var(--background-inverse);">Before</span>
+        <div>
+          <div class="compare-label">
+            {{ m.name }}
+            <span class="match-badge match-yes">{{ m.match }}</span>
           </div>
-          <div class="swatch-divider"></div>
-          <div class="swatch-half" style="background: var({{ m.after }});">
-            <span style="color: var(--background-inverse);">After</span>
+          <div class="swatch-row">
+            <div class="swatch-half" style="background: var({{ m.before }});">
+              <span style="color: var(--background-inverse);">Before</span>
+            </div>
+            <div class="swatch-divider"></div>
+            <div class="swatch-half" style="background: var({{ m.after }});">
+              <span style="color: var(--background-inverse);">After</span>
+            </div>
           </div>
         </div>
-      </div>
       {% endfor %}
     </div>
   </section>
@@ -185,33 +272,48 @@ permalink: /cds/color-derive/
      ═══════════════════════════════════════════════════════════════ #}
   <section class="section-card">
     <h2 class="text-xl font-bold font-heading mb-1">4. Module Text (on-fill) — Before vs After</h2>
-    <p class="text-muted-foreground text-xs mb-1">Recipe: <code class="text-xs bg-secondary px-1 rounded">oklch(from base calc(l - 0.20) calc(c - 0.05) h)</code></p>
-    <p class="text-muted-foreground text-xs mb-4">Shows text color on a fill-tint background. Left = hardcoded. Right = derived.</p>
+    <p class="text-muted-foreground text-xs mb-1">
+      Recipe:
+      <code class="text-xs bg-secondary px-1 rounded">
+        oklch(from base calc(l - 0.20) calc(c - 0.05) h)
+      </code>
+    </p>
+    <p class="text-muted-foreground text-xs mb-4">
+      Shows text color on a fill-tint background. Left = hardcoded. Right = derived.
+    </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-      {% set modText = [
-        { name: "MRP",         fillB: "--fill-blue",   fillA: "--d-fill-blue",   textB: "--module-mrp-text",         textA: "--d-module-mrp-text" },
-        { name: "ERP",         fillB: "--fill-purple", fillA: "--d-fill-purple", textB: "--module-erp-text",         textA: "--d-module-erp-text" },
-        { name: "CRM",         fillB: "--fill-orange", fillA: "--d-fill-orange", textB: "--module-crm-text",         textA: "--d-module-crm-text" },
-        { name: "HR",          fillB: "--fill-green",  fillA: "--d-fill-green",  textB: "--module-hr-text",          textA: "--d-module-hr-text" },
-        { name: "Finance",     fillB: "--fill-amber",  fillA: "--d-fill-amber",  textB: "--module-finance-text",     textA: "--d-module-finance-text" },
-        { name: "Procurement", fillB: "--fill-red",    fillA: "--d-fill-red",    textB: "--module-procurement-text", textA: "--d-module-procurement-text" }
-      ] %}
+      {%
+        set modText = [
+          { name: "MRP",         fillB: "--fill-blue",   fillA: "--d-fill-blue",   textB: "--module-mrp-text",         textA: "--d-module-mrp-text" },
+          { name: "ERP",         fillB: "--fill-purple", fillA: "--d-fill-purple", textB: "--module-erp-text",         textA: "--d-module-erp-text" },
+          { name: "CRM",         fillB: "--fill-orange", fillA: "--d-fill-orange", textB: "--module-crm-text",         textA: "--d-module-crm-text" },
+          { name: "HR",          fillB: "--fill-green",  fillA: "--d-fill-green",  textB: "--module-hr-text",          textA: "--d-module-hr-text" },
+          { name: "Finance",     fillB: "--fill-amber",  fillA: "--d-fill-amber",  textB: "--module-finance-text",     textA: "--d-module-finance-text" },
+          { name: "Procurement", fillB: "--fill-red",    fillA: "--d-fill-red",    textB: "--module-procurement-text", textA: "--d-module-procurement-text" }
+        ]
+      %}
       {% for mt in modText %}
-      <div>
-        <div class="compare-label">{{ mt.name }} text</div>
-        <div class="swatch-row">
-          <div class="swatch-half" style="background: var({{ mt.fillB }}); color: var({{ mt.textB }});">
-            <span style="font-weight: 700;">Before</span>
-            <span>Sample Text</span>
-          </div>
-          <div class="swatch-divider"></div>
-          <div class="swatch-half" style="background: var({{ mt.fillA }}); color: var({{ mt.textA }});">
-            <span style="font-weight: 700;">After</span>
-            <span>Sample Text</span>
+        <div>
+          <div class="compare-label">{{ mt.name }} text</div>
+          <div class="swatch-row">
+            <div
+              class="swatch-half"
+              style="background: var({{ mt.fillB }}); color: var({{ mt.textB }});"
+            >
+              <span style="font-weight: 700;">Before</span>
+              <span>Sample Text</span>
+            </div>
+            <div class="swatch-divider"></div>
+            <div
+              class="swatch-half"
+              style="background: var({{ mt.fillA }}); color: var({{ mt.textA }});"
+            >
+              <span style="font-weight: 700;">After</span>
+              <span>Sample Text</span>
+            </div>
           </div>
         </div>
-      </div>
       {% endfor %}
     </div>
   </section>
@@ -221,29 +323,92 @@ permalink: /cds/color-derive/
      ═══════════════════════════════════════════════════════════════ #}
   <section class="section-card">
     <h2 class="text-xl font-bold font-heading mb-1">5. Chip Rendering — Real Component</h2>
-    <p class="text-muted-foreground text-xs mb-4">Actual neo-chip components using fill + text tokens. Top row = hardcoded. Bottom row = derived.</p>
+    <p class="text-muted-foreground text-xs mb-4">
+      Actual neo-chip components using fill + text tokens. Top row = hardcoded. Bottom row =
+      derived.
+    </p>
 
     <div class="mb-3">
       <div class="compare-label mb-2">Before (hardcoded tokens)</div>
       <div class="flex flex-wrap gap-2">
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-blue); color: var(--module-mrp-text);">MRP</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-purple); color: var(--module-erp-text);">ERP</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-orange); color: var(--module-crm-text);">CRM</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-green); color: var(--module-hr-text);">HR</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-amber); color: var(--module-finance-text);">Finance</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--fill-red); color: var(--module-procurement-text);">Procurement</span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-blue); color: var(--module-mrp-text);"
+        >
+          MRP
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-purple); color: var(--module-erp-text);"
+        >
+          ERP
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-orange); color: var(--module-crm-text);"
+        >
+          CRM
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-green); color: var(--module-hr-text);"
+        >
+          HR
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-amber); color: var(--module-finance-text);"
+        >
+          Finance
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--fill-red); color: var(--module-procurement-text);"
+        >
+          Procurement
+        </span>
       </div>
     </div>
 
     <div>
       <div class="compare-label mb-2">After (derived tokens)</div>
       <div class="flex flex-wrap gap-2">
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-blue); color: var(--d-module-mrp-text);">MRP</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-purple); color: var(--d-module-erp-text);">ERP</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-orange); color: var(--d-module-crm-text);">CRM</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-green); color: var(--d-module-hr-text);">HR</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-amber); color: var(--d-module-finance-text);">Finance</span>
-        <span class="neo-chip neo-chip--sm font-mono" style="background: var(--d-fill-red); color: var(--d-module-procurement-text);">Procurement</span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-blue); color: var(--d-module-mrp-text);"
+        >
+          MRP
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-purple); color: var(--d-module-erp-text);"
+        >
+          ERP
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-orange); color: var(--d-module-crm-text);"
+        >
+          CRM
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-green); color: var(--d-module-hr-text);"
+        >
+          HR
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-amber); color: var(--d-module-finance-text);"
+        >
+          Finance
+        </span>
+        <span
+          class="neo-chip neo-chip--sm font-mono"
+          style="background: var(--d-fill-red); color: var(--d-module-procurement-text);"
+        >
+          Procurement
+        </span>
       </div>
     </div>
   </section>
@@ -257,29 +422,74 @@ permalink: /cds/color-derive/
       <div>
         <div class="compare-label mb-2">Before (hardcoded)</div>
         <table class="w-full text-sm font-mono">
-          <tr class="border-b border-border"><td class="py-1">Accent base</td><td class="text-right">6</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Fill tints</td><td class="text-right">7</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Module base</td><td class="text-right">10</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Module text</td><td class="text-right">10</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Stats/chart</td><td class="text-right">4</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Chip fg</td><td class="text-right">2</td></tr>
-          <tr class="font-bold"><td class="py-1">Total</td><td class="text-right">39 × 2 modes = 78</td></tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Accent base</td>
+            <td class="text-right">6</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Fill tints</td>
+            <td class="text-right">7</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Module base</td>
+            <td class="text-right">10</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Module text</td>
+            <td class="text-right">10</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Stats/chart</td>
+            <td class="text-right">4</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Chip fg</td>
+            <td class="text-right">2</td>
+          </tr>
+          <tr class="font-bold">
+            <td class="py-1">Total</td>
+            <td class="text-right">39 × 2 modes = 78</td>
+          </tr>
         </table>
       </div>
       <div>
         <div class="compare-label mb-2">After (derived)</div>
         <table class="w-full text-sm font-mono">
-          <tr class="border-b border-border"><td class="py-1">Accent base</td><td class="text-right">6</td></tr>
-          <tr class="border-b border-border"><td class="py-1 text-muted-foreground">Fill (derived)</td><td class="text-right text-accent-green">0 new</td></tr>
-          <tr class="border-b border-border"><td class="py-1 text-muted-foreground">Module = alias</td><td class="text-right text-accent-green">0 new</td></tr>
-          <tr class="border-b border-border"><td class="py-1 text-muted-foreground">Module text (derived)</td><td class="text-right text-accent-green">0 new</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Unique modules</td><td class="text-right">4</td></tr>
-          <tr class="border-b border-border"><td class="py-1">Stats + chip</td><td class="text-right">6</td></tr>
-          <tr class="font-bold"><td class="py-1">Hand-tuned total</td><td class="text-right text-primary">16 × 2 = 32</td></tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Accent base</td>
+            <td class="text-right">6</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1 text-muted-foreground">Fill (derived)</td>
+            <td class="text-right text-accent-green">0 new</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1 text-muted-foreground">Module = alias</td>
+            <td class="text-right text-accent-green">0 new</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1 text-muted-foreground">Module text (derived)</td>
+            <td class="text-right text-accent-green">0 new</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Unique modules</td>
+            <td class="text-right">4</td>
+          </tr>
+          <tr class="border-b border-border">
+            <td class="py-1">Stats + chip</td>
+            <td class="text-right">6</td>
+          </tr>
+          <tr class="font-bold">
+            <td class="py-1">Hand-tuned total</td>
+            <td class="text-right text-primary">16 × 2 = 32</td>
+          </tr>
         </table>
       </div>
     </div>
-    <p class="text-sm text-muted-foreground mt-4 font-body">Reduction: <strong class="text-foreground">78 → 32</strong> hand-tuned color tokens (59% fewer). Dark mode overrides drop from 39 → 10.</p>
+    <p class="text-sm text-muted-foreground mt-4 font-body">
+      Reduction:
+      <strong class="text-foreground">78 → 32</strong>
+      hand-tuned color tokens (59% fewer). Dark mode overrides drop from 39 → 10.
+    </p>
   </section>
-
 </main>

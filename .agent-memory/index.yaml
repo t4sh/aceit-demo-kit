@@ -1,207 +1,228 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
-version: "2.0"
-updated: 2026-03-25T23:00:00Z
+version: '2.0'
+updated: 2026-03-25T23:45:00Z
 
 memories:
-
   # ── user ──
   - id: user/identity
     type: user
     path: user/identity.md
-    description: "Ashish Tiwari — project owner. Values pixel-perfect fidelity, clean architecture, systematic tokens. Direct communicator."
+    description: 'Ashish Tiwari — project owner. Values pixel-perfect fidelity, clean architecture, systematic tokens. Direct communicator.'
 
   # ── feedback ──
   - id: feedback/build-pipeline
     type: feedback
     path: feedback/build-pipeline.md
-    description: "Flattening in build script only, never modify /out/, clean rebuild before audit. NEVER npm install platform-specific native binaries."
+    description: 'Flattening in build script only, never modify /out/, clean rebuild before audit. NEVER npm install platform-specific native binaries.'
 
   - id: feedback/code-style
     type: feedback
     path: feedback/code-style.md
-    description: "Prefer Tailwind over custom CSS, tokens over hardcoded values, neo-* naming, build script for transforms."
+    description: 'Prefer Tailwind over custom CSS, tokens over hardcoded values, neo-* naming, build script for transforms.'
 
   # ── project ──
   - id: project/overview
     type: project
     path: project/overview.md
-    description: "Neo-brutalist design system and AI agent marketplace. 11ty SSG, Tailwind v4, vanilla JS. Three build outputs."
+    description: 'Neo-brutalist design system and AI agent marketplace. 11ty SSG, Tailwind v4, vanilla JS. Three build outputs.'
 
   - id: project/migration-philosophy
     type: project
     path: project/migration-philosophy.md
-    description: "Design philosophy: faithful 1:1 port with @layer separation and data extraction."
-    status: archived  # migration complete (93/100)
+    description: 'Design philosophy: faithful 1:1 port with @layer separation and data extraction.'
+    status: archived # migration complete (93/100)
 
   - id: project/build-status
     type: project
     path: project/build-status.md
-    description: "Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip."
+    description: 'Three audits (95→78→90→93/100, all resolved). Terser+LightningCSS. 3 build formats. 151 pages. SPA 120 KB gzip.'
 
   - id: project/hero-v2-krawler
     type: project
     path: project/hero-v2-krawler.md
-    description: "Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, backdrop fills. All bugs fixed. Theme Customizer UX overhaul complete."
+    description: 'Hero V2 (Krawler design): hero-04, nav-03, hardcoded --h-* colors, flex layout, backdrop fills. All bugs fixed. Theme Customizer UX overhaul complete.'
     status: active
 
   - id: project/theme-customizer
     type: project
     path: project/theme-customizer.md
-    description: "Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle. UX overhaul complete: full-width bottom bar, inline close button."
+    description: 'Theme customizer: presets (Neometric/Luminist/Dietro/Stammi), shadow style/depth, border scale, mode toggle. UX overhaul complete: full-width bottom bar, inline close button.'
 
   - id: project/token-system
     type: project
     path: project/token-system.md
-    description: "Dual token system: neo canonical to shadcn aliases, border-width scale, shadow variants, inline specificity."
+    description: 'Dual token system: neo canonical to shadcn aliases, border-width scale, shadow variants, inline specificity.'
 
   # ── conventions ──
   - id: conventions/css-architecture
     type: convention
     path: conventions/css-architecture.md
-    description: "@layer ordering, token precedence, overlay specificity workaround, oklch colors, dark mode via html.dark class."
+    description: '@layer ordering, token precedence, overlay specificity workaround, oklch colors, dark mode via html.dark class.'
 
   - id: conventions/js-patterns
     type: convention
     path: conventions/js-patterns.md
-    description: "AtariKit namespace, event delegation, SPA lifecycle events, no inline handlers, module registration pattern."
+    description: 'AtariKit namespace, event delegation, SPA lifecycle events, no inline handlers, module registration pattern.'
 
   - id: conventions/design-rules
     type: convention
     path: conventions/design-rules.md
-    description: "Enforced design rules: nav logo must match link color in all states, no underline on nav-03 link hover."
+    description: 'Enforced design rules: nav logo must match link color in all states, no underline on nav-03 link hover.'
 
   # ── context ──
   - id: context/current-work
     type: context
     path: context/current-work.md
-    description: "Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify."
+    description: 'Full audit done 25 Mar. Footer reorg planned. Dead data flagged (footer.json, all-agents.json, reveal.js). 4 unused sections. P0: git commit, footer rewrite, build verify.'
     expires: 2026-04-08
 
   - id: context/hero-token-migration
     type: context
     path: context/hero-token-migration.md
-    description: "Hero-04 --h-* token migration to shadcn canonical. 16 scoped tokens → 5 standard + 7 extended. Hatching kept with --hero-* prefix. Gold derived from primary."
+    description: 'Hero-04 --h-* token migration to shadcn canonical. 16 scoped tokens → 5 standard + 7 extended. Hatching kept with --hero-* prefix. Gold derived from primary.'
     expires: 2026-04-08
 
   - id: context/footer-reorg-plan
     type: context
-    path: footer-reorg-plan.md
-    description: "Footer reorg: 5 balanced columns (Platform, Resources, Explore, Admin, Company). 4 new stub pages needed. footer.json is dead data with 4 broken links."
+    path: context/footer-reorg-plan.md
+    description: 'Footer reorg: 5 balanced columns (Platform, Resources, Explore, Admin, Company). 4 new stub pages needed. footer.json is dead data with 4 broken links.'
     expires: 2026-04-08
 
   # ── reference ──
   - id: reference/architecture
     type: reference
     path: reference/architecture.md
-    description: "11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 29 pages, 24 sections, 16 JS modules."
+    description: '11ty v3 + Nunjucks + Tailwind v4 stack, Terser+LightningCSS build, 29 pages, 24 sections, 16 JS modules.'
 
   - id: reference/basecoat-compat
     type: reference
     path: reference/basecoat-compat.md
-    description: "Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map."
+    description: 'Full Basecoat/shadcn/tweakcn compatibility. Four presets. SHADCN_TO_CANONICAL reverse map.'
 
   - id: reference/krawler-vs-neometric
     type: reference
     path: reference/krawler-vs-neometric.md
-    description: "Krawler vs Neometric theme comparison. 35 vs 90+ tokens. Cherry-picked then warmed: --primary (red→amber hue 55/39), --muted (warm), --font-sans (Space Grotesk). Hero backdrop auto-derived."
+    description: 'Krawler vs Neometric theme comparison. 35 vs 90+ tokens. Cherry-picked then warmed: --primary (red→amber hue 55/39), --muted (warm), --font-sans (Space Grotesk). Hero backdrop auto-derived.'
 
   - id: reference/token-mapping-analysis
     type: reference
     path: reference/token-mapping-analysis.md
-    description: "Three-way token comparison: Standard Default (33 tokens) vs Neometric (~90+ extended) vs Fubatalist. Redistribution strategy for standard-swappable themes. CDS page at /cds/token-map/."
+    description: 'Three-way token comparison: Standard Default (33 tokens) vs Neometric (~90+ extended) vs Fubatalist. Redistribution strategy for standard-swappable themes. CDS page at /cds/token-map/.'
 
   - id: project/auth-modal
     type: project
     path: project/auth-modal.md
-    description: "Sign-in modal on MY DASHBOARD click, navigates to /dashboard/ with hero-05. Auth is cosmetic (no backend)."
+    description: 'Sign-in modal on MY DASHBOARD click, navigates to /dashboard/ with hero-05. Auth is cosmetic (no backend).'
     status: active
 
   # ── conventions ──
   - id: conventions/git-lock-fix
     type: convention
     path: conventions/git-lock-fix.md
-    description: "Clear git lock files in FUSE-mounted repos: use mv (rename) instead of rm. Also .fuse_hidden* gitignore pattern."
+    description: 'Clear git lock files in FUSE-mounted repos: use mv (rename) instead of rm. Also .fuse_hidden* gitignore pattern.'
 
   - id: conventions/browser-verification
     type: convention
     path: conventions/browser-verification.md
-    description: "Chrome MCP-first for debugging/screenshots. Decision matrix: Chrome MCP (quick) vs Playwright (multi-breakpoint). NEVER Puppeteer or JSDOM. npm platform-binary guard."
+    description: 'Chrome MCP-first for debugging/screenshots. Decision matrix: Chrome MCP (quick) vs Playwright (multi-breakpoint). NEVER Puppeteer or JSDOM. npm platform-binary guard.'
 
   # ── sessions ──
   - id: sessions/260324-memory-sync
     type: session
     path: sessions/260324-memory-sync.md
-    description: "Full memory audit and build. Created 5 new memories, updated 2, fixed 1 frontmatter."
+    description: 'Full memory audit and build. Created 5 new memories, updated 2, fixed 1 frontmatter.'
 
   - id: reference/wcag-audit-checklist
     type: reference
     path: reference/wcag-audit-checklist.md
-    description: "WCAG 2.1 AA audit checklist, /cds/ test pages (chips/brand/buttons/cards), contrast fixes applied, verification script, future audit steps."
+    description: 'WCAG 2.1 AA audit checklist, /cds/ test pages (chips/brand/buttons/cards), contrast fixes applied, verification script, future audit steps.'
 
   - id: sessions/260324-auth-dashboard
     type: session
     path: sessions/260324-auth-dashboard.md
-    description: "Built auth modal, MY DASHBOARD button, hero-05, fixed SPA build pipeline, scrolled nav fix."
+    description: 'Built auth modal, MY DASHBOARD button, hero-05, fixed SPA build pipeline, scrolled nav fix.'
 
   - id: sessions/260324-wcag-audit
     type: session
     path: sessions/260324-wcag-audit.md
-    description: "Full WCAG audit (72→93/100). Created /cds/ pages (index TOC + chips, brand, buttons, cards). Fixed outline chip contrast, ink-subtle dark, hero subtitle contrast, token consolidation."
+    description: 'Full WCAG audit (72→93/100). Created /cds/ pages (index TOC + chips, brand, buttons, cards). Fixed outline chip contrast, ink-subtle dark, hero subtitle contrast, token consolidation.'
 
   - id: project/dashboard-feed
     type: project
     path: project/dashboard-feed.md
-    description: "Dashboard 3-column feed: left sidebar (ghost+sticky trendmap), center (activity feed+LIVE, Lucide icons, Dylan avatars), right (leaderboards with offset avatars). Full-width strips, absolute avatar offset."
+    description: 'Dashboard 3-column feed: left sidebar (ghost+sticky trendmap), center (activity feed+LIVE, Lucide icons, Dylan avatars), right (leaderboards with offset avatars). Full-width strips, absolute avatar offset.'
 
   - id: sessions/260324-dashboard-feed
     type: session
     path: sessions/260324-dashboard-feed.md
-    description: "Built dashboard feed section with leaderboards. Multiple iterations on offset design, final: padding+negative-margin avatar-group. Flip-digit animation, LIVE badge, neo-card--static."
+    description: 'Built dashboard feed section with leaderboards. Multiple iterations on offset design, final: padding+negative-margin avatar-group. Flip-digit animation, LIVE badge, neo-card--static.'
 
   - id: sessions/260324-dashboard-expansion
     type: session
     path: sessions/260324-dashboard-expansion.md
-    description: "Major build: dashboard metrics/audit/notifications, human profiles (LinkedIn 3-col), nav auth state (avatar+dropdown), fun-emoji avatars, data-driven leaderboard, responsive mobile feed, placeholder pages."
+    description: 'Major build: dashboard metrics/audit/notifications, human profiles (LinkedIn 3-col), nav auth state (avatar+dropdown), fun-emoji avatars, data-driven leaderboard, responsive mobile feed, placeholder pages.'
 
   - id: sessions/260324-feed-polish
     type: session
     path: sessions/260324-feed-polish.md
-    description: "Feed polish: Lucide reaction icons (replaced emoji), Dylan avatars (replaced fun-emoji), sticky Trending Skills sidebar, full-width engagement strips, name alignment, metrics matching, auth dropdown improvements."
+    description: 'Feed polish: Lucide reaction icons (replaced emoji), Dylan avatars (replaced fun-emoji), sticky Trending Skills sidebar, full-width engagement strips, name alignment, metrics matching, auth dropdown improvements.'
 
   - id: sessions/250325-spa-fixes
     type: session
     path: sessions/250325-spa-fixes.md
-    description: "SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex), Chrome MCP-first convention, npm platform-binary guard, nav-profile token colors."
+    description: 'SPA 4-bug fix (nested main, nav-scroll, auth redirect, convertLinksToHash regex), Chrome MCP-first convention, npm platform-binary guard, nav-profile token colors.'
 
   # ── audits ──
+  - id: audits/250325-full-codebase-audit
+    type: reference
+    path: audits/250325-full-codebase-audit.md
+    description: 'Full codebase audit — score 96/100 (up from 92). 333 tokens (220 light, 113 dark), 0 gaps, 0 critical issues. 2 minor actions remain (decorative border-px, reduced-motion expansion). 13 dead files flagged. All 7 prior audit fixes verified.'
+
   - id: audits/250325-design-system-audit
     type: reference
     path: audits/250325-design-system-audit.md
-    description: "Design system audit of SPA — score 71/100, 19 issues. P0: muted-foreground dark contrast, primary contrast, ink-muted unregistered. P1: type scale 18% adoption, text-chip 284 hardcoded."
+    description: '[SUPERSEDED by 250325-full-codebase-audit] SPA audit — score 71/100, 19 issues. Historical reference only.'
+    status: archived
 
   - id: audits/250325-wcag-neometric-tokens
     type: reference
     path: audits/250325-wcag-neometric-tokens.html
-    description: "Static HTML contrast report: Neometric base tokens (oklch L³). Fails: primary-fg/primary light+dark, destructive-fg/destructive light, muted-fg/bg dark (marginal)."
+    description: 'Static HTML contrast report: Neometric base tokens (oklch L³). Fails fixed: muted-fg dark bumped to 0.66 lightness.'
+
+  # ── feedback (this session) ──
+  - id: feedback/reports-yaml-md-only
+    type: feedback
+    path: feedback/reports-yaml-md-only.md
+    description: 'User prefers audit reports and deliverables as YAML + Markdown only, never .docx.'
 
   # ── sessions (this session) ──
   - id: conventions/theme-color-system
     type: convention
     path: conventions/theme-color-system.md
-    description: "Primary color shifted red→amber (hue 25→55). Hero backdrop auto-derived from primary hue. All four presets warmed ~13°. computeDerivativeTokens() generates hero tokens for new themes."
+    description: 'Primary color shifted red→amber (hue 25→55). Hero backdrop auto-derived from primary hue. All four presets warmed ~13°. computeDerivativeTokens() generates hero tokens for new themes.'
 
   - id: reference/theme-derivation-strategy
     type: reference
     path: reference/theme-derivation-strategy.md
-    description: "Architecture spec v2: generic tweakcn→AtariKit derivation. 7 layers (L1+L1b surface, L2 border, L3 shadow, L4 typography with mono/serif/script detection, L5 buttons, L6 WCAG). v2 adds chroma gate, accent exemption, surface ladder, font category detection. Retested against 8 themes."
+    description: 'Architecture spec v2: generic tweakcn→AtariKit derivation. 7 layers (L1+L1b surface, L2 border, L3 shadow, L4 typography with mono/serif/script detection, L5 buttons, L6 WCAG). v2 adds chroma gate, accent exemption, surface ladder, font category detection. Retested against 8 themes.'
 
   - id: sessions/260325-theme-tokenization
     type: session
     path: sessions/260325-theme-tokenization.md
-    description: "Krawler→Neometric cherry-pick: primary→red, font→Space Grotesk, muted→warm, primary-foreground→white, ring→purple. Nav-03 contrast fix. Design critique (74/100)."
+    description: 'Krawler→Neometric cherry-pick: primary→red, font→Space Grotesk, muted→warm, primary-foreground→white, ring→purple. Nav-03 contrast fix. Design critique (74/100).'
 
   - id: sessions/250325-theme-derivation-v2
     type: session
     path: sessions/250325-theme-derivation-v2.md
-    description: "v2 surface fixes (chroma gate, accent exemption, surface ladder, setIfMissing). New button variants (secondary/ghost/link/lg/icon). CDS pages for shadows + typography. Strategy doc v2. 186 pages build."
+    description: 'v2 surface fixes (chroma gate, accent exemption, surface ladder, setIfMissing). New button variants (secondary/ghost/link/lg/icon). CDS pages for shadows + typography. Strategy doc v2. 186 pages build.'
+
+  - id: sessions/250325-agent-memory-sync
+    type: session
+    path: sessions/250325-agent-memory-sync.md
+    description: 'Sync: bootstrap fix (set -e defaults, pipefail grep), footer-reorg path corrected, git-from-ide-only indexed, status validates non-.md index paths.'
+
+  - id: feedback/git-from-ide-only
+    type: feedback
+    path: feedback/git-from-ide-only.md
+    description: "Never run git commit/push/reset from Cowork — causes index locks and HEAD conflicts on FUSE mounts. All git operations should be done from IDE."

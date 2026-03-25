@@ -12,6 +12,12 @@
    (none)    One-off layout helpers, skip-link, & decorative elements
              that are page-specific and not part of the reusable system.
              Examples: skip-link, torchlight-reveal, nb-square
+
+   DARK MODE
+   ─────────
+   html.dark overrides are co-located with their component definitions
+   (not consolidated into a separate section). This is intentional —
+   editing a component and its dark variant together improves locality.
    ================================================================ */
 @layer components {
   /* ── SKIP LINK ─────────────────────────────────────────────── */
@@ -390,12 +396,12 @@
     height: 0.625rem;
   }
 
-  .neo-chip-md {
+  .neo-chip--md {
     padding: 4px 10px;
     font-size: var(--fs-label);
     min-height: 24px;
   }
-  .neo-chip-md .lucide,
+  .neo-chip--md .lucide,
   .neo-chip:not(.neo-chip--xs):not(.neo-chip--sm):not(.neo-chip--lg) .lucide {
     width: 0.75rem;
     height: 0.75rem;
@@ -2001,15 +2007,12 @@
     /* Footer (sibling of main inside the layout wrapper) */
     .nav-04-layout > footer {
       padding-left: calc(var(--nav-w) + var(--nav-gap));
-    }
-    /* Full-viewport background filler behind footer in sidebar layouts */
-    .nav-04-layout > footer {
       position: relative;
     }
     .nav-04-layout > footer::before {
       content: '';
       position: absolute;
-      top: -3px;                       /* cover the border-top */
+      top: -3px; /* cover the border-top */
       left: 50%;
       transform: translateX(-50%);
       width: 100vw;
@@ -2181,9 +2184,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-  }
-  .job-card-filter-in {
-    animation: job-card-filter-in 0.52s ease-in-out both;
   }
 
   .job-board-bar-sm .job-board-search-input,
@@ -2946,6 +2946,19 @@
     transition: outline 150ms;
     padding: 2px;
     border-radius: var(--radius-neo);
+  }
+  .auth-modal-error {
+    display: block;
+    font-size: var(--fs-caption);
+    font-family: var(--font-body);
+    color: var(--destructive);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .auth-modal-input[aria-invalid='true'] {
+    border-color: var(--destructive);
+    outline: 2px solid var(--destructive);
+    outline-offset: -2px;
   }
   .auth-modal-terms--error {
     outline: 2px solid var(--destructive);

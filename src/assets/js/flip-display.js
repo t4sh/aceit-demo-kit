@@ -18,14 +18,16 @@
    */
   function measureFaceWidth(wrap, strip, face) {
     // Write phase: expand containers
-    var savedWrapWidth = wrap.style.width;
+    const savedWrapWidth = wrap.style.width;
     wrap.style.width = '9999px';
     strip.style.width = 'max-content';
     face.style.width = 'max-content';
     face.style.minWidth = 'max-content';
 
     // Single read phase
-    var w = Math.ceil(Math.max(face.getBoundingClientRect().width, face.scrollWidth)) + HERO_FLIP_WIDTH_BUFFER;
+    const w =
+      Math.ceil(Math.max(face.getBoundingClientRect().width, face.scrollWidth)) +
+      HERO_FLIP_WIDTH_BUFFER;
 
     // Restore phase
     face.style.width = '';
@@ -38,57 +40,64 @@
 
   /** Set the flip container width for the word at the given index. */
   function setFlipWrapWidthForIndex(index) {
-    var strip = document.getElementById('hero-flip-strip');
-    var wrap = document.getElementById('hero-flip-wrap');
+    const strip = document.getElementById('hero-flip-strip');
+    const wrap = document.getElementById('hero-flip-wrap');
     if (!strip || !wrap) return;
 
-    var faces = strip.querySelectorAll('.hero-flip-face');
+    const faces = strip.querySelectorAll('.hero-flip-face');
     if (index < 0 || index >= faces.length) return;
 
-    var w = measureFaceWidth(wrap, strip, faces[index]);
+    const w = measureFaceWidth(wrap, strip, faces[index]);
     wrap.style.width = w + 'px';
 
-    var group = wrap.closest('.hero-flip-group');
+    const group = wrap.closest('.hero-flip-group');
     if (group) group.style.width = '';
   }
 
   /** Set which flip face is visible; opacity transition runs in sync with translate */
   function setHeroFlipVisibleIndex(index) {
-    var strip = document.getElementById('hero-flip-strip');
+    const strip = document.getElementById('hero-flip-strip');
     if (!strip) return;
 
-    var faces = strip.querySelectorAll('.hero-flip-face');
+    const faces = strip.querySelectorAll('.hero-flip-face');
     faces.forEach(function (face, i) {
       face.classList.toggle('hero-flip-visible', i === index);
     });
   }
 
   function init() {
-    var container = document.getElementById('hero-flip-wrap');
+    const container = document.getElementById('hero-flip-wrap');
     if (!container) return;
 
-    var strip = document.getElementById('hero-flip-strip');
+    const strip = document.getElementById('hero-flip-strip');
     if (!strip) return;
 
     // Read words from data attribute
-    var wordsAttr = container.dataset.flipWords;
+    const wordsAttr = container.dataset.flipWords;
     if (!wordsAttr) return;
 
-    heroFlipWords = wordsAttr.split(',').map(function (w) { return w.trim(); }).filter(function (w) { return w.length > 0; });
+    heroFlipWords = wordsAttr
+      .split(',')
+      .map(function (w) {
+        return w.trim();
+      })
+      .filter(function (w) {
+        return w.length > 0;
+      });
     if (heroFlipWords.length === 0) return;
 
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (heroFlipInterval) clearInterval(heroFlipInterval);
     heroFlipIndex = 0;
 
-    strip.style.transform = 'translateY(-' + (heroFlipIndex * 20) + '%)';
+    strip.style.transform = 'translateY(-' + heroFlipIndex * 20 + '%)';
     setHeroFlipVisibleIndex(heroFlipIndex);
 
     // Measure widths after layout settles, using single rAF
     requestAnimationFrame(function () {
       setFlipWrapWidthForIndex(heroFlipIndex);
-      var group = document.querySelector('.hero-flip-group');
+      const group = document.querySelector('.hero-flip-group');
       if (group) {
         group.classList.remove('hero-flip-not-ready');
         group.classList.add('hero-flip-ready');
@@ -97,17 +106,19 @@
 
     // Cycle interval — configurable via data-flip-interval on container (default 2600ms)
     // If prefers-reduced-motion, use much longer interval to reduce motion frequency
-    var flipMs = prefersReducedMotion ? 10000 : parseInt(container.dataset.flipInterval || '2600', 10);
+    const flipMs = prefersReducedMotion
+      ? 10000
+      : parseInt(container.dataset.flipInterval || '2600', 10);
     heroFlipInterval = setInterval(function () {
-      var el = document.getElementById('hero-flip-strip');
-      var wrapEl = document.getElementById('hero-flip-wrap');
+      const el = document.getElementById('hero-flip-strip');
+      const wrapEl = document.getElementById('hero-flip-wrap');
       if (!el || !wrapEl) {
         clearInterval(heroFlipInterval);
         return;
       }
 
       heroFlipIndex = (heroFlipIndex + 1) % heroFlipWords.length;
-      el.style.transform = 'translateY(-' + (heroFlipIndex * 20) + '%)';
+      el.style.transform = 'translateY(-' + heroFlipIndex * 20 + '%)';
       setHeroFlipVisibleIndex(heroFlipIndex);
 
       // Measure width for this word in next frame

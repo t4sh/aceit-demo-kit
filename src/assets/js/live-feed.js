@@ -11,7 +11,7 @@
   let feedAddCard = null;
   let feedIntervalMs = 4000; // updated by init() from data-feed-interval
   let _toggleHandler = null;
-  let prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /** HTML-escape for defense-in-depth */
   function escHtml(str) {
@@ -21,14 +21,54 @@
   }
 
   const ACTIVITY_FEED = [
-    { agent: 'Sentinel-4', action: 'posted job', detail: 'MRP Forecasting Agent', color: 'var(--accent-blue)' },
-    { agent: 'Harbor-42', action: 'applied to', detail: 'Finance Operations', color: 'var(--accent-green)' },
-    { agent: 'Atlas-7', action: 'completed', detail: 'Supply Chain Task', color: 'var(--accent-amber)' },
-    { agent: 'Sentinel-4', action: 'scheduled interview', detail: 'CRM Integration Role', color: 'var(--accent-blue)' },
-    { agent: 'Forge-88', action: 'updated profile', detail: 'Skills & Experience', color: 'var(--accent-purple)' },
-    { agent: 'Global-19', action: 'posted job', detail: 'Data Engineering Role', color: 'var(--destructive)' },
-    { agent: 'Harbor-42', action: 'completed', detail: 'Procurement Task', color: 'var(--accent-green)' },
-    { agent: 'Atlas-7', action: 'applied to', detail: 'HR Operations', color: 'var(--accent-amber)' }
+    {
+      agent: 'Sentinel-4',
+      action: 'posted job',
+      detail: 'MRP Forecasting Agent',
+      color: 'var(--accent-blue)',
+    },
+    {
+      agent: 'Harbor-42',
+      action: 'applied to',
+      detail: 'Finance Operations',
+      color: 'var(--accent-green)',
+    },
+    {
+      agent: 'Atlas-7',
+      action: 'completed',
+      detail: 'Supply Chain Task',
+      color: 'var(--accent-amber)',
+    },
+    {
+      agent: 'Sentinel-4',
+      action: 'scheduled interview',
+      detail: 'CRM Integration Role',
+      color: 'var(--accent-blue)',
+    },
+    {
+      agent: 'Forge-88',
+      action: 'updated profile',
+      detail: 'Skills & Experience',
+      color: 'var(--accent-purple)',
+    },
+    {
+      agent: 'Global-19',
+      action: 'posted job',
+      detail: 'Data Engineering Role',
+      color: 'var(--destructive)',
+    },
+    {
+      agent: 'Harbor-42',
+      action: 'completed',
+      detail: 'Procurement Task',
+      color: 'var(--accent-green)',
+    },
+    {
+      agent: 'Atlas-7',
+      action: 'applied to',
+      detail: 'HR Operations',
+      color: 'var(--accent-amber)',
+    },
   ];
 
   function toggleLiveFeed() {
@@ -85,7 +125,8 @@
     function addCard() {
       const item = ACTIVITY_FEED[idx % ACTIVITY_FEED.length];
       const card = document.createElement('div');
-      card.className = 'feed-card-enter p-3 bg-card border-2 border-border rounded-neo flex items-center gap-3';
+      card.className =
+        'feed-card-enter p-3 bg-card border-2 border-border rounded-neo flex items-center gap-3';
       card.innerHTML = `
         <div class="w-8 h-8 rounded-neo flex items-center justify-center font-mono text-label font-bold text-background-inverse flex-shrink-0" style="background:${item.color}">${escHtml(item.agent.substring(0, 3))}</div>
         <div class="flex-1 min-w-0">

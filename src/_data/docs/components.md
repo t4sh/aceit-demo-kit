@@ -133,7 +133,7 @@ Compact label for tags, statuses, filters, badges, and metadata. Supports four s
 |------|-------|--------|---------|------|
 | XS | `.neo-chip-xs` | 16px | 1px 6px | `--fs-micro` (8px) |
 | SM | `.neo-chip-sm` | 20px | 2px 8px | `--fs-caption` (9px) |
-| MD | `.neo-chip-md` (default) | 24px | 4px 10px | `--fs-label` (10px) |
+| MD | `.neo-chip--md` (default) | 24px | 4px 10px | `--fs-label` (10px) |
 | LG | `.neo-chip-lg` | 28px | 6px 12px | `--fs-chip` (11px) |
 
 ### Intents
@@ -192,4 +192,4 @@ Chips are presentational labels by default. If a chip is interactive (filter tog
 | Use semantic color classes for meaning | Set `--chip-color` to a raw oklch value — use tokens |
 | Use `.font-mono` for version numbers, codes | Override `--chip-fg` manually — the WCAG system handles it |
 | Let shadow suppression work inside cards | Add `box-shadow` overrides on chips inside cards |
-| Use `neo-chip-md` as default | Mix intent classes (`.neo-chip--tinted.neo-chip--solid`) |
+| Use `neo-chip--md` as default | Mix intent classes (`.neo-chip--tinted.neo-chip--solid`) |

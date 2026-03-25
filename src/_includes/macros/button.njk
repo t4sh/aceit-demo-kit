@@ -28,7 +28,7 @@
   {% if opts.size %}{% set classes = classes + ' btn--' + opts.size %}{% endif %}
   {% if opts.loading %}{% set classes = classes + ' btn--loading' %}{% endif %}
   {% if opts.cls %}{% set classes = classes + ' ' + opts.cls %}{% endif %}
-  <{{ tag }} class="{{ classes }}"{% if opts.href %} href="{{ opts.href }}"{% endif %}{% if opts.ariaLabel %} aria-label="{{ opts.ariaLabel }}"{% endif %}{% if opts.disabled %} disabled aria-disabled="true"{% endif %}{% if tag == 'button' %} type="{{ opts.type or 'button' }}"{% endif %}>
+  <{{ tag }} class="{{ classes }}"{% if opts.href %} href="{{ opts.href }}"{% endif %}{% if opts.ariaLabel %} aria-label="{{ opts.ariaLabel }}"{% endif %}{% if opts.disabled %}{% if tag == 'button' %} disabled{% endif %} aria-disabled="true"{% endif %}{% if tag == 'button' %} type="{{ opts.type or 'button' }}"{% endif %}>
     {%- if opts.icon %}<i data-lucide="{{ opts.icon }}" class="lucide w-4 h-4 inline{% if label %} mr-1{% endif %}" aria-hidden="true"></i>{% endif -%}
     {%- if label %}<span class="btn-label">{{ label }}</span>{% endif -%}
   </{{ tag }}>
