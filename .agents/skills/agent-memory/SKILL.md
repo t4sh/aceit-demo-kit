@@ -1,7 +1,7 @@
 ---
 name: "Agent Memory"
 description: "Create, build, maintain, and compact the .agent-memory/ shared memory system for any project"
-version: "2.0"
+version: "2.1"
 alwaysAllow:
   - "Bash"
   - "Write"

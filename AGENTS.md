@@ -1,7 +1,7 @@
 # Agent Instructions
 
 > For any AI agent, tool, or automation working on this project.
-> For Claude-specific context, see `CLAUDE.md`.
+> Tool-specific configs: `.claude/` (Claude Code), `.cursor/rules/` (Cursor).
 
 ## Memory System
 All persistent memory MUST be saved to `.agent-memory/` (NOT global/external locations).
