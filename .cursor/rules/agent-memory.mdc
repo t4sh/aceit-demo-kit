@@ -1,0 +1,12 @@
+---
+description: "Agent memory integration — reads AGENTS.md and .agent-memory/"
+globs:
+alwaysApply: true
+---
+
+Read `AGENTS.md` in the project root first. It contains the complete project context,
+structure, rules, and conventions shared across all AI tools.
+
+Then read `.agent-memory/index.yaml` to discover available persistent context.
+Load relevant memory files based on the current task.
+After significant work, save learnings with source: `vscode`.
