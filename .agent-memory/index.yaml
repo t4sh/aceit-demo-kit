@@ -1,7 +1,7 @@
 # .agent-memory index — atarikit design system
 # Read this first. Load only what's relevant to the current task.
 version: '2.0'
-updated: 2026-03-26T18:00:00Z
+updated: 2026-04-02T21:30:00Z
 
 memories:
   # ── user ──
@@ -236,3 +236,13 @@ memories:
     type: session
     path: sessions/260326-pr-review-merge.md
     description: 'PR #1 review (v4-Polish→release): 14 issues found, 10 fixed (class bug, inline handlers, contrast, dead code). Merged to release.'
+
+  - id: project/sdstack-mock
+    type: project
+    path: project/sdstack-mock.md
+    description: 'SDStack mock/ data: enterprise skill stack for erp.ai. 6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets. Marketplace demo content.'
+
+  - id: sessions/260402-sdstack-landing
+    type: session
+    path: sessions/260402-sdstack-landing.md
+    description: 'Built landing-page-01.njk (/sdstack/) + global token changes (shadow/border/radius reduced). Theme customizer depth slider→200%, border default→md. Copy audit, WCAG fixes, inline SVG nav.'

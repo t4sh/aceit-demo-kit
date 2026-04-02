@@ -42,22 +42,22 @@
   --border-width-sm: 1px;
   --border-width-md: 2px;
   --border-width-lg: 3px;
-  --border-width-thin: var(--border-width-md); /* alias → md (2px) */
-  --border-width-base: var(--border-width-lg); /* alias → lg (3px) */
+  --border-width-thin: var(--border-width-sm); /* alias → sm (1px) */
+  --border-width-base: var(--border-width-md); /* alias → md (2px) */
 
   /* ── Control heights ────────────────────────────────────────────────── */
   --h-control-sm: 34px; /* nav buttons, theme toggle, small inputs */
 
   /* ── Radius ─────────────────────────────────────────────────────────── */
-  --radius: 2px;
+  --radius: 1px;
   --radius-neo: var(--radius);
 
   /* ── Shadow scale (neo tokens = source of truth) ─────────────────── */
-  --shadow-neo-sm: 2px 2px 0 var(--border);
-  --shadow-neo: 4px 4px 0 var(--border);
+  --shadow-neo-sm: 1px 1px 0 var(--border);
+  --shadow-neo: 2px 2px 0 var(--border);
   --shadow-neo-md: 3px 3px 0 var(--border);
-  --shadow-neo-hover: 6px 6px 0 var(--border);
-  --shadow-neo-lg: 8px 8px 0 oklch(0 0 0 / 0.2);
+  --shadow-neo-hover: 4px 4px 0 var(--border);
+  --shadow-neo-lg: 6px 6px 0 oklch(0 0 0 / 0.2);
 
   /* ── Background (Standard Default) ────────────────────────────────────────────────────────── */
   --background: oklch(0.985 0.002 85);

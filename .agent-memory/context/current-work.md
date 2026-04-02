@@ -3,16 +3,16 @@ id: context/current-work
 type: context
 title: Current Work & Next Session Priorities
 description: >-
-  v4-Polish merged to release (26 Mar). Event delegation complete — zero inline handlers. PR reviewed, 10 issues fixed. P1 lockfile + ESLint; P2 enhancements.
-tags: [current, priorities, merged, cleanup, remaining]
-source: claude-code
+  v4-Polish merged to release (26 Mar). New WIP: .nvmrc (Node 24.1), SDStack mock/ data, CDS typography page. P1 lockfile + ESLint; P2 enhancements.
+tags: [current, priorities, merged, cleanup, remaining, sdstack, typography]
+source: craft-agent
 created: 2026-03-24
-updated: 2026-03-26
+updated: 2026-04-02
 status: active
-expires: 2026-04-08
+expires: 2026-04-16
 ---
 
-## Project Snapshot (25 Mar 2026)
+## Project Snapshot (2 Apr 2026)
 
 - **47 page templates** → unique routes + search-index JSON
 - **17 real pages** with section compositions
@@ -23,6 +23,13 @@ expires: 2026-04-08
 - **SPA:** ~191 KB gzip (1782 KB raw), 56 static pages + JSON data
 - **Theme customizer:** 4 presets (Neometric, Luminist, Dietro, Stammi)
 - **Color derivation:** 28 oklch relative-color expressions, 6 base accents → all fills/on-fills auto-derived
+
+## Work in Progress (uncommitted, 2 Apr)
+
+- **`.nvmrc`** — Node v24.1.0 pinned (staged)
+- **`mock/`** — "SDStack" enterprise skill stack for erp.ai (6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets). See `project/sdstack-mock.md`.
+- **`src/pages/ds-typography.njk`** — New CDS page at `/cds/typography/`. Covers 5 font stacks (heading/body/mono/sans/serif), 15-step type scale (8–140 px), heading specs with L4 derivation overrides, body text, monospace, text colors, fluid type. CDS pages: 7 → 8.
+- **`src/pages/landing-page-01.njk`** — SDStack product landing page at `/sdstack/`. Custom nav (erp.ai logo, section anchors, sign-in), hero choreography, neo-card-light system, 12 sections, copy audited. Uses `base.njk` directly (no shared nav/footer). See `sessions/260402-sdstack-landing.md`.
 
 ## Recently Completed (26 Mar)
 
