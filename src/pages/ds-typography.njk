@@ -1,0 +1,568 @@
+---
+layout: layouts/page.njk
+title: 'Typography — Design System'
+navVariant: nav-01
+footerVariant: footer-01
+permalink: /cds/typography/
+---
+
+{# ════════════════════════════════════════════════════════════════
+   TYPOGRAPHY DEMO — Font stacks, type scale, heading specs,
+   and role mapping for the Krawler neo-brutalist design system.
+   Used for accessibility audits and visual regression testing.
+   ════════════════════════════════════════════════════════════════ #}
+
+<section class="py-10">
+  <div class="container mx-auto px-6">
+    <a
+      href="/cds/"
+      class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-6"
+    >
+      &larr; Back to Crucent Design System
+    </a>
+
+    <div class="mb-12">
+      <h1 class="text-4xl mb-2">Typography</h1>
+      <p class="text-lg text-muted-foreground">
+        Font stacks (heading / body / mono / serif), the full type scale (8&ndash;52 px),
+        heading weight and tracking specs, and role mapping for theme derivation.
+        Shown on page background and card surfaces for contrast verification.
+      </p>
+    </div>
+
+    {# ── 1. FONT STACKS ──────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">1 — Font Stacks</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Four font stacks registered via
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--font-stack-*</code>
+      tokens. Each stack has a CSS variable alias used by components and utilities.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+      <div class="neo-card p-6">
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          Heading &mdash;
+          <code class="font-mono text-xs">--font-heading</code>
+        </p>
+        <p class="text-2xl font-bold" style="font-family: var(--font-heading);">
+          Inter Tight &mdash; Ag 0123
+        </p>
+        <p class="text-xs text-muted-foreground font-mono mt-2">
+          'Inter Tight', sans-serif
+        </p>
+      </div>
+
+      <div class="neo-card p-6">
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          Body &mdash;
+          <code class="font-mono text-xs">--font-body</code>
+        </p>
+        <p class="text-2xl" style="font-family: var(--font-body); font-weight: 550;">
+          Hubot Sans &mdash; Ag 0123
+        </p>
+        <p class="text-xs text-muted-foreground font-mono mt-2">
+          'Hubot Sans', 'Inter Tight', sans-serif
+        </p>
+      </div>
+
+      <div class="neo-card p-6">
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          Mono &mdash;
+          <code class="font-mono text-xs">--font-mono</code>
+        </p>
+        <p class="text-2xl font-mono">
+          JetBrains Mono &mdash; Ag 0123
+        </p>
+        <p class="text-xs text-muted-foreground font-mono mt-2">
+          'JetBrains Mono', monospace
+        </p>
+      </div>
+
+      <div class="neo-card p-6">
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          Sans (Krawler) &mdash;
+          <code class="font-mono text-xs">--font-sans</code>
+        </p>
+        <p class="text-2xl font-bold" style="font-family: var(--font-stack-sans);">
+          Space Grotesk &mdash; Ag 0123
+        </p>
+        <p class="text-xs text-muted-foreground font-mono mt-2">
+          'Space Grotesk', sans-serif
+        </p>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+        Serif &mdash;
+        <code class="font-mono text-xs">--font-serif</code>
+      </p>
+      <p class="text-2xl" style="font-family: var(--font-stack-serif);">
+        Instrument Serif &mdash; Ag 0123
+      </p>
+      <p class="text-xs text-muted-foreground font-mono mt-2">
+        'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif
+      </p>
+    </div>
+
+    {# ── 2. TYPE SCALE ────────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">2 — Type Scale</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      15-step scale from
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--fs-micro</code>
+      (8 px) to
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--fs-ghost</code>
+      (72&ndash;140 px). Fixed steps below body, fluid clamp above display.
+    </p>
+
+    {%
+      set typeScale = [
+        { token: '--fs-micro',   size: '0.5rem',                   px: '8px',      role: 'Fine print, decorative counters' },
+        { token: '--fs-caption', size: '0.5625rem',                px: '9px',      role: 'Card badges, skill tags' },
+        { token: '--fs-label',   size: '0.625rem',                 px: '10px',     role: 'Filter chips, small labels' },
+        { token: '--fs-detail',  size: '0.65rem',                  px: '~10.4px',  role: 'Detail tables, chart labels, log meta' },
+        { token: '--fs-chip',    size: '0.6875rem',                px: '11px',     role: 'neo-chip base' },
+        { token: '--fs-xs',      size: '0.75rem',                  px: '12px',     role: 'Small text, meta info' },
+        { token: '--fs-meta',    size: '0.8125rem',                px: '13px',     role: 'Hero stat labels, compact meta' },
+        { token: '--fs-btn',     size: '0.875rem',                 px: '14px',     role: 'Buttons, inputs' },
+        { token: '--fs-body',    size: '1rem',                     px: '16px',     role: 'Base body' },
+        { token: '--fs-subhead', size: '1.125rem',                 px: '18px',     role: 'Sub-headings, card metrics' },
+        { token: '--fs-title',   size: '1.25rem',                  px: '20px',     role: 'Card titles, step numbers' },
+        { token: '--fs-display', size: '1.5rem',                   px: '24px',     role: 'Section stats, lg headings' },
+        { token: '--fs-hero',    size: 'clamp(2rem, 4.5vw, 3.25rem)', px: '32–52px', role: 'Hero headline' },
+        { token: '--fs-section', size: 'clamp(2rem, 4vw, 3rem)',  px: '32–48px',  role: 'Section headlines' },
+        { token: '--fs-ghost',   size: 'clamp(72px, 12vw, 140px)', px: '72–140px', role: 'Decorative ghost text' }
+      ]
+    %}
+
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="space-y-4 mb-4">
+      {% for step in typeScale %}
+        <div class="flex items-baseline gap-4">
+          <code class="font-mono text-xs text-muted-foreground shrink-0 w-28">{{ step.token }}</code>
+          <span style="font-size: var({{ step.token }});" class="leading-tight truncate">
+            {{ step.px }} &mdash; {{ step.role }}
+          </span>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="space-y-4">
+        {% for step in typeScale %}
+          {% if loop.index <= 12 %}
+            <div class="flex items-baseline gap-4">
+              <code class="font-mono text-xs text-muted-foreground shrink-0 w-28">{{ step.token }}</code>
+              <span style="font-size: var({{ step.token }});" class="leading-tight truncate">
+                {{ step.px }} &mdash; {{ step.role }}
+              </span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {# ── 3. HEADING SPECS ─────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">3 — Heading Specs</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Headings use
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--font-heading</code>
+      (Inter Tight). Weight, tracking, and line-height are set per level via overridable
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--heading-weight-N</code>
+      /
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--heading-tracking-N</code>
+      custom properties for L4 theme derivation.
+    </p>
+
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="space-y-6 mb-4">
+      <div>
+        <h1 class="text-4xl">H1 &mdash; The quick brown fox jumps</h1>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 900 &middot; tracking: -0.04em &middot; line-height: 0.92
+        </p>
+      </div>
+      <div>
+        <h2 class="text-3xl">H2 &mdash; The quick brown fox jumps</h2>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 800 &middot; tracking: -0.035em &middot; line-height: 1.1
+        </p>
+      </div>
+      <div>
+        <h3 class="text-2xl">H3 &mdash; The quick brown fox jumps</h3>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 900 &middot; tracking: -0.02em &middot; line-height: 1.2
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xl">H4 &mdash; The quick brown fox jumps</h4>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 700 &middot; tracking: -0.015em &middot; line-height: 1.3
+        </p>
+      </div>
+      <div>
+        <h5 class="text-lg">H5 &mdash; The quick brown fox jumps</h5>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 700 &middot; tracking: -0.01em &middot; line-height: 1.2
+        </p>
+      </div>
+      <div>
+        <h6 class="text-base">H6 &mdash; The quick brown fox jumps</h6>
+        <p class="text-xs text-muted-foreground font-mono mt-1">
+          weight: 700 &middot; tracking: -0.01em &middot; line-height: 1.2
+        </p>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="space-y-6">
+        <div>
+          <h1 class="text-4xl">H1 &mdash; The quick brown fox jumps</h1>
+          <p class="text-xs text-muted-foreground font-mono mt-1">
+            weight: 900 &middot; tracking: -0.04em &middot; line-height: 0.92
+          </p>
+        </div>
+        <div>
+          <h2 class="text-3xl">H2 &mdash; The quick brown fox jumps</h2>
+          <p class="text-xs text-muted-foreground font-mono mt-1">
+            weight: 800 &middot; tracking: -0.035em &middot; line-height: 1.1
+          </p>
+        </div>
+        <div>
+          <h3 class="text-2xl">H3 &mdash; The quick brown fox jumps</h3>
+          <p class="text-xs text-muted-foreground font-mono mt-1">
+            weight: 900 &middot; tracking: -0.02em &middot; line-height: 1.2
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xl">H4 &mdash; The quick brown fox jumps</h4>
+          <p class="text-xs text-muted-foreground font-mono mt-1">
+            weight: 700 &middot; tracking: -0.015em &middot; line-height: 1.3
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {# ── 4. BODY TEXT ─────────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">4 — Body Text</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Body uses
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--font-body</code>
+      (Hubot Sans) at weight 550, width 110,
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">font-feature-settings: 'ss01' 1</code>.
+    </p>
+
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="max-w-prose mb-4">
+      <p class="mb-3">
+        The AI governance platform monitors autonomous agents across your organization. Each agent
+        operates within predefined trust tiers, with real-time compliance scoring and automated
+        quarantine protocols for agents that exceed risk thresholds.
+      </p>
+      <p class="text-sm text-muted-foreground">
+        Secondary body text at
+        <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">text-sm</code>
+        with
+        <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">text-muted-foreground</code>
+        for supporting descriptions.
+      </p>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="max-w-prose">
+        <p class="mb-3">
+          The AI governance platform monitors autonomous agents across your organization. Each agent
+          operates within predefined trust tiers, with real-time compliance scoring and automated
+          quarantine protocols for agents that exceed risk thresholds.
+        </p>
+        <p class="text-sm text-muted-foreground">
+          Secondary body text at
+          <code class="font-mono text-xs">text-sm</code>
+          with
+          <code class="font-mono text-xs">text-muted-foreground</code>.
+        </p>
+      </div>
+    </div>
+
+    {# ── 5. MONOSPACE & CODE ──────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">5 — Monospace &amp; Code</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">--font-mono</code>
+      (JetBrains Mono) with
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">font-variant-numeric: tabular-nums</code>.
+      Used for data tables, timestamps, metric values, and inline code.
+    </p>
+
+    <p class="text-xs text-muted-foreground mb-2 font-bold uppercase tracking-wide">
+      On page background
+    </p>
+    <div class="space-y-3 mb-4">
+      <p class="font-mono text-sm">agent-id: krawler-007 &middot; status: active &middot; uptime: 99.97%</p>
+      <p class="font-mono text-xs text-muted-foreground">2025-03-15T14:32:07Z &middot; latency: 42ms &middot; requests: 1,247,892</p>
+      <p>
+        Inline code:
+        <code class="font-mono text-xs bg-card px-1 py-0.5 rounded border border-border">npm run build:all</code>
+      </p>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="space-y-3">
+        <p class="font-mono text-sm">agent-id: krawler-007 &middot; status: active &middot; uptime: 99.97%</p>
+        <p class="font-mono text-xs text-muted-foreground">2025-03-15T14:32:07Z &middot; latency: 42ms &middot; requests: 1,247,892</p>
+        <p>
+          Inline code:
+          <code class="font-mono text-xs bg-card px-1 py-0.5 rounded border border-border">npm run build:all</code>
+        </p>
+      </div>
+    </div>
+
+    {# ── 6. TEXT COLORS ───────────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">6 — Text Colors</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Semantic color tokens for text hierarchy.
+    </p>
+
+    <div class="space-y-3 mb-4">
+      <p>
+        <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--foreground</code>
+        <span>Primary body text &mdash; default color</span>
+      </p>
+      <p>
+        <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--muted-foreground</code>
+        <span class="text-muted-foreground">Secondary text, descriptions, labels</span>
+      </p>
+      <p>
+        <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--ink-subtle</code>
+        <span style="color: var(--ink-subtle);">Subtle ink for fine detail</span>
+      </p>
+      <p>
+        <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--primary</code>
+        <span style="color: var(--primary);">Accent text, links, active states</span>
+      </p>
+      <p>
+        <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--destructive</code>
+        <span style="color: var(--destructive);">Error text, destructive labels</span>
+      </p>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="space-y-3">
+        <p>
+          <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--foreground</code>
+          <span>Primary body text</span>
+        </p>
+        <p>
+          <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--muted-foreground</code>
+          <span class="text-muted-foreground">Secondary text</span>
+        </p>
+        <p>
+          <code class="font-mono text-xs text-muted-foreground w-44 inline-block">--primary</code>
+          <span style="color: var(--primary);">Accent text</span>
+        </p>
+      </div>
+    </div>
+
+    {# ── 7. FLUID TYPE (HERO / SECTION / GHOST) ──────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">7 — Fluid Type</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Three fluid-size tokens use
+      <code class="font-mono text-xs bg-card px-1 py-0.5 rounded">clamp()</code>
+      for responsive scaling. Resize the viewport to see them adapt.
+    </p>
+
+    <div class="space-y-8 mb-4">
+      <div>
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          <code class="font-mono text-xs">--fs-hero</code>
+          &mdash; clamp(2rem, 4.5vw, 3.25rem) &mdash; 32&ndash;52 px
+        </p>
+        <h2 style="font-size: var(--fs-hero);">Hero headline text</h2>
+      </div>
+      <div>
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          <code class="font-mono text-xs">--fs-section</code>
+          &mdash; clamp(2rem, 4vw, 3rem) &mdash; 32&ndash;48 px
+        </p>
+        <h2 style="font-size: var(--fs-section);">Section headline text</h2>
+      </div>
+      <div>
+        <p class="text-xs text-muted-foreground mb-1 font-bold uppercase tracking-wide">
+          <code class="font-mono text-xs">--fs-ghost</code>
+          &mdash; clamp(72px, 12vw, 140px) &mdash; 72&ndash;140 px
+        </p>
+        <p
+          style="font-size: var(--fs-ghost); color: var(--ghost-ink-strong); font-family: var(--font-heading);"
+          class="font-black leading-none select-none"
+          aria-hidden="true"
+        >
+          GHOST
+        </p>
+      </div>
+    </div>
+
+    <div class="neo-card p-6 mb-12">
+      <p class="text-xs text-muted-foreground mb-3 font-bold uppercase tracking-wide">
+        On card surface
+      </p>
+      <div class="space-y-6">
+        <div>
+          <h2 style="font-size: var(--fs-hero);">Hero on card</h2>
+          <p class="text-xs text-muted-foreground font-mono mt-1">--fs-hero</p>
+        </div>
+        <div>
+          <h2 style="font-size: var(--fs-section);">Section on card</h2>
+          <p class="text-xs text-muted-foreground font-mono mt-1">--fs-section</p>
+        </div>
+      </div>
+    </div>
+
+    {# ── 8. TOKEN REFERENCE ───────────────────────────────────── #}
+    <h2 class="text-2xl font-bold mb-6 border-b border-border pb-2">8 — Token Reference</h2>
+    <p class="text-sm text-muted-foreground mb-4">
+      Font tokens, type-scale tokens, and heading spec overrides at a glance.
+    </p>
+
+    <div class="neo-card p-6 mb-4 overflow-x-auto">
+      <h3 class="text-lg font-bold mb-3">Font Tokens</h3>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-border text-left">
+            <th class="py-2 pr-4 font-bold">Token</th>
+            <th class="py-2 pr-4 font-bold">Stack</th>
+            <th class="py-2 font-bold">Role</th>
+          </tr>
+        </thead>
+        <tbody class="font-mono text-xs">
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">--font-heading</td>
+            <td class="py-2 pr-4 text-muted-foreground">Inter Tight</td>
+            <td class="py-2 font-sans text-sm">All headings (h1&ndash;h6)</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">--font-body</td>
+            <td class="py-2 pr-4 text-muted-foreground">Hubot Sans</td>
+            <td class="py-2 font-sans text-sm">Body, links, buttons</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">--font-mono</td>
+            <td class="py-2 pr-4 text-muted-foreground">JetBrains Mono</td>
+            <td class="py-2 font-sans text-sm">Code, data, timestamps</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4">--font-sans</td>
+            <td class="py-2 pr-4 text-muted-foreground">Space Grotesk</td>
+            <td class="py-2 font-sans text-sm">Krawler brand / nav</td>
+          </tr>
+          <tr>
+            <td class="py-2 pr-4">--font-serif</td>
+            <td class="py-2 pr-4 text-muted-foreground">Instrument Serif</td>
+            <td class="py-2 font-sans text-sm">Decorative / editorial</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="neo-card p-6 mb-4 overflow-x-auto">
+      <h3 class="text-lg font-bold mb-3">Type Scale Tokens</h3>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-border text-left">
+            <th class="py-2 pr-4 font-bold">Token</th>
+            <th class="py-2 pr-4 font-bold">Value</th>
+            <th class="py-2 pr-4 font-bold">px</th>
+            <th class="py-2 font-bold">Role</th>
+          </tr>
+        </thead>
+        <tbody class="font-mono text-xs">
+          {% for step in typeScale %}
+            <tr class="{{ 'border-b border-border/50' if not loop.last }}">
+              <td class="py-2 pr-4">{{ step.token }}</td>
+              <td class="py-2 pr-4 text-muted-foreground">{{ step.size }}</td>
+              <td class="py-2 pr-4 text-muted-foreground">{{ step.px }}</td>
+              <td class="py-2 font-sans text-sm">{{ step.role }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="neo-card p-6 mb-12 overflow-x-auto">
+      <h3 class="text-lg font-bold mb-3">Heading Overrides (L4 Theme Derivation)</h3>
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-border text-left">
+            <th class="py-2 pr-4 font-bold">Level</th>
+            <th class="py-2 pr-4 font-bold">Weight Token</th>
+            <th class="py-2 pr-4 font-bold">Tracking Token</th>
+            <th class="py-2 pr-4 font-bold">Default Weight</th>
+            <th class="py-2 pr-4 font-bold">Default Tracking</th>
+            <th class="py-2 font-bold">Line Height</th>
+          </tr>
+        </thead>
+        <tbody class="font-mono text-xs">
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4 font-sans text-sm font-bold">h1</td>
+            <td class="py-2 pr-4">--heading-weight-1</td>
+            <td class="py-2 pr-4">--heading-tracking-1</td>
+            <td class="py-2 pr-4 text-muted-foreground">900</td>
+            <td class="py-2 pr-4 text-muted-foreground">-0.04em</td>
+            <td class="py-2 text-muted-foreground">0.92</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4 font-sans text-sm font-bold">h2</td>
+            <td class="py-2 pr-4">--heading-weight-2</td>
+            <td class="py-2 pr-4">--heading-tracking-2</td>
+            <td class="py-2 pr-4 text-muted-foreground">800</td>
+            <td class="py-2 pr-4 text-muted-foreground">-0.035em</td>
+            <td class="py-2 text-muted-foreground">1.1</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4 font-sans text-sm font-bold">h3</td>
+            <td class="py-2 pr-4">--heading-weight-3</td>
+            <td class="py-2 pr-4">--heading-tracking-3</td>
+            <td class="py-2 pr-4 text-muted-foreground">900</td>
+            <td class="py-2 pr-4 text-muted-foreground">-0.02em</td>
+            <td class="py-2 text-muted-foreground">1.2</td>
+          </tr>
+          <tr class="border-b border-border/50">
+            <td class="py-2 pr-4 font-sans text-sm font-bold">h4</td>
+            <td class="py-2 pr-4">--heading-weight-4</td>
+            <td class="py-2 pr-4">--heading-tracking-4</td>
+            <td class="py-2 pr-4 text-muted-foreground">700</td>
+            <td class="py-2 pr-4 text-muted-foreground">-0.015em</td>
+            <td class="py-2 text-muted-foreground">1.3</td>
+          </tr>
+          <tr>
+            <td class="py-2 pr-4 font-sans text-sm font-bold">h5 / h6</td>
+            <td class="py-2 pr-4">--heading-weight-5</td>
+            <td class="py-2 pr-4">--heading-tracking-5</td>
+            <td class="py-2 pr-4 text-muted-foreground">700</td>
+            <td class="py-2 pr-4 text-muted-foreground">-0.01em</td>
+            <td class="py-2 text-muted-foreground">1.2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

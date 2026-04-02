@@ -51,7 +51,7 @@
   }
 
   .neo-card:hover {
-    transform: translate(-2px, -2px);
+    transform: translate(-1px, -1px);
     box-shadow: var(--shadow-neo-hover);
   }
 
@@ -2422,16 +2422,13 @@
     flex-wrap: nowrap;
   }
 
-  /* ── Actions row: close left, reset right ────────────────── */
+  /* ── Actions row: close + reset grouped ──────────────────── */
   .tc-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 6px 16px 8px;
     border-top: var(--border-width-thin) solid var(--input);
-  }
-  .tc-actions-spacer {
-    flex: 1 1 0%;
   }
 
   /* Tablet + mobile: groups wrap, actions stick to bottom */
@@ -2630,10 +2627,19 @@
   .tc-reset-btn {
     justify-content: center;
     font-size: var(--fs-chip) !important;
-    padding: 4px 10px !important;
+    height: 29px !important;
+    padding: 0 10px !important;
     white-space: nowrap;
-    align-self: flex-start;
-    margin-top: auto;
+    line-height: 1;
+    background: var(--background) !important;
+    border: var(--border-width-thin) solid var(--border) !important;
+    border-radius: var(--radius-neo) !important;
+    box-shadow: var(--shadow-neo-sm) !important;
+    transition: transform 100ms ease, box-shadow 100ms ease;
+  }
+  .tc-reset-btn:hover {
+    transform: translate(-1px, -1px) !important;
+    box-shadow: 3px 3px 0 var(--border) !important;
   }
 
   /* ── WCAG preview panel ────────────────────────────── */

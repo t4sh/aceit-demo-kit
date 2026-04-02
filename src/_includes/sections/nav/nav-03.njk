@@ -33,10 +33,18 @@
       style="background-color: var(--sidebar);"
     >
       <a
-        href="/"
+        href="{{ navLogoHref or '/' }}"
         class="nav-link-text nav-logo-link flex items-center gap-2 no-underline"
-        aria-label="{{ site.name or 'Crucent' }} home"
+        aria-label="{{ navLogoLabel or site.name or 'Crucent' }} home"
       >
+        {% if navLogo %}
+          <img
+            src="{{ navLogo }}"
+            alt="{{ navLogoLabel or site.name or 'Crucent' }}"
+            class="h-7 w-auto nav-logo-svg flex-shrink-0 transition-colors duration-500"
+            style="color: var(--gold);"
+          />
+        {% else %}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="currentColor"
@@ -56,6 +64,7 @@
             <clipPath id="kn3"><path d="M0 0h328v66H0z" /></clipPath>
           </defs>
         </svg>
+        {% endif %}
       </a>
     </div>
 

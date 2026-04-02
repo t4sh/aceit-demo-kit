@@ -427,24 +427,24 @@
        negative spread, and px rounding.
 
        Tier multipliers (relative to base):
-         sm=0.5  md=0.75  base=1.0  hover=1.5  lg=2.0  hard=1.5
+         sm=0.5  md=1.5  base=1.0  hover=2.0  lg=3.0  hard=2.0
        ────────────────────────────────────────────────────────────── */
     const baseShadow = values['--shadow'] || '';
     if (baseShadow && baseShadow !== 'none') {
       const SHADOW_TIERS = {
         '--shadow-sm': 0.5,
-        '--shadow-md': 0.75,
+        '--shadow-md': 1.5,
         '--shadow': 1.0,
         '--shadow-base': 1.0,
-        '--shadow-hover': 1.5,
-        '--shadow-lg': 2.0,
-        '--shadow-hard': 1.5,
+        '--shadow-hover': 2.0,
+        '--shadow-lg': 3.0,
+        '--shadow-hard': 2.0,
         /* neo-* aliases */
         '--shadow-neo-sm': 0.5,
         '--shadow-neo': 1.0,
-        '--shadow-neo-md': 0.75,
-        '--shadow-neo-hover': 1.5,
-        '--shadow-neo-lg': 2.0,
+        '--shadow-neo-md': 1.5,
+        '--shadow-neo-hover': 2.0,
+        '--shadow-neo-lg': 3.0,
       };
 
       Object.keys(SHADOW_TIERS).forEach(function (tok) {
@@ -454,7 +454,7 @@
 
       /* Accent shadow: same geometry as hard, but swap color to primary */
       if (primary) {
-        const hardShadow = scaleShadowValue(baseShadow, 1.5, 1);
+        const hardShadow = scaleShadowValue(baseShadow, 2.0, 1);
         /* Replace the color portion: last color-like segment in the shadow string.
            For solid shadows "Xpx Ypx 0 var(--border)" → swap last token.
            For soft shadows "0 Ypx Bpx Spx oklch(...)" → swap the oklch portion. */
@@ -601,26 +601,26 @@
       label: 'Solid',
       values: {
         /* ── Basecoat / shadcn scale ── */
-        '--shadow-sm': '2px 2px 0 var(--border)',
-        '--shadow': '4px 4px 0 var(--border)',
+        '--shadow-sm': '1px 1px 0 var(--border)',
+        '--shadow': '2px 2px 0 var(--border)',
         '--shadow-md': '3px 3px 0 var(--border)',
-        '--shadow-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-lg': '6px 6px 0 oklch(0 0 0 / 0.2)',
         /* ── Atari-kit canonical aliases (components.css reads these) ── */
-        '--shadow-base': '4px 4px 0 var(--border)',
-        '--shadow-hover': '6px 6px 0 var(--border)',
-        '--shadow-neo-sm': '2px 2px 0 var(--border)',
-        '--shadow-neo': '4px 4px 0 var(--border)',
+        '--shadow-base': '2px 2px 0 var(--border)',
+        '--shadow-hover': '4px 4px 0 var(--border)',
+        '--shadow-neo-sm': '1px 1px 0 var(--border)',
+        '--shadow-neo': '2px 2px 0 var(--border)',
         '--shadow-neo-md': '3px 3px 0 var(--border)',
-        '--shadow-neo-hover': '6px 6px 0 var(--border)',
-        '--shadow-neo-lg': '8px 8px 0 oklch(0 0 0 / 0.2)',
-        '--shadow-hard': '6px 6px 0 var(--border)',
-        '--shadow-hard-accent': '6px 6px 0 var(--primary)',
-        /* ── Border widths (thick for neo-brutalist) ── */
+        '--shadow-neo-hover': '4px 4px 0 var(--border)',
+        '--shadow-neo-lg': '6px 6px 0 oklch(0 0 0 / 0.2)',
+        '--shadow-hard': '4px 4px 0 var(--border)',
+        '--shadow-hard-accent': '4px 4px 0 var(--primary)',
+        /* ── Border widths (neo-brutalist default) ── */
         '--border-width-sm': '1px',
         '--border-width-md': '2px',
         '--border-width-lg': '3px',
-        '--border-width-thin': '2px',
-        '--border-width-base': '3px',
+        '--border-width-thin': '1px',
+        '--border-width-base': '2px',
       },
     },
     soft: {
@@ -1044,12 +1044,12 @@
     html += '</div>';
     html += '<div class="tc-divider"></div>';
 
-    /* ── Shadow Depth (slider: 50–100%) ── */
+    /* ── Shadow Depth (slider: 25–200%, default 100% = current tokens) ── */
     html += '<div class="tc-section">';
     html += '  <span class="tc-section__title">Depth</span>';
     html += '  <div class="tc-depth-row">';
     html +=
-      '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="100" step="5" value="100">';
+      '    <input type="range" class="tc-depth-slider" id="tc-depth" min="25" max="200" step="5" value="100">';
     html += '    <span class="tc-depth-value" id="tc-depth-val">100%</span>';
     html += '  </div>';
     html += '</div>';
@@ -1071,8 +1071,8 @@
     html += '  <span class="tc-section__title">Radius</span>';
     html += '  <div class="tc-radius-row">';
     html +=
-      '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="2">';
-    html += '    <span class="tc-radius-value" id="tc-radius-val">2px</span>';
+      '    <input type="range" class="tc-radius-slider" id="tc-radius" min="0" max="16" step="1" value="1">';
+    html += '    <span class="tc-radius-value" id="tc-radius-val">1px</span>';
     html += '  </div>';
     html += '</div>';
     html += '<div class="tc-divider"></div>';
@@ -1086,11 +1086,10 @@
 
     html += '</div>'; /* end tc-controls */
 
-    /* ── Actions row: close + spacer + reset ── */
+    /* ── Actions row: close + reset grouped left ── */
     html += '<div class="tc-actions">';
     html +=
       '<button class="btn btn--xs btn--outline tc-bar-close" aria-label="Close"><span class="tc-mode-icon"><i data-lucide="x" style="width:13px;height:13px"></i></span></button>';
-    html += '<span class="tc-actions-spacer"></span>';
     html += '<button class="btn btn--xs btn--outline tc-reset-btn" id="tc-reset">Reset</button>';
     html += '</div>';
 
@@ -1300,20 +1299,20 @@
     return result;
   }
 
-  /** Read stored depth multiplier (0.25–1.0), default 1 */
+  /** Read stored depth multiplier (0.25–2.0), default 1.0 */
   function getActiveDepthMult() {
     try {
       const stored = parseFloat(localStorage.getItem('neo-shadow-depth'));
-      if (!isNaN(stored) && stored >= 0.25 && stored <= 1) return stored;
+      if (!isNaN(stored) && stored >= 0.25 && stored <= 2) return stored;
     } catch (e) {
       /* intentionally empty */
     }
     return 1;
   }
 
-  /** Apply shadow depth at a given multiplier (0.25–1.0) */
+  /** Apply shadow depth at a given multiplier (0.25–2.0) */
   function applyShadowDepth(mult) {
-    mult = Math.max(0.25, Math.min(1, mult));
+    mult = Math.max(0.25, Math.min(2, mult));
     let activeStyle = 'neo';
     try {
       const stored = localStorage.getItem('neo-shadow-style');
@@ -1362,20 +1361,20 @@
       '--border-width-sm': '0px',
       '--border-width-md': '1px',
       '--border-width-lg': '1px',
-      '--border-width-thin': '1px',
+      '--border-width-thin': '0px',
       '--border-width-base': '1px',
     },
     md: {
       '--border-width-sm': '1px',
       '--border-width-md': '2px',
-      '--border-width-lg': '2px',
-      '--border-width-thin': '2px',
+      '--border-width-lg': '3px',
+      '--border-width-thin': '1px',
       '--border-width-base': '2px',
     },
     lg: {
-      '--border-width-sm': '1px',
-      '--border-width-md': '2px',
-      '--border-width-lg': '3px',
+      '--border-width-sm': '2px',
+      '--border-width-md': '3px',
+      '--border-width-lg': '4px',
       '--border-width-thin': '2px',
       '--border-width-base': '3px',
     },
@@ -1400,7 +1399,7 @@
 
   function updateBorderUI() {
     if (!sheet) return;
-    let active = 'lg'; /* default */
+    let active = 'md'; /* default */
     try {
       const stored = localStorage.getItem('neo-border-scale');
       if (stored && BORDER_SCALES[stored]) active = stored;
