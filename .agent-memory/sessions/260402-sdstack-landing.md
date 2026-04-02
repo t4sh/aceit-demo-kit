@@ -65,6 +65,7 @@ Updated `tokens.css` — lighter default treatment across the board:
 - SHADOW_STYLES.neo preset: all values updated to match new tokens
 - SHADOW_TIERS multipliers: hover=2.0x, lg=3.0x, hard=2.0x (was 1.5/2.0/1.5)
 - BORDER_SCALES: lg now goes to 4px/3px base (heavier for testing)
+- Close + Reset buttons: grouped together (removed spacer), matched visually — same 29px height, `border-width-thin`, `shadow-neo-sm`, identical hover states
 
 ## Landing Page Nav Refinements
 
