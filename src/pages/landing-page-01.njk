@@ -106,80 +106,96 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
   }
 </style>
 
-{# ── 1. HERO — centered, choreographed ──────────────────────── #}
+{# ── 1. HERO — left-aligned, Bauhaus/Ulm precision ──────────── #}
 <div class="relative -mt-14 pt-14 z-[var(--z-above)]">
-  {# Top accent border — animated grow #}
-  <div class="h-2 bg-primary hero-accent-grow"></div>
+  {# Top accent border — 3px primary, animated grow #}
+  <div class="h-[3px] bg-primary hero-accent-grow"></div>
 
   <section
     id="hero"
     class="relative bg-background transition-[background] duration-300 overflow-hidden"
     style="min-height: min(100dvh - 6rem, 860px);"
   >
-    {# Decorative oval behind headline #}
-    <div
-      class="absolute left-1/2 -translate-x-1/2 top-[10%] w-[480px] h-[380px] rounded-[50%] pointer-events-none max-md:w-[280px] max-md:h-[220px]"
-      style="background: oklch(from var(--foreground) l c h / 0.035);"
-      aria-hidden="true"
-    ></div>
+    <div class="container mx-auto px-6 relative z-[var(--z-base)] py-16 md:py-24 lg:py-32">
+      <div class="lg:flex lg:gap-16 lg:items-start">
 
-    {# Ghost text — large decorative "26" behind hero #}
-    <div
-      class="absolute right-[5%] top-[8%] pointer-events-none select-none max-lg:hidden"
-      aria-hidden="true"
-    >
-      <span
-        class="font-heading font-black leading-none"
-        style="font-size: 22rem; color: oklch(from var(--foreground) l c h / 0.025); letter-spacing: -0.05em;"
-      >26</span>
-    </div>
+        {# Left column — headline flush-left #}
+        <div class="lg:w-[65%]">
+          {# Tagline — stagger 1 #}
+          <div
+            class="hero-stagger hero-stagger-1 font-mono text-xs font-medium tracking-[0.2em] uppercase mb-8 transition-colors duration-300"
+            style="color: var(--gold);"
+          >
+            26 SKILLS &middot; FOR HUMANS &amp; AGENTS
+          </div>
 
-    <div class="container mx-auto px-6 relative z-[var(--z-base)] flex flex-col items-center text-center py-16 md:py-24 lg:py-32">
-      {# Tagline — stagger 1 #}
-      <div
-        class="hero-stagger hero-stagger-1 font-mono text-xs font-medium tracking-[0.2em] uppercase mb-8 transition-colors duration-300"
-        style="color: var(--gold);"
-      >
-        26 SKILLS &middot; FOR HUMANS &amp; AGENTS
+          {# Headline — stagger 2, flush-left #}
+          <h1
+            class="hero-stagger hero-stagger-2 font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300 mb-10"
+            style="font-size: clamp(3.5rem, 13vw, 10rem);"
+          >
+            STACK YOUR
+            <br />
+            ENTERPRISE<span class="text-primary">.</span>
+          </h1>
+
+          {# Description — font-body, not serif. Single highlight color. #}
+          <p
+            class="hero-stagger hero-stagger-3 font-body leading-relaxed text-muted-foreground transition-colors duration-300 max-w-xl mb-12"
+            style="font-size: var(--fs-btn);"
+          >
+            26 opinionated skills that turn a solo builder into a full enterprise
+            delivery team.
+            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Think like a Solution Architect.</span>
+            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Build like a Data Engineer.</span>
+            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Ship like you have a PMO.</span>
+          </p>
+        </div>
+
+        {# Right column — structural index "26" + geometric dot grid #}
+        <div class="lg:w-[35%] max-lg:hidden hero-stagger hero-stagger-3 flex flex-col items-end justify-between pt-4">
+          {# Structural index number — visible, intentional #}
+          <div class="text-right">
+            <span
+              class="font-heading font-black leading-none text-foreground/[0.08] transition-colors duration-300"
+              style="font-size: 12rem; letter-spacing: -0.05em;"
+            >26</span>
+          </div>
+
+          {# Geometric dot grid — 6x4 #}
+          <div class="grid grid-cols-6 gap-3 mt-8" aria-hidden="true">
+            {% for i in range(0, 24) %}
+              <span class="block w-2 h-2 bg-border rounded-none"></span>
+            {% endfor %}
+          </div>
+
+          {# Ruled line #}
+          <div class="w-full h-px bg-border mt-8"></div>
+
+          {# Module reference label #}
+          <div class="mt-4 text-right">
+            <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]">
+              SD-01 &middot; STACK REV 1.0
+            </span>
+          </div>
+        </div>
       </div>
 
-      {# Headline — stagger 2 (scale in for drama) #}
-      <h1
-        class="hero-stagger hero-stagger-2 font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300 mb-10"
-        style="font-size: clamp(3.5rem, 13vw, 10rem);"
-      >
-        STACK YOUR
-        <br />
-        ENTERPRISE<span class="text-primary">.</span>
-      </h1>
-
-      {# Serif description — stagger 3 #}
-      <p
-        class="hero-stagger hero-stagger-3 font-serif leading-snug text-foreground transition-colors duration-300 max-w-2xl mb-20"
-        style="font-size: clamp(1.15rem, 2.5vw, 1.55rem);"
-      >
-        26 opinionated skills that turn a solo builder into a full enterprise
-        delivery team.
-        <span style="background: oklch(0.85 0.06 15 / 0.4); padding: 2px 5px;">Think like a Solution Architect.</span>
-        <span style="background: oklch(0.85 0.06 145 / 0.35); padding: 2px 5px;">Build like a Data Engineer.</span>
-        <span style="background: oklch(0.85 0.06 300 / 0.3); padding: 2px 5px;">Ship like you have a PMO.</span>
-      </p>
-
-      {# Stats strip — stagger 4 #}
-      <div class="hero-stagger hero-stagger-4 grid grid-cols-4 max-sm:grid-cols-2 w-full max-w-2xl border border-border bg-card/60" style="box-shadow: 2px 2px 0 var(--border);">
+      {# Stats strip — stagger 4, all numbers in --foreground #}
+      <div class="hero-stagger hero-stagger-4 grid grid-cols-4 max-sm:grid-cols-2 w-full max-w-2xl border border-border mt-16" style="box-shadow: 2px 2px 0 var(--border);">
         {%
           set heroStats = [
-            { num: "6", label: "Expert Roles", color: "var(--destructive)" },
-            { num: "10", label: "Builder Skills", color: "oklch(0.55 0.18 155)" },
-            { num: "6", label: "Industry Domains", color: "var(--foreground)" },
-            { num: "4", label: "Ship Templates", color: "oklch(0.65 0.2 40)" }
+            { num: "6", label: "Expert Roles" },
+            { num: "10", label: "Builder Skills" },
+            { num: "6", label: "Industry Domains" },
+            { num: "4", label: "Ship Templates" }
           ]
         %}
         {% for stat in heroStats %}
           <div class="py-6 px-4 text-center {{ 'border-r border-border' if not loop.last }}">
             <div
-              class="font-heading font-black mb-1.5 transition-colors duration-300"
-              style="font-size: clamp(2rem, 5vw, 3rem); color: {{ stat.color }};"
+              class="font-heading font-black mb-1.5 text-foreground transition-colors duration-300"
+              style="font-size: clamp(2rem, 5vw, 3rem);"
             >
               {{ stat.num }}
             </div>
@@ -192,15 +208,8 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
     </div>
   </section>
 
-  {# Bottom accent strip — animated grow from left #}
-  <div class="h-16 bg-primary flex items-center justify-center overflow-hidden hero-accent-grow-bottom">
-    <span
-      class="font-heading text-[10px] font-bold tracking-[0.3em] uppercase"
-      style="color: var(--panel-foreground);"
-    >
-      ROLES &middot; SKILLS &middot; DOMAINS &middot; TEMPLATES
-    </span>
-  </div>
+  {# Bottom accent strip — 3px primary, animated grow from left #}
+  <div class="h-[3px] bg-primary hero-accent-grow-bottom"></div>
 </div>
 
 
@@ -263,12 +272,12 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
 {# ── 4. ROLES GRID — container-width cards ───────────────────── #}
 <section id="roles" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
-  {# Ghost text — decorative #}
-  <div class="absolute left-[-2%] top-[5%] pointer-events-none select-none max-lg:hidden" aria-hidden="true">
+  {# Structural section index — visible, intentional #}
+  <div class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
     <span
-      class="font-heading font-black leading-none"
-      style="font-size: 16rem; color: oklch(from var(--foreground) l c h / 0.025); letter-spacing: -0.04em;"
-    >ROLES</span>
+      class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
+      style="font-size: 10rem; letter-spacing: -0.04em;"
+    >01</span>
   </div>
 
   <div class="container mx-auto px-6 relative z-[var(--z-base)]">
@@ -417,12 +426,12 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
 {# ── 6. SKILLS GRID — 2-column feed style ───────────────────── #}
 <section id="skills" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
-  {# Ghost text #}
-  <div class="absolute right-[-3%] top-[2%] pointer-events-none select-none max-lg:hidden" aria-hidden="true">
+  {# Structural section index #}
+  <div class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
     <span
-      class="font-heading font-black leading-none"
-      style="font-size: 14rem; color: oklch(from var(--foreground) l c h / 0.02); letter-spacing: -0.04em;"
-    >SKILLS</span>
+      class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
+      style="font-size: 10rem; letter-spacing: -0.04em;"
+    >02</span>
   </div>
 
   <div class="container mx-auto px-6 relative z-[var(--z-base)]">
@@ -481,9 +490,14 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 </section>
 
 
-{# ── 7. MARQUEE — scrolling bridge ──────────────────────────── #}
-{% set marqueeWords = ['ROLES', '/', 'SKILLS', '/', 'DOMAINS', '/', 'TEMPLATES'] %}
-{% include "sections/marquee/marquee-01.njk" %}
+{# ── 7. DIVIDER — static ruled line ──────────────────────────── #}
+<div class="border-t border-border">
+  <div class="container mx-auto px-6 py-4 text-center">
+    <span class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300">
+      ROLES &middot; SKILLS &middot; DOMAINS &middot; TEMPLATES
+    </span>
+  </div>
+</div>
 
 
 {# ── 8. DOMAINS — 2 rows of 3 ────────────────────────────────── #}
