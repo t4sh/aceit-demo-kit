@@ -98,11 +98,30 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
     transform: translate(-1px, -1px);
     background: var(--secondary);
   }
+  /* Scroll reveal — override global .reveal with expo-out easing */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Section heading reveals — slide from left (modifier on .reveal) */
+  .reveal.reveal-left {
+    transform: translateX(-20px);
+  }
+  .reveal.reveal-left.visible {
+    transform: translateX(0);
+  }
   @media (prefers-reduced-motion: reduce) {
     .hero-stagger, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4,
     .hero-accent-grow, .hero-accent-grow-bottom { animation: none; opacity: 1; transform: none; }
     .neo-card-light { transition: none; }
     .neo-card-light:hover { transform: none; }
+    .reveal, .reveal.reveal-left { opacity: 1; transform: none; transition: none; }
   }
 </style>
 
@@ -218,7 +237,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
   <div class="container mx-auto px-6">
     <div class="lg:flex lg:gap-20 lg:items-start">
       {# Left — big heading #}
-      <div class="lg:w-[55%] mb-8 lg:mb-0">
+      <div class="lg:w-[55%] mb-8 lg:mb-0 reveal reveal-left">
         <div
           class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300"
         >
@@ -233,7 +252,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
       </div>
 
       {# Right — description + points #}
-      <div class="lg:w-[45%] lg:pt-10">
+      <div class="lg:w-[45%] lg:pt-10 reveal">
         <p class="text-muted-foreground leading-relaxed mb-6 transition-colors duration-300" style="font-size: var(--fs-btn);">
           Enterprise software demands deep knowledge across dozens of specialties — data modeling,
           compliance, migration planning, security architecture, go-live orchestration. Knowledge that
@@ -282,7 +301,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
   <div class="container mx-auto px-6 relative z-[var(--z-base)]">
     {# Section header #}
-    <div class="mb-14">
+    <div class="mb-14 reveal reveal-left">
       <div
         class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300"
       >
@@ -340,7 +359,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
       {% for role in roles %}
         <div
           class="
-            neo-card-light
+            neo-card-light reveal
             px-6 py-6 flex flex-col
             relative hover:z-10
           "
@@ -436,7 +455,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
   <div class="container mx-auto px-6 relative z-[var(--z-base)]">
     <div class="lg:flex lg:items-end lg:justify-between mb-14">
-      <div>
+      <div class="reveal reveal-left">
         <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300">
           Builder Capabilities
         </div>
@@ -444,7 +463,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
           Ten Skills<span class="text-primary">.</span><br />Schema to Scale
         </h2>
       </div>
-      <p class="text-sm text-muted-foreground font-body max-w-md mt-4 lg:mt-0 lg:text-right leading-relaxed">
+      <p class="text-sm text-muted-foreground font-body max-w-md mt-4 lg:mt-0 lg:text-right leading-relaxed reveal">
         Each skill walks you through the complete workflow — decisions, patterns, and pitfalls.
       </p>
     </div>
@@ -466,7 +485,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {% for skill in skills %}
-        <div class="neo-card-light p-5 flex gap-4 relative hover:z-10">
+        <div class="neo-card-light p-5 flex gap-4 relative hover:z-10 reveal">
           {# Skill number #}
           <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center border border-primary font-heading font-black text-sm text-primary">
             {{ skill.num }}
@@ -490,14 +509,9 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 </section>
 
 
-{# ── 7. DIVIDER — static ruled line ──────────────────────────── #}
-<div class="border-t border-border">
-  <div class="container mx-auto px-6 py-4 text-center">
-    <span class="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300">
-      ROLES &middot; SKILLS &middot; DOMAINS &middot; TEMPLATES
-    </span>
-  </div>
-</div>
+{# ── 7. MARQUEE — scrolling bridge ──────────────────────────── #}
+{% set marqueeWords = ['ROLES', '/', 'SKILLS', '/', 'DOMAINS', '/', 'TEMPLATES'] %}
+{% include "sections/marquee/marquee-01.njk" %}
 
 
 {# ── 8. DOMAINS — 2 rows of 3 ────────────────────────────────── #}
@@ -572,7 +586,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 <section id="templates" class="py-20 md:py-28 lg:py-32">
   <div class="container mx-auto px-6">
     <div class="lg:flex lg:gap-16 lg:items-start mb-12">
-      <div class="lg:w-1/2 mb-8 lg:mb-0">
+      <div class="lg:w-1/2 mb-8 lg:mb-0 reveal reveal-left">
         <div
           class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
         >
@@ -587,7 +601,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
           Ship Projects<span class="text-primary">.</span>
         </h2>
       </div>
-      <div class="lg:w-1/2 lg:pt-6">
+      <div class="lg:w-1/2 lg:pt-6 reveal">
         <p class="text-muted-foreground leading-relaxed transition-colors duration-300" style="font-size: var(--fs-btn);">
           Four reusable starter documents for the artifacts that every enterprise delivery
           needs. Each template includes instructions, example content, and guidance on when and
@@ -627,7 +641,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {% for tmpl in templates %}
-        <div class="neo-card-light overflow-hidden relative hover:z-10">
+        <div class="neo-card-light overflow-hidden relative hover:z-10 reveal">
           {# Header strip #}
           <div class="flex items-center gap-3 px-5 py-3 border-b border-border bg-secondary/50">
             <span class="font-mono text-[10px] font-bold tracking-wide" style="color: var(--gold);">
@@ -659,7 +673,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 {# ── 10. COMBINATION EXAMPLE — how the pieces fit together ──── #}
 <section class="py-20 md:py-28 lg:py-32">
   <div class="container mx-auto px-6">
-    <div class="mb-14">
+    <div class="mb-14 reveal reveal-left">
       <div
         class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
       >
@@ -712,7 +726,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
       {% for item in combo %}
         <div
           class="
-            neo-card-light
+            neo-card-light reveal
             px-5 py-5 flex flex-col
             relative hover:z-10
           "
@@ -746,7 +760,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 {# ── 11. AUDIENCE — who is this for ─────────────────────────── #}
 <section class="py-20 md:py-28 lg:py-32">
   <div class="container mx-auto px-6">
-    <div class="text-center mb-14">
+    <div class="text-center mb-14 reveal">
       <h2 class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight leading-none mb-4">Who This Is For<span class="text-primary">.</span></h2>
       <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
         SDStack replaces the consultant team, the senior hire, and the tribal knowledge — for a fraction of the cost.
@@ -794,18 +808,53 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 </section>
 
 
-{# ── 12. CTA ─────────────────────────────────────────────────── #}
-<section class="py-24 lg:py-32 bg-secondary border-y-[3px] border-border">
-  <div class="container mx-auto px-6 text-center">
-    <h2 class="font-heading font-black -tracking-tight mb-5 text-foreground" style="font-size: var(--fs-section);">
-      Your First Enterprise App Starts Here<span class="text-primary">.</span>
-    </h2>
-    <p class="text-lg text-muted-foreground font-body mb-10 max-w-2xl mx-auto leading-relaxed">
-      Sign in and load SDStack into your workspace. You'll be building in minutes, not months.
-    </p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <button type="button" data-action="open-auth-modal" class="btn btn--primary">Sign In</button>
-      <a href="#roles" class="btn btn--outline">Browse Roles</a>
+{# ── 12. CTA — grid-breaking asymmetric layout ──────────────── #}
+<section class="py-32 lg:py-44 relative overflow-hidden">
+  {# Structural index #}
+  <div class="absolute right-6 top-12 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
+    <span
+      class="font-heading font-black leading-none text-foreground/[0.04] transition-colors duration-300"
+      style="font-size: 14rem; letter-spacing: -0.04em;"
+    >&rarr;</span>
+  </div>
+
+  <div class="container mx-auto px-6 relative z-[var(--z-base)]">
+    <div class="lg:flex lg:gap-20 lg:items-end">
+      {# Left — massive heading, flush left, breaks vertical rhythm #}
+      <div class="lg:w-[60%] reveal reveal-left">
+        <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300">
+          Next
+        </div>
+        <h2
+          class="font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300"
+          style="font-size: clamp(2.5rem, 8vw, 6rem);"
+        >
+          Your First
+          <br />
+          Enterprise App
+          <br />
+          Starts Here<span class="text-primary">.</span>
+        </h2>
+      </div>
+
+      {# Right — description + CTA, bottom-aligned with the heading #}
+      <div class="lg:w-[40%] mt-10 lg:mt-0 reveal">
+        <p class="text-muted-foreground font-body leading-relaxed mb-8 transition-colors duration-300" style="font-size: var(--fs-btn);">
+          Sign in and load SDStack into your workspace. You'll be building in minutes, not months.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <button type="button" data-action="open-auth-modal" class="btn btn--primary">Sign In</button>
+          <a href="#roles" class="btn btn--outline">Browse Roles</a>
+        </div>
+
+        {# Ruled line + module label — mirrors hero right column #}
+        <div class="w-full h-px bg-border mt-10"></div>
+        <div class="mt-4">
+          <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]">
+            SD-01 &middot; 26 SKILLS &middot; READY TO SHIP
+          </span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
