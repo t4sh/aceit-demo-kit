@@ -52,19 +52,26 @@ function findFiles(dir, ext, files = []) {
 /**
  * Prerequisite + freshness guard.
  *
- * Fails loudly if `out/` is missing or empty — the downstream inline builds
- * cannot run until 11ty has produced HTML. Also warns if any source file
- * under `src/` has a newer mtime than `out/index.html`, which almost always
- * means someone forgot to re-run `npm run build` after editing templates.
+ * Fails loudly if the 11ty output dir is missing or empty — the downstream
+ * inline builds cannot run until 11ty has produced HTML. Also warns if any
+ * source file under `src/` has a newer mtime than `<out>/index.html`, which
+ * almost always means someone forgot to re-run `npm run build` after editing
+ * templates.
+ *
+ * The output dir honors the `ELEVENTY_OUTPUT` env var (see OUT_DIR at the
+ * top of this file), so all user-facing messages print the resolved path
+ * rather than a hardcoded `/out`.
  *
  * The staleness check is advisory (warning, not error) so that fast iteration
  * on inline-build.mjs itself doesn't constantly trip it. Pass
  * --no-freshness-check to silence the warning entirely.
  */
 function assertOutIsReady(label) {
+  const outRel = relative(ROOT, OUT_DIR) || 'out';
+
   if (!existsSync(OUT_DIR)) {
     console.error(
-      `\n[${label}] /out does not exist.\n` +
+      `\n[${label}] ${outRel}/ does not exist.\n` +
         `  Run "npm run build" first, or use "npm run build:all" to do both steps.\n`
     );
     process.exit(1);
@@ -73,7 +80,7 @@ function assertOutIsReady(label) {
   const indexPath = join(OUT_DIR, 'index.html');
   if (!existsSync(indexPath)) {
     console.error(
-      `\n[${label}] /out exists but has no index.html.\n` +
+      `\n[${label}] ${outRel}/ exists but has no index.html.\n` +
         `  11ty build appears incomplete. Re-run "npm run build".\n`
     );
     process.exit(1);
@@ -103,9 +110,9 @@ function assertOutIsReady(label) {
   if (newestSrcMtime > outMtime) {
     const lagSec = ((newestSrcMtime - outMtime) / 1000).toFixed(0);
     console.warn(
-      `\n[${label}] /out/index.html is older than the newest source file.\n` +
-        `  Newest source: ${newestSrcFile} (${lagSec}s newer than /out)\n` +
-        `  /out may be stale. Run "npm run build" before "npm run build:inline"\n` +
+      `\n[${label}] ${outRel}/index.html is older than the newest source file.\n` +
+        `  Newest source: ${newestSrcFile} (${lagSec}s newer than ${outRel}/)\n` +
+        `  ${outRel}/ may be stale. Run "npm run build" before "npm run build:inline"\n` +
         `  (or use "npm run build:all" to do both). Proceeding anyway.\n`
     );
   }
