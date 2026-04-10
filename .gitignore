@@ -42,6 +42,10 @@ Desktop.ini
 *.sublime-project
 *.sublime-workspace
 
+# ── Claude Code local settings (hand-maintained, not shared) ──
+.claude/settings.json
+.claude/settings.local.json
+
 # ── Testing / screenshots ────────────────────────────────────
 _screenshots/
 
