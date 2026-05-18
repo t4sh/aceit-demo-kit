@@ -23,3 +23,5 @@ Read `.agent-memory/index.yaml` first. Load relevant memory files based on the c
 3. Use design tokens (`neo-*` prefix) over hardcoded values. Use Tailwind utilities over custom CSS.
 4. Three build outputs: `/out/` (nested), `/out-standalone/` (flat), `/out-spa/` (single file).
 5. Clean rebuild: `npm run clean && npm run build:all && npm run build:spa`
+
+## Imported Claude Cowork project instructions
