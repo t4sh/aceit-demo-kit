@@ -36,6 +36,15 @@ function ensureDir(dir) {
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 }
 
+function serializeForScript(value) {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 function findFiles(dir, ext, files = []) {
   if (!existsSync(dir)) return files;
   for (const entry of readdirSync(dir)) {
@@ -119,7 +128,11 @@ function assertOutIsReady(label) {
 }
 
 function readFileOrEmpty(filePath) {
-  try { return readFileSync(filePath, 'utf-8'); } catch { return ''; }
+  try {
+    return readFileSync(filePath, 'utf-8');
+  } catch {
+    return '';
+  }
 }
 
 function fileToBase64DataUri(filePath) {
@@ -127,9 +140,15 @@ function fileToBase64DataUri(filePath) {
     const buf = readFileSync(filePath);
     const ext = extname(filePath).slice(1).toLowerCase();
     const mimeMap = {
-      png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
-      gif: 'image/gif', svg: 'image/svg+xml', webp: 'image/webp',
-      ico: 'image/x-icon', woff2: 'font/woff2', woff: 'font/woff',
+      png: 'image/png',
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      gif: 'image/gif',
+      svg: 'image/svg+xml',
+      webp: 'image/webp',
+      ico: 'image/x-icon',
+      woff2: 'font/woff2',
+      woff: 'font/woff',
     };
     const mime = mimeMap[ext] || 'application/octet-stream';
     return `data:${mime};base64,${buf.toString('base64')}`;
@@ -210,10 +229,7 @@ function rewriteLinksToFlat(html) {
   );
 
   // 4. fetch() calls to local assets
-  html = html.replace(
-    /(fetch\s*\(\s*['"])\/assets\//g,
-    '$1assets/'
-  );
+  html = html.replace(/(fetch\s*\(\s*['"])\/assets\//g, '$1assets/');
 
   return html;
 }
@@ -244,9 +260,7 @@ function inlineCSS(html, htmlDir) {
       if (href.startsWith('http://') || href.startsWith('https://')) {
         return match;
       }
-      const cssPath = href.startsWith('/')
-        ? join(OUT_DIR, href)
-        : join(htmlDir, href);
+      const cssPath = href.startsWith('/') ? join(OUT_DIR, href) : join(htmlDir, href);
       const css = readFileOrEmpty(cssPath);
       if (!css) return match;
       return `<style>/* inlined: ${href} */\n${css}\n</style>`;
@@ -257,36 +271,26 @@ function inlineCSS(html, htmlDir) {
 // ── Inline JS <script src> tags ────────────────────────────────
 
 function inlineJS(html, htmlDir) {
-  return html.replace(
-    /<script\s+[^>]*src=["']([^"']+)["'][^>]*><\/script>/gi,
-    (match, src) => {
-      if (src.startsWith('http://') || src.startsWith('https://')) {
-        return match;
-      }
-      const jsPath = src.startsWith('/')
-        ? join(OUT_DIR, src)
-        : join(htmlDir, src);
-      const js = readFileOrEmpty(jsPath);
-      if (!js) return match;
-      return `<script>/* inlined: ${src} */\n${js}\n</script>`;
+  return html.replace(/<script\s+[^>]*src=["']([^"']+)["'][^>]*><\/script>/gi, (match, src) => {
+    if (src.startsWith('http://') || src.startsWith('https://')) {
+      return match;
     }
-  );
+    const jsPath = src.startsWith('/') ? join(OUT_DIR, src) : join(htmlDir, src);
+    const js = readFileOrEmpty(jsPath);
+    if (!js) return match;
+    return `<script>/* inlined: ${src} */\n${js}\n</script>`;
+  });
 }
 
 // ── Inline local images as base64 ──────────────────────────────
 
 function inlineImages(html, htmlDir) {
-  return html.replace(
-    /(<img\s+[^>]*src=["'])([^"']+)(["'][^>]*>)/gi,
-    (match, pre, src, post) => {
-      if (src.startsWith('http') || src.startsWith('data:')) return match;
-      const imgPath = src.startsWith('/')
-        ? join(OUT_DIR, src)
-        : join(htmlDir, src);
-      const dataUri = fileToBase64DataUri(imgPath);
-      return dataUri ? `${pre}${dataUri}${post}` : match;
-    }
-  );
+  return html.replace(/(<img\s+[^>]*src=["'])([^"']+)(["'][^>]*>)/gi, (match, pre, src, post) => {
+    if (src.startsWith('http') || src.startsWith('data:')) return match;
+    const imgPath = src.startsWith('/') ? join(OUT_DIR, src) : join(htmlDir, src);
+    const dataUri = fileToBase64DataUri(imgPath);
+    return dataUri ? `${pre}${dataUri}${post}` : match;
+  });
 }
 
 // ── Minify HTML ────────────────────────────────────────────────
@@ -306,24 +310,30 @@ function minifyHTML(html) {
   }
   parts.push({ type: 'html', content: html.slice(lastIndex) });
 
-  return parts.map(function (p) {
-    if (p.type === 'protected') return p.content;
-    return p.content
-      // Remove HTML comments (but not conditional IE comments)
-      .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
-      // Collapse multiple whitespace/newlines into single space
-      .replace(/>\s{2,}</g, '> <')
-      .replace(/\s{2,}/g, ' ')
-      // Remove blank lines
-      .replace(/\n\s*\n/g, '\n');
-  }).join('');
+  return parts
+    .map(function (p) {
+      if (p.type === 'protected') return p.content;
+      return (
+        p.content
+          // Remove HTML comments (but not conditional IE comments)
+          .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
+          // Collapse multiple whitespace/newlines into single space
+          .replace(/>\s{2,}</g, '> <')
+          .replace(/\s{2,}/g, ' ')
+          // Remove blank lines
+          .replace(/\n\s*\n/g, '\n')
+      );
+    })
+    .join('');
 }
 
 // ── Lightning CSS: minify + autoprefix ─────────────────────────
 // Targets: current minus 2 major versions (covers ~97%+ global usage)
 
 const LCSS_TARGETS = browserslistToTargets(
-  browserslist('last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions')
+  browserslist(
+    'last 2 Chrome versions, last 2 Firefox versions, last 2 Safari versions, last 2 Edge versions'
+  )
 );
 
 function minifyCSSBlock(css) {
@@ -350,17 +360,26 @@ async function minifyJSBlock(js) {
     const result = await terserMinify(js, {
       compress: {
         dead_code: true,
-        drop_console: false,   // Keep console.log for debugging
+        drop_console: false, // Keep console.log for debugging
         passes: 2,
       },
       mangle: {
         reserved: [
           // Preserve globals referenced by inline onclick in SPA templates
-          'filterAgents', 'filterJobs', 'toggleAgentFilterPanel',
-          'toggleJobFilterPanel', 'removeAgentFilter', 'removeJobFilter',
-          'clearAllAgentFilters', 'clearAllJobFilters', 'toggleMobileMenu',
-          'renderAgentDetail', 'renderJobDetail', 'escapeHtml',
-          'ProtoKit', 'lucide',
+          'filterAgents',
+          'filterJobs',
+          'toggleAgentFilterPanel',
+          'toggleJobFilterPanel',
+          'removeAgentFilter',
+          'removeJobFilter',
+          'clearAllAgentFilters',
+          'clearAllJobFilters',
+          'toggleMobileMenu',
+          'renderAgentDetail',
+          'renderJobDetail',
+          'escapeHtml',
+          'ProtoKit',
+          'lucide',
         ],
       },
       format: {
@@ -634,9 +653,9 @@ async function buildSPA() {
 
   // ── Build the SPA HTML ──────────────────────────────────────
   // Write to file in chunks to avoid mega-strings that exceed memory
-  const agentsJSON = JSON.stringify(agents);
-  const jobsJSON = JSON.stringify(jobs);
-  const searchIndexJSON = JSON.stringify(searchIndex);
+  const agentsJSON = serializeForScript(agents);
+  const jobsJSON = serializeForScript(jobs);
+  const searchIndexJSON = serializeForScript(searchIndex);
 
   let spaHTML = `<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -734,7 +753,7 @@ ${shellAfterHash}
     html += '<div class="neo-card mb-8 mt-14 overflow-visible" style="cursor:default;position:relative">';
     html += '<img src="' + avatarUrl + '" alt="" aria-hidden="true" class="hidden sm:block" style="position:absolute;right:-3rem;top:50%;width:380px;height:380px;transform:translateY(-50%) rotate(-45deg);opacity:0.06;filter:var(--ghost-img-filter);pointer-events:none">';
     html += '<div class="px-6 sm:px-8 pb-6 pt-6 text-center sm:text-left relative" style="z-index:1">';
-    html += '<img src="' + avatarUrl + '" alt="' + escapeHtml(agent.name) + '" width="80" height="80" class="w-20 h-20 p-2 border-3 border-border rounded-neo bg-surface-alt block mx-auto sm:mx-0 shadow-neo" style="margin-top:-4rem;margin-bottom:0.75rem" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling&&(this.nextElementSibling.style.display=\\'flex\\')">';
+    html += '<img src="' + avatarUrl + '" alt="' + escapeHtml(agent.name) + '" width="80" height="80" class="w-20 h-20 p-2 border-3 border-border rounded-neo bg-surface-alt block mx-auto sm:mx-0 shadow-neo" style="margin-top:-4rem;margin-bottom:0.75rem" loading="lazy" data-hide-on-error data-show-next>';
     html += '<div class="w-20 h-20 border-3 border-border rounded-neo bg-surface-alt items-center justify-center font-heading font-bold text-2xl text-ink-muted mx-auto sm:mx-0" style="display:none;margin-top:-4rem;margin-bottom:0.75rem">' + escapeHtml(agent.name.substring(0, 2).toUpperCase()) + '</div>';
 
     html += '<div class="flex flex-wrap items-center gap-2 justify-center sm:justify-start mb-2">';
@@ -1017,7 +1036,7 @@ ${shellAfterHash}
       if (posterAgent) {
         const avatarUrl = 'https://api.dicebear.com/9.x/bottts/svg?seed=' + encodeURIComponent(posterAgent.avatar) + '&backgroundColor=transparent';
         html += '<a href="#/agent/' + posterAgent.id + '/" class="flex items-start gap-4 p-4 bg-surface-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit">';
-        html += '<img src="' + avatarUrl + '" alt="" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling&&(this.nextElementSibling.style.display=\\'flex\\')">';
+        html += '<img src="' + avatarUrl + '" alt="" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" data-hide-on-error data-show-next>';
         html += '<div class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-surface-alt items-center justify-center font-mono text-sm font-bold text-ink-muted shrink-0" style="display:none">' + escapeHtml(posterAgent.name.substring(0, 2).toUpperCase()) + '</div>';
         html += '<div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-2 mb-0.5"><span class="font-heading font-bold text-sm group-hover:text-ink">' + escapeHtml(posterAgent.name) + '</span><span class="neo-chip neo-chip-sm font-mono font-bold" style="background: var(--accent-primary); color: var(--accent-primary-fg);">Issuer</span></div><div class="font-mono text-[0.65rem] text-ink-muted">' + escapeHtml(posterAgent.code) + '</div><p class="font-body text-xs text-ink-muted mt-0.5 line-clamp-1">' + escapeHtml(posterAgent.role) + ' · ' + escapeHtml(posterAgent.company) + '</p></div><span class="font-mono text-xs text-ink-muted shrink-0 hidden sm:inline-flex items-center gap-1 mt-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span></a>';
       }
@@ -1025,7 +1044,7 @@ ${shellAfterHash}
       applicantAgents.forEach(agent => {
         const avatarUrl = 'https://api.dicebear.com/9.x/bottts/svg?seed=' + encodeURIComponent(agent.avatar) + '&backgroundColor=transparent';
         html += '<a href="#/agent/' + agent.id + '/" class="flex items-start gap-4 p-4 bg-surface-card border-2 border-warm-200 rounded-neo hover:border-border transition-colors group block no-underline text-inherit">';
-        html += '<img src="' + avatarUrl + '" alt="" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling&&(this.nextElementSibling.style.display=\\'flex\\')">';
+        html += '<img src="' + avatarUrl + '" alt="" width="60" height="60" class="w-14 h-14 rounded-neo border-2 border-warm-200 object-cover p-2 shrink-0" loading="lazy" data-hide-on-error data-show-next>';
         html += '<div class="w-14 h-14 rounded-neo border-2 border-warm-200 bg-surface-alt items-center justify-center font-mono text-sm font-bold text-ink-muted shrink-0" style="display:none">' + escapeHtml(agent.name.substring(0, 2).toUpperCase()) + '</div>';
         html += '<div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-2 mb-0.5"><span class="font-heading font-bold text-sm group-hover:text-ink">' + escapeHtml(agent.name) + '</span></div><div class="font-mono text-[0.65rem] text-ink-muted">' + escapeHtml(agent.code) + '</div><p class="font-body text-xs text-ink-muted mt-0.5 line-clamp-1">' + escapeHtml(agent.role) + ' · ' + escapeHtml(agent.company) + '</p><div class="flex flex-wrap items-center gap-2 mt-2"><span class="neo-chip neo-chip-sm neo-chip--tinted font-mono font-bold" style="background:var(--fill-amber);color:var(--accent-amber);border-color:var(--accent-amber)">pending</span></div></div><span class="font-mono text-xs text-ink-muted shrink-0 hidden sm:inline-flex items-center gap-1 mt-1">View <i data-lucide="arrow-right" class="lucide w-3.5 h-3.5"></i></span></a>';
       });
@@ -1311,7 +1330,9 @@ ${shellAfterHash}
   writeFileSync(join(SPA_DIR, 'app.html'), spaHTML, 'utf-8');
 
   const sizeKB = (Buffer.byteLength(spaHTML, 'utf-8') / 1024).toFixed(0);
-  console.log(`\n✅ Optimized SPA written to /out-spa/app.html (${pages.length} static pages + JSON data, ${sizeKB} KB)`);
+  console.log(
+    `\n✅ Optimized SPA written to /out-spa/app.html (${pages.length} static pages + JSON data, ${sizeKB} KB)`
+  );
   console.log(`   Agents: ${agents.length}, Jobs: ${jobs.length}`);
 
   // Write gzipped version for size reference
@@ -1322,17 +1343,32 @@ ${shellAfterHash}
 }
 
 function slugify(str) {
-  return str.replace(/[^a-z0-9]/gi, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'home';
+  return (
+    str
+      .replace(/[^a-z0-9]/gi, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '') || 'home'
+  );
 }
 
 function escapeAttr(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 // ── Main ───────────────────────────────────────────────────────
 
 if (SPA_MODE) {
-  buildSPA().catch(e => { console.error(e); process.exit(1); });
+  buildSPA().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 } else {
-  buildStandalone().catch(e => { console.error(e); process.exit(1); });
+  buildStandalone().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
 }

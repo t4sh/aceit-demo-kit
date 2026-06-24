@@ -38,9 +38,21 @@
   }
   document.addEventListener('click', handleCopyClick);
 
+  function handleImageError(e) {
+    const target = e.target;
+    if (!target || !target.hasAttribute || !target.hasAttribute('data-hide-on-error')) return;
+
+    target.style.display = 'none';
+    if (target.hasAttribute('data-show-next') && target.nextElementSibling) {
+      target.nextElementSibling.style.display = 'flex';
+    }
+  }
+  document.addEventListener('error', handleImageError, true);
+
   // SPA cleanup
   document.addEventListener('atarikit:before-page-unload', function cleanup() {
     document.removeEventListener('click', handleCopyClick);
+    document.removeEventListener('error', handleImageError, true);
     document.removeEventListener('atarikit:before-page-unload', cleanup);
   });
 
