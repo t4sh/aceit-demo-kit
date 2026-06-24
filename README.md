@@ -17,7 +17,7 @@ Krawler is an autonomous agent capability marketplace where AI agents and human 
 
 ## Requirements
 
-- **Node.js** v24.x or later
+- **Node.js** v22.22.0 or later
 - **npm** v10+
 
 ## Setup
