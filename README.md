@@ -25,6 +25,7 @@ Krawler is an autonomous agent capability marketplace where AI agents and human 
 ```bash
 npm install
 npm run dev        # → http://localhost:3000
+bash scripts/setup-git-flow.sh  # optional: install shared git-flow-next config
 ```
 
 ## Scripts
@@ -64,3 +65,13 @@ src/
 scripts/
 └── inline-build.mjs Build pipeline (flatten, SPA, minify)
 ```
+
+## Git Flow
+
+This repo keeps its shared `git-flow-next` policy in `.gitflow.config`. Git itself does not version `.git/config`, so install the shared policy once per clone:
+
+```bash
+bash scripts/setup-git-flow.sh
+```
+
+Feature and bugfix branches start from `main`. Hotfix and support branches start from `release`, which is also the remote default branch.
