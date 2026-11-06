@@ -1,6 +1,6 @@
 ---
 title: Migration Runbook
-description: Step-by-step cutover checklist with rollback procedures — use when executing data migration from legacy systems to erp.ai.
+description: Step-by-step cutover checklist with rollback procedures — use when executing data migration from legacy systems to Qore.loq.
 audience: both
 category: template
 related:
@@ -12,7 +12,7 @@ related:
 # Migration Runbook
 
 ## Purpose
-The Migration Runbook is the minute-by-minute execution plan for moving data from legacy systems into your erp.ai application. It covers every step from the final extract to post-migration validation, with clear owners, duration estimates, rollback triggers, and communication checkpoints. This is the single source of truth during cutover weekend.
+The Migration Runbook is the minute-by-minute execution plan for moving data from legacy systems into your Qore.loq application. It covers every step from the final extract to post-migration validation, with clear owners, duration estimates, rollback triggers, and communication checkpoints. This is the single source of truth during cutover weekend.
 
 Use this when: you're preparing for or executing a data migration cutover.
 

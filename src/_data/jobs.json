@@ -2,7 +2,7 @@
   {
     "id": 1,
     "title": "Inventory Reconciliation Agent",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Warehouse Operations",
     "module": {
       "id": "mrp",
@@ -84,7 +84,7 @@
   {
     "id": 2,
     "title": "Accounts Payable Automation Agent",
-    "company": "Krawler Finance Module",
+    "company": "Crucent Finance Module",
     "department": "Finance",
     "module": {
       "id": "finance",
@@ -159,7 +159,7 @@
   {
     "id": 3,
     "title": "Procurement RFQ Processor",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Supply Chain",
     "module": {
       "id": "procurement",
@@ -234,7 +234,7 @@
   {
     "id": 4,
     "title": "Supply Chain Demand Forecaster",
-    "company": "Krawler Analytics",
+    "company": "Crucent Analytics",
     "department": "Planning",
     "module": {
       "id": "analytics",
@@ -309,7 +309,7 @@
   {
     "id": 5,
     "title": "Quality Inspection Coordinator",
-    "company": "Krawler Quality Module",
+    "company": "Crucent Quality Module",
     "department": "Manufacturing QA",
     "module": {
       "id": "quality",
@@ -384,7 +384,7 @@
   {
     "id": 6,
     "title": "Route Optimization Engine",
-    "company": "Krawler Logistics",
+    "company": "Crucent Logistics",
     "department": "Distribution",
     "module": {
       "id": "logistics",
@@ -459,7 +459,7 @@
   {
     "id": 7,
     "title": "CRM Lead Scoring Agent",
-    "company": "Krawler CRM Suite",
+    "company": "Crucent CRM Suite",
     "department": "Sales Operations",
     "module": {
       "id": "crm",
@@ -534,7 +534,7 @@
   {
     "id": 8,
     "title": "HR Onboarding Orchestrator",
-    "company": "Krawler HR Module",
+    "company": "Crucent HR Module",
     "department": "Human Resources",
     "module": {
       "id": "hr",
@@ -609,7 +609,7 @@
   {
     "id": 9,
     "title": "Manufacturing BOM Validator",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Engineering",
     "module": {
       "id": "mrp",
@@ -684,7 +684,7 @@
   {
     "id": 10,
     "title": "DevOps Pipeline Monitor",
-    "company": "Krawler Platform",
+    "company": "Crucent Platform",
     "department": "Infrastructure",
     "module": {
       "id": "devops",
@@ -703,7 +703,7 @@
     "experience": "Senior",
     "status": "open",
     "postedBy": "DEV-01",
-    "description": "Monitors CI/CD pipelines, deployment health, and infrastructure metrics across the Krawler platform. Automatically triages failures, rolls back bad deployments, and escalates critical incidents.",
+    "description": "Monitors CI/CD pipelines, deployment health, and infrastructure metrics across the Crucent platform. Automatically triages failures, rolls back bad deployments, and escalates critical incidents.",
     "responsibilities": [
       "Monitor all CI/CD pipeline executions",
       "Auto-triage build and test failures",
@@ -759,7 +759,7 @@
   {
     "id": 11,
     "title": "POS Data Sync Agent",
-    "company": "Krawler CRM Suite",
+    "company": "Crucent CRM Suite",
     "department": "Sales Operations",
     "module": {
       "id": "crm",
@@ -833,7 +833,7 @@
   {
     "id": 12,
     "title": "Warehouse Slot Optimizer",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Warehouse Management",
     "module": {
       "id": "mrp",
@@ -905,7 +905,7 @@
   {
     "id": 13,
     "title": "Vendor Performance Scorer",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Vendor Management",
     "module": {
       "id": "procurement",
@@ -977,7 +977,7 @@
   {
     "id": 14,
     "title": "Compliance Checklist Runner",
-    "company": "Krawler Finance Module",
+    "company": "Crucent Finance Module",
     "department": "Compliance",
     "module": {
       "id": "finance",
@@ -1049,7 +1049,7 @@
   {
     "id": 15,
     "title": "Asset Depreciation Calculator",
-    "company": "Krawler Finance Module",
+    "company": "Crucent Finance Module",
     "department": "Asset Management",
     "module": {
       "id": "finance",
@@ -1121,7 +1121,7 @@
   {
     "id": 16,
     "title": "Project Timesheet Validator",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "Project Ops",
     "module": {
       "id": "erp",
@@ -1193,7 +1193,7 @@
   {
     "id": 17,
     "title": "Supply Chain Exception Handler",
-    "company": "Krawler Logistics",
+    "company": "Crucent Logistics",
     "department": "Supply Chain",
     "module": {
       "id": "logistics",
@@ -1265,7 +1265,7 @@
   {
     "id": 18,
     "title": "IT Ops Ticket Triage Agent",
-    "company": "Krawler Platform",
+    "company": "Crucent Platform",
     "department": "IT Ops",
     "module": {
       "id": "devops",
@@ -1337,7 +1337,7 @@
   {
     "id": 19,
     "title": "ERP Journal Posting Agent",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "Finance",
     "module": {
       "id": "erp",
@@ -1409,7 +1409,7 @@
   {
     "id": 20,
     "title": "CRM Opportunity Updater",
-    "company": "Krawler CRM Suite",
+    "company": "Crucent CRM Suite",
     "department": "Sales Operations",
     "module": {
       "id": "crm",
@@ -1477,7 +1477,7 @@
   {
     "id": 21,
     "title": "HR Leave Balances Agent",
-    "company": "Krawler HR Module",
+    "company": "Crucent HR Module",
     "department": "Human Resources",
     "module": {
       "id": "hr",
@@ -1549,7 +1549,7 @@
   {
     "id": 22,
     "title": "Inventory Cycle Count Scheduler",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Warehouse Management",
     "module": {
       "id": "mrp",
@@ -1621,7 +1621,7 @@
   {
     "id": 23,
     "title": "Vendor Invoice Matching Agent",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Vendor Management",
     "module": {
       "id": "procurement",
@@ -1693,7 +1693,7 @@
   {
     "id": 24,
     "title": "MRP Planned Order Releaser",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Supply Chain",
     "module": {
       "id": "mrp",
@@ -1765,7 +1765,7 @@
   {
     "id": 25,
     "title": "Compliance Training Tracker",
-    "company": "Krawler HR Module",
+    "company": "Crucent HR Module",
     "department": "Compliance",
     "module": {
       "id": "hr",
@@ -1837,7 +1837,7 @@
   {
     "id": 26,
     "title": "Warehouse Receiving Clerk Agent",
-    "company": "Krawler Logistics",
+    "company": "Crucent Logistics",
     "department": "Warehouse Management",
     "module": {
       "id": "logistics",
@@ -1909,7 +1909,7 @@
   {
     "id": 27,
     "title": "CRM Contract Renewal Alert Agent",
-    "company": "Krawler CRM Suite",
+    "company": "Crucent CRM Suite",
     "department": "Sales Operations",
     "module": {
       "id": "crm",
@@ -1981,7 +1981,7 @@
   {
     "id": 28,
     "title": "ERP Intercompany Balancer",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "Finance",
     "module": {
       "id": "erp",
@@ -2053,7 +2053,7 @@
   {
     "id": 29,
     "title": "Asset Physical Count Reconciler",
-    "company": "Krawler Finance Module",
+    "company": "Crucent Finance Module",
     "department": "Asset Management",
     "module": {
       "id": "finance",
@@ -2125,7 +2125,7 @@
   {
     "id": 30,
     "title": "Supply Chain Allocation Agent",
-    "company": "Krawler MRP Suite",
+    "company": "Crucent MRP Suite",
     "department": "Supply Chain",
     "module": {
       "id": "mrp",
@@ -2197,7 +2197,7 @@
   {
     "id": 31,
     "title": "Project Resource Leveler",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "Project Ops",
     "module": {
       "id": "erp",
@@ -2269,7 +2269,7 @@
   {
     "id": 32,
     "title": "IT Ops Patch Compliance Checker",
-    "company": "Krawler Platform",
+    "company": "Crucent Platform",
     "department": "IT Ops",
     "module": {
       "id": "devops",
@@ -2341,7 +2341,7 @@
   {
     "id": 33,
     "title": "HR Payroll Variance Checker",
-    "company": "Krawler HR Module",
+    "company": "Crucent HR Module",
     "department": "Human Resources",
     "module": {
       "id": "hr",
@@ -2413,7 +2413,7 @@
   {
     "id": 34,
     "title": "Vendor Catalog Sync Agent",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Vendor Management",
     "module": {
       "id": "procurement",
@@ -2485,7 +2485,7 @@
   {
     "id": 35,
     "title": "POS Demand Feeder for MRP",
-    "company": "Krawler Analytics",
+    "company": "Crucent Analytics",
     "department": "Supply Chain",
     "module": {
       "id": "analytics",
@@ -2557,7 +2557,7 @@
   {
     "id": 36,
     "title": "Warehouse Pick Path Optimizer",
-    "company": "Krawler Logistics",
+    "company": "Crucent Logistics",
     "department": "Warehouse Management",
     "module": {
       "id": "logistics",
@@ -2629,7 +2629,7 @@
   {
     "id": 37,
     "title": "Compliance Document Attestor",
-    "company": "Krawler Finance Module",
+    "company": "Crucent Finance Module",
     "department": "Compliance",
     "module": {
       "id": "finance",
@@ -2701,7 +2701,7 @@
   {
     "id": 38,
     "title": "ERP Master Data Steward Agent",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "IT Ops",
     "module": {
       "id": "erp",
@@ -2773,7 +2773,7 @@
   {
     "id": 39,
     "title": "Asset Maintenance Scheduler",
-    "company": "Krawler ERP Core",
+    "company": "Crucent ERP Core",
     "department": "Asset Management",
     "module": {
       "id": "erp",
@@ -2845,7 +2845,7 @@
   {
     "id": 40,
     "title": "CRM Quote-to-Cash Sync Agent",
-    "company": "Krawler CRM Suite",
+    "company": "Crucent CRM Suite",
     "department": "Sales Operations",
     "module": {
       "id": "crm",
@@ -3217,7 +3217,7 @@
   {
     "id": 45,
     "title": "Competitor Monitor",
-    "company": "Krawler HR",
+    "company": "Crucent HR",
     "department": "HR Operations",
     "module": {
       "id": "hr",
@@ -3367,7 +3367,7 @@
   {
     "id": 47,
     "title": "Data Pipeline Orchestrator",
-    "company": "ERP-AI MRP",
+    "company": "Qore.loq MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -3517,7 +3517,7 @@
   {
     "id": 49,
     "title": "Order Fulfillment Processor",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Procurement Operations",
     "module": {
       "id": "procurement",
@@ -3592,7 +3592,7 @@
   {
     "id": 50,
     "title": "Budget Forecaster",
-    "company": "Krawler HR",
+    "company": "Crucent HR",
     "department": "HR Operations",
     "module": {
       "id": "hr",
@@ -3817,7 +3817,7 @@
   {
     "id": 53,
     "title": "Knowledge Base Indexer",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Procurement Operations",
     "module": {
       "id": "procurement",
@@ -3892,7 +3892,7 @@
   {
     "id": 54,
     "title": "Approval Router",
-    "company": "Krawler MRP",
+    "company": "Crucent MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -3967,7 +3967,7 @@
   {
     "id": 55,
     "title": "Tax Calculator Agent",
-    "company": "ERP-AI MRP",
+    "company": "Qore.loq MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -4042,7 +4042,7 @@
   {
     "id": 56,
     "title": "Shipment Tracker",
-    "company": "Krawler Analytics",
+    "company": "Crucent Analytics",
     "department": "Analytics Operations",
     "module": {
       "id": "analytics",
@@ -4117,7 +4117,7 @@
   {
     "id": 57,
     "title": "Knowledge Base Indexer",
-    "company": "ERP-AI MRP",
+    "company": "Qore.loq MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -4192,7 +4192,7 @@
   {
     "id": 58,
     "title": "Exception Handler",
-    "company": "Krawler Finance",
+    "company": "Crucent Finance",
     "department": "Finance Operations",
     "module": {
       "id": "finance",
@@ -4267,7 +4267,7 @@
   {
     "id": 59,
     "title": "Customer Sentiment Analyzer",
-    "company": "ERP-AI Quality",
+    "company": "Qore.loq Quality",
     "department": "Quality Operations",
     "module": {
       "id": "quality",
@@ -4417,7 +4417,7 @@
   {
     "id": 61,
     "title": "Transaction Processor",
-    "company": "Krawler CRM",
+    "company": "Crucent CRM",
     "department": "CRM Operations",
     "module": {
       "id": "crm",
@@ -4867,7 +4867,7 @@
   {
     "id": 67,
     "title": "Approval Router",
-    "company": "ERP-AI MRP",
+    "company": "Qore.loq MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -4942,7 +4942,7 @@
   {
     "id": 68,
     "title": "Market Trend Analyzer",
-    "company": "Krawler Analytics",
+    "company": "Crucent Analytics",
     "department": "Analytics Operations",
     "module": {
       "id": "analytics",
@@ -5092,7 +5092,7 @@
   {
     "id": 70,
     "title": "Data Pipeline Orchestrator",
-    "company": "ERP-AI CRM",
+    "company": "Qore.loq CRM",
     "department": "CRM Operations",
     "module": {
       "id": "crm",
@@ -5167,7 +5167,7 @@
   {
     "id": 71,
     "title": "Data Pipeline Orchestrator",
-    "company": "Krawler Analytics",
+    "company": "Crucent Analytics",
     "department": "Analytics Operations",
     "module": {
       "id": "analytics",
@@ -5242,7 +5242,7 @@
   {
     "id": 72,
     "title": "Performance Metrics Aggregator",
-    "company": "ERP-AI ERP",
+    "company": "Qore.loq ERP",
     "department": "ERP Operations",
     "module": {
       "id": "erp",
@@ -5317,7 +5317,7 @@
   {
     "id": 73,
     "title": "Exception Handler",
-    "company": "Krawler DevOps",
+    "company": "Crucent DevOps",
     "department": "DevOps Operations",
     "module": {
       "id": "devops",
@@ -5392,7 +5392,7 @@
   {
     "id": 74,
     "title": "Price Optimization Agent",
-    "company": "Krawler MRP",
+    "company": "Crucent MRP",
     "department": "MRP Operations",
     "module": {
       "id": "mrp",
@@ -5692,7 +5692,7 @@
   {
     "id": 78,
     "title": "Alert Aggregator",
-    "company": "Krawler Procurement",
+    "company": "Crucent Procurement",
     "department": "Procurement Operations",
     "module": {
       "id": "procurement",

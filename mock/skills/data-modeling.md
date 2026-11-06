@@ -1,6 +1,6 @@
 ---
 title: Data Modeling
-description: Design and structure enterprise data schemas in erp.ai -- use when defining entities, relationships, field types, validation rules, and multi-tenancy patterns for transactional and analytical workloads.
+description: Design and structure enterprise data schemas in Qore.loq -- use when defining entities, relationships, field types, validation rules, and multi-tenancy patterns for transactional and analytical workloads.
 audience: both
 category: skill
 related:
@@ -14,7 +14,7 @@ related:
 
 ## Purpose
 
-Data modeling is the foundation of every enterprise application built on erp.ai. A well-designed schema determines how efficiently the system stores, retrieves, and enforces business rules on operational data. Builders need this skill whenever they are:
+Data modeling is the foundation of every enterprise application built on Qore.loq. A well-designed schema determines how efficiently the system stores, retrieves, and enforces business rules on operational data. Builders need this skill whenever they are:
 
 - Standing up a new module (Finance, HR, Supply Chain, CRM)
 - Extending an existing module with custom entities
@@ -28,7 +28,7 @@ Poor data modeling creates compounding technical debt: bad queries, broken repor
 
 ### Entities and Relationships
 
-An **entity** represents a real-world business object -- a Customer, Invoice, Product, Employee, or General Ledger Account. Each entity becomes a **table** in erp.ai. Tables are created through the UI, the API (`POST /v1/app-builder/table`), or by describing what you need to the AI agent which generates the schema automatically.
+An **entity** represents a real-world business object -- a Customer, Invoice, Product, Employee, or General Ledger Account. Each entity becomes a **table** in Qore.loq. Tables are created through the UI, the API (`POST /v1/app-builder/table`), or by describing what you need to the AI agent which generates the schema automatically.
 
 **Relationships** describe how entities connect:
 
@@ -50,15 +50,15 @@ An **entity** represents a real-world business object -- a Customer, Invoice, Pr
 - Dimension tables hold descriptive attributes (customer name, product category, date hierarchy).
 - Denormalization is intentional here -- it makes aggregation queries fast.
 
-In erp.ai, transactional entities follow 3NF. When analytics views or dashboards are needed, build materialized views or ETL jobs that reshape the data into star schemas.
+In Qore.loq, transactional entities follow 3NF. When analytics views or dashboards are needed, build materialized views or ETL jobs that reshape the data into star schemas.
 
 ### Field Type Selection
 
 Choosing the correct field type prevents data quality issues downstream.
 
-erp.ai supports 39+ column types (the `INPUT_TYPE` enum). Here are the most important mappings:
+Qore.loq supports 39+ column types (the `INPUT_TYPE` enum). Here are the most important mappings:
 
-| Business Need | Column Type in erp.ai | Why |
+| Business Need | Column Type in Qore.loq | Why |
 |---|---|---|
 | Free-form text (name, description) | `text` / `long_text` | Use `text` for short values, `long_text` for multi-line content. |
 | Fixed list of options (status, priority) | `select` | Enforces valid values at the column level. Configurable options list. |
@@ -88,7 +88,7 @@ Validation rules enforce data integrity beyond type constraints:
 - **Range rules**: Numeric min/max, date ranges (end date >= start date).
 - **Cross-field rules**: "If `payment_method` = 'credit_card', then `card_number` is required." Implemented as conditional validation.
 - **Uniqueness constraints**: Natural keys (e.g., `employee_number` must be unique per tenant). Compound uniqueness (e.g., `(company_id, account_code)` is unique).
-- **Referential integrity**: Foreign keys must point to existing records. erp.ai enforces this automatically on `reference` fields.
+- **Referential integrity**: Foreign keys must point to existing records. Qore.loq enforces this automatically on `reference` fields.
 
 ### Soft Deletes vs Hard Deletes
 
@@ -99,11 +99,11 @@ Validation rules enforce data integrity beyond type constraints:
 
 Hard deletes are appropriate only for: temporary/draft records, PII erasure under GDPR (after the soft-deleted record has been archived), and staging/import tables.
 
-When using soft deletes, every query must include a `WHERE is_deleted = false` filter. erp.ai's query builder handles this automatically when soft delete is enabled on an entity.
+When using soft deletes, every query must include a `WHERE is_deleted = false` filter. Qore.loq's query builder handles this automatically when soft delete is enabled on an entity.
 
 ### Audit Fields
 
-Every entity in an enterprise system should carry these audit fields, added automatically by erp.ai:
+Every entity in an enterprise system should carry these audit fields, added automatically by Qore.loq:
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -123,11 +123,11 @@ Enterprise SaaS applications must isolate data between tenants (companies, organ
 
 | Pattern | How It Works | When to Use |
 |---|---|---|
-| **Shared database, shared schema** | Every table has a `tenant_id` column. All queries filter by tenant. | Default for erp.ai. Lowest cost. Works for most SaaS apps. |
+| **Shared database, shared schema** | Every table has a `tenant_id` column. All queries filter by tenant. | Default for Qore.loq. Lowest cost. Works for most SaaS apps. |
 | **Shared database, separate schemas** | Each tenant gets its own database schema (namespace). | When tenants need different custom fields or entity structures. |
 | **Separate databases** | Each tenant gets its own database instance. | Regulated industries (banking, healthcare) or very large tenants. |
 
-In the shared-schema model, `tenant_id` is part of every unique constraint, every index, and every foreign key. erp.ai injects tenant filtering automatically via row-level security policies.
+In the shared-schema model, `tenant_id` is part of every unique constraint, every index, and every foreign key. Qore.loq injects tenant filtering automatically via row-level security policies.
 
 ### Polymorphic Associations
 
@@ -139,15 +139,15 @@ Implementation options:
 - **Junction tables**: Create `task_comments`, `order_comments`, `ticket_comments` junction tables. Verbose but fully enforces integrity.
 - **Shared parent entity**: Create an abstract `Commentable` entity that `Task`, `SalesOrder`, and `SupportTicket` extend. The `Comment` table references `Commentable`.
 
-In erp.ai, prefer the shared parent entity pattern when the polymorphic behavior is a core design element. Use junction tables for lighter-weight associations. Avoid polymorphic columns unless flexibility outweighs integrity -- they make joins harder and prevent foreign key constraints.
+In Qore.loq, prefer the shared parent entity pattern when the polymorphic behavior is a core design element. Use junction tables for lighter-weight associations. Avoid polymorphic columns unless flexibility outweighs integrity -- they make joins harder and prevent foreign key constraints.
 
 ### Flexibility vs Structure: EAV and JSON Columns
 
 The tension between **strict schemas** (fixed columns, strong types) and **flexible schemas** (user-defined fields, dynamic attributes) is central to enterprise app design.
 
-- **Entity-Attribute-Value (EAV)**: A meta-table with columns `(entity_id, attribute_name, attribute_value)`. Infinitely flexible. Terrible for queries, reporting, indexing, and validation. Avoid in erp.ai unless building a truly generic platform-of-platforms.
+- **Entity-Attribute-Value (EAV)**: A meta-table with columns `(entity_id, attribute_name, attribute_value)`. Infinitely flexible. Terrible for queries, reporting, indexing, and validation. Avoid in Qore.loq unless building a truly generic platform-of-platforms.
 - **JSON columns**: Store a JSON blob for custom/overflow attributes. Better than EAV (data stays on the row), but still hard to index, validate, or report on.
-- **Custom columns**: erp.ai's recommended approach. Builders add columns through the table editor or API (`POST /v1/app-builder/column`). erp.ai supports 39+ typed column types including `formula`, `rollup`, `ai_column`, `auto_fill`, and `json`, preserving schema-level type safety while allowing per-app customization.
+- **Custom columns**: Qore.loq's recommended approach. Builders add columns through the table editor or API (`POST /v1/app-builder/column`). Qore.loq supports 39+ typed column types including `formula`, `rollup`, `ai_column`, `auto_fill`, and `json`, preserving schema-level type safety while allowing per-app customization.
 
 **Rule of thumb**: Use strict schema for any field that appears in queries, reports, integrations, or business rules. Reserve JSON/custom fields for truly ad-hoc, user-managed data.
 
@@ -158,7 +158,7 @@ The tension between **strict schemas** (fixed columns, strong types) and **flexi
 - Interview business stakeholders to identify the entities they work with daily.
 - Collect sample documents: invoices, purchase orders, employee records, reports.
 - Identify the master data (slowly changing reference data) vs transactional data (high-volume event records).
-- **Tool**: erp.ai's Requirements Workspace for capturing entity lists and business rules.
+- **Tool**: Qore.loq's Requirements Workspace for capturing entity lists and business rules.
 - **Watch out for**: Stakeholders describing reports as if they are entities. A "Sales Summary" is a view, not a table.
 - **Output**: Entity inventory with preliminary field lists.
 
@@ -167,7 +167,7 @@ The tension between **strict schemas** (fixed columns, strong types) and **flexi
 - Draw an Entity-Relationship Diagram (ERD) with entities, attributes, and relationships.
 - Identify cardinalities (1:1, 1:N, M:N).
 - Mark mandatory vs optional relationships.
-- **Tool**: erp.ai's Visual Schema Designer or an external tool (draw.io, Lucidchart) for initial sketching.
+- **Tool**: Qore.loq's Visual Schema Designer or an external tool (draw.io, Lucidchart) for initial sketching.
 - **Watch out for**: Circular dependencies (A references B references C references A). These create insert-order problems. Break cycles with nullable foreign keys or deferred constraints.
 - **Output**: Conceptual ERD document.
 
@@ -179,16 +179,16 @@ The tension between **strict schemas** (fixed columns, strong types) and **flexi
 - Add audit fields.
 - Define validation rules.
 - Configure soft delete behavior.
-- **Tool**: erp.ai's Entity Builder -- define each entity, its fields, types, constraints, and relationships.
+- **Tool**: Qore.loq's Entity Builder -- define each entity, its fields, types, constraints, and relationships.
 - **Watch out for**: Over-normalization. If a lookup table has only `id` and `name` and never changes, consider using an enum instead.
-- **Output**: Fully specified logical schema in erp.ai.
+- **Output**: Fully specified logical schema in Qore.loq.
 
 ### 4. Handle Multi-Tenancy and Security
 
-- Add `tenant_id` to all entities (erp.ai does this automatically in shared-schema mode).
+- Add `tenant_id` to all entities (Qore.loq does this automatically in shared-schema mode).
 - Define which fields are sensitive (PII, financial) for field-level encryption.
 - Map entities to security roles: who can Create, Read, Update, Delete each entity.
-- **Tool**: erp.ai's Security Configuration panel.
+- **Tool**: Qore.loq's Security Configuration panel.
 - **Watch out for**: Forgetting to apply tenant filters to M:N junction tables. Data leaks happen at the joins.
 - **Output**: Security annotation on each entity.
 
@@ -197,7 +197,7 @@ The tension between **strict schemas** (fixed columns, strong types) and **flexi
 - Identify key metrics and KPIs the business needs.
 - Build star-schema views on top of the transactional model: fact tables for measures, dimension tables for slicing.
 - Create materialized views or scheduled ETL for performance.
-- **Tool**: erp.ai's Analytics Designer.
+- **Tool**: Qore.loq's Analytics Designer.
 - **Watch out for**: Putting aggregation logic in the transactional schema. Keep OLTP and OLAP concerns separate.
 - **Output**: Analytics schema or view definitions.
 
@@ -206,7 +206,7 @@ The tension between **strict schemas** (fixed columns, strong types) and **flexi
 - Generate sample data and test: Can all business scenarios be represented?
 - Test edge cases: What happens when a Customer is deleted but has open Orders? What if a Product belongs to zero Categories?
 - Run the schema through integration review: Can external systems map to these entities?
-- **Tool**: erp.ai's Data Simulator and Integration Previewer.
+- **Tool**: Qore.loq's Data Simulator and Integration Previewer.
 - **Watch out for**: Designing only for current requirements. Leave room for known future needs without over-engineering.
 - **Output**: Validated, tested schema ready for development.
 
@@ -273,7 +273,7 @@ Products with variants (size, color, configuration):
 - **Stringly Typed Data**: Storing dates as strings, numbers as strings, booleans as "Y"/"N" strings. Use proper types.
 - **Copy-Paste Denormalization**: Duplicating customer name on every order line "for convenience." Use joins.
 - **Premature JSON**: Throwing structured data into a JSON column because "we might need flexibility." Define the schema first; add JSON escape hatches only for genuinely dynamic data.
-- **Missing Indexes**: Every foreign key, every field used in WHERE clauses, and every field used in ORDER BY should have an index. erp.ai auto-indexes reference fields, but custom query patterns may need manual indexes.
+- **Missing Indexes**: Every foreign key, every field used in WHERE clauses, and every field used in ORDER BY should have an index. Qore.loq auto-indexes reference fields, but custom query patterns may need manual indexes.
 - **Ignoring Temporal Data**: Business data changes over time. A product price today is not the same as the price when the order was placed. Snapshot temporal values (order line captures `unit_price_at_time_of_order`) or use history tables.
 
 ## Checklist

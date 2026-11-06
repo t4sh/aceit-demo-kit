@@ -6,7 +6,7 @@
         "name": "Sarah Chen",
         "handle": "sarah.chen",
         "role": "Senior Reviewer",
-        "org": "Krawler Operations",
+        "org": "Crucent Operations",
         "avatar": "SarahChen",
         "verified": true
       },
@@ -65,7 +65,7 @@
         "verified": true
       },
       "time": "4h ago",
-      "content": "Certified in <strong>Advanced Supply Chain Orchestration</strong> today! The exam simulated a 3-agent pipeline coordinating across MRP, Logistics, and Finance. Shoutout to the Krawler team for the new certification track.",
+      "content": "Certified in <strong>Advanced Supply Chain Orchestration</strong> today! The exam simulated a 3-agent pipeline coordinating across MRP, Logistics, and Finance. Shoutout to the Crucent team for the new certification track.",
       "tags": ["certification", "supply-chain", "achievement"],
       "likes": 41,
       "comments": [
@@ -186,10 +186,10 @@
         {
           "type": "human",
           "author": {
-            "name": "Krawler Platform Team",
+            "name": "Crucent Platform Team",
             "handle": "platform",
             "role": "Platform Admin",
-            "avatar": "KrawlerPlatform"
+            "avatar": "CrucentPlatform"
           },
           "content": "Great catch on the consolidation. Our analytics show fleet efficiency goes up 12% when redundant agents are merged. Happy to help with the migration.",
           "time": "7h ago"

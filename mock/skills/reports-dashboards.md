@@ -20,7 +20,7 @@ Enterprise applications are only as valuable as the decisions they enable. Repor
 
 Use this skill when a builder needs to:
 - Define KPIs and metrics for a business process
-- Build operational or analytical reports inside erp.ai
+- Build operational or analytical reports inside Qore.loq
 - Design interactive dashboards with drill-down capabilities
 - Configure scheduled report distribution
 - Implement role-based data filtering on report outputs
@@ -51,9 +51,9 @@ Use this skill when a builder needs to:
 - **Live query**: Runs directly against the transactional database. Best for operational reports on small-to-medium datasets. Risk: heavy reports can degrade application performance for all users.
 - **Materialized view**: A pre-computed query result stored as a table and refreshed on a schedule. Balances freshness with performance. Ideal for analytical reports that tolerate 15-minute to 1-hour staleness.
 - **Data warehouse / read replica**: A separate database optimized for analytical queries (star schema, columnar storage). Required when report volumes or complexity would impact transactional performance. Introduces ETL latency (typically minutes to hours).
-- **Embedded BI**: A third-party analytics engine (e.g., embedded Metabase, Looker, Power BI) rendered inside the erp.ai interface via custom pages. Use when requirements exceed native reporting capabilities (complex visualizations, statistical functions, self-service exploration).
+- **Embedded BI**: A third-party analytics engine (e.g., embedded Metabase, Looker, Power BI) rendered inside the Qore.loq interface via custom pages. Use when requirements exceed native reporting capabilities (complex visualizations, statistical functions, self-service exploration).
 
-erp.ai's native reporting stack includes:
+Qore.loq's native reporting stack includes:
 - **Reports** (`/v1/app-builder/report`): Aggregation-based reports with configurable filters, grouping, and export to CSV/XLSX.
 - **Dashboards**: Chart widgets (bar, line, pie, stat cards) with real-time WebSocket updates and drill-down to underlying records.
 - **Table views**: The 6 view modes (tabular, kanban, calendar, gallery, timeline, map) with saved filters, grouping, and aggregation act as lightweight operational reports.
@@ -103,7 +103,7 @@ erp.ai's native reporting stack includes:
 - Apply formatting: conditional highlighting (red/amber/green), number formatting (currency, percentage, decimal places), column width.
 - Implement row-level security predicates so the same report definition serves multiple roles with different data scopes.
 - **Watch out for**: NULL handling in aggregations. A SUM that ignores NULLs vs. one that treats them as zero produces different results. Document the behavior.
-- **Output**: Working report definitions in erp.ai with test results showing correct output across roles.
+- **Output**: Working report definitions in Qore.loq with test results showing correct output across roles.
 
 ### 4. Design Dashboards
 

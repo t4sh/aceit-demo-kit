@@ -1,4 +1,4 @@
-# Claude Instructions — Atarikit
+# Claude Instructions — Aceit Demo Kit
 
 **Read `AGENTS.md` first.** It contains the complete project context, structure,
 rules, and conventions shared across all AI tools.

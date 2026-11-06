@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'krawler-auth';
+  const STORAGE_KEY = 'crucent-auth';
 
   let dropdownElement = null;
   let badgeElement = null;

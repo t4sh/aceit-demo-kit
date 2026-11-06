@@ -43,7 +43,7 @@ Use this skill when a builder needs to:
 **N+1 query detection:**
 - The N+1 problem: a query fetches N parent records, then executes 1 additional query per parent to fetch related child records. Result: 1 + N database round trips instead of 1 or 2.
 - Example: fetching 100 purchase orders, then issuing 100 separate queries to fetch the line items for each PO.
-- Solution: use eager loading (JOIN or IN-clause) to fetch parents and children in 1-2 queries. In erp.ai, this often means configuring the entity relationship to eager-load related records or using a list view that fetches related data in bulk.
+- Solution: use eager loading (JOIN or IN-clause) to fetch parents and children in 1-2 queries. In Qore.loq, this often means configuring the entity relationship to eager-load related records or using a list view that fetches related data in bulk.
 - Detection: monitor for query patterns where the same query template is executed hundreds of times in a single page load. APM tools highlight N+1 patterns automatically.
 
 ### Caching Layers
@@ -105,7 +105,7 @@ Use this skill when a builder needs to:
 
 - Move long-running or non-urgent operations out of the user's request cycle and into a background queue. The user's request completes immediately with a "processing" status; the background worker handles the heavy lifting asynchronously.
 - **Common candidates for background processing**: Report generation, email sending, data export, bulk operations (mass update, mass delete), integration sync jobs, document generation (PDF invoices, statements).
-- **Queue design**: Use a persistent queue (Redis, RabbitMQ, SQS, or erp.ai's built-in job scheduler) so that jobs survive application restarts. Implement retry logic with exponential backoff for transient failures. Set a maximum retry count to prevent infinite loops.
+- **Queue design**: Use a persistent queue (Redis, RabbitMQ, SQS, or Qore.loq's built-in job scheduler) so that jobs survive application restarts. Implement retry logic with exponential backoff for transient failures. Set a maximum retry count to prevent infinite loops.
 - **Priority queues**: Not all background jobs are equal. User-initiated exports should complete in minutes; nightly ETL can take hours. Use priority levels to ensure time-sensitive jobs execute first.
 - **Dead letter queue**: A holding area for jobs that have failed all retry attempts. Monitor the dead letter queue daily; items there represent work that is not getting done.
 

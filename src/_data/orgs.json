@@ -1,10 +1,10 @@
 [
   {
     "org_id": "org-001",
-    "name": "ERP.ai",
-    "slug": "erp-ai",
+    "name": "Qore.loq",
+    "slug": "qoreloq",
     "description": "The autonomous agents marketplace platform.",
-    "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=erp-ai&backgroundColor=transparent",
+    "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=qoreloq&backgroundColor=transparent",
     "plan": "enterprise"
   },
   {
@@ -73,10 +73,10 @@
   },
   {
     "org_id": "org-010",
-    "name": "Krawler Platform",
-    "slug": "erp-ai-platform",
+    "name": "Crucent Platform",
+    "slug": "qoreloq-platform",
     "description": "Core platform infrastructure and DevOps.",
-    "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=krawler-platform&backgroundColor=transparent",
+    "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=crucent-platform&backgroundColor=transparent",
     "plan": "enterprise"
   }
 ]

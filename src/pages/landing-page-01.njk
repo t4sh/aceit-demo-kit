@@ -1,13 +1,46 @@
 ---
 layout: layouts/base.njk
 title: "SDStack — The Enterprise Builder's Skill Stack"
-description: "SDStack is the structured knowledge layer for building production-grade enterprise SaaS applications on erp.ai. Six expert roles, ten builder skills, six domain playbooks, four delivery templates."
-permalink: /sdstack/
-favicon: /assets/images/erp-ai/erp-ai-symbol.svg
+description: 'SDStack is the structured knowledge layer for building production-grade enterprise SaaS applications on Qore.loq. Six expert roles, ten builder skills, six domain playbooks, four delivery templates.'
+permalink: /qorelog/
 ---
 
+{# Placeholder logo. Inline so currentColor follows light and dark mode. #}
+{% set logoSymbol %}
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 44 45"
+    class="h-8 w-8 flex-shrink-0"
+    aria-hidden="true"
+  >
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M17.6364 22.3587C17.6364 19.9486 19.59 17.995 22 17.995V15.0859C17.9834 15.0859 14.7273 18.3421 14.7273 22.3587C14.7273 26.3752 17.9834 29.6314 22 29.6314V26.7223C19.59 26.7223 17.6364 24.7687 17.6364 22.3587Z"
+      fill="currentColor"
+    />
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M13.277 22.358C13.277 17.5381 17.1843 13.6308 22.0043 13.6308V10.7217C15.5776 10.7217 10.3679 15.9315 10.3679 22.358C10.3679 28.7847 15.5776 33.9944 22.0043 33.9944C28.4309 33.9944 33.6406 28.7847 33.6406 22.358H30.7315C30.7315 27.178 26.8242 31.0853 22.0043 31.0853C17.1843 31.0853 13.277 27.178 13.277 22.358Z"
+      fill="currentColor"
+    />
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M8.90909 22.3584C8.90909 15.1285 14.77 9.26749 22 9.26749V6.3584C13.1635 6.3584 6 13.5218 6 22.3584C6 31.1949 13.1635 38.3584 22 38.3584C30.8366 38.3584 38 31.1949 38 22.3584C38 19.4672 37.2318 16.7509 35.8874 14.4074L33.364 15.8549C34.4624 17.7696 35.0909 19.9884 35.0909 22.3584C35.0909 29.5884 29.2299 35.4493 22 35.4493C14.77 35.4493 8.90909 29.5884 8.90909 22.3584Z"
+      fill="currentColor"
+    />
+    <path
+      d="M22 29.6311C26.0172 29.6311 29.2738 26.3745 29.2738 22.3573C29.2738 18.3401 26.0172 15.0835 22 15.0835V29.6311Z"
+      fill="currentColor"
+    />
+  </svg>
+{% endset %}
+
 {# ════════════════════════════════════════════════════════════════
-   LANDING-PAGE-01 — SDStack for erp.ai
+   LANDING-PAGE-01 — SDStack for Qore.loq
    Enterprise App Builder's Skill Stack
 
    Sections:
@@ -23,8 +56,7 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
    10. CTA (cta-02 pattern)
    ════════════════════════════════════════════════════════════════ #}
 
-
-{# ── CUSTOM NAV — erp.ai landing page nav ────────────────────── #}
+{# ── CUSTOM NAV — Qore.loq landing page nav ────────────────────── #}
 <nav
   id="main-nav"
   aria-label="Main navigation"
@@ -33,19 +65,47 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 >
   <div class="container mx-auto px-6 h-full flex items-center justify-between">
     {# Logo — inline SVG so currentColor inherits for dark/light mode #}
-    <a href="#hero" class="flex items-center gap-2 no-underline flex-shrink-0 font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-500" aria-label="erp.ai home">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 763 200" class="h-5 w-auto" aria-hidden="true">
-        <path fill="currentColor" d="M55.791 149.146c-1.228 0-2.4-.48-3.274-1.355a4.645 4.645 0 0 1-1.355-3.274V55.484c0-1.228.494-2.4 1.355-3.275a4.672 4.672 0 0 1 3.274-1.355h128.525a2.554 2.554 0 0 1 2.555 2.555v18.645a2.552 2.552 0 0 1-2.555 2.541H81.805c-3.77 0-6.762 3.09-6.762 6.775v6.76h97.981a2.555 2.555 0 0 1 2.556 2.555v18.645a2.55 2.55 0 0 1-2.556 2.54h-97.98v6.776c0 3.656 3.005 6.633 6.76 6.633h102.512a2.554 2.554 0 0 1 2.555 2.555v18.772a2.55 2.55 0 0 1-2.555 2.54H55.791Zm280.723-58.461c0 12.605-7.524 23.387-18.448 27.946l17.628 26.564c.509.776.566 1.778.114 2.61a2.516 2.516 0 0 1-2.245 1.341h-22.356a2.569 2.569 0 0 1-2.132-1.129l-17.882-26.831h-66.381v25.42a2.538 2.538 0 0 1-2.54 2.54h-18.645a2.547 2.547 0 0 1-2.54-2.54V53.409a2.55 2.55 0 0 1 2.54-2.555H306.14c16.852 0 30.374 13.663 30.374 30.516v9.315Zm-23.599 0v-9.316c0-3.684-3.106-6.774-6.775-6.774h-81.328s0 22.864.014 22.864h81.314c3.669 0 6.775-3.006 6.775-6.774Zm141.867-39.831c16.711 0 30.516 13.663 30.516 30.516v9.315c0 16.852-13.805 30.501-30.516 30.501h-81.314v25.42a2.55 2.55 0 0 1-2.554 2.54h-18.631a2.551 2.551 0 0 1-2.555-2.54V53.409a2.555 2.555 0 0 1 2.555-2.555h102.499Zm6.775 39.831v-9.316c0-3.684-3.092-6.774-6.775-6.774h-81.314V97.46h81.314c3.683 0 6.775-3.006 6.775-6.774Zm66.507-13.035c12.339 0 22.358 10.019 22.358 22.359 0 12.322-10.019 22.342-22.358 22.342-12.34 0-22.358-10.02-22.358-22.342 0-12.34 10.018-22.359 22.358-22.359Zm8.605-22.21c.016 5.296-4.273 9.602-9.57 9.618-5.297.016-9.619-4.274-9.635-9.57l-.039-23.261c-.012-7.198-5.849-13.025-13.045-13.025-75.015 0-396.948.13-472.092.13a13.077 13.077 0 0 0-13.074 13.073V167.83c0 7.179 5.82 12.998 12.998 12.998 74.99 0 397.37-.13 472.24-.13a12.95 12.95 0 0 0 12.95-12.952l-.002-24.143c0-5.297 4.289-9.603 9.602-9.603 5.298 0 9.602 4.306 9.602 9.603v32.065c0 13.366-10.835 24.203-24.202 24.202-95.622 0-392.27.13-488.089.13A24.31 24.31 0 0 1 0 175.687V24.365C0 10.981 10.85.13 24.235.13 119.895.13 416.407 0 512.26 0c13.45 0 24.357 10.896 24.373 24.345l.036 31.094Zm110.983 21.275c-.517-.894-1.523-1.452-2.616-1.45-1.093.001-2.096.561-2.61 1.458l-40.676 70.965c-.515.898-1.52 1.458-2.615 1.458h-29.53c-1.051 0-2.024-.517-2.555-1.36a2.582 2.582 0 0 1-.029-2.736l55.974-92.79c.523-.868 1.512-1.406 2.583-1.406h39.518c1.085 0 2.082.55 2.601 1.434l54.491 92.789c.5.853.48 1.887-.06 2.722-.53.835-1.5 1.347-2.54 1.347H691.24c-1.092 0-2.095-.557-2.611-1.451l-40.977-70.98Zm85.256 72.431c-1.63 0-2.96-1.232-2.96-2.751V53.606c0-1.52 1.33-2.752 2.96-2.752h26.172c1.64 0 2.96 1.232 2.96 2.752v92.789c0 1.519-1.32 2.751-2.96 2.751h-26.172Z"/>
-      </svg>
+    <a
+      href="#hero"
+      class="flex items-center gap-2 no-underline flex-shrink-0 font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-500"
+      aria-label="Qore.loq home"
+    >
+      {{ logoSymbol | safe }}
+      <span class="font-heading font-black text-base normal-case tracking-tight">Qore.loq</span>
     </a>
 
     {# Section links #}
     <div class="hidden md:flex items-center gap-6">
-      <a href="#hero" class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300">Platform</a>
-      <a href="#roles" class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300">Roles</a>
-      <a href="#skills" class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300">Skills</a>
-      <a href="#domains" class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300">Domains</a>
-      <a href="#templates" class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300">Templates</a>
+      <a
+        href="#hero"
+        class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300"
+      >
+        Platform
+      </a>
+      <a
+        href="#roles"
+        class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300"
+      >
+        Roles
+      </a>
+      <a
+        href="#skills"
+        class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300"
+      >
+        Skills
+      </a>
+      <a
+        href="#domains"
+        class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300"
+      >
+        Domains
+      </a>
+      <a
+        href="#templates"
+        class="font-mono text-[11px] font-bold nav-link-text uppercase tracking-[0.12em] transition-colors duration-300"
+      >
+        Templates
+      </a>
     </div>
 
     {# Sign in #}
@@ -60,166 +120,417 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
 </nav>
 
 <main id="main-content" class="pt-14">
-
-{# ── Page-level animations ─────────────────────────────────── #}
-<style>
-  @keyframes heroRevealUp {
-    from { opacity: 0; transform: translateY(32px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes heroScaleIn {
-    from { opacity: 0; transform: scale(0.92) translateY(20px); }
-    to   { opacity: 1; transform: scale(1) translateY(0); }
-  }
-  @keyframes accentGrow {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
-  .hero-stagger { opacity: 0; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  .hero-stagger-1 { animation: heroRevealUp 0.9s 0.15s both cubic-bezier(0.16, 1, 0.3, 1); }
-  .hero-stagger-2 { animation: heroScaleIn 1s 0.3s both cubic-bezier(0.16, 1, 0.3, 1); }
-  .hero-stagger-3 { animation: heroRevealUp 0.9s 0.55s both cubic-bezier(0.16, 1, 0.3, 1); }
-  .hero-stagger-4 { animation: heroRevealUp 0.8s 0.75s both cubic-bezier(0.16, 1, 0.3, 1); }
-  .hero-accent-grow { animation: accentGrow 0.6s 0.05s both cubic-bezier(0.25, 1, 0.5, 1); transform-origin: left; }
-  .hero-accent-grow-bottom { animation: accentGrow 0.8s 0.9s both cubic-bezier(0.25, 1, 0.5, 1); transform-origin: left; }
-  /* Nav background is forced solid via JS (setProperty + MutationObserver)
+  {# ── Page-level animations ─────────────────────────────────── #}
+  <style>
+    @keyframes heroRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes heroScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes accentGrow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .hero-stagger {
+      opacity: 0;
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-stagger-1 {
+      animation: heroRevealUp 0.9s 0.15s both cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-stagger-2 {
+      animation: heroScaleIn 1s 0.3s both cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-stagger-3 {
+      animation: heroRevealUp 0.9s 0.55s both cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-stagger-4 {
+      animation: heroRevealUp 0.8s 0.75s both cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-accent-grow {
+      animation: accentGrow 0.6s 0.05s both cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: left;
+    }
+    .hero-accent-grow-bottom {
+      animation: accentGrow 0.8s 0.9s both cubic-bezier(0.25, 1, 0.5, 1);
+      transform-origin: left;
+    }
+    /* Nav background is forced solid via JS (setProperty + MutationObserver)
      because @layer !important rules in components.css beat unlayered CSS. */
-  /* Unified neo-brutalist card system — light hard shadow */
-  .neo-card-light {
-    border: 1px solid var(--border);
-    background: var(--background);
-    box-shadow: 2px 2px 0 var(--border);
-    transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                background 0.3s ease;
-  }
-  .neo-card-light:hover {
-    box-shadow: 4px 4px 0 var(--border);
-    transform: translate(-1px, -1px);
-    background: var(--secondary);
-  }
-  /* Scroll reveal — override global .reveal with expo-out easing */
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  /* Section heading reveals — slide from left (modifier on .reveal) */
-  .reveal.reveal-left {
-    transform: translateX(-20px);
-  }
-  .reveal.reveal-left.visible {
-    transform: translateX(0);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-stagger, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4,
-    .hero-accent-grow, .hero-accent-grow-bottom { animation: none; opacity: 1; transform: none; }
-    .neo-card-light { transition: none; }
-    .neo-card-light:hover { transform: none; }
-    .reveal, .reveal.reveal-left { opacity: 1; transform: none; transition: none; }
-  }
-</style>
+    /* Unified neo-brutalist card system — light hard shadow */
+    .neo-card-light {
+      border: 1px solid var(--border);
+      background: var(--background);
+      box-shadow: 2px 2px 0 var(--border);
+      transition:
+        box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.3s ease;
+    }
+    .neo-card-light:hover {
+      box-shadow: 4px 4px 0 var(--border);
+      transform: translate(-1px, -1px);
+      background: var(--secondary);
+    }
+    /* Scroll reveal — override global .reveal with expo-out easing */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Section heading reveals — slide from left (modifier on .reveal) */
+    .reveal.reveal-left {
+      transform: translateX(-20px);
+    }
+    .reveal.reveal-left.visible {
+      transform: translateX(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger,
+      .hero-stagger-1,
+      .hero-stagger-2,
+      .hero-stagger-3,
+      .hero-stagger-4,
+      .hero-accent-grow,
+      .hero-accent-grow-bottom {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .neo-card-light {
+        transition: none;
+      }
+      .neo-card-light:hover {
+        transform: none;
+      }
+      .reveal,
+      .reveal.reveal-left {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
 
-{# ── 1. HERO — left-aligned, Bauhaus/Ulm precision ──────────── #}
-<div class="relative -mt-14 pt-14 z-[var(--z-above)]">
-  {# Top accent border — 3px primary, animated grow #}
-  <div class="h-[3px] bg-primary hero-accent-grow"></div>
+  {# ── 1. HERO — left-aligned, Bauhaus/Ulm precision ──────────── #}
+  <div class="relative -mt-14 pt-14 z-[var(--z-above)]">
+    {# Top accent border — 3px primary, animated grow #}
+    <div class="h-[3px] bg-primary hero-accent-grow"></div>
 
-  <section
-    id="hero"
-    class="relative bg-background transition-[background] duration-300 overflow-hidden"
-    style="min-height: min(100dvh - 6rem, 860px);"
-  >
-    <div class="container mx-auto px-6 relative z-[var(--z-base)] py-16 md:py-24 lg:py-32">
-      <div class="lg:flex lg:gap-16 lg:items-start">
+    <section
+      id="hero"
+      class="relative bg-background transition-[background] duration-300 overflow-hidden"
+      style="min-height: min(100dvh - 6rem, 860px);"
+    >
+      <div class="container mx-auto px-6 relative z-[var(--z-base)] py-16 md:py-24 lg:py-32">
+        <div class="lg:flex lg:gap-16 lg:items-start">
+          {# Left column — headline flush-left #}
+          <div class="lg:w-[65%]">
+            {# Tagline — stagger 1 #}
+            <div
+              class="hero-stagger hero-stagger-1 font-mono text-xs font-medium tracking-[0.2em] uppercase mb-8 transition-colors duration-300"
+              style="color: var(--gold);"
+            >
+              26 SKILLS &middot; FOR HUMANS &amp; AGENTS
+            </div>
 
-        {# Left column — headline flush-left #}
-        <div class="lg:w-[65%]">
-          {# Tagline — stagger 1 #}
-          <div
-            class="hero-stagger hero-stagger-1 font-mono text-xs font-medium tracking-[0.2em] uppercase mb-8 transition-colors duration-300"
-            style="color: var(--gold);"
-          >
-            26 SKILLS &middot; FOR HUMANS &amp; AGENTS
+            {# Headline — stagger 2, flush-left #}
+            <h1
+              class="hero-stagger hero-stagger-2 font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300 mb-10"
+              style="font-size: clamp(3.5rem, 13vw, 10rem);"
+            >
+              STACK YOUR
+              <br />
+              ENTERPRISE
+              <span class="text-primary">.</span>
+            </h1>
+
+            {# Description — font-body, not serif. Single highlight color. #}
+            <p
+              class="hero-stagger hero-stagger-3 font-body leading-relaxed text-muted-foreground transition-colors duration-300 max-w-xl mb-12"
+              style="font-size: var(--fs-btn);"
+            >
+              26 opinionated skills that turn a solo builder into a full enterprise delivery team.
+              <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">
+                Think like a Solution Architect.
+              </span>
+              <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">
+                Build like a Data Engineer.
+              </span>
+              <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">
+                Ship like you have a PMO.
+              </span>
+            </p>
           </div>
 
-          {# Headline — stagger 2, flush-left #}
-          <h1
-            class="hero-stagger hero-stagger-2 font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300 mb-10"
-            style="font-size: clamp(3.5rem, 13vw, 10rem);"
+          {# Right column — structural index "26" + geometric dot grid #}
+          <div
+            class="lg:w-[35%] max-lg:hidden hero-stagger hero-stagger-3 flex flex-col items-end justify-between pt-4"
           >
-            STACK YOUR
-            <br />
-            ENTERPRISE<span class="text-primary">.</span>
-          </h1>
+            {# Structural index number — visible, intentional #}
+            <div class="text-right">
+              <span
+                class="font-heading font-black leading-none text-foreground/[0.08] transition-colors duration-300"
+                style="font-size: 12rem; letter-spacing: -0.05em;"
+              >
+                26
+              </span>
+            </div>
 
-          {# Description — font-body, not serif. Single highlight color. #}
-          <p
-            class="hero-stagger hero-stagger-3 font-body leading-relaxed text-muted-foreground transition-colors duration-300 max-w-xl mb-12"
-            style="font-size: var(--fs-btn);"
-          >
-            26 opinionated skills that turn a solo builder into a full enterprise
-            delivery team.
-            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Think like a Solution Architect.</span>
-            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Build like a Data Engineer.</span>
-            <span style="background: oklch(from var(--primary) l c h / 0.15); padding: 2px 5px;">Ship like you have a PMO.</span>
-          </p>
+            {# Geometric dot grid — 6x4 #}
+            <div class="grid grid-cols-6 gap-3 mt-8" aria-hidden="true">
+              {% for i in range(0, 24) %}
+                <span class="block w-2 h-2 bg-border rounded-none"></span>
+              {% endfor %}
+            </div>
+
+            {# Ruled line #}
+            <div class="w-full h-px bg-border mt-8"></div>
+
+            {# Module reference label #}
+            <div class="mt-4 text-right">
+              <span
+                class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]"
+              >
+                SD-01 &middot; STACK REV 1.0
+              </span>
+            </div>
+          </div>
         </div>
 
-        {# Right column — structural index "26" + geometric dot grid #}
-        <div class="lg:w-[35%] max-lg:hidden hero-stagger hero-stagger-3 flex flex-col items-end justify-between pt-4">
-          {# Structural index number — visible, intentional #}
-          <div class="text-right">
-            <span
-              class="font-heading font-black leading-none text-foreground/[0.08] transition-colors duration-300"
-              style="font-size: 12rem; letter-spacing: -0.05em;"
-            >26</span>
-          </div>
+        {# Stats strip — stagger 4, all numbers in --foreground #}
+        <div
+          class="hero-stagger hero-stagger-4 grid grid-cols-4 max-sm:grid-cols-2 w-full max-w-2xl border border-border mt-16"
+          style="box-shadow: 2px 2px 0 var(--border);"
+        >
+          {%
+            set heroStats = [
+              { num: "6", label: "Expert Roles" },
+              { num: "10", label: "Builder Skills" },
+              { num: "6", label: "Industry Domains" },
+              { num: "4", label: "Ship Templates" }
+            ]
+          %}
+          {% for stat in heroStats %}
+            <div class="py-6 px-4 text-center {{ 'border-r border-border' if not loop.last }}">
+              <div
+                class="font-heading font-black mb-1.5 text-foreground transition-colors duration-300"
+                style="font-size: clamp(2rem, 5vw, 3rem);"
+              >
+                {{ stat.num }}
+              </div>
+              <div
+                class="font-mono text-[9px] font-medium uppercase tracking-[0.15em] text-muted-foreground transition-colors duration-300"
+              >
+                {{ stat.label }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
 
-          {# Geometric dot grid — 6x4 #}
-          <div class="grid grid-cols-6 gap-3 mt-8" aria-hidden="true">
-            {% for i in range(0, 24) %}
-              <span class="block w-2 h-2 bg-border rounded-none"></span>
+    {# Bottom accent strip — 3px primary, animated grow from left #}
+    <div class="h-[3px] bg-primary hero-accent-grow-bottom"></div>
+  </div>
+
+  {# ── 3. VALUE PROPOSITION — split layout ─────────────────────── #}
+  <section class="py-20 md:py-28 lg:py-36">
+    <div class="container mx-auto px-6">
+      <div class="lg:flex lg:gap-20 lg:items-start">
+        {# Left — big heading #}
+        <div class="lg:w-[55%] mb-8 lg:mb-0 reveal reveal-left">
+          <div
+            class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300"
+          >
+            The Gap
+          </div>
+          <h2
+            class="font-heading font-black -tracking-tight leading-[0.92] text-foreground transition-colors duration-300"
+            style="font-size: clamp(2.25rem, 5vw, 3.75rem);"
+          >
+            Enterprise Apps Without the Enterprise Learning Curve
+            <span class="text-primary">.</span>
+          </h2>
+        </div>
+
+        {# Right — description + points #}
+        <div class="lg:w-[45%] lg:pt-10 reveal">
+          <p
+            class="text-muted-foreground leading-relaxed mb-6 transition-colors duration-300"
+            style="font-size: var(--fs-btn);"
+          >
+            Enterprise software demands deep knowledge across dozens of specialties — data modeling,
+            compliance, migration planning, security architecture, go-live orchestration. Knowledge
+            that takes years to accumulate and is scattered across consultants, documentation, and
+            undocumented decisions.
+          </p>
+          <p
+            class="text-muted-foreground leading-relaxed mb-8 transition-colors duration-300"
+            style="font-size: var(--fs-btn);"
+          >
+            SDStack gives you that knowledge on day one. Activate a role to think like an expert.
+            Apply a skill for step-by-step guidance. Add domain context for industry-specific
+            decisions.
+          </p>
+
+          <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6">
+            {%
+              set valueProps = [
+                { label: "Read it yourself", desc: "Browse, learn, reference" },
+                { label: "Feed it to your agent", desc: "Load as AI context" },
+                { label: "Tested in production", desc: "From real implementations" },
+                { label: "Take only what you need", desc: "Skip what you don't" }
+              ]
+            %}
+            {% for prop in valueProps %}
+              <div>
+                <div
+                  class="font-heading text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300"
+                >
+                  {{ prop.label }}
+                </div>
+                <div
+                  class="font-mono text-[10px] text-muted-foreground tracking-wide mt-0.5 transition-colors duration-300"
+                >
+                  {{ prop.desc }}
+                </div>
+              </div>
             {% endfor %}
-          </div>
-
-          {# Ruled line #}
-          <div class="w-full h-px bg-border mt-8"></div>
-
-          {# Module reference label #}
-          <div class="mt-4 text-right">
-            <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]">
-              SD-01 &middot; STACK REV 1.0
-            </span>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      {# Stats strip — stagger 4, all numbers in --foreground #}
-      <div class="hero-stagger hero-stagger-4 grid grid-cols-4 max-sm:grid-cols-2 w-full max-w-2xl border border-border mt-16" style="box-shadow: 2px 2px 0 var(--border);">
-        {%
-          set heroStats = [
-            { num: "6", label: "Expert Roles" },
-            { num: "10", label: "Builder Skills" },
-            { num: "6", label: "Industry Domains" },
-            { num: "4", label: "Ship Templates" }
-          ]
-        %}
-        {% for stat in heroStats %}
-          <div class="py-6 px-4 text-center {{ 'border-r border-border' if not loop.last }}">
-            <div
-              class="font-heading font-black mb-1.5 text-foreground transition-colors duration-300"
-              style="font-size: clamp(2rem, 5vw, 3rem);"
-            >
-              {{ stat.num }}
+  {# ── 4. ROLES GRID — container-width cards ───────────────────── #}
+  <section id="roles" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
+    {# Structural section index — visible, intentional #}
+    <div
+      class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden"
+      aria-hidden="true"
+    >
+      <span
+        class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
+        style="font-size: 10rem; letter-spacing: -0.04em;"
+      >
+        01
+      </span>
+    </div>
+
+    <div class="container mx-auto px-6 relative z-[var(--z-base)]">
+      {# Section header #}
+      <div class="mb-14 reveal reveal-left">
+        <div
+          class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300"
+        >
+          Expert Personas
+        </div>
+        <h2
+          class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300"
+        >
+          Expert Roles
+        </h2>
+      </div>
+
+      {%
+        set roles = [
+          {
+            num: "01",
+            name: "Solution Architect",
+            desc: "Translates business requirements into technical blueprints. System structure, integration patterns, data architecture, and technology selection.",
+            invoke: "Designing system structure, choosing integration patterns"
+          },
+          {
+            num: "02",
+            name: "Requirements Analyst",
+            desc: "Bridges business needs and what gets built. Discovery workshops, requirement docs, prioritization, fit-gap analysis, and change control.",
+            invoke: "Gathering features, running discovery, writing specs"
+          },
+          {
+            num: "03",
+            name: "Data Engineer",
+            desc: "Ensures data is correctly structured and reliably sourced. Schema design, profiling, quality frameworks, transformation pipelines, and governance.",
+            invoke: "Modeling data, building transformation pipelines"
+          },
+          {
+            num: "04",
+            name: "Migration Architect",
+            desc: "Plans and executes data migration from legacy systems. Source inventory, mapping specifications, ETL pipelines, cutover planning, and reconciliation.",
+            invoke: "Moving data from legacy systems, planning ETL"
+          },
+          {
+            num: "05",
+            name: "Compliance Analyst",
+            desc: "Ensures applications meet regulatory and audit requirements. SOX, GDPR, HIPAA controls, SoD matrices, audit trails, and data classification.",
+            invoke: "Ensuring SOX/GDPR/HIPAA compliance, configuring audit trails"
+          },
+          {
+            num: "06",
+            name: "QA Lead",
+            desc: "Designs and executes test strategies for production readiness. Risk-based prioritization, UAT scripts, regression suites, performance testing, and defect management.",
+            invoke: "Designing test strategy, writing UAT scripts"
+          }
+        ]
+      %}
+
+      <div class="grid grid-cols-1 md:grid-cols-3">
+        {% for role in roles %}
+          <div
+            class="
+            neo-card-light reveal
+            px-6 py-6 flex flex-col
+            relative hover:z-10
+          "
+          >
+            <div class="font-mono text-[9px] font-medium tracking-wide" style="color: var(--gold);">
+              ROLE {{ role.num }}
             </div>
-            <div class="font-mono text-[9px] font-medium uppercase tracking-[0.15em] text-muted-foreground transition-colors duration-300">
-              {{ stat.label }}
+            <h3
+              class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight mt-2 transition-colors duration-300"
+            >
+              {{ role.name }}
+            </h3>
+            <p
+              class="font-mono text-[10px] leading-relaxed text-muted-foreground mt-2 flex-1 transition-colors duration-300"
+            >
+              {{ role.desc }}
+            </p>
+            <div class="mt-4 border-t border-border/30 pt-3">
+              <span
+                class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-wide transition-colors duration-300"
+              >
+                Invoke when:
+              </span>
+              <span class="font-mono text-[9px] text-primary transition-colors duration-300">
+                {{ role.invoke }}
+              </span>
             </div>
           </div>
         {% endfor %}
@@ -227,667 +538,608 @@ favicon: /assets/images/erp-ai/erp-ai-symbol.svg
     </div>
   </section>
 
-  {# Bottom accent strip — 3px primary, animated grow from left #}
-  <div class="h-[3px] bg-primary hero-accent-grow-bottom"></div>
-</div>
-
-
-{# ── 3. VALUE PROPOSITION — split layout ─────────────────────── #}
-<section class="py-20 md:py-28 lg:py-36">
-  <div class="container mx-auto px-6">
-    <div class="lg:flex lg:gap-20 lg:items-start">
-      {# Left — big heading #}
-      <div class="lg:w-[55%] mb-8 lg:mb-0 reveal reveal-left">
-        <div
-          class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300"
-        >
-          The Gap
-        </div>
-        <h2
-          class="font-heading font-black -tracking-tight leading-[0.92] text-foreground transition-colors duration-300"
-          style="font-size: clamp(2.25rem, 5vw, 3.75rem);"
-        >
-          Enterprise Apps Without the Enterprise Learning Curve<span class="text-primary">.</span>
-        </h2>
-      </div>
-
-      {# Right — description + points #}
-      <div class="lg:w-[45%] lg:pt-10 reveal">
-        <p class="text-muted-foreground leading-relaxed mb-6 transition-colors duration-300" style="font-size: var(--fs-btn);">
-          Enterprise software demands deep knowledge across dozens of specialties — data modeling,
-          compliance, migration planning, security architecture, go-live orchestration. Knowledge that
-          takes years to accumulate and is scattered across consultants, documentation, and undocumented decisions.
-        </p>
-        <p class="text-muted-foreground leading-relaxed mb-8 transition-colors duration-300" style="font-size: var(--fs-btn);">
-          SDStack gives you that knowledge on day one. Activate a role to think like an expert.
-          Apply a skill for step-by-step guidance. Add domain context for industry-specific decisions.
-        </p>
-
-        <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6">
-          {%
-            set valueProps = [
-              { label: "Read it yourself", desc: "Browse, learn, reference" },
-              { label: "Feed it to your agent", desc: "Load as AI context" },
-              { label: "Tested in production", desc: "From real implementations" },
-              { label: "Take only what you need", desc: "Skip what you don't" }
-            ]
-          %}
-          {% for prop in valueProps %}
-            <div>
-              <div class="font-heading text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">
-                {{ prop.label }}
-              </div>
-              <div class="font-mono text-[10px] text-muted-foreground tracking-wide mt-0.5 transition-colors duration-300">
-                {{ prop.desc }}
-              </div>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-{# ── 4. ROLES GRID — container-width cards ───────────────────── #}
-<section id="roles" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
-  {# Structural section index — visible, intentional #}
-  <div class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
-    <span
-      class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
-      style="font-size: 10rem; letter-spacing: -0.04em;"
-    >01</span>
-  </div>
-
-  <div class="container mx-auto px-6 relative z-[var(--z-base)]">
-    {# Section header #}
-    <div class="mb-14 reveal reveal-left">
+  {# ── 5. PROCESS BAR — steps-01 pattern ───────────────────────── #}
+  <section class="grid grid-cols-4 max-md:grid-cols-2">
+    {# Bar 01 — dark surface: use --background (light) for text #}
+    <div
+      class="bg-surface-invert px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
+    >
+      <div class="font-mono text-[10px] font-medium tracking-wide text-primary">01</div>
       <div
-        class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300"
+        class="font-heading text-lg font-black uppercase -tracking-tight mt-0.5"
+        style="color: var(--background);"
       >
-        Expert Personas
+        ACTIVATE
       </div>
-      <h2
-        class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300"
+      <div
+        class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5"
+        style="color: oklch(from var(--background) l c h / 0.6);"
       >
-        Expert Roles
-      </h2>
-    </div>
-
-    {%
-      set roles = [
-        {
-          num: "01",
-          name: "Solution Architect",
-          desc: "Translates business requirements into technical blueprints. System structure, integration patterns, data architecture, and technology selection.",
-          invoke: "Designing system structure, choosing integration patterns"
-        },
-        {
-          num: "02",
-          name: "Requirements Analyst",
-          desc: "Bridges business needs and what gets built. Discovery workshops, requirement docs, prioritization, fit-gap analysis, and change control.",
-          invoke: "Gathering features, running discovery, writing specs"
-        },
-        {
-          num: "03",
-          name: "Data Engineer",
-          desc: "Ensures data is correctly structured and reliably sourced. Schema design, profiling, quality frameworks, transformation pipelines, and governance.",
-          invoke: "Modeling data, building transformation pipelines"
-        },
-        {
-          num: "04",
-          name: "Migration Architect",
-          desc: "Plans and executes data migration from legacy systems. Source inventory, mapping specifications, ETL pipelines, cutover planning, and reconciliation.",
-          invoke: "Moving data from legacy systems, planning ETL"
-        },
-        {
-          num: "05",
-          name: "Compliance Analyst",
-          desc: "Ensures applications meet regulatory and audit requirements. SOX, GDPR, HIPAA controls, SoD matrices, audit trails, and data classification.",
-          invoke: "Ensuring SOX/GDPR/HIPAA compliance, configuring audit trails"
-        },
-        {
-          num: "06",
-          name: "QA Lead",
-          desc: "Designs and executes test strategies for production readiness. Risk-based prioritization, UAT scripts, regression suites, performance testing, and defect management.",
-          invoke: "Designing test strategy, writing UAT scripts"
-        }
-      ]
-    %}
-
-    <div class="grid grid-cols-1 md:grid-cols-3">
-      {% for role in roles %}
-        <div
-          class="
-            neo-card-light reveal
-            px-6 py-6 flex flex-col
-            relative hover:z-10
-          "
-        >
-          <div class="font-mono text-[9px] font-medium tracking-wide" style="color: var(--gold);">
-            ROLE {{ role.num }}
-          </div>
-          <h3
-            class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight mt-2 transition-colors duration-300"
-          >
-            {{ role.name }}
-          </h3>
-          <p
-            class="font-mono text-[10px] leading-relaxed text-muted-foreground mt-2 flex-1 transition-colors duration-300"
-          >
-            {{ role.desc }}
-          </p>
-          <div class="mt-4 border-t border-border/30 pt-3">
-            <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-wide transition-colors duration-300">
-              Invoke when:
-            </span>
-            <span class="font-mono text-[9px] text-primary transition-colors duration-300">
-              {{ role.invoke }}
-            </span>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-{# ── 5. PROCESS BAR — steps-01 pattern ───────────────────────── #}
-<section class="grid grid-cols-4 max-md:grid-cols-2">
-  {# Bar 01 — dark surface: use --background (light) for text #}
-  <div
-    class="bg-surface-invert px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
-  >
-    <div class="font-mono text-[10px] font-medium tracking-wide text-primary">01</div>
-    <div class="font-heading text-lg font-black uppercase -tracking-tight mt-0.5" style="color: var(--background);">
-      ACTIVATE
-    </div>
-    <div class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5" style="color: oklch(from var(--background) l c h / 0.6);">
-      Choose an expert role
-    </div>
-  </div>
-  {# Bar 02 — primary surface: use --primary-foreground (designed pair) #}
-  <div
-    class="bg-primary px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
-  >
-    <div class="font-mono text-[10px] font-medium tracking-wide text-primary-foreground">02</div>
-    <div class="font-heading text-lg font-black text-primary-foreground uppercase -tracking-tight mt-0.5">
-      APPLY
-    </div>
-    <div class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5" style="color: oklch(from var(--primary-foreground) l c h / 0.7);">
-      Follow the skill workflow
-    </div>
-  </div>
-  {# Bar 03 — dark surface: use --background (light) for text #}
-  <div
-    class="bg-surface-invert px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
-  >
-    <div class="font-mono text-[10px] font-medium tracking-wide text-primary">03</div>
-    <div class="font-heading text-lg font-black uppercase -tracking-tight mt-0.5" style="color: var(--background);">
-      CONTEXT
-    </div>
-    <div class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5" style="color: oklch(from var(--background) l c h / 0.6);">
-      Add domain knowledge
-    </div>
-  </div>
-  {# Bar 04 — primary surface: use --primary-foreground (designed pair) #}
-  <div class="bg-primary px-5 py-3.5 transition-[background] duration-300">
-    <div class="font-mono text-[10px] font-medium tracking-wide text-primary-foreground">04</div>
-    <div class="font-heading text-lg font-black text-primary-foreground uppercase -tracking-tight mt-0.5">
-      DELIVER
-    </div>
-    <div class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5" style="color: oklch(from var(--primary-foreground) l c h / 0.7);">
-      Ship with templates
-    </div>
-  </div>
-</section>
-
-
-{# ── 6. SKILLS GRID — 2-column feed style ───────────────────── #}
-<section id="skills" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
-  {# Structural section index #}
-  <div class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
-    <span
-      class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
-      style="font-size: 10rem; letter-spacing: -0.04em;"
-    >02</span>
-  </div>
-
-  <div class="container mx-auto px-6 relative z-[var(--z-base)]">
-    <div class="lg:flex lg:items-end lg:justify-between mb-14">
-      <div class="reveal reveal-left">
-        <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300">
-          Builder Capabilities
-        </div>
-        <h2 class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300">
-          Ten Skills<span class="text-primary">.</span><br />Schema to Scale
-        </h2>
+        Choose an expert role
       </div>
-      <p class="text-sm text-muted-foreground font-body max-w-md mt-4 lg:mt-0 lg:text-right leading-relaxed reveal">
-        Each skill walks you through the complete workflow — decisions, patterns, and pitfalls.
-      </p>
+    </div>
+    {# Bar 02 — primary surface: use --primary-foreground (designed pair) #}
+    <div
+      class="bg-primary px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
+    >
+      <div class="font-mono text-[10px] font-medium tracking-wide text-primary-foreground">02</div>
+      <div
+        class="font-heading text-lg font-black text-primary-foreground uppercase -tracking-tight mt-0.5"
+      >
+        APPLY
+      </div>
+      <div
+        class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5"
+        style="color: oklch(from var(--primary-foreground) l c h / 0.7);"
+      >
+        Follow the skill workflow
+      </div>
+    </div>
+    {# Bar 03 — dark surface: use --background (light) for text #}
+    <div
+      class="bg-surface-invert px-5 py-3.5 border-r border-[oklch(1_0_0/0.06)] transition-[background] duration-300"
+    >
+      <div class="font-mono text-[10px] font-medium tracking-wide text-primary">03</div>
+      <div
+        class="font-heading text-lg font-black uppercase -tracking-tight mt-0.5"
+        style="color: var(--background);"
+      >
+        CONTEXT
+      </div>
+      <div
+        class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5"
+        style="color: oklch(from var(--background) l c h / 0.6);"
+      >
+        Add domain knowledge
+      </div>
+    </div>
+    {# Bar 04 — primary surface: use --primary-foreground (designed pair) #}
+    <div class="bg-primary px-5 py-3.5 transition-[background] duration-300">
+      <div class="font-mono text-[10px] font-medium tracking-wide text-primary-foreground">04</div>
+      <div
+        class="font-heading text-lg font-black text-primary-foreground uppercase -tracking-tight mt-0.5"
+      >
+        DELIVER
+      </div>
+      <div
+        class="font-mono text-[10px] font-medium uppercase tracking-wide mt-0.5"
+        style="color: oklch(from var(--primary-foreground) l c h / 0.7);"
+      >
+        Ship with templates
+      </div>
+    </div>
+  </section>
+
+  {# ── 6. SKILLS GRID — 2-column feed style ───────────────────── #}
+  <section id="skills" class="py-20 md:py-28 lg:py-32 relative overflow-hidden">
+    {# Structural section index #}
+    <div
+      class="absolute right-6 top-8 pointer-events-none select-none max-lg:hidden"
+      aria-hidden="true"
+    >
+      <span
+        class="font-heading font-black leading-none text-foreground/[0.06] transition-colors duration-300"
+        style="font-size: 10rem; letter-spacing: -0.04em;"
+      >
+        02
+      </span>
     </div>
 
-    {%
-      set skills = [
-        { num: "01", name: "Data Modeling", desc: "Schema design, entity relationships, field types, validation rules, multi-tenancy patterns, normalization strategies.", phase: "Design" },
-        { num: "02", name: "Workflow Automation", desc: "State machines, approval chains, triggers, notifications, SLA timers, business rule engine, ProtoAgent nodes.", phase: "Build" },
-        { num: "03", name: "Integrations", desc: "REST/SOAP APIs, webhooks, EDI, middleware selection, error handling patterns, circuit breakers, idempotency.", phase: "Build" },
-        { num: "04", name: "Data Migration", desc: "Source profiling, mapping specifications, ETL/ELT pipelines, validation levels, reconciliation, cutover execution.", phase: "Migrate" },
-        { num: "05", name: "Security & Roles", desc: "RBAC at table/column/row level, SoD matrices, SSO/MFA, session management, audit logging, encryption at rest.", phase: "Secure" },
-        { num: "06", name: "Reports & Dashboards", desc: "KPI design, operational and analytical reports, dashboard layout, data pipelines, row-level security, distribution.", phase: "Analyze" },
-        { num: "07", name: "Testing & Validation", desc: "Risk-based test pyramid, UAT scripts, test data strategies, defect management, performance and load testing.", phase: "Verify" },
-        { num: "08", name: "Deployment & Go-Live", desc: "Environment strategy, deployment pipelines, cutover runbooks, go/no-go decisions, parallel runs, hypercare planning.", phase: "Ship" },
-        { num: "09", name: "User Onboarding", desc: "Training needs analysis, role-based content, in-app walkthroughs, super-user programs, adoption metrics tracking.", phase: "Adopt" },
-        { num: "10", name: "Performance Optimization", desc: "Query tuning, caching strategies, batch scheduling, pagination, connection pooling, monitoring, capacity planning.", phase: "Scale" }
-      ]
-    %}
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {% for skill in skills %}
-        <div class="neo-card-light p-5 flex gap-4 relative hover:z-10 reveal">
-          {# Skill number #}
-          <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center border border-primary font-heading font-black text-sm text-primary">
-            {{ skill.num }}
-          </div>
-
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 mb-1.5">
-              <h3 class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">
-                {{ skill.name }}
-              </h3>
-              <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--amber">{{ skill.phase }}</span>
-            </div>
-            <p class="font-mono text-[10px] leading-relaxed text-muted-foreground transition-colors duration-300">
-              {{ skill.desc }}
-            </p>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-{# ── 7. MARQUEE — scrolling bridge ──────────────────────────── #}
-{% set marqueeWords = ['ROLES', '/', 'SKILLS', '/', 'DOMAINS', '/', 'TEMPLATES'] %}
-{% include "sections/marquee/marquee-01.njk" %}
-
-
-{# ── 8. DOMAINS — 2 rows of 3 ────────────────────────────────── #}
-<section id="domains" class="section-warm py-24 lg:py-32 bg-secondary border-y-[3px] border-border">
-  <div class="container mx-auto px-6">
-    <div class="text-center mb-16 reveal">
-      <h2 class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight leading-none mb-4">Six Verticals<span class="text-primary">.</span> Industry-Ready</h2>
-      <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
-        Pick your industry. Get the entities, processes, regulations, and configuration patterns — ready to build against.
-      </p>
-    </div>
-
-    {%
-      set domains = [
-        {
-          title: "Finance & Accounting",
-          desc: "GL, AP/AR, fixed assets, budgeting, period close, revenue recognition, consolidation. SOX controls, GAAP/IFRS compliance, multi-currency, intercompany.",
-          tint: "var(--surface-header-alt)"
-        },
-        {
-          title: "Human Resources",
-          desc: "Core HR, payroll, benefits, talent management, time and attendance. FLSA, FMLA, ACA, EEO compliance. Hire-to-retire lifecycle orchestration.",
-          tint: "var(--surface-header-warm)"
-        },
-        {
-          title: "Supply Chain",
-          desc: "Procurement, inventory, warehousing, logistics, MRP, quality management. FDA/GMP/ISO compliance. Procure-to-receive, demand planning, production execution.",
-          tint: "var(--surface-header-green)"
-        },
-        {
-          title: "Sales & CRM",
-          desc: "Lead-to-cash pipeline, opportunity management, quoting, contracts, renewals, territory management. Pipeline forecasting, revenue attribution, deal desk workflows.",
-          tint: "var(--surface-header-green)"
-        },
-        {
-          title: "Project Operations",
-          desc: "Professional services automation, resource management, time and expense tracking, project billing, utilization optimization, milestone delivery.",
-          tint: "var(--surface-header-alt)"
-        },
-        {
-          title: "Customer Support",
-          desc: "Ticketing, SLA management, knowledge base, escalation workflows, CSAT measurement, self-service portals, omnichannel routing, first-response metrics.",
-          tint: "var(--surface-header-warm)"
-        }
-      ]
-    %}
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {% for domain in domains %}
-        <div class="neo-card-light overflow-hidden relative hover:z-10 reveal" style="animation-delay: {{ loop.index0 * 100 }}ms">
+    <div class="container mx-auto px-6 relative z-[var(--z-base)]">
+      <div class="lg:flex lg:items-end lg:justify-between mb-14">
+        <div class="reveal reveal-left">
           <div
-            class="px-5 py-4 border-b border-border"
-            style="background: {{ domain.tint }};"
+            class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-3 transition-colors duration-300"
           >
-            <h3 class="font-heading text-base font-extrabold text-foreground -tracking-tight transition-colors duration-300">
-              {{ domain.title }}
-            </h3>
+            Builder Capabilities
           </div>
-          <div class="px-5 py-5">
-            <p class="font-mono text-[10px] leading-relaxed text-muted-foreground uppercase tracking-wide transition-colors duration-300">
-              {{ domain.desc }}
-            </p>
-          </div>
+          <h2
+            class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight text-foreground leading-none transition-colors duration-300"
+          >
+            Ten Skills
+            <span class="text-primary">.</span>
+            <br />
+            Schema to Scale
+          </h2>
         </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-{# ── 9. TEMPLATES — 4 starter artifacts ──────────────────────── #}
-<section id="templates" class="py-20 md:py-28 lg:py-32">
-  <div class="container mx-auto px-6">
-    <div class="lg:flex lg:gap-16 lg:items-start mb-12">
-      <div class="lg:w-1/2 mb-8 lg:mb-0 reveal reveal-left">
-        <div
-          class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
+        <p
+          class="text-sm text-muted-foreground font-body max-w-md mt-4 lg:mt-0 lg:text-right leading-relaxed reveal"
         >
-          Delivery Artifacts
-        </div>
-        <h2
-          class="font-heading font-black -tracking-tight leading-[0.95] text-foreground transition-colors duration-300"
-          style="font-size: clamp(2rem, 4vw, 3rem);"
-        >
-          Templates That
-          <br />
-          Ship Projects<span class="text-primary">.</span>
-        </h2>
-      </div>
-      <div class="lg:w-1/2 lg:pt-6 reveal">
-        <p class="text-muted-foreground leading-relaxed transition-colors duration-300" style="font-size: var(--fs-btn);">
-          Four reusable starter documents for the artifacts that every enterprise delivery
-          needs. Each template includes instructions, example content, and guidance on when and
-          how to use it. Fill in the blanks — or let your AI agent populate them from context.
+          Each skill walks you through the complete workflow — decisions, patterns, and pitfalls.
         </p>
       </div>
-    </div>
 
-    {%
-      set templates = [
-        {
-          num: "01",
-          name: "Fit-Gap Matrix",
-          desc: "Score requirements against platform capabilities. MoSCoW prioritization, effort sizing (S/M/L/XL), fit ratings (Full/Partial/Gap), resolution paths, and risk classification.",
-          artifact: "Requirements scoring spreadsheet"
-        },
-        {
-          num: "02",
-          name: "Migration Runbook",
-          desc: "Step-by-step cutover execution plan. Task sequencing, owner assignments, timing windows, dependency chains, verification checkpoints, and rollback procedures.",
-          artifact: "Cutover execution checklist"
-        },
-        {
-          num: "03",
-          name: "Requirements Traceability",
-          desc: "RTM linking requirements to configuration to test cases. Bidirectional traceability, stakeholder sign-off tracking, coverage gap identification, and change impact analysis.",
-          artifact: "Traceability matrix"
-        },
-        {
-          num: "04",
-          name: "Go-Live Checklist",
-          desc: "Final gate before production launch. Seven workstreams (data, config, integrations, testing, training, support, infrastructure), go/no-go decision framework, severity classification.",
-          artifact: "Go/no-go decision package"
-        }
-      ]
-    %}
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {% for tmpl in templates %}
-        <div class="neo-card-light overflow-hidden relative hover:z-10 reveal">
-          {# Header strip #}
-          <div class="flex items-center gap-3 px-5 py-3 border-b border-border bg-secondary/50">
-            <span class="font-mono text-[10px] font-bold tracking-wide" style="color: var(--gold);">
-              TPL {{ tmpl.num }}
-            </span>
-            <h3 class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">
-              {{ tmpl.name }}
-            </h3>
-          </div>
-          {# Body #}
-          <div class="px-5 py-4">
-            <p class="font-mono text-[10px] leading-relaxed text-muted-foreground mb-3 transition-colors duration-300">
-              {{ tmpl.desc }}
-            </p>
-            <div class="flex items-center gap-1.5">
-              <i data-lucide="file-text" class="lucide w-3 h-3 text-primary"></i>
-              <span class="font-mono text-[9px] font-medium text-primary uppercase tracking-wide transition-colors duration-300">
-                {{ tmpl.artifact }}
-              </span>
-            </div>
-          </div>
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-{# ── 10. COMBINATION EXAMPLE — how the pieces fit together ──── #}
-<section class="py-20 md:py-28 lg:py-32">
-  <div class="container mx-auto px-6">
-    <div class="mb-14 reveal reveal-left">
-      <div
-        class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
-      >
-        In Practice
-      </div>
-      <h2
-        class="font-heading text-[clamp(2rem,4vw,3rem)] font-black uppercase -tracking-tight text-foreground leading-none mb-6 transition-colors duration-300"
-      >
-        How You Actually Build
-      </h2>
-      <p class="text-muted-foreground max-w-2xl leading-relaxed transition-colors duration-300" style="font-size: var(--fs-btn);">
-        A real building session layers role, skill, and domain. Here's what that looks like:
-      </p>
-    </div>
-
-    {%
-      set combo = [
-        {
-          step: "1",
-          role: "Requirements Analyst",
-          action: "Gather and structure what needs to be built",
-          skill: "—",
-          domain: "—"
-        },
-        {
-          step: "2",
-          role: "Data Engineer",
-          action: "Design the data schema for the vertical",
-          skill: "Data Modeling",
-          domain: "Finance & Accounting"
-        },
-        {
-          step: "3",
-          role: "Compliance Analyst",
-          action: "Configure access controls and audit trails",
-          skill: "Security & Roles",
-          domain: "Finance & Accounting"
-        },
-        {
-          step: "4",
-          role: "QA Lead",
-          action: "Validate before go-live with test strategy",
-          skill: "Testing & Validation",
-          domain: "Finance & Accounting"
-        }
-      ]
-    %}
-
-    <div class="grid grid-cols-2 md:grid-cols-4">
-      {% for item in combo %}
-        <div
-          class="
-            neo-card-light reveal
-            px-5 py-5 flex flex-col
-            relative hover:z-10
-          "
-        >
-          <div class="font-mono text-[9px] font-medium tracking-wide mb-3" style="color: var(--gold);">
-            STEP {{ item.step }}
-          </div>
-          <div class="font-heading text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">
-            {{ item.role }}
-          </div>
-          <p class="font-mono text-[10px] text-muted-foreground mt-2 flex-1 transition-colors duration-300">
-            {{ item.action }}
-          </p>
-          {% if item.skill != "—" %}
-            <div class="flex flex-col gap-1.5 mt-3">
-              <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--amber w-fit">{{ item.skill }}</span>
-              <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--blue w-fit">{{ item.domain }}</span>
-            </div>
-          {% else %}
-            <div class="flex gap-1.5 mt-3">
-              <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--green">Discovery</span>
-            </div>
-          {% endif %}
-        </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-
-{# ── 11. AUDIENCE — who is this for ─────────────────────────── #}
-<section class="py-20 md:py-28 lg:py-32">
-  <div class="container mx-auto px-6">
-    <div class="text-center mb-14 reveal">
-      <h2 class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight leading-none mb-4">Who This Is For<span class="text-primary">.</span></h2>
-      <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
-        SDStack replaces the consultant team, the senior hire, and the tribal knowledge — for a fraction of the cost.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {%
-        set audiences = [
+        set skills = [
+          { num: "01", name: "Data Modeling", desc: "Schema design, entity relationships, field types, validation rules, multi-tenancy patterns, normalization strategies.", phase: "Design" },
+          { num: "02", name: "Workflow Automation", desc: "State machines, approval chains, triggers, notifications, SLA timers, business rule engine, ProtoAgent nodes.", phase: "Build" },
+          { num: "03", name: "Integrations", desc: "REST/SOAP APIs, webhooks, EDI, middleware selection, error handling patterns, circuit breakers, idempotency.", phase: "Build" },
+          { num: "04", name: "Data Migration", desc: "Source profiling, mapping specifications, ETL/ELT pipelines, validation levels, reconciliation, cutover execution.", phase: "Migrate" },
+          { num: "05", name: "Security & Roles", desc: "RBAC at table/column/row level, SoD matrices, SSO/MFA, session management, audit logging, encryption at rest.", phase: "Secure" },
+          { num: "06", name: "Reports & Dashboards", desc: "KPI design, operational and analytical reports, dashboard layout, data pipelines, row-level security, distribution.", phase: "Analyze" },
+          { num: "07", name: "Testing & Validation", desc: "Risk-based test pyramid, UAT scripts, test data strategies, defect management, performance and load testing.", phase: "Verify" },
+          { num: "08", name: "Deployment & Go-Live", desc: "Environment strategy, deployment pipelines, cutover runbooks, go/no-go decisions, parallel runs, hypercare planning.", phase: "Ship" },
+          { num: "09", name: "User Onboarding", desc: "Training needs analysis, role-based content, in-app walkthroughs, super-user programs, adoption metrics tracking.", phase: "Adopt" },
+          { num: "10", name: "Performance Optimization", desc: "Query tuning, caching strategies, batch scheduling, pagination, connection pooling, monitoring, capacity planning.", phase: "Scale" }
+        ]
+      %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for skill in skills %}
+          <div class="neo-card-light p-5 flex gap-4 relative hover:z-10 reveal">
+            {# Skill number #}
+            <div
+              class="flex-shrink-0 w-10 h-10 flex items-center justify-center border border-primary font-heading font-black text-sm text-primary"
+            >
+              {{ skill.num }}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1.5">
+                <h3
+                  class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300"
+                >
+                  {{ skill.name }}
+                </h3>
+                <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--amber">
+                  {{ skill.phase }}
+                </span>
+              </div>
+              <p
+                class="font-mono text-[10px] leading-relaxed text-muted-foreground transition-colors duration-300"
+              >
+                {{ skill.desc }}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ── 7. MARQUEE — scrolling bridge ──────────────────────────── #}
+  {% set marqueeWords = ['ROLES', '/', 'SKILLS', '/', 'DOMAINS', '/', 'TEMPLATES'] %}
+  {% include "sections/marquee/marquee-01.njk" %}
+
+  {# ── 8. DOMAINS — 2 rows of 3 ────────────────────────────────── #}
+  <section
+    id="domains"
+    class="section-warm py-24 lg:py-32 bg-secondary border-y-[3px] border-border"
+  >
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16 reveal">
+        <h2
+          class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight leading-none mb-4"
+        >
+          Six Verticals
+          <span class="text-primary">.</span>
+          Industry-Ready
+        </h2>
+        <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
+          Pick your industry. Get the entities, processes, regulations, and configuration patterns —
+          ready to build against.
+        </p>
+      </div>
+
+      {%
+        set domains = [
           {
-            title: "Solo Builders",
-            desc: "Shipping enterprise apps end-to-end with erp.ai. SDStack replaces the consultant team you can't afford — structured guidance for every decision from schema design to go-live.",
-            icon: "user"
+            title: "Finance & Accounting",
+            desc: "GL, AP/AR, fixed assets, budgeting, period close, revenue recognition, consolidation. SOX controls, GAAP/IFRS compliance, multi-currency, intercompany.",
+            tint: "var(--surface-header-alt)"
           },
           {
-            title: "Teams & Agencies",
-            desc: "Building enterprise apps for clients. Standardize your delivery methodology across projects. Onboard new team members faster with documented patterns and checklists.",
-            icon: "users"
+            title: "Human Resources",
+            desc: "Core HR, payroll, benefits, talent management, time and attendance. FLSA, FMLA, ACA, EEO compliance. Hire-to-retire lifecycle orchestration.",
+            tint: "var(--surface-header-warm)"
           },
           {
-            title: "Enterprise IT",
-            desc: "Building internal applications for your organization. Bridge the gap between business requirements and technical implementation with role-based guidance and compliance frameworks.",
-            icon: "building"
+            title: "Supply Chain",
+            desc: "Procurement, inventory, warehousing, logistics, MRP, quality management. FDA/GMP/ISO compliance. Procure-to-receive, demand planning, production execution.",
+            tint: "var(--surface-header-green)"
+          },
+          {
+            title: "Sales & CRM",
+            desc: "Lead-to-cash pipeline, opportunity management, quoting, contracts, renewals, territory management. Pipeline forecasting, revenue attribution, deal desk workflows.",
+            tint: "var(--surface-header-green)"
+          },
+          {
+            title: "Project Operations",
+            desc: "Professional services automation, resource management, time and expense tracking, project billing, utilization optimization, milestone delivery.",
+            tint: "var(--surface-header-alt)"
+          },
+          {
+            title: "Customer Support",
+            desc: "Ticketing, SLA management, knowledge base, escalation workflows, CSAT measurement, self-service portals, omnichannel routing, first-response metrics.",
+            tint: "var(--surface-header-warm)"
           }
         ]
       %}
 
-      {% for audience in audiences %}
-        <div class="neo-card-light p-6 relative hover:z-10 reveal" style="animation-delay: {{ loop.index0 * 150 }}ms">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 flex items-center justify-center bg-primary/10 border border-primary">
-              <i data-lucide="{{ audience.icon }}" class="lucide w-5 h-5 text-primary"></i>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% for domain in domains %}
+          <div
+            class="neo-card-light overflow-hidden relative hover:z-10 reveal"
+            style="animation-delay: {{ loop.index0 * 100 }}ms"
+          >
+            <div class="px-5 py-4 border-b border-border" style="background: {{ domain.tint }};">
+              <h3
+                class="font-heading text-base font-extrabold text-foreground -tracking-tight transition-colors duration-300"
+              >
+                {{ domain.title }}
+              </h3>
             </div>
-            <h3 class="font-heading text-base font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300">
-              {{ audience.title }}
-            </h3>
+            <div class="px-5 py-5">
+              <p
+                class="font-mono text-[10px] leading-relaxed text-muted-foreground uppercase tracking-wide transition-colors duration-300"
+              >
+                {{ domain.desc }}
+              </p>
+            </div>
           </div>
-          <p class="text-sm text-muted-foreground leading-relaxed transition-colors duration-300">
-            {{ audience.desc }}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ── 9. TEMPLATES — 4 starter artifacts ──────────────────────── #}
+  <section id="templates" class="py-20 md:py-28 lg:py-32">
+    <div class="container mx-auto px-6">
+      <div class="lg:flex lg:gap-16 lg:items-start mb-12">
+        <div class="lg:w-1/2 mb-8 lg:mb-0 reveal reveal-left">
+          <div
+            class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
+          >
+            Delivery Artifacts
+          </div>
+          <h2
+            class="font-heading font-black -tracking-tight leading-[0.95] text-foreground transition-colors duration-300"
+            style="font-size: clamp(2rem, 4vw, 3rem);"
+          >
+            Templates That
+            <br />
+            Ship Projects
+            <span class="text-primary">.</span>
+          </h2>
+        </div>
+        <div class="lg:w-1/2 lg:pt-6 reveal">
+          <p
+            class="text-muted-foreground leading-relaxed transition-colors duration-300"
+            style="font-size: var(--fs-btn);"
+          >
+            Four reusable starter documents for the artifacts that every enterprise delivery needs.
+            Each template includes instructions, example content, and guidance on when and how to
+            use it. Fill in the blanks — or let your AI agent populate them from context.
           </p>
         </div>
-      {% endfor %}
+      </div>
+
+      {%
+        set templates = [
+          {
+            num: "01",
+            name: "Fit-Gap Matrix",
+            desc: "Score requirements against platform capabilities. MoSCoW prioritization, effort sizing (S/M/L/XL), fit ratings (Full/Partial/Gap), resolution paths, and risk classification.",
+            artifact: "Requirements scoring spreadsheet"
+          },
+          {
+            num: "02",
+            name: "Migration Runbook",
+            desc: "Step-by-step cutover execution plan. Task sequencing, owner assignments, timing windows, dependency chains, verification checkpoints, and rollback procedures.",
+            artifact: "Cutover execution checklist"
+          },
+          {
+            num: "03",
+            name: "Requirements Traceability",
+            desc: "RTM linking requirements to configuration to test cases. Bidirectional traceability, stakeholder sign-off tracking, coverage gap identification, and change impact analysis.",
+            artifact: "Traceability matrix"
+          },
+          {
+            num: "04",
+            name: "Go-Live Checklist",
+            desc: "Final gate before production launch. Seven workstreams (data, config, integrations, testing, training, support, infrastructure), go/no-go decision framework, severity classification.",
+            artifact: "Go/no-go decision package"
+          }
+        ]
+      %}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for tmpl in templates %}
+          <div class="neo-card-light overflow-hidden relative hover:z-10 reveal">
+            {# Header strip #}
+            <div class="flex items-center gap-3 px-5 py-3 border-b border-border bg-secondary/50">
+              <span
+                class="font-mono text-[10px] font-bold tracking-wide"
+                style="color: var(--gold);"
+              >
+                TPL {{ tmpl.num }}
+              </span>
+              <h3
+                class="font-heading text-sm font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300"
+              >
+                {{ tmpl.name }}
+              </h3>
+            </div>
+            {# Body #}
+            <div class="px-5 py-4">
+              <p
+                class="font-mono text-[10px] leading-relaxed text-muted-foreground mb-3 transition-colors duration-300"
+              >
+                {{ tmpl.desc }}
+              </p>
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="file-text" class="lucide w-3 h-3 text-primary"></i>
+                <span
+                  class="font-mono text-[9px] font-medium text-primary uppercase tracking-wide transition-colors duration-300"
+                >
+                  {{ tmpl.artifact }}
+                </span>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-
-{# ── 12. CTA — grid-breaking asymmetric layout ──────────────── #}
-<section class="py-32 lg:py-44 relative overflow-hidden">
-  {# Structural index #}
-  <div class="absolute right-6 top-12 pointer-events-none select-none max-lg:hidden" aria-hidden="true">
-    <span
-      class="font-heading font-black leading-none text-foreground/[0.04] transition-colors duration-300"
-      style="font-size: 14rem; letter-spacing: -0.04em;"
-    >&rarr;</span>
-  </div>
-
-  <div class="container mx-auto px-6 relative z-[var(--z-base)]">
-    <div class="lg:flex lg:gap-20 lg:items-end">
-      {# Left — massive heading, flush left, breaks vertical rhythm #}
-      <div class="lg:w-[60%] reveal reveal-left">
-        <div class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300">
-          Next
+  {# ── 10. COMBINATION EXAMPLE — how the pieces fit together ──── #}
+  <section class="py-20 md:py-28 lg:py-32">
+    <div class="container mx-auto px-6">
+      <div class="mb-14 reveal reveal-left">
+        <div
+          class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-4 transition-colors duration-300"
+        >
+          In Practice
         </div>
         <h2
-          class="font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300"
-          style="font-size: clamp(2.5rem, 8vw, 6rem);"
+          class="font-heading text-[clamp(2rem,4vw,3rem)] font-black uppercase -tracking-tight text-foreground leading-none mb-6 transition-colors duration-300"
         >
-          Your First
-          <br />
-          Enterprise App
-          <br />
-          Starts Here<span class="text-primary">.</span>
+          How You Actually Build
         </h2>
+        <p
+          class="text-muted-foreground max-w-2xl leading-relaxed transition-colors duration-300"
+          style="font-size: var(--fs-btn);"
+        >
+          A real building session layers role, skill, and domain. Here's what that looks like:
+        </p>
       </div>
 
-      {# Right — description + CTA, bottom-aligned with the heading #}
-      <div class="lg:w-[40%] mt-10 lg:mt-0 reveal">
-        <p class="text-muted-foreground font-body leading-relaxed mb-8 transition-colors duration-300" style="font-size: var(--fs-btn);">
-          Sign in and load SDStack into your workspace. You'll be building in minutes, not months.
+      {%
+        set combo = [
+          {
+            step: "1",
+            role: "Requirements Analyst",
+            action: "Gather and structure what needs to be built",
+            skill: "—",
+            domain: "—"
+          },
+          {
+            step: "2",
+            role: "Data Engineer",
+            action: "Design the data schema for the vertical",
+            skill: "Data Modeling",
+            domain: "Finance & Accounting"
+          },
+          {
+            step: "3",
+            role: "Compliance Analyst",
+            action: "Configure access controls and audit trails",
+            skill: "Security & Roles",
+            domain: "Finance & Accounting"
+          },
+          {
+            step: "4",
+            role: "QA Lead",
+            action: "Validate before go-live with test strategy",
+            skill: "Testing & Validation",
+            domain: "Finance & Accounting"
+          }
+        ]
+      %}
+
+      <div class="grid grid-cols-2 md:grid-cols-4">
+        {% for item in combo %}
+          <div
+            class="
+            neo-card-light reveal
+            px-5 py-5 flex flex-col
+            relative hover:z-10
+          "
+          >
+            <div
+              class="font-mono text-[9px] font-medium tracking-wide mb-3"
+              style="color: var(--gold);"
+            >
+              STEP {{ item.step }}
+            </div>
+            <div
+              class="font-heading text-xs font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300"
+            >
+              {{ item.role }}
+            </div>
+            <p
+              class="font-mono text-[10px] text-muted-foreground mt-2 flex-1 transition-colors duration-300"
+            >
+              {{ item.action }}
+            </p>
+            {% if item.skill != "—" %}
+              <div class="flex flex-col gap-1.5 mt-3">
+                <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--amber w-fit">
+                  {{ item.skill }}
+                </span>
+                <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--blue w-fit">
+                  {{ item.domain }}
+                </span>
+              </div>
+            {% else %}
+              <div class="flex gap-1.5 mt-3">
+                <span class="neo-chip neo-chip--xs neo-chip--tinted neo-chip--green">
+                  Discovery
+                </span>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ── 11. AUDIENCE — who is this for ─────────────────────────── #}
+  <section class="py-20 md:py-28 lg:py-32">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-14 reveal">
+        <h2
+          class="font-heading text-[clamp(2.25rem,5vw,3.5rem)] font-black uppercase -tracking-tight leading-none mb-4"
+        >
+          Who This Is For
+          <span class="text-primary">.</span>
+        </h2>
+        <p class="text-lg text-muted-foreground font-body max-w-2xl mx-auto">
+          SDStack replaces the consultant team, the senior hire, and the tribal knowledge — for a
+          fraction of the cost.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <button type="button" data-action="open-auth-modal" class="btn btn--primary">Sign In</button>
-          <a href="#roles" class="btn btn--outline">Browse Roles</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {%
+          set audiences = [
+            {
+              title: "Solo Builders",
+              desc: "Shipping enterprise apps end-to-end with Qore.loq. SDStack replaces the consultant team you can't afford — structured guidance for every decision from schema design to go-live.",
+              icon: "user"
+            },
+            {
+              title: "Teams & Agencies",
+              desc: "Building enterprise apps for clients. Standardize your delivery methodology across projects. Onboard new team members faster with documented patterns and checklists.",
+              icon: "users"
+            },
+            {
+              title: "Enterprise IT",
+              desc: "Building internal applications for your organization. Bridge the gap between business requirements and technical implementation with role-based guidance and compliance frameworks.",
+              icon: "building"
+            }
+          ]
+        %}
+
+        {% for audience in audiences %}
+          <div
+            class="neo-card-light p-6 relative hover:z-10 reveal"
+            style="animation-delay: {{ loop.index0 * 150 }}ms"
+          >
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="w-10 h-10 flex items-center justify-center bg-primary/10 border border-primary"
+              >
+                <i data-lucide="{{ audience.icon }}" class="lucide w-5 h-5 text-primary"></i>
+              </div>
+              <h3
+                class="font-heading text-base font-extrabold text-foreground uppercase -tracking-tight transition-colors duration-300"
+              >
+                {{ audience.title }}
+              </h3>
+            </div>
+            <p class="text-sm text-muted-foreground leading-relaxed transition-colors duration-300">
+              {{ audience.desc }}
+            </p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ── 12. CTA — grid-breaking asymmetric layout ──────────────── #}
+  <section class="py-32 lg:py-44 relative overflow-hidden">
+    {# Structural index #}
+    <div
+      class="absolute right-6 top-12 pointer-events-none select-none max-lg:hidden"
+      aria-hidden="true"
+    >
+      <span
+        class="font-heading font-black leading-none text-foreground/[0.04] transition-colors duration-300"
+        style="font-size: 14rem; letter-spacing: -0.04em;"
+      >
+        &rarr;
+      </span>
+    </div>
+
+    <div class="container mx-auto px-6 relative z-[var(--z-base)]">
+      <div class="lg:flex lg:gap-20 lg:items-end">
+        {# Left — massive heading, flush left, breaks vertical rhythm #}
+        <div class="lg:w-[60%] reveal reveal-left">
+          <div
+            class="font-mono text-[10px] font-bold text-primary uppercase tracking-[0.15em] mb-5 transition-colors duration-300"
+          >
+            Next
+          </div>
+          <h2
+            class="font-heading font-black -tracking-wider leading-[0.88] text-foreground transition-colors duration-300"
+            style="font-size: clamp(2.5rem, 8vw, 6rem);"
+          >
+            Your First
+            <br />
+            Enterprise App
+            <br />
+            Starts Here
+            <span class="text-primary">.</span>
+          </h2>
         </div>
 
-        {# Ruled line + module label — mirrors hero right column #}
-        <div class="w-full h-px bg-border mt-10"></div>
-        <div class="mt-4">
-          <span class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]">
-            SD-01 &middot; 26 SKILLS &middot; READY TO SHIP
-          </span>
+        {# Right — description + CTA, bottom-aligned with the heading #}
+        <div class="lg:w-[40%] mt-10 lg:mt-0 reveal">
+          <p
+            class="text-muted-foreground font-body leading-relaxed mb-8 transition-colors duration-300"
+            style="font-size: var(--fs-btn);"
+          >
+            Sign in and load SDStack into your workspace. You'll be building in minutes, not months.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button type="button" data-action="open-auth-modal" class="btn btn--primary">
+              Sign In
+            </button>
+            <a href="#roles" class="btn btn--outline">Browse Roles</a>
+          </div>
+
+          {# Ruled line + module label — mirrors hero right column #}
+          <div class="w-full h-px bg-border mt-10"></div>
+          <div class="mt-4">
+            <span
+              class="font-mono text-[9px] font-medium text-muted-foreground uppercase tracking-[0.15em]"
+            >
+              SD-01 &middot; 26 SKILLS &middot; READY TO SHIP
+            </span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-{# ── Minimal footer ──────────────────────────────────────────── #}
-<footer class="py-8 border-t border-border">
-  <div class="container mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-    <img
-      src="/assets/images/erp-ai/erp-ai-wordmark.svg"
-      alt="erp.ai"
-      class="h-4 w-auto opacity-40"
-      style="color: var(--foreground);"
-    />
-    <span class="font-mono text-[9px] text-muted-foreground uppercase tracking-wide">
-      &copy; 2026 erp.ai &middot; SDStack v1.0
-    </span>
-  </div>
-</footer>
+  {# ── Minimal footer ──────────────────────────────────────────── #}
+  <footer class="py-8 border-t border-border">
+    <div class="container mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+      <span
+        class="flex items-center gap-2 font-heading font-black text-sm tracking-tight text-foreground opacity-40"
+      >
+        {{ logoSymbol | safe }} Qore.loq
+      </span>
+      <span class="font-mono text-[9px] text-muted-foreground uppercase tracking-wide">
+        &copy; 2026 Qore.loq &middot; SDStack v1.0
+      </span>
+    </div>
+  </footer>
 
-{# ── Force solid nav background — JS setProperty('important') beats @layer !important ── #}
-<script>
-(function() {
-  var nav = document.getElementById('main-nav');
-  if (!nav) return;
-  function solidNav() {
-    nav.style.setProperty('background-color', 'var(--background)', 'important');
-    nav.style.setProperty('background', 'var(--background)', 'important');
-    nav.style.setProperty('backdrop-filter', 'none', 'important');
-    nav.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
-  }
-  solidNav();
-  new MutationObserver(solidNav).observe(nav, { attributes: true, attributeFilter: ['class'] });
-})();
-</script>
-
+  {# ── Force solid nav background — JS setProperty('important') beats @layer !important ── #}
+  <script>
+    (function () {
+      var nav = document.getElementById('main-nav');
+      if (!nav) return;
+      function solidNav() {
+        nav.style.setProperty('background-color', 'var(--background)', 'important');
+        nav.style.setProperty('background', 'var(--background)', 'important');
+        nav.style.setProperty('backdrop-filter', 'none', 'important');
+        nav.style.setProperty('-webkit-backdrop-filter', 'none', 'important');
+      }
+      solidNav();
+      new MutationObserver(solidNav).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    })();
+  </script>
 </main>

@@ -1,6 +1,6 @@
 {# ────────────────────────────────────────────────────────────────
    HERO-04 — Full-width 3-column hero: left panel + content + accent panel
-   Ported from hero-mockup.html (Krawler design)
+   Ported from hero-mockup.html (Crucent design)
 
    Uses shadcn canonical tokens (--background, --foreground, --primary, etc.)
    plus extended tokens (--gold, --panel-overlay, --panel-foreground).
@@ -82,7 +82,7 @@
           text-[clamp(3rem,10vw,8.125rem)]
         "
         >
-          {{ h.headline or "KRAWLER" }}
+          {{ h.headline or "CRUCENT" }}
           <span class="text-primary">{{ h.headlineDot or "." }}</span>
         </h1>
 
@@ -170,7 +170,7 @@
         "
           style="color: var(--panel-overlay);"
         >
-          {{ h.ghostText or "KR" }}
+          {{ h.ghostText or "CR" }}
         </div>
       </div>
 
@@ -190,7 +190,7 @@
         mt-5 relative z-[var(--z-base)]
       "
       >
-        {{ h.emblem or "K" }}
+        {{ h.emblem or "C" }}
       </div>
 
       {# Module reference #}
@@ -205,7 +205,7 @@
           class="font-heading text-[40px] font-black -tracking-tight"
           style="color: var(--panel-foreground);"
         >
-          {{ h.moduleCode or "KRAWL-X1" }}
+          {{ h.moduleCode or "CRUCENT-X1" }}
         </div>
         {# Barcode bars #}
         <div class="flex gap-0.5 mt-2.5 h-10 items-end">

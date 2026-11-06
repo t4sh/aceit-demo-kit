@@ -1,6 +1,6 @@
 ---
 title: Workflow Automation
-description: Design and implement business process automation in erp.ai -- use when building approval chains, state machines, scheduled jobs, notification rules, SLA enforcement, and business rule engines.
+description: Design and implement business process automation in Qore.loq -- use when building approval chains, state machines, scheduled jobs, notification rules, SLA enforcement, and business rule engines.
 audience: both
 category: skill
 related:
@@ -54,7 +54,7 @@ Draft -> Submitted -> Pending Approval -> Approved -> Ordered -> Received -> Clo
 
 Triggers define what initiates a workflow action or state transition.
 
-In erp.ai, workflows are called **ProtoAgents**. They are built in a visual node-based editor with 40+ node types.
+In Qore.loq, workflows are called **ProtoAgents**. They are built in a visual node-based editor with 40+ node types.
 
 | Trigger Type (ProtoAgent Node) | When It Fires | Use Case |
 |---|---|---|
@@ -90,7 +90,7 @@ Approval workflows determine who must approve a record and in what order.
 
 **Delegation**: An approver can delegate their approval authority to another user, either permanently (role-based) or temporarily (out-of-office).
 
-Approval chain design in erp.ai:
+Approval chain design in Qore.loq:
 
 1. Define the **approval matrix** -- a table mapping conditions (amount thresholds, department, document type) to required approver roles.
 2. Build the approval steps in the Workflow Builder, referencing the matrix.
@@ -128,7 +128,7 @@ Escalation levels:
 3. **Auto-action**: Automatically approve, reject, or route based on business rules. Use with caution -- auto-approval should require explicit business sign-off during design.
 4. **Alert**: Notify a supervisor or compliance team that SLA has been breached.
 
-Escalation configuration in erp.ai:
+Escalation configuration in Qore.loq:
 
 - Define the SLA duration for each workflow step (e.g., "Approval must occur within 48 business hours").
 - Set escalation tiers with increasing severity.
@@ -144,7 +144,7 @@ Key concepts:
 - **Start event**: When the timer begins (e.g., when the record enters "Pending Approval" state).
 - **Stop event**: When the timer stops (e.g., when the record leaves "Pending Approval").
 - **Pause conditions**: Some SLAs pause when waiting on external input (e.g., "waiting for vendor response" pauses the internal approval SLA).
-- **Business hours**: SLA timers should calculate against a business calendar, not wall-clock time. Configure calendars per region/timezone in erp.ai.
+- **Business hours**: SLA timers should calculate against a business calendar, not wall-clock time. Configure calendars per region/timezone in Qore.loq.
 - **Measurement**: Track actual duration vs target. Surface in dashboards. Calculate compliance rates.
 
 ### Business Rule Engine
@@ -158,14 +158,14 @@ WHEN [conditions are met]
 THEN [execute actions]
 ```
 
-Rule types in erp.ai:
+Rule types in Qore.loq:
 
 - **Validation rules**: Prevent invalid data. "An invoice cannot be submitted if total = 0."
 - **Calculation rules**: Derive field values. "Line total = quantity * unit price * (1 - discount)."
 - **Assignment rules**: Set field values based on conditions. "If region = EMEA, assign to EMEA support queue."
 - **Routing rules**: Determine the next step in a workflow. "If priority = Critical, skip Tier 1 and go directly to Tier 2."
 
-Rule evaluation order matters. erp.ai evaluates rules in priority order within each category. Define explicit priorities to avoid ambiguity.
+Rule evaluation order matters. Qore.loq evaluates rules in priority order within each category. Define explicit priorities to avoid ambiguity.
 
 ## Workflow
 
@@ -174,7 +174,7 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Interview process owners to document the as-is process.
 - Identify all roles involved, decision points, handoffs, and exceptions.
 - Document the "happy path" first, then map edge cases and exception handling.
-- **Tool**: erp.ai's Process Mapper or external tools (BPMN diagrams in Visio, Miro).
+- **Tool**: Qore.loq's Process Mapper or external tools (BPMN diagrams in Visio, Miro).
 - **Watch out for**: Undocumented exception paths. Ask "What happens when things go wrong?" for every step.
 - **Output**: Process flow diagram with roles, decision points, and exception paths.
 
@@ -184,9 +184,9 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Define valid transitions between states.
 - For each transition, specify: trigger, guard conditions, and side-effect actions.
 - Identify terminal states.
-- **Tool**: erp.ai's Workflow Builder -- State Machine view.
+- **Tool**: Qore.loq's Workflow Builder -- State Machine view.
 - **Watch out for**: States that are really sub-processes. If a state has internal steps, it may need its own sub-workflow.
-- **Output**: State machine diagram configured in erp.ai.
+- **Output**: State machine diagram configured in Qore.loq.
 
 ### 3. Configure Approval Logic
 
@@ -195,7 +195,7 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Configure delegation rules.
 - Set SLA targets for each approval step.
 - Define escalation tiers.
-- **Tool**: erp.ai's Approval Chain Builder.
+- **Tool**: Qore.loq's Approval Chain Builder.
 - **Watch out for**: Approval loops. Ensure rejected records can be revised and re-submitted without getting stuck. Limit the number of revision cycles.
 - **Output**: Approval chain configuration with SLAs and escalation rules.
 
@@ -204,9 +204,9 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Identify all actions that should happen automatically (field updates, record creation, notifications, calculations).
 - Write each as a rule: WHEN [trigger + conditions] THEN [actions].
 - Set rule priorities to handle overlapping conditions.
-- **Tool**: erp.ai's Rule Builder.
+- **Tool**: Qore.loq's Rule Builder.
 - **Watch out for**: Rule conflicts (two rules trying to set the same field to different values). The priority system resolves this, but log conflicts for review.
-- **Output**: Rule definitions in erp.ai.
+- **Output**: Rule definitions in Qore.loq.
 
 ### 5. Configure Notifications
 
@@ -214,7 +214,7 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Write notification templates with dynamic field references (e.g., "PO {{po_number}} requires your approval").
 - Configure digest vs real-time delivery.
 - Set up notification preferences (allow users to opt out of non-critical notifications).
-- **Tool**: erp.ai's Notification Builder.
+- **Tool**: Qore.loq's Notification Builder.
 - **Watch out for**: Over-notifying. If a user receives more than 5 notifications per hour from a single workflow, consolidate into a digest.
 - **Output**: Notification configuration with templates.
 
@@ -225,7 +225,7 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Verify notifications are sent to correct recipients with correct content.
 - Test delegation scenarios.
 - Test concurrent approvals (two approvers acting at the same time).
-- **Tool**: erp.ai's ProtoAgent test mode -- execute workflows with test data and inspect node-by-node execution logs via the Workflow IDE. Each execution produces a full trace with input/output per node, timing, and console output.
+- **Tool**: Qore.loq's ProtoAgent test mode -- execute workflows with test data and inspect node-by-node execution logs via the Workflow IDE. Each execution produces a full trace with input/output per node, timing, and console output.
 - **Watch out for**: Testing only the happy path. Ensure rejected, cancelled, and escalated paths all work.
 - **Output**: Test results documented. Issues resolved.
 
@@ -235,7 +235,7 @@ Rule evaluation order matters. erp.ai evaluates rules in priority order within e
 - Monitor SLA compliance dashboards.
 - Review escalation frequency -- high escalation rates indicate SLA targets are too tight or the process has bottlenecks.
 - Collect feedback from users after the first week.
-- **Tool**: erp.ai's Workflow Analytics dashboard (`/v1/auto-builder/analytics`) -- shows execution trends, failure rates, performance metrics, and identifies failing workflows.
+- **Tool**: Qore.loq's Workflow Analytics dashboard (`/v1/auto-builder/analytics`) -- shows execution trends, failure rates, performance metrics, and identifies failing workflows.
 - **Watch out for**: Workflows that work in testing but fail in production due to data volume, concurrent users, or timezone differences.
 - **Output**: Production workflow with monitoring in place.
 

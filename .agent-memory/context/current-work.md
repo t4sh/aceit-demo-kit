@@ -27,9 +27,9 @@ expires: 2026-04-16
 ## Work in Progress (uncommitted, 2 Apr)
 
 - **`.nvmrc`** — Node v24.1.0 pinned (staged)
-- **`mock/`** — "SDStack" enterprise skill stack for erp.ai (6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets). See `project/sdstack-mock.md`.
+- **`mock/`** — "SDStack" enterprise skill stack for Qore.loq (6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets). See `project/sdstack-mock.md`.
 - **`src/pages/ds-typography.njk`** — New CDS page at `/cds/typography/`. Covers 5 font stacks (heading/body/mono/sans/serif), 15-step type scale (8–140 px), heading specs with L4 derivation overrides, body text, monospace, text colors, fluid type. CDS pages: 7 → 8.
-- **`src/pages/landing-page-01.njk`** — SDStack product landing page at `/sdstack/`. Custom nav (erp.ai logo, section anchors, sign-in), hero choreography, neo-card-light system, 12 sections, copy audited. Uses `base.njk` directly (no shared nav/footer). See `sessions/260402-sdstack-landing.md`.
+- **`src/pages/landing-page-01.njk`** — SDStack product landing page at `/sdstack/`. Custom nav (Qore.loq logo, section anchors, sign-in), hero choreography, neo-card-light system, 12 sections, copy audited. Uses `base.njk` directly (no shared nav/footer). See `sessions/260402-sdstack-landing.md`.
 
 ## Recently Completed (26 Mar)
 

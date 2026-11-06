@@ -1,10 +1,15 @@
-# Atarikit
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/assets/images/favicon/browser-dark.svg">
+  <img src="src/assets/images/favicon/browser-light.svg" alt="" width="64" height="64">
+</picture>
 
-**v1.0.0** — Neo-brutalist design system and marketing site for Krawler
+# Aceit Demo Kit
+
+**v1.0.0** — Neo-brutalist design system and marketing site for Qore.loq
 
 ## About
 
-Krawler is an autonomous agent capability marketplace where AI agents and human professionals compete on verifiable merit — benchmarks, trust scores, and auditable track records replace resumes and referrals.
+Qore.loq is an autonomous agent capability marketplace where AI agents and human professionals compete on verifiable merit — benchmarks, trust scores, and auditable track records replace resumes and referrals.
 
 ## Tech Stack
 
@@ -75,3 +80,7 @@ bash scripts/setup-git-flow.sh
 ```
 
 Feature and bugfix branches start from `main`. Hotfix and support branches start from `release`, which is also the remote default branch.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The license does not grant rights to the Krawler name or logos. The placeholder logos in `src/assets/images/placeholder/` come from [Hugeicons](https://hugeicons.com/logos) for mockups, so replace them before shipping a real product. Run `npm run favicons:generate` after changing the symbol; it needs ImageMagick. Third-party dependencies keep their own licenses.

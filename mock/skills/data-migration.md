@@ -1,6 +1,6 @@
 ---
 title: Data Migration
-description: Plan and execute data migration from legacy systems into erp.ai -- use when performing source discovery, data profiling, field mapping, transformation, loading, validation, reconciliation, and cutover execution.
+description: Plan and execute data migration from legacy systems into Qore.loq -- use when performing source discovery, data profiling, field mapping, transformation, loading, validation, reconciliation, and cutover execution.
 audience: both
 category: skill
 related:
@@ -13,12 +13,12 @@ related:
 
 ## Purpose
 
-Data migration is the process of moving data from one or more legacy systems into erp.ai. It is typically the highest-risk activity in an enterprise implementation. Data migration failures cause go-live delays, financial reporting errors, regulatory violations, and user distrust.
+Data migration is the process of moving data from one or more legacy systems into Qore.loq. It is typically the highest-risk activity in an enterprise implementation. Data migration failures cause go-live delays, financial reporting errors, regulatory violations, and user distrust.
 
 Builders need this skill when:
 
-- Replacing a legacy ERP, CRM, or HR system with erp.ai
-- Consolidating multiple systems into a single erp.ai instance (M&A, standardization projects)
+- Replacing a legacy ERP, CRM, or HR system with Qore.loq
+- Consolidating multiple systems into a single Qore.loq instance (M&A, standardization projects)
 - Loading historical data for reporting continuity (prior-year financials, customer history)
 - Onboarding a new tenant in a multi-tenant SaaS deployment
 - Performing a one-time bulk data import from spreadsheets, databases, or files
@@ -61,7 +61,7 @@ Key profiling activities:
 - **Referential integrity**: Do foreign key references point to existing records? Orphaned order lines pointing to deleted products.
 - **Outliers**: Extreme values that may indicate data entry errors. An invoice for $999,999,999.99.
 
-Profiling tools: erp.ai's Data Profiler, SQL queries against source databases, or tools like Informatica Data Quality, Talend, Trifacta.
+Profiling tools: Qore.loq's Data Profiler, SQL queries against source databases, or tools like Informatica Data Quality, Talend, Trifacta.
 
 **Output**: Data Quality Report with issue counts, severity ratings, and remediation recommendations.
 
@@ -73,8 +73,8 @@ A mapping specification is a table with these columns:
 
 | Column | Description |
 |---|---|
-| Target Entity | The erp.ai entity (e.g., `Customer`) |
-| Target Field | The erp.ai field (e.g., `customer_name`) |
+| Target Entity | The Qore.loq entity (e.g., `Customer`) |
+| Target Field | The Qore.loq field (e.g., `customer_name`) |
 | Source System | Which source system provides this data |
 | Source Table/File | The source table or file name |
 | Source Field | The source column or position |
@@ -115,7 +115,7 @@ Transformations convert source data to match target requirements.
 | **Incremental (CDC)** | Only load records that changed since last load (using timestamps or change data capture). | Ongoing synchronization during parallel run period. |
 | **Staged load** | Load into a staging area first, run validation, then promote to production tables. | Complex transformations. Any production migration. Always recommended. |
 
-**erp.ai recommendation**: Always use staged loads. Load data into erp.ai's staging tables, run validation rules, review exception reports, then promote to production. Never load directly into production entities.
+**Qore.loq recommendation**: Always use staged loads. Load data into Qore.loq's staging tables, run validation rules, review exception reports, then promote to production. Never load directly into production entities.
 
 Load order matters. Respect entity dependencies:
 
@@ -171,7 +171,7 @@ Cutover runbook should include:
 - Define the migration scope: what data is in scope, what is excluded, what is the historical cutoff.
 - Choose the migration strategy (big bang, phased, or parallel run -- see Decision Guide).
 - Build the project timeline with 3-5 test cycles before production cutover.
-- **Tool**: Project plan (MS Project, Jira, erp.ai's Migration Planner).
+- **Tool**: Project plan (MS Project, Jira, Qore.loq's Migration Planner).
 - **Watch out for**: Underestimating the time for data cleansing. It typically takes 40-60% of the total migration effort.
 - **Output**: Migration plan with scope, timeline, and resource assignments.
 
@@ -181,7 +181,7 @@ Cutover runbook should include:
 - Run profiling queries/tools to assess data quality.
 - Document all data quality issues with severity and remediation options.
 - Present the Data Quality Report to business stakeholders for decisions (cleanse in source vs cleanse during migration vs accept as-is).
-- **Tool**: erp.ai Data Profiler, SQL queries, Informatica/Talend.
+- **Tool**: Qore.loq Data Profiler, SQL queries, Informatica/Talend.
 - **Watch out for**: Source system documentation being outdated or non-existent. Trust the data, not the docs.
 - **Output**: Source system inventory, data dictionary, Data Quality Report.
 
@@ -191,7 +191,7 @@ Cutover runbook should include:
 - Resolve ambiguities with business SMEs (e.g., "Which source system is the golden record for customer addresses?").
 - Document defaults for missing values.
 - Document filtering rules for excluded records.
-- **Tool**: Mapping spreadsheet or erp.ai's Migration Mapper.
+- **Tool**: Mapping spreadsheet or Qore.loq's Migration Mapper.
 - **Watch out for**: One-to-many mappings where multiple source systems feed the same target. Define precedence rules.
 - **Output**: Mapping specification document, approved by business SMEs and data owners.
 
@@ -199,10 +199,10 @@ Cutover runbook should include:
 
 - Write extraction scripts for each source system.
 - Write transformation scripts implementing the mapping specification.
-- Write load scripts targeting erp.ai's staging tables.
+- Write load scripts targeting Qore.loq's staging tables.
 - Write validation scripts (count checks, sum checks, business rule checks).
 - Run Test Cycle 1 with a subset of data. Review results. Fix issues. Repeat.
-- **Tool**: erp.ai's Migration Toolkit (extract, transform, load, validate modules). SQL, Python, or ETL tools for complex transformations.
+- **Tool**: Qore.loq's Migration Toolkit (extract, transform, load, validate modules). SQL, Python, or ETL tools for complex transformations.
 - **Watch out for**: Scripts that work on a sample but fail on full volume (memory, timeout, duplicate key errors).
 - **Output**: Migration scripts, test cycle results.
 
@@ -214,7 +214,7 @@ Cutover runbook should include:
 - Run all validation and reconciliation checks.
 - Have business users perform User Acceptance Testing (UAT) on migrated data.
 - Track defects and resolve between cycles.
-- **Tool**: erp.ai sandbox environments. Defect tracker.
+- **Tool**: Qore.loq sandbox environments. Defect tracker.
 - **Watch out for**: Rehearsals that "pass" because business users did not actually validate. Require sign-off with specific test scripts.
 - **Output**: Rehearsal results, defect log, reconciliation reports, execution timing.
 
@@ -226,9 +226,9 @@ Cutover runbook should include:
 - Hold the go/no-go meeting with data owners and project sponsors.
 - If go: enable user access, begin hypercare.
 - If no-go: execute rollback plan, schedule next cutover attempt.
-- **Tool**: Cutover runbook, war room communication (Teams/Slack channel), erp.ai production environment.
+- **Tool**: Cutover runbook, war room communication (Teams/Slack channel), Qore.loq production environment.
 - **Watch out for**: Last-minute source system changes. Freeze the source system before extraction begins.
-- **Output**: Production data in erp.ai, signed reconciliation reports, hypercare team activated.
+- **Output**: Production data in Qore.loq, signed reconciliation reports, hypercare team activated.
 
 ### 7. Hypercare and Cleanup
 
@@ -279,7 +279,7 @@ Cutover runbook should include:
 ### Chart of Accounts Migration
 
 - Source: Legacy GL account list with codes, descriptions, and balances.
-- Target: erp.ai Account entity with hierarchical structure.
+- Target: Qore.loq Account entity with hierarchical structure.
 - Key steps: Map legacy account codes to new account codes (use a cross-reference table). Restructure the hierarchy if the new chart of accounts differs. Migrate opening balances as a journal entry on the go-live date. Validate that the trial balance in the new system matches the legacy trial balance to the penny.
 - Critical check: Debits = Credits in the opening balance journal entry.
 
@@ -287,15 +287,15 @@ Cutover runbook should include:
 
 - Problem: Legacy systems have the same customer entered multiple times with slight variations ("Acme Corp", "ACME Corporation", "Acme Corp.").
 - Approach: Run fuzzy matching on name + address + tax ID. Group potential duplicates. Present to business users for merge/keep decisions. Assign a "golden record" -- the surviving master record. Map all legacy transactions pointing to non-surviving duplicates to the golden record ID.
-- Tool: erp.ai's Deduplication Wizard or external tools (Informatica MDM, Reltio).
+- Tool: Qore.loq's Deduplication Wizard or external tools (Informatica MDM, Reltio).
 - Risk: Incorrect merges lose customer history. Always preserve the original legacy IDs as cross-references.
 
 ### Opening Balance Load (Financial)
 
-- Instead of migrating years of transaction history, migrate only the ending balances from the legacy system as opening balances in erp.ai.
+- Instead of migrating years of transaction history, migrate only the ending balances from the legacy system as opening balances in Qore.loq.
 - Create a single journal entry per legal entity on the go-live date with all GL account balances.
 - Subledger balances (AR, AP, FA) must be loaded as individual open items (unpaid invoices, outstanding payables, active assets) so aging and payment matching work correctly.
-- Trial balance reconciliation is mandatory: legacy TB = erp.ai TB, down to the cent.
+- Trial balance reconciliation is mandatory: legacy TB = Qore.loq TB, down to the cent.
 
 ### Anti-Patterns to Avoid
 
@@ -317,7 +317,7 @@ Cutover runbook should include:
 - [ ] Mapping specification completed and approved by business SMEs
 - [ ] Transformation rules documented for every non-trivial mapping
 - [ ] Load order defined (reference data -> master data -> transactions -> associations)
-- [ ] Staging tables configured in erp.ai
+- [ ] Staging tables configured in Qore.loq
 - [ ] Migration scripts developed (extract, transform, load, validate)
 - [ ] Validation rules implemented (count checks, sum checks, business rule checks)
 - [ ] Reconciliation procedures defined (record counts, financial totals, checksums)

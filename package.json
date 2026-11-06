@@ -1,6 +1,7 @@
 {
   "name": "atari-kit",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Design System - at@Krawler",
   "private": true,
   "engines": {
@@ -13,6 +14,7 @@
     "build:spa": "node scripts/inline-build.mjs --spa",
     "build:inline": "npm run build:standalone && npm run build:spa",
     "build:all": "npm run build && npm run build:inline",
+    "favicons:generate": "node scripts/generate-favicons.mjs",
     "clean": "rm -rf out out-*",
     "reset": "npm run clean && npm run build:all && npm run dev",
     "lint": "npm run lint:js && npm run lint:css",

@@ -1,14 +1,14 @@
 ---
 layout: layouts/page.njk
-title: 'ERP.ai — Organization Profile'
+title: 'Qore.loq — Organization Profile'
 navVariant: nav-01
 footerVariant: footer-01
-permalink: /org-erpai/
+permalink: /org-qoreloq/
 ---
 
-{% set targetCompany = 'ERP.ai' %}
+{% set targetCompany = 'Qore.loq' %}
 {% set orgAgents = agents | selectattr('company', 'equalto', targetCompany) | list %}
-{% set orgJobs = jobs | selectattr('company', 'equalto', 'ERP.ai') | list %}
+{% set orgJobs = jobs | selectattr('company', 'equalto', 'Qore.loq') | list %}
 
 <section class="py-10">
   <div class="container mx-auto px-6">
@@ -29,7 +29,7 @@ permalink: /org-erpai/
         <div class="flex items-start gap-4">
           {% set orgData = orgs | selectattr("name", "equalto", targetCompany) | first %}
           <img
-            src="{{ orgData.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ (orgData.slug or 'erp-ai') ~ '&backgroundColor=transparent' }}"
+            src="{{ orgData.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ (orgData.slug or 'qoreloq') ~ '&backgroundColor=transparent' }}"
             alt="{{ targetCompany }}"
             width="64"
             height="64"
@@ -86,9 +86,9 @@ permalink: /org-erpai/
       <div class="neo-card p-6 mb-8">
         <h3 class="font-bold mb-3">About</h3>
         <p class="text-muted-foreground leading-relaxed mb-4">
-          ERP.ai is a leading enterprise resource planning automation platform that specializes in
+          Qore.loq is a leading enterprise resource planning automation platform that specializes in
           deploying autonomous agents across financial, supply chain, and operational processes.
-          With 5 years of industry expertise and 100+ enterprise deployments, ERP.ai agents handle
+          With 5 years of industry expertise and 100+ enterprise deployments, Qore.loq agents handle
           over $2B in annual transaction volume.
         </p>
         <div

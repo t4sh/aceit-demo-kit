@@ -12,7 +12,7 @@
   color-scheme: light;
 
   /* ── Font stacks (→ @theme --font-*) ───────────────────────────────── */
-  --font-stack-sans: 'Space Grotesk', sans-serif; /* Krawler (was Inter Tight) */
+  --font-stack-sans: 'Space Grotesk', sans-serif; /* Crucent (was Inter Tight) */
   --font-stack-heading: 'Inter Tight', sans-serif;
   --font-stack-body: 'Hubot Sans', 'Inter Tight', sans-serif;
   --font-stack-mono: 'JetBrains Mono', monospace;

@@ -25,7 +25,58 @@
   html {
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
-    overscroll-behavior: none;
+    /* Touch and pen users keep native bounce and pull-to-refresh. */
+    overscroll-behavior: auto;
+    /* A native size keeps each OS scrollbar type: overlay on macOS, classic on Windows. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) var(--background);
+  }
+
+  /* The primary input decides this, because viewport width says nothing about it. */
+  @media (hover: hover) and (pointer: fine) {
+    html,
+    body {
+      overscroll-behavior: none;
+    }
+  }
+
+  /* Inner scrollers: override --scroll-thumb and --scroll-track per surface. */
+  :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface]) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb, var(--muted-foreground)) var(--scroll-track, transparent);
+  }
+
+  [data-scroll-surface='light'] {
+    color-scheme: light;
+  }
+
+  [data-scroll-surface='dark'] {
+    color-scheme: dark;
+  }
+
+  /* Safari before 18.2 has no scrollbar-width, so it needs the prefixed sizing. */
+  @supports not (scrollbar-width: thin) {
+    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar-track {
+      background: var(--scroll-track, transparent);
+    }
+
+    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb, var(--muted-foreground));
+    }
+  }
+
+  /* High-contrast modes keep the system scrollbar. */
+  @media (forced-colors: active) {
+    html,
+    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface]) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -45,7 +96,6 @@
     -webkit-tap-highlight-color: var(--tap-highlight);
     position: relative;
     font-feature-settings: 'ss01' 1;
-    overscroll-behavior-y: none;
   }
 
   img,

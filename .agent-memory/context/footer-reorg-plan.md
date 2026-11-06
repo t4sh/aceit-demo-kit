@@ -93,5 +93,5 @@ Many pages already exist as stub/coming-soon placeholders. No shared `/coming-so
 ## Pages NOT included in footer (intentional)
 - /index-B/ — alt homepage variant, not for navigation
 - /cds/* — design system pages, internal tooling
-- /org-erpai/ — duplicate org demo
+- /org-qoreloq/ — duplicate org demo
 - /user-admin/ — admin user profile

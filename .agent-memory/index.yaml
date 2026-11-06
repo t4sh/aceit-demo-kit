@@ -240,7 +240,7 @@ memories:
   - id: project/sdstack-mock
     type: project
     path: project/sdstack-mock.md
-    description: 'SDStack mock/ data: enterprise skill stack for erp.ai. 6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets. Marketplace demo content.'
+    description: 'SDStack mock/ data: enterprise skill stack for Qore.loq. 6 roles, 10 skills, 6 domains, 4 templates, 2 SVG brand assets. Marketplace demo content.'
 
   - id: sessions/260402-sdstack-landing
     type: session

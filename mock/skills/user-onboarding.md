@@ -124,7 +124,7 @@ This model scales because a core team of 3-5 people can train 20-30 trainers who
 - For each process in the curriculum, create the appropriate content type(s) based on the content type selection guide.
 - Write step-by-step guides with annotated screenshots. Number every step. Include the expected system response after each action.
 - Record video walkthroughs for processes that benefit from visual demonstration. Keep videos under 5 minutes; break longer processes into multiple videos.
-- Build in-app walkthroughs for first-time task guidance using erp.ai's built-in or third-party walkthrough tools.
+- Build in-app walkthroughs for first-time task guidance using Qore.loq's built-in or third-party walkthrough tools.
 - Create quick reference cards (QRCs): single-page, printable summaries of the most common tasks. Include field definitions, keyboard shortcuts, and "what to do when" troubleshooting tips.
 - Create a process flow diagram for each end-to-end process that shows the user's path through the system.
 - **Watch out for**: Screenshots that become outdated. Use annotation tools that reference UI elements by name rather than by position, and maintain a screenshot refresh checklist for each release.

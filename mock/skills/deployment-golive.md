@@ -48,7 +48,7 @@ Key rules:
 
 ### Deployment Pipeline for Config-Heavy Apps
 
-Enterprise apps built on platforms like erp.ai are configuration-heavy rather than code-heavy. The deployment pipeline must handle:
+Enterprise apps built on platforms like Qore.loq are configuration-heavy rather than code-heavy. The deployment pipeline must handle:
 
 - **Configuration packages**: Bundles of entity definitions, validation rules, workflow configurations, security roles, report definitions, and UI layouts. These must be versioned and promotable as a unit.
 - **Reference data**: Lookup tables, code lists, GL account structures, organizational hierarchies. These often differ between environments (test accounts vs. real accounts) and require environment-specific value mapping.
@@ -123,7 +123,7 @@ The intensive support period immediately following go-live, typically lasting 2 
 ### 2. Build the Deployment Pipeline
 
 - Define the configuration package format: what is included, how it is versioned, how it is promoted.
-- Build or configure the promotion mechanism in erp.ai (export from source environment, import to target environment).
+- Build or configure the promotion mechanism in Qore.loq (export from source environment, import to target environment).
 - Implement pre-deployment validation: schema compatibility checks, dependency checks, conflict detection for configurations modified in both source and target.
 - Implement post-deployment verification: automated smoke tests that run after each deployment to confirm the environment is functional.
 - Document the rollback procedure for each deployment step: how to revert a configuration package if post-deployment verification fails.
@@ -186,7 +186,7 @@ The intensive support period immediately following go-live, typically lasting 2 
 ### 7. Execute Hypercare
 
 - Staff the war room with representatives from each workstream (configuration, data, integrations, security, training).
-- Establish an escalation path: Level 1 (help desk / super-users), Level 2 (project team), Level 3 (platform vendor / erp.ai support).
+- Establish an escalation path: Level 1 (help desk / super-users), Level 2 (project team), Level 3 (platform vendor / Qore.loq support).
 - Triage incoming issues daily (twice daily in the first week). Categorize as: defect, training gap, data issue, or enhancement request.
 - Track issue volume and resolution time daily. A declining trend indicates stabilization; a flat or increasing trend indicates unresolved systemic issues.
 - At the end of hypercare (typically 2 weeks), conduct a formal transition to steady-state support. Hand over open issues, documentation, and monitoring to the operations team.

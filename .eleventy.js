@@ -12,6 +12,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'assets/js' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/images': 'assets/images' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/icons': 'assets/icons' });
+  eleventyConfig.addPassthroughCopy({
+    'src/assets/images/favicon/favicon.ico': 'favicon.ico',
+    'src/assets/images/favicon/favicon.svg': 'favicon.svg',
+    'src/assets/images/favicon/apple-180.png': 'apple-touch-icon.png',
+  });
 
   // ── Nunjucks shortcodes ──────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 ---
 title: Security & Roles
-description: Design and implement access control, authentication, audit logging, encryption, and compliance-driven security configurations in erp.ai -- use when defining RBAC, segregation of duties, SSO, field-level security, and regulatory controls.
+description: Design and implement access control, authentication, audit logging, encryption, and compliance-driven security configurations in Qore.loq -- use when defining RBAC, segregation of duties, SSO, field-level security, and regulatory controls.
 audience: both
 category: skill
 related:
@@ -18,7 +18,7 @@ Security configuration determines who can see what, do what, and when. In enterp
 
 Builders need this skill when:
 
-- Setting up user roles and permissions for a new erp.ai deployment
+- Setting up user roles and permissions for a new Qore.loq deployment
 - Designing access control for sensitive data (financial records, PII, health data)
 - Implementing segregation of duties to prevent fraud
 - Configuring single sign-on (SSO) and multi-factor authentication (MFA)
@@ -50,9 +50,9 @@ RBAC design principles:
 
 ### Permission Levels
 
-erp.ai enforces permissions at three tiers, evaluated by the Permission API (`/v1/permission/`):
+Qore.loq enforces permissions at three tiers, evaluated by the Permission API (`/v1/permission/`):
 
-| Level | What It Controls | erp.ai Implementation | Example |
+| Level | What It Controls | Qore.loq Implementation | Example |
 |---|---|---|---|
 | **Table-level (CRUD+)** | Create, Read, Update, Delete, Export, Filter, Sort, Group By on a table | `canRead`, `canCreate`, `canUpdate`, `canDelete`, `canExport`, `canFilter`, `canSort`, `canGroupBy` | AP Clerk can Create and Read Invoices but cannot Export |
 | **Column-level** | View or Edit access to specific columns within a table | `canViewColumnData(columnId)`, `canUpdateColumnData(columnId)` per role | AP Clerk can view `invoice_total` but cannot edit it |
@@ -69,7 +69,7 @@ Use cases:
 - **Cost price on Product**: Visible to Procurement and Finance. Hidden from Sales (who see only the sell price).
 - **SSN / Tax ID**: Visible only to HR and Payroll. Masked (last 4 digits) for others with partial access. Fully hidden for everyone else.
 
-FLS configuration in erp.ai:
+FLS configuration in Qore.loq:
 
 - For each sensitive field, define which roles can **read** it, which can **write** it, and which see it **masked** (partial value displayed).
 - FLS applies everywhere the field appears: forms, reports, API responses, exports.
@@ -87,7 +87,7 @@ Common RLS patterns:
 | **Team-based** | User sees records owned by anyone in their team/group | Sales Team sees all team Opportunities |
 | **Hierarchy-based** | Manager sees their own records plus all records of their direct and indirect reports | VP of Sales sees all Opportunities under their org |
 | **Territory/Region** | User sees records matching their assigned territory | EMEA Sales sees European customers only |
-| **Tenant-based** | User sees only records for their tenant/company | Multi-tenant SaaS isolation (always enforced in erp.ai) |
+| **Tenant-based** | User sees only records for their tenant/company | Multi-tenant SaaS isolation (always enforced in Qore.loq) |
 
 RLS is enforced at the query level -- the database returns only permitted records. This is more secure than filtering in the application layer.
 
@@ -104,7 +104,7 @@ SoD examples:
 | Financial Reporting | "Post Journal Entry" + "Approve Journal Entry" | A person could post and approve fraudulent entries |
 | User Management | "Create User" + "Assign Roles" + "Approve Transactions" | A person could create a phantom user, give it approver rights, and use it to approve their own transactions |
 
-**SoD Conflict Matrix**: A table that cross-references all roles and flags which role combinations are prohibited. erp.ai's Security module includes an SoD conflict detector that alerts administrators when a user is assigned conflicting roles.
+**SoD Conflict Matrix**: A table that cross-references all roles and flags which role combinations are prohibited. Qore.loq's Security module includes an SoD conflict detector that alerts administrators when a user is assigned conflicting roles.
 
 SoD resolution options:
 
@@ -119,12 +119,12 @@ Authentication verifies the user's identity.
 | Method | How It Works | When to Use |
 |---|---|---|
 | **Username + Password** | Traditional credentials stored (hashed + salted) in the system. | Standalone deployments without an identity provider. Least preferred. |
-| **SSO (SAML 2.0 / OIDC)** | Users authenticate via the organization's Identity Provider (Okta, Azure AD, Google Workspace). erp.ai receives a signed assertion. | Any organization with an existing IdP. Default recommendation. |
+| **SSO (SAML 2.0 / OIDC)** | Users authenticate via the organization's Identity Provider (Okta, Azure AD, Google Workspace). Qore.loq receives a signed assertion. | Any organization with an existing IdP. Default recommendation. |
 | **Multi-Factor Authentication (MFA)** | After password/SSO, user must present a second factor (TOTP, push notification, hardware key). | All production environments. Mandatory for users with administrative or financial roles. |
 | **Passwordless (WebAuthn / FIDO2)** | User authenticates with a biometric (fingerprint, face) or hardware security key. No password. | Modern deployments prioritizing security and UX. Eliminates password-related attacks. |
 | **Service Account / API Key** | Non-interactive authentication for integrations and automated processes. | System-to-system integrations. Always pair with IP allowlisting and key rotation. |
 
-erp.ai supports SAML 2.0 and OIDC for SSO, TOTP and WebAuthn for MFA, and OAuth 2.0 for API authentication. Configure SSO as the primary method; fall back to username/password only for break-glass scenarios.
+Qore.loq supports SAML 2.0 and OIDC for SSO, TOTP and WebAuthn for MFA, and OAuth 2.0 for API authentication. Configure SSO as the primary method; fall back to username/password only for break-glass scenarios.
 
 ### Session Management
 
@@ -140,7 +140,7 @@ Session management controls how long a user stays authenticated and what happens
 
 ### API Security
 
-APIs exposed by erp.ai for integrations must be secured separately from UI access.
+APIs exposed by Qore.loq for integrations must be secured separately from UI access.
 
 API security layers:
 
@@ -179,7 +179,7 @@ Audit logs record who did what, when, and from where. They are essential for sec
 | SOC 2 | 1 year (minimum) |
 | General best practice | 3-5 years |
 
-**Tamper-proofing**: Audit logs must be immutable. Users (including administrators) must not be able to modify or delete audit log entries. erp.ai writes audit logs to an append-only store with cryptographic hash chaining. Optionally export to a SIEM (Splunk, Elastic, Sumo Logic) for independent storage.
+**Tamper-proofing**: Audit logs must be immutable. Users (including administrators) must not be able to modify or delete audit log entries. Qore.loq writes audit logs to an append-only store with cryptographic hash chaining. Optionally export to a SIEM (Splunk, Elastic, Sumo Logic) for independent storage.
 
 ### Data Encryption
 
@@ -240,22 +240,22 @@ Different regulations impose specific security requirements.
 
 ### 2. Design the Role Model
 
-- List all job functions that will use erp.ai.
+- List all job functions that will use Qore.loq.
 - For each job function, define the entity-level permissions (CRUD per entity).
 - Identify fields requiring field-level security and assign read/write/masked access per role.
 - Identify record-level security requirements (owner-based, team-based, hierarchy-based).
 - Build the role hierarchy (keep it to 3 levels max).
-- **Tool**: erp.ai's Role Designer. Start with a RACI-style matrix (Responsible, Accountable, Consulted, Informed) per entity per role.
+- **Tool**: Qore.loq's Role Designer. Start with a RACI-style matrix (Responsible, Accountable, Consulted, Informed) per entity per role.
 - **Watch out for**: Roles that are too broad ("Super User" with all permissions) or too narrow (one role per person). Aim for 8-15 roles for a typical enterprise deployment.
-- **Output**: Role definitions with permission sets, documented in erp.ai.
+- **Output**: Role definitions with permission sets, documented in Qore.loq.
 
 ### 3. Define Segregation of Duties Rules
 
 - Identify critical business processes (payments, purchasing, financial reporting, user management).
 - For each process, list the steps and the roles that perform them.
 - Build the SoD conflict matrix: which role pairs must not be assigned to the same user.
-- Configure SoD rules in erp.ai (prevent, alert, or mitigate for each conflict).
-- **Tool**: erp.ai's SoD Conflict Detector.
+- Configure SoD rules in Qore.loq (prevent, alert, or mitigate for each conflict).
+- **Tool**: Qore.loq's SoD Conflict Detector.
 - **Watch out for**: SoD rules that are so strict they block legitimate work. Small organizations may need controlled exceptions with compensating controls.
 - **Output**: SoD conflict matrix with resolution strategy per conflict.
 
@@ -266,7 +266,7 @@ Different regulations impose specific security requirements.
 - Set session timeout policies (idle and absolute).
 - Configure concurrent session limits.
 - Set up break-glass accounts (local admin accounts for IdP outage scenarios). Store credentials in a secure vault with dual-custody access.
-- **Tool**: erp.ai's Authentication Settings, IdP admin console (Okta, Azure AD).
+- **Tool**: Qore.loq's Authentication Settings, IdP admin console (Okta, Azure AD).
 - **Watch out for**: Locking out all users if SSO misconfiguration occurs. Always maintain a break-glass local admin account.
 - **Output**: Authentication configuration with SSO, MFA, and session policies.
 
@@ -276,18 +276,18 @@ Different regulations impose specific security requirements.
 - Configure log retention periods based on regulatory requirements.
 - Set up log export to SIEM for tamper-proof storage and alerting.
 - Configure alerts for critical events: multiple failed logins, SoD override, bulk data export, admin role changes.
-- **Tool**: erp.ai's Audit Log Configuration, SIEM integration (Splunk, Elastic).
+- **Tool**: Qore.loq's Audit Log Configuration, SIEM integration (Splunk, Elastic).
 - **Watch out for**: Logging too verbosely (logging every field-read on high-traffic entities) can create performance issues and storage costs. Focus on sensitive data and critical actions.
 - **Output**: Audit logging configuration with retention and alerting rules.
 
 ### 6. Implement Encryption
 
-- Verify that TLS 1.2+ is enforced on all connections (erp.ai does this by default).
+- Verify that TLS 1.2+ is enforced on all connections (Qore.loq does this by default).
 - Verify that at-rest encryption is enabled on the database (infrastructure-level).
-- Identify fields requiring field-level encryption and configure them in erp.ai.
+- Identify fields requiring field-level encryption and configure them in Qore.loq.
 - Set up key management in the organization's KMS.
 - Test that encrypted fields are readable only by authorized roles and unreadable (not just hidden) to others.
-- **Tool**: erp.ai's Encryption Configuration, KMS console.
+- **Tool**: Qore.loq's Encryption Configuration, KMS console.
 - **Watch out for**: Performance impact of field-level encryption. Encrypted fields cannot be searched or indexed by the database. Design accordingly (use surrogate identifiers for lookups).
 - **Output**: Encryption configuration with key management procedures.
 
@@ -298,7 +298,7 @@ Different regulations impose specific security requirements.
 - Test authentication flows: SSO, MFA, session timeout, concurrent session blocking.
 - Test audit logging: perform actions and verify they appear in the audit log with correct details.
 - Run a penetration test or security review if the deployment handles highly sensitive data.
-- **Tool**: erp.ai's Security Test Suite, manual testing with role-specific test accounts.
+- **Tool**: Qore.loq's Security Test Suite, manual testing with role-specific test accounts.
 - **Watch out for**: Testing only positive cases (verifying access works). Negative testing (verifying access is denied) is more important for security.
 - **Output**: Security test results with pass/fail for each role and scenario.
 
@@ -308,7 +308,7 @@ Different regulations impose specific security requirements.
 - Document the access deprovisioning process: how departing employees lose access (HR termination triggers automatic deactivation).
 - Schedule quarterly user access reviews (SOX requirement).
 - Establish an incident response process for security events.
-- **Tool**: erp.ai's User Lifecycle Management, integration with HR system for automated provisioning/deprovisioning.
+- **Tool**: Qore.loq's User Lifecycle Management, integration with HR system for automated provisioning/deprovisioning.
 - **Watch out for**: "Orphaned" accounts -- users who have left the organization but still have active system access. Automate deprovisioning via HR integration.
 - **Output**: Security operations procedures, access review schedule, incident response plan.
 
@@ -362,9 +362,9 @@ Core roles for a mid-sized organization:
 ### Automated User Provisioning / Deprovisioning
 
 - HR system is the source of truth for active employees.
-- When HR creates a new employee record, an integration fires to create the corresponding erp.ai user account.
+- When HR creates a new employee record, an integration fires to create the corresponding Qore.loq user account.
 - Role assignment is based on the employee's department and job title (mapped via a role assignment matrix).
-- When HR terminates an employee, the integration deactivates the erp.ai user account immediately.
+- When HR terminates an employee, the integration deactivates the Qore.loq user account immediately.
 - Deactivation preserves the user record (for audit trail) but prevents login and removes active sessions.
 - Quarterly access review: export all active users with their roles, send to managers for certification.
 

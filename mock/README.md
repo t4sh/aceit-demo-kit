@@ -1,19 +1,19 @@
 ---
 title: SDStack
-description: The enterprise app builder's skill stack for erp.ai — roles, skills, domains, and templates for building production-grade SaaS applications.
+description: The enterprise app builder's skill stack for Qore.loq — roles, skills, domains, and templates for building production-grade SaaS applications.
 audience: both
 category: index
 ---
 
 # SDStack
 
-**The Enterprise App Builder's Skill Stack for erp.ai**
+**The Enterprise App Builder's Skill Stack for Qore.loq**
 
-SDStack is a structured collection of skills, role personas, domain knowledge, and reusable templates for anyone using [erp.ai](https://erp.ai) to build enterprise SaaS applications. Every file in this stack serves two purposes: it's a reference document a human can read to understand best practices, and it's a structured skill definition an AI agent can consume to assist with real work.
+SDStack is a structured collection of skills, role personas, domain knowledge, and reusable templates for anyone using [Qore.loq](https://qore.loq) to build enterprise SaaS applications. Every file in this stack serves two purposes: it's a reference document a human can read to understand best practices, and it's a structured skill definition an AI agent can consume to assist with real work.
 
 ## Who This Is For
 
-- **Solo builders** shipping enterprise apps end-to-end with erp.ai
+- **Solo builders** shipping enterprise apps end-to-end with Qore.loq
 - **Small teams and agencies** building enterprise apps for clients
 - **Enterprise IT teams** building internal applications for their organizations
 
@@ -32,7 +32,7 @@ Invocable personas. When you need to think like a specific expert, activate a ro
 | [QA Lead](roles/qa-lead.md) | Designing test strategy, writing UAT scripts, running regression and performance tests |
 
 ### Skills (`skills/`)
-Builder capabilities — the things you DO with erp.ai. Each skill file walks through the complete workflow, decision points, common patterns, and pitfalls. Use these when you're hands-on building.
+Builder capabilities — the things you DO with Qore.loq. Each skill file walks through the complete workflow, decision points, common patterns, and pitfalls. Use these when you're hands-on building.
 
 | Skill | What It Covers |
 |-------|---------------|

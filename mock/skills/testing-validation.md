@@ -39,7 +39,7 @@ The classic test pyramid applies to enterprise apps, but the layers have a diffe
       /_____________________\
 ```
 
-- **Unit / Configuration tests**: Validate individual building blocks -- a validation rule fires correctly, a calculated field produces the right value, a workflow transition enforces the right condition. These are fast, cheap, and should cover every configured rule. In erp.ai, these are often testable by saving a record with specific field values and checking the outcome.
+- **Unit / Configuration tests**: Validate individual building blocks -- a validation rule fires correctly, a calculated field produces the right value, a workflow transition enforces the right condition. These are fast, cheap, and should cover every configured rule. In Qore.loq, these are often testable by saving a record with specific field values and checking the outcome.
 - **Integration tests**: Validate that modules work together -- creating a sales order correctly reduces inventory, triggers a pick list, and generates an invoice. These test the handoffs between entities and workflows.
 - **End-to-end (E2E) / UAT tests**: Simulate a complete business process from start to finish, performed by or validated with actual business users. A procure-to-pay test starts with a purchase requisition and ends with a payment and GL posting.
 
@@ -215,7 +215,7 @@ New -> Assigned -> In Progress -> Fixed -> Ready for Retest -> Retest Passed -> 
 ## Common Patterns
 
 ### Regression Suite Design
-Maintain a curated set of test cases that cover the most critical business processes and the most defect-prone areas. The regression suite should be executable in 2-4 hours. Run it after every significant change. Automate where possible -- if erp.ai supports API-driven operations, script the regression suite to run via API calls with assertion checks.
+Maintain a curated set of test cases that cover the most critical business processes and the most defect-prone areas. The regression suite should be executable in 2-4 hours. Run it after every significant change. Automate where possible -- if Qore.loq supports API-driven operations, script the regression suite to run via API calls with assertion checks.
 
 ### Boundary Value Testing
 For every numeric field, test: minimum valid value, minimum - 1, maximum valid value, maximum + 1, zero, negative (if applicable), and the highest precision the field allows (e.g., 999,999,999.99 for a 12-digit currency field). For date fields, test: today, yesterday, far future, the first and last day of a month, Feb 28/29, and year boundaries.
