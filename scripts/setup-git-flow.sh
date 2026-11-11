@@ -17,7 +17,7 @@ fi
 include_path="../.gitflow.config"
 
 # Remove local git-flow sections so the versioned include is the source of truth.
-for section in gitflow gitflow.branch.release gitflow.branch.develop gitflow.branch.feature gitflow.branch.bugfix gitflow.branch.hotfix gitflow.branch.support; do
+for section in gitflow gitflow.branch.main gitflow.branch.release gitflow.branch.develop gitflow.branch.feature gitflow.branch.bugfix gitflow.branch.hotfix gitflow.branch.support; do
   git config --local --remove-section "$section" >/dev/null 2>&1 || true
 done
 

@@ -79,7 +79,7 @@ This repo keeps its shared `git-flow-next` policy in `.gitflow.config`. Git itse
 bash scripts/setup-git-flow.sh
 ```
 
-Feature and bugfix branches start from `main`. Hotfix and support branches start from `release`, which is also the remote default branch.
+Feature, bugfix, hotfix, and support branches start from `main`, the remote default branch. If you previously set up Git Flow in this clone, rerun the setup script to clear old local settings.
 
 ## License
 
