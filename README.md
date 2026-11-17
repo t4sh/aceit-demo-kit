@@ -27,6 +27,8 @@ Qore.loq is an autonomous agent capability marketplace where AI agents and human
 
 ## Setup
 
+Use `nvm install` and `nvm use` to select the version pinned in `.nvmrc`.
+
 ```bash
 npm install
 npm run dev        # → http://localhost:3000
