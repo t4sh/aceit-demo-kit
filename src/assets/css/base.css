@@ -27,9 +27,7 @@
     -webkit-text-size-adjust: 100%;
     /* Touch and pen users keep native bounce and pull-to-refresh. */
     overscroll-behavior: auto;
-    /* A native size keeps each OS scrollbar type: overlay on macOS, classic on Windows. */
-    scrollbar-width: thin;
-    scrollbar-color: var(--muted-foreground) var(--background);
+    scrollbar-color: var(--scroll-thumb, var(--scroll-thumb-default)) var(--scroll-track, var(--background));
   }
 
   /* The primary input decides this, because viewport width says nothing about it. */
@@ -40,10 +38,33 @@
     }
   }
 
-  /* Inner scrollers: override --scroll-thumb and --scroll-track per surface. */
-  :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface]) {
+  /* Theme native scrollbars while leaving their behavior to the browser. */
+  html,
+  :where(pre, .overflow-auto, .overflow-x-auto, .overflow-y-auto, .scroll-thin, [data-scroll-surface]) {
+    --scroll-thumb-default: var(--muted-foreground);
+
     scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb, var(--muted-foreground)) var(--scroll-track, transparent);
+  }
+
+  :where(pre, .overflow-auto, .overflow-x-auto, .overflow-y-auto, .scroll-thin, [data-scroll-surface]) {
+    scrollbar-color: var(--scroll-thumb, var(--scroll-thumb-default)) var(--scroll-track, transparent);
+  }
+
+  @media (prefers-contrast: more) {
+    html,
+    :where(pre, .overflow-auto, .overflow-x-auto, .overflow-y-auto, .scroll-thin, [data-scroll-surface]) {
+      --scroll-thumb-default: var(--foreground);
+
+      scrollbar-width: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    html,
+    :where(pre, .overflow-auto, .overflow-x-auto, .overflow-y-auto, .scroll-thin, [data-scroll-surface]) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
   }
 
   [data-scroll-surface='light'] {
@@ -52,31 +73,6 @@
 
   [data-scroll-surface='dark'] {
     color-scheme: dark;
-  }
-
-  /* Safari before 18.2 has no scrollbar-width, so it needs the prefixed sizing. */
-  @supports not (scrollbar-width: thin) {
-    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar-track {
-      background: var(--scroll-track, transparent);
-    }
-
-    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface])::-webkit-scrollbar-thumb {
-      background: var(--scroll-thumb, var(--muted-foreground));
-    }
-  }
-
-  /* High-contrast modes keep the system scrollbar. */
-  @media (forced-colors: active) {
-    html,
-    :where(pre, .overflow-x-auto, .scroll-thin, [data-scroll-surface]) {
-      scrollbar-width: auto;
-      scrollbar-color: auto;
-    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
