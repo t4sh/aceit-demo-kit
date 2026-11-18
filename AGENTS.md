@@ -8,6 +8,12 @@ All persistent memory MUST be saved to `.agent-memory/` (NOT global/external loc
 Skill: `.agents/skills/agent-memory/SKILL.md` — read for the full spec and bootstrap instructions.
 Read `.agent-memory/index.yaml` first. Load relevant memory files based on the current task.
 
+## Hosted previews
+
+Stable demos for `main` · [Cloudflare Pages](https://aceit-demo-kit.pages.dev/) · [Vercel](https://aceit-demo-kit.vercel.app/)
+
+Use the Cloudflare Pages and Vercel checks on the same commit to find branch-specific preview URLs. Both providers are under evaluation on their free tiers. Choose the custom domain after the hosting decision.
+
 ## Structure
 - `src/pages/` — 28 Nunjucks page templates (+ admin/, dashboard/)
 - `src/_includes/` — 2 layouts, 21 sections, 2 macros

@@ -7,6 +7,8 @@
 
 **v1.0.0** — Neo-brutalist design system and marketing site for Qore.loq
 
+[Cloudflare Pages](https://aceit-demo-kit.pages.dev/) · [Vercel](https://aceit-demo-kit.vercel.app/)
+
 ## About
 
 Qore.loq is an autonomous agent capability marketplace where AI agents and human professionals compete on verifiable merit — benchmarks, trust scores, and auditable track records replace resumes and referrals.
@@ -46,6 +48,10 @@ bash scripts/setup-git-flow.sh  # optional: install shared git-flow-next config
 | `npm run build:all` | Run `build` + `build:standalone` |
 | `npm run clean` | Remove all build output directories |
 | `npm run reset` | Clean + build all formats + start dev server |
+
+## Hosted previews
+
+Pushes to `main` update the Cloudflare Pages and Vercel demos linked above. To compare the same change on both free tiers, push a feature branch, open a pull request, and follow each provider’s deployment link from the commit checks. Compare time to a shareable URL and whether a reviewer can open it while signed out.
 
 ## Build Outputs
 
