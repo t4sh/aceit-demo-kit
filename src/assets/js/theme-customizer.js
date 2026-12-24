@@ -19,6 +19,7 @@
   /* ================================================================
      CONSTANTS
      ================================================================ */
+  const reportContrast = ['serve', 'watch'].includes(document.currentScript?.dataset.runMode);
   const STORAGE_OVERRIDES = 'neo-theme-overrides';
   const STORAGE_PRESET = 'neo-theme-preset';
   const STORAGE_FONTS = 'neo-theme-fonts';
@@ -574,8 +575,8 @@
       const fixedL = fixContrast(textParsed.l, surfParsed.l, target);
       if (fixedL !== null) {
         extras[textKey] = replaceOklchLightness(textVal, fixedL);
-        if (typeof console !== 'undefined' && console.log) {
-          console.log(
+        if (reportContrast) {
+          console.warn(
             '[AtariKit WCAG] Fixed ' +
               textKey +
               ' on ' +
@@ -1194,7 +1195,7 @@
     let pref;
     try {
       pref = localStorage.getItem('theme-preference') || 'system';
-    } catch (e) {
+    } catch {
       pref = 'system';
     }
     sheet.querySelectorAll('.tc-mode-btn').forEach(function (btn) {
@@ -1207,7 +1208,7 @@
     let active;
     try {
       active = localStorage.getItem(STORAGE_PRESET) || 'neometric';
-    } catch (e) {
+    } catch {
       active = 'neometric';
     }
     sheet.querySelectorAll('.tc-preset-btn').forEach(function (btn) {
@@ -1231,7 +1232,7 @@
     try {
       const stored = localStorage.getItem('neo-shadow-style');
       if (stored && SHADOW_STYLES[stored]) activeShadow = stored;
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     sheet.querySelectorAll('.tc-shadow-btn').forEach(function (btn) {
@@ -1304,7 +1305,7 @@
     try {
       const stored = parseFloat(localStorage.getItem('neo-shadow-depth'));
       if (!isNaN(stored) && stored >= 0.25 && stored <= 2) return stored;
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     return 1;
@@ -1317,7 +1318,7 @@
     try {
       const stored = localStorage.getItem('neo-shadow-style');
       if (stored && SHADOW_STYLES[stored]) activeStyle = stored;
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     const values = getShadowValuesAtDepth(activeStyle, mult);
@@ -1325,7 +1326,7 @@
     let userBorder = null;
     try {
       userBorder = localStorage.getItem('neo-border-scale');
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     const o = getOverrides();
@@ -1339,7 +1340,7 @@
     saveOverrides(o);
     try {
       localStorage.setItem('neo-shadow-depth', String(mult));
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     updateDepthUI();
@@ -1391,7 +1392,7 @@
     saveOverrides(o);
     try {
       localStorage.setItem('neo-border-scale', key);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     updateBorderUI();
@@ -1403,7 +1404,7 @@
     try {
       const stored = localStorage.getItem('neo-border-scale');
       if (stored && BORDER_SCALES[stored]) active = stored;
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     sheet.querySelectorAll('.tc-border-btn').forEach(function (btn) {
@@ -1472,7 +1473,7 @@
   function getOverrides() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_OVERRIDES) || '{}');
-    } catch (e) {
+    } catch {
       return {};
     }
   }
@@ -1480,7 +1481,7 @@
   function saveOverrides(obj) {
     try {
       localStorage.setItem(STORAGE_OVERRIDES, JSON.stringify(obj));
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
   }
@@ -1505,22 +1506,22 @@
     saveOverrides({});
     try {
       localStorage.removeItem(STORAGE_FONTS);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     try {
       localStorage.removeItem('neo-shadow-style');
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     try {
       localStorage.removeItem('neo-shadow-depth');
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     try {
       localStorage.removeItem('neo-border-scale');
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     /* remove any injected preset font link */
@@ -1546,7 +1547,7 @@
         document.documentElement.style.setProperty('--font-mono', fonts.mono);
         document.documentElement.style.setProperty('--font-stack-mono', fonts.mono);
       }
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
   }
@@ -1563,7 +1564,7 @@
     let userBorder = null;
     try {
       userBorder = localStorage.getItem('neo-border-scale');
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     const o = getOverrides();
@@ -1577,7 +1578,7 @@
     saveOverrides(o);
     try {
       localStorage.setItem('neo-shadow-style', key);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     updateShadowUI();
@@ -1597,7 +1598,7 @@
     if (!preset.light && !preset.dark) {
       try {
         localStorage.setItem(STORAGE_PRESET, key);
-      } catch (e) {
+      } catch {
         /* intentionally empty */
       }
       updatePresetUI();
@@ -1664,7 +1665,7 @@
       });
       try {
         localStorage.setItem('neo-shadow-style', preset.shadow);
-      } catch (e) {
+      } catch {
         /* intentionally empty */
       }
     }
@@ -1686,7 +1687,7 @@
       }
       try {
         localStorage.setItem(STORAGE_FONTS, JSON.stringify(preset.fonts));
-      } catch (e) {
+      } catch {
         /* intentionally empty */
       }
     }
@@ -1695,7 +1696,7 @@
     saveOverrides(overrides);
     try {
       localStorage.setItem(STORAGE_PRESET, key);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
 
@@ -1725,7 +1726,7 @@
     let presetKey;
     try {
       presetKey = localStorage.getItem(STORAGE_PRESET);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
     if (!presetKey || !PRESETS[presetKey]) return;

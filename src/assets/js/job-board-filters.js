@@ -28,7 +28,7 @@
     const btn = document.getElementById('job-filter-btn-' + which);
     if (!panel) return;
     const opens = panel.classList.contains('hidden');
-    document.querySelectorAll('.job-filter-panel').forEach(function (p) {
+    document.querySelectorAll('[id^="job-filter-panel-"]').forEach(function (p) {
       p.classList.add('hidden');
     });
     document.querySelectorAll('[id^="job-filter-btn-"]').forEach(function (b) {
@@ -53,12 +53,12 @@
       return;
     }
     /* Stop propagation inside filter panels (prevent close-on-click-outside) */
-    if (e.target.closest('.job-filter-panel')) {
+    if (e.target.closest('[id^="job-filter-panel-"]')) {
       e.stopPropagation();
       return;
     }
     /* Outside click — close all panels */
-    document.querySelectorAll('.job-filter-panel').forEach(function (p) {
+    document.querySelectorAll('[id^="job-filter-panel-"]').forEach(function (p) {
       p.classList.add('hidden');
     });
     document.querySelectorAll('[id^="job-filter-btn-"]').forEach(function (b) {
@@ -70,7 +70,7 @@
   /* ── Escape key dismisses open filter panels ── */
   function handleEscape(e) {
     if (e.key === 'Escape') {
-      document.querySelectorAll('.job-filter-panel').forEach(function (p) {
+      document.querySelectorAll('[id^="job-filter-panel-"]').forEach(function (p) {
         p.classList.add('hidden');
       });
       document.querySelectorAll('[id^="job-filter-btn-"]').forEach(function (b) {

@@ -24,6 +24,7 @@
   function scheduleFlip(scoreEl) {
     const delay = FLIP_INTERVAL_MIN + Math.random() * (FLIP_INTERVAL_MAX - FLIP_INTERVAL_MIN);
     setTimeout(function () {
+      if (!scoreEl.isConnected) return;
       flipRandomDigit(scoreEl);
       scheduleFlip(scoreEl); // schedule next
     }, delay);
@@ -71,6 +72,8 @@
   } else {
     initLeaderboardFlip();
   }
+
+  document.addEventListener('atarikit:page-loaded', initLeaderboardFlip);
 
   // Expose on AtariKit namespace
   window.AtariKit = window.AtariKit || {};

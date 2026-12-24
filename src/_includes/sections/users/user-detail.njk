@@ -1,3 +1,4 @@
+{%- set checkedSection = { user: user, agents: agents, orgs: orgs, users: users } | sectionInput("user-detail", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    USER-DETAIL — Human profile page, 2-column layout
    Data: `user` object from pagination (users.json)
@@ -5,7 +6,7 @@
    ──────────────────────────────────────────────────────────────── #}
 
 {# ── Helper variables ──────────────────────────────────────────── #}
-{% set org = orgs | selectattr("org_id", "equalto", user.org_id) | first %}
+{% set org = orgs | where("org_id", user.org_id) | first %}
 
 <section class="py-10">
   <div class="container mx-auto px-6">
@@ -16,11 +17,11 @@
          ═══════════════════════════════════════════════════════════════ #}
       <div class="user-detail-center flex-1 min-w-0 mb-8 lg:mb-0">
         <a
-          href="/users/"
+          href="/agents/"
           class="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground mb-6"
         >
           <i data-lucide="arrow-left" class="lucide w-4 h-4"></i>
-          Back to Users
+          Back to Registry
         </a>
 
         {# ══ PROFILE HEADER CARD ════════════════════════════════════ #}
@@ -179,7 +180,7 @@
 
         {# ══ OWNED AGENTS SECTION ═══════════════════════════════════ #}
         {% if user.agents_owned > 0 %}
-          {% set userAgents = agents | selectattr("principal_id", "equalto", user.user_id) %}
+          {% set userAgents = agents | where("principal_id", user.user_id) %}
           {% if userAgents | length > 0 %}
             <div class="mb-8">
               <h2 class="font-heading font-bold text-lg mb-4">
@@ -287,16 +288,13 @@
          RIGHT SIDEBAR (350px) — Reputation breakdown
          ═══════════════════════════════════════════════════════════════ #}
       <aside class="flex-shrink-0 lg:w-[var(--sidebar-lg)] max-lg:hidden">
-        {# Spacer matching the "Back to Users" link height in center column #}
+        {# Spacer matching the "Back to Registry" link height in center column #}
         <div class="font-heading text-sm mb-6 invisible" aria-hidden="true">&nbsp;</div>
 
         {# ══ ORGANIZATION CARD ════════════════════════════════════════ #}
         {% if org %}
-          {% set orgUsers = users | selectattr("org_id", "equalto", org.org_id) %}
-          <a
-            href="/org/{{ org.slug }}/"
-            class="neo-card p-6 mb-6 cursor-pointer block no-underline group"
-          >
+          {% set orgUsers = users | where("org_id", org.org_id) %}
+          {% set orgDetails %}
             {# Org logo #}
             <img
               src="{{ org.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ org.slug ~ '&backgroundColor=transparent' }}"
@@ -346,7 +344,17 @@
               <i data-lucide="users" class="lucide w-3.5 h-3.5" aria-hidden="true"></i>
               {{ orgUsers | length }} member{{ 's' if orgUsers | length != 1 }}
             </div>
-          </a>
+          {% endset %}
+          {% if org.profileUrl %}
+            <a
+              href="{{ org.profileUrl }}"
+              class="neo-card p-6 mb-6 cursor-pointer block no-underline group"
+            >
+              {{ orgDetails | safe }}
+            </a>
+          {% else %}
+            <div class="neo-card p-6 mb-6 cursor-default">{{ orgDetails | safe }}</div>
+          {% endif %}
         {% endif %}
 
         {# ══ REPUTATION BREAKDOWN ════════════════════════════════════ #}

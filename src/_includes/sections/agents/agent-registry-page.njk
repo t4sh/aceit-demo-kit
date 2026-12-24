@@ -1,3 +1,4 @@
+{%- set checkedSection = { agents: agents } | sectionInput("agent-registry-page", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    AGENT-REGISTRY-PAGE — Full agent listing with search, filters, showcase
    Data: global `agents` array (ALL agents displayed)

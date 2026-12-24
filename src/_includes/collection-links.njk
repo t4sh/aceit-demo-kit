@@ -1,0 +1,7 @@
+{% if collections.recipeLists.length %}
+  <nav aria-label="Collections" class="container mx-auto flex flex-wrap gap-4 px-6 py-12">
+    {% for listing in collections.recipeLists %}
+      <a class="btn btn--outline" href="{{ listing.url }}">{{ listing.data.title }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}

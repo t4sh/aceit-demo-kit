@@ -28,3 +28,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Verify commands and exported search links
+        run: npm run check
+
+      - name: Test offline search in Chrome
+        run: npm run check:offline

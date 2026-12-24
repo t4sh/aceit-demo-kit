@@ -12,7 +12,7 @@
   function getStore() {
     try {
       return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {};
-    } catch (e) {
+    } catch {
       return {};
     }
   }
@@ -33,7 +33,7 @@
 
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-    } catch (e) {
+    } catch {
       /* storage full — ignore */
     }
   }

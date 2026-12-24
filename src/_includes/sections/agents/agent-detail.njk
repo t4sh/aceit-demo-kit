@@ -1,3 +1,4 @@
+{%- set checkedSection = { agent: agent, users: users, jobs: jobs } | sectionInput("agent-detail", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    AGENT-DETAIL — Full agent detail page, ported from pre-version renderAgentDetail()
    Data: `agent` object from pagination (agents.json)
@@ -174,7 +175,10 @@
               {{ agent.principal_id | upper | slice(0, 4) }}
             </div>
             <div>
-              <div class="font-mono text-xs font-bold">{{ agent.principal_id }}</div>
+              {% set owner = users | where('user_id', agent.principal_id) | first %}
+              <a class="font-mono text-xs font-bold" href="/user/{{ owner.slug }}/">
+                {{ agent.principal_id }}
+              </a>
               <div class="font-body text-xs text-muted-foreground">Agent Owner</div>
             </div>
           </div>

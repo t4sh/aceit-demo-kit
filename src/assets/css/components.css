@@ -2635,7 +2635,9 @@
     border: var(--border-width-thin) solid var(--border) !important;
     border-radius: var(--radius-neo) !important;
     box-shadow: var(--shadow-neo-sm) !important;
-    transition: transform 100ms ease, box-shadow 100ms ease;
+    transition:
+      transform 100ms ease,
+      box-shadow 100ms ease;
   }
   .tc-reset-btn:hover {
     transform: translate(-1px, -1px) !important;
@@ -2719,9 +2721,19 @@
     display: none;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 20vh;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 20vh 0 0;
+    color: var(--foreground);
   }
-  .command-palette-backdrop.active {
+  .command-palette-backdrop::backdrop {
+    background: transparent;
+  }
+  .command-palette-backdrop[open] {
     display: flex;
   }
 
@@ -2733,6 +2745,8 @@
     width: 560px;
     max-width: 90vw;
     max-height: 60vh;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
   }
 
@@ -2748,8 +2762,9 @@
   .command-palette-input::placeholder {
     color: var(--muted-foreground);
   }
-  .command-palette-input:focus {
-    outline: none;
+  .command-palette-input:focus-visible {
+    outline: var(--outline-width) solid currentColor;
+    outline-offset: calc(-1 * var(--outline-width));
   }
 
   .command-palette-results {
@@ -2759,6 +2774,8 @@
   }
 
   .cmd-item {
+    width: 100%;
+    text-align: left;
     padding: 12px 20px;
     cursor: pointer;
     display: flex;
@@ -2770,6 +2787,13 @@
   .cmd-item:hover,
   .cmd-item.active {
     background: var(--secondary);
+  }
+  .cmd-item.active {
+    box-shadow: inset var(--outline-width) 0 currentColor;
+  }
+  .cmd-item > :last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .cmd-type {
@@ -2790,7 +2814,7 @@
 
   .cmd-description {
     font-family: var(--font-body);
-    font-size: var(--fs-caption);
+    font-size: var(--fs-xs);
     color: var(--muted-foreground);
     line-clamp: 1;
     -webkit-line-clamp: 1;

@@ -5,7 +5,7 @@
 
    Data: page-level `hero` object
    ──────────────────────────────────────────────────────────────── #}
-{% set h = hero or {} %}
+{% set h = hero | sectionInput("hero-05", page.inputPath) %}
 
 {# ── Full-width wrapper with decorative backdrop ───────────── #}
 <div class="relative -mt-16 pt-16 z-[var(--z-above)] overflow-clip">

@@ -4,7 +4,7 @@
    Data: page-level `hero` object
    JS:   flip-display.js, live-feed.js
    ──────────────────────────────────────────────────────────────── #}
-{% set h = hero or {} %}
+{% set h = hero | sectionInput("hero-02", page.inputPath) %}
 {% set words = h.flipWords or ["Explore", "Post", "Screen", "Schedule", "Interview", "Recruit"] %}
 
 <section

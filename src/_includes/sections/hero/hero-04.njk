@@ -9,7 +9,7 @@
 
    Data: page-level `hero` object
    ──────────────────────────────────────────────────────────────── #}
-{% set h = hero or {} %}
+{% set h = hero | sectionInput("hero-04", page.inputPath) %}
 
 {# ── Full-width wrapper with decorative backdrop ───────────── #}
 {# -mt-16 pulls hero up behind the transparent nav (cancels main pt-16) #}

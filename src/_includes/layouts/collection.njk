@@ -1,0 +1,15 @@
+---
+layout: layouts/page.njk
+---
+
+<article class="mx-auto max-w-3xl px-6 py-12 space-y-6 font-body break-words">
+  {% if not listing %}
+    <p><a class="underline" href="{{ collectionUrl }}">All {{ collectionLabel }}</a></p>
+  {% endif %}
+  <h1 class="text-4xl font-heading font-bold">{{ title }}</h1>
+  <p>{{ description }}</p>
+  {% if not listing %}
+    <p class="text-muted-foreground">{{ collections.recipeEntries | entryByline(page.url) }}</p>
+  {% endif %}
+  {{ content | safe }}
+</article>

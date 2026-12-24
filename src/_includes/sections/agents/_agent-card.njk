@@ -1,3 +1,4 @@
+{%- set checkedSection = { agent: agent, cardBg: cardBg } | sectionInput("_agent-card", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    _AGENT-CARD — Single agent tile for registry + home grid
    Expects: `agent` (from agents.json), optional `cardBg` (CSS background)

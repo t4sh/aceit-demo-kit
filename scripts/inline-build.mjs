@@ -146,6 +146,7 @@ function fileToBase64DataUri(filePath) {
       gif: 'image/gif',
       svg: 'image/svg+xml',
       webp: 'image/webp',
+      avif: 'image/avif',
       ico: 'image/x-icon',
       woff2: 'font/woff2',
       woff: 'font/woff',
@@ -188,16 +189,12 @@ function flattenPath(relPath) {
  *   "/job/1/"            → "job-1.html"
  */
 function urlToFlat(url) {
-  let hash = '';
-  const hashIdx = url.indexOf('#');
-  if (hashIdx !== -1) {
-    hash = url.slice(hashIdx);
-    url = url.slice(0, hashIdx);
-  }
+  const [, pathname, suffix] = url.match(/^([^?#]*)(.*)$/s);
+  url = pathname;
   let path = url.startsWith('/') ? url.slice(1) : url;
   if (path.endsWith('/')) path = path.slice(0, -1);
-  if (!path) return 'index.html' + hash;
-  return path.replace(/\//g, '-') + '.html' + hash;
+  if (!path) return 'index.html' + suffix;
+  return path.replace(/\//g, '-') + '.html' + suffix;
 }
 
 /**
@@ -214,11 +211,11 @@ function rewriteLinksToFlat(html) {
   // 2. Internal navigation links: href="/path/" → href="flat.html"
   //    Skip external, mailto, tel, javascript, data, assets, and # anchors
   html = html.replace(
-    /href="(\/(?!assets\/)[^"]*?)"/gi,
+    /href="(\/(?!\/|assets\/)[^"]*?)"/gi,
     (match, url) => `href="${urlToFlat(url)}"`
   );
   html = html.replace(
-    /href='(\/(?!assets\/)[^']*?)'/gi,
+    /href='(\/(?!\/|assets\/)[^']*?)'/gi,
     (match, url) => `href='${urlToFlat(url)}'`
   );
 
@@ -270,15 +267,30 @@ function inlineCSS(html, htmlDir) {
 
 // ── Inline JS <script src> tags ────────────────────────────────
 
+// Flat pages share one copy in assets. The SPA carries the minified runtime and its license.
+// The SPA uses the home shell, but later routes may need additional scripts.
+const spaComponents = new Map();
+
 function inlineJS(html, htmlDir) {
   return html.replace(/<script\s+[^>]*src=["']([^"']+)["'][^>]*><\/script>/gi, (match, src) => {
     if (src.startsWith('http://') || src.startsWith('https://')) {
       return match;
     }
+    if (src === '/assets/js/tailwind-browser.js') {
+      if (!SPA_MODE) return match;
+      const license = readFileSync(join(OUT_DIR, 'assets/licenses/tailwind-MIT.txt'), 'utf8');
+      const runtime = readFileSync(join(OUT_DIR, src), 'utf8');
+      return `<script data-tailwind>/*! ${license} */\n${runtime}</script>`;
+    }
     const jsPath = src.startsWith('/') ? join(OUT_DIR, src) : join(htmlDir, src);
     const js = readFileOrEmpty(jsPath);
     if (!js) return match;
-    return `<script>/* inlined: ${src} */\n${js}\n</script>`;
+    const inline = `<script>/* inlined: ${src} */\n${js}\n</script>`;
+    if (SPA_MODE && match.includes('data-component=')) {
+      spaComponents.set(src, inline);
+      return '';
+    }
+    return inline;
   });
 }
 
@@ -286,8 +298,16 @@ function inlineJS(html, htmlDir) {
 
 function inlineImages(html, htmlDir) {
   return html.replace(/(<img\s+[^>]*src=["'])([^"']+)(["'][^>]*>)/gi, (match, pre, src, post) => {
-    if (src.startsWith('http') || src.startsWith('data:')) return match;
-    const imgPath = src.startsWith('/') ? join(OUT_DIR, src) : join(htmlDir, src);
+    if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(src)) return match;
+    // Markdown encodes spaces and non-ASCII filenames in local upload URLs.
+    let imgPath;
+    try {
+      const path = decodeURIComponent(src.split(/[?#]/, 1)[0]);
+      imgPath = path.startsWith('/') ? join(OUT_DIR, path) : join(htmlDir, path);
+    } catch {
+      return match;
+    }
+    if (relative(OUT_DIR, imgPath).startsWith('..')) return match;
     const dataUri = fileToBase64DataUri(imgPath);
     return dataUri ? `${pre}${dataUri}${post}` : match;
   });
@@ -296,10 +316,9 @@ function inlineImages(html, htmlDir) {
 // ── Minify HTML ────────────────────────────────────────────────
 
 function minifyHTML(html) {
-  // Split out <script>...</script> and <style>...</style> blocks to protect them
-  // from whitespace collapsing (which breaks // comments in JS)
-  var parts = [];
-  var re = /(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/gi;
+  // Preserve scripts, styles, code samples and form values verbatim.
+  const parts = [];
+  const re = /<(script|style|pre|textarea)\b[\s\S]*?<\/\1>/gi;
   var lastIndex = 0;
   var match;
   while ((match = re.exec(html)) !== null) {
@@ -455,20 +474,12 @@ async function buildStandalone() {
     console.log('  ✓ assets/ copied');
   }
 
-  // 1b. Rewrite URLs inside search-index.json (used by search.js at runtime)
-  const searchIdxPath = join(STANDALONE_DIR, 'assets', 'js', 'search-index.json');
-  if (existsSync(searchIdxPath)) {
-    try {
-      const entries = JSON.parse(readFileSync(searchIdxPath, 'utf-8'));
-      for (const entry of entries) {
-        if (entry.url) entry.url = urlToFlat(entry.url);
-      }
-      writeFileSync(searchIdxPath, JSON.stringify(entries), 'utf-8');
-      console.log('  ✓ search-index.json URLs rewritten');
-    } catch (e) {
-      console.warn('  ⚠ Could not rewrite search-index.json:', e.message);
-    }
-  }
+  // file:// pages cannot rely on fetch. Keep the flat JSON and embedded copy in sync.
+  const searchPath = join(assetsDest, 'js', 'search-index.json');
+  const entries = JSON.parse(readFileSync(join(assetsSrc, 'js', 'search-index.json'), 'utf8'));
+  for (const entry of entries) entry.url = urlToFlat(entry.url);
+  writeFileSync(searchPath, JSON.stringify(entries), 'utf8');
+  const searchScript = `<script>window.__SEARCH_INDEX = ${serializeForScript(entries)};</script>`;
 
   // 2. Process each HTML file: inline → minify → flatten filename → rewrite links
   for (const file of htmlFiles) {
@@ -487,6 +498,7 @@ async function buildStandalone() {
     // Minify JS in <script> blocks (async — terser)
     html = await minifyInlineScripts(html);
 
+    html = html.replace('</head>', () => searchScript + '</head>');
     writeFileSync(join(STANDALONE_DIR, flatName), html, 'utf-8');
     console.log(`  ✓ ${relPath} → ${flatName}`);
   }
@@ -601,7 +613,7 @@ async function buildSPA() {
     // Extract <main>...</main> content
     const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
     if (!mainMatch) continue;
-    let mainContent = mainMatch[1];
+    let mainContent = inlineImages(mainMatch[1], htmlDir);
 
     // Extract title
     const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
@@ -653,7 +665,12 @@ async function buildSPA() {
 
   // ── Build the SPA HTML ──────────────────────────────────────
   // Write to file in chunks to avoid mega-strings that exceed memory
-  const agentsJSON = serializeForScript(agents);
+  const users = JSON.parse(readFileSync(join(SRC_DIR, '_data/users.json'), 'utf8'));
+  const owners = new Map(users.map((user) => [user.user_id, user.slug]));
+  const agentsJSON = serializeForScript(agents.map((agent) => ({
+    ...agent,
+    ownerSlug: owners.get(agent.principal_id),
+  })));
   const jobsJSON = serializeForScript(jobs);
   const searchIndexJSON = serializeForScript(searchIndex);
 
@@ -668,15 +685,16 @@ ${headContent}
 </head>
 <body${bodyAttrs}>
 ${shellBeforeHash}
-  <main id="main-content" class="pt-16"></main>
+  <main id="main-content" tabindex="-1" class="pt-16"></main>
 
 ${shellAfterHash}
+${[...spaComponents.values()].join('\n')}
 
 `;
 
   // Add templates one by one
   for (const p of pages) {
-    spaHTML += `  <template id="page-${slugify(p.route)}" data-route="${p.route}" data-title="${escapeAttr(p.title)}">${p.content}</template>\n`;
+    spaHTML += `  <template id="page-${slugify(p.route)}" data-route="${p.route}" data-title="${titleAttribute(p.title)}">${p.content}</template>\n`;
   }
 
   spaHTML += `
@@ -685,7 +703,9 @@ ${shellAfterHash}
   window.__JOBS = ${jobsJSON};
   window.__SEARCH_INDEX = ${searchIndexJSON};
   </script>
+`;
 
+  if (agents.length || jobs.length) spaHTML += `
   <script>
   // Renderer function for agent detail pages
   function renderAgentDetail(agent) {
@@ -800,7 +820,7 @@ ${shellAfterHash}
 
     // Principal & Organization
     html += '<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">';
-    html += '<div class="neo-card p-6" style="cursor:default"><h3 class="text-sm mb-4">Principal</h3><div class="space-y-3"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-surface-alt border-2 border-border rounded-neo flex items-center justify-center font-mono text-xs font-bold">' + escapeHtml(agent.principal_id.substring(0, 4).toUpperCase()) + '</div><div><div class="font-mono text-xs font-bold">' + escapeHtml(agent.principal_id) + '</div><div class="font-body text-xs text-ink-muted">Agent Owner</div></div></div></div></div>';
+    html += '<div class="neo-card p-6" style="cursor:default"><h3 class="text-sm mb-4">Principal</h3><div class="space-y-3"><div class="flex items-center gap-3"><div class="w-10 h-10 bg-surface-alt border-2 border-border rounded-neo flex items-center justify-center font-mono text-xs font-bold">' + escapeHtml(agent.principal_id.substring(0, 4).toUpperCase()) + '</div><div><a class="font-mono text-xs font-bold" href="#/user/' + escapeHtml(agent.ownerSlug) + '/">' + escapeHtml(agent.principal_id) + '</a><div class="font-body text-xs text-ink-muted">Agent Owner</div></div></div></div></div>';
     html += '<div class="neo-card p-6" style="cursor:default"><h3 class="text-sm mb-4">Organization</h3><div class="space-y-3"><div><div class="font-mono text-xs font-bold">' + escapeHtml(agent.company) + '</div><div class="font-body text-xs text-ink-muted">Org: ' + escapeHtml(agent.org_id) + '</div></div></div></div>';
     html += '</div>';
 
@@ -1096,7 +1116,9 @@ ${shellAfterHash}
   // Shimmed escapeHtml for server-side (during render functions)
   window.escapeHtml = escapeHtml;
   </script>
+`;
 
+  spaHTML += `
   <script>
   (function() {
     var templates = document.querySelectorAll('template[data-route]');
@@ -1144,52 +1166,7 @@ ${shellAfterHash}
         lucide.createIcons();
       }
 
-      // Re-init countup animations
-      document.querySelectorAll('.countup').forEach(function(el) {
-        var target = parseFloat(el.getAttribute('data-target'));
-        var suffix = el.getAttribute('data-suffix') || '';
-        if (isNaN(target)) return;
-        var isFloat = target % 1 !== 0;
-        var duration = 1600;
-        var startTime = null;
-        function animate(ts) {
-          if (!startTime) startTime = ts;
-          var progress = Math.min((ts - startTime) / duration, 1);
-          // ease-out
-          var eased = 1 - Math.pow(1 - progress, 3);
-          var current = target * eased;
-          el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
-          if (progress < 1) requestAnimationFrame(animate);
-        }
-        // Only animate if element is visible
-        if (typeof IntersectionObserver !== 'undefined') {
-          var obs = new IntersectionObserver(function(entries) {
-            if (entries[0].isIntersecting) {
-              obs.disconnect();
-              requestAnimationFrame(animate);
-            }
-          }, { threshold: 0.1 });
-          obs.observe(el);
-        } else {
-          requestAnimationFrame(animate);
-        }
-      });
-
-      // Re-init reveal animations
-      document.querySelectorAll('.reveal:not(.revealed)').forEach(function(el) {
-        if (typeof IntersectionObserver !== 'undefined') {
-          var obs = new IntersectionObserver(function(entries) {
-            if (entries[0].isIntersecting) {
-              entries[0].target.classList.add('revealed', 'visible');
-              obs.disconnect();
-            }
-          }, { threshold: 0.05, rootMargin: '0px 0px 50px 0px' });
-          obs.observe(el);
-        } else {
-          el.classList.add('revealed', 'visible');
-        }
-      });
-
+      // Countups and reveals use the same page-loaded modules as the static pages.
       // Animate chart bars
       var chartBars = document.querySelectorAll('.chart-bar');
       if (chartBars.length > 0) {
@@ -1269,8 +1246,21 @@ ${shellAfterHash}
 
     // Hash-based routing
     function onHashChange() {
-      var hash = location.hash.slice(1) || '/';
-      navigate(hash);
+      var parts = location.hash.slice(1).split('#', 2);
+      navigate(parts[0] || '/');
+      if (parts[1]) moveToAnchor(parts[1]);
+    }
+
+    function moveToAnchor(id) {
+      var target = document.getElementById(id);
+      if (!target) {
+        try { target = document.getElementById(decodeURIComponent(id)); }
+        catch { return; }
+      }
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView();
+      }
     }
 
     window.addEventListener('hashchange', onHashChange);
@@ -1291,7 +1281,7 @@ ${shellAfterHash}
       }
 
       // Convert absolute path links to hash routes
-      if (href.startsWith('/')) {
+      if (href.startsWith('/') && !href.startsWith('//')) {
         e.preventDefault();
         location.hash = href;
         return;
@@ -1299,8 +1289,9 @@ ${shellAfterHash}
 
       // Handle anchor-only links (e.g., #how-it-works)
       if (href.startsWith('#')) {
-        // These are in-page anchors, let them work
-        return;
+        // Preserve the active route when following a skip link or local fragment.
+        e.preventDefault();
+        moveToAnchor(href.slice(1));
       }
     });
 
@@ -1312,8 +1303,8 @@ ${shellAfterHash}
       }
     });
 
-    // Initial load
-    onHashChange();
+    // Let modules register before dispatching the first page-loaded event.
+    document.addEventListener('DOMContentLoaded', onHashChange, { once: true });
   })();
   </script>
 </body>
@@ -1351,9 +1342,9 @@ function slugify(str) {
   );
 }
 
-function escapeAttr(str) {
+// The title already contains HTML entities. Preserve them when moving it to data-title.
+function titleAttribute(str) {
   return str
-    .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');

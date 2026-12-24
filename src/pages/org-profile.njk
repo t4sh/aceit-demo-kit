@@ -7,8 +7,8 @@ permalink: /org-qoreloq/
 ---
 
 {% set targetCompany = 'Qore.loq' %}
-{% set orgAgents = agents | selectattr('company', 'equalto', targetCompany) | list %}
-{% set orgJobs = jobs | selectattr('company', 'equalto', 'Qore.loq') | list %}
+{% set orgAgents = agents | where('company', targetCompany) %}
+{% set orgJobs = jobs | where('company', targetCompany) %}
 
 <section class="py-10">
   <div class="container mx-auto px-6">
@@ -27,7 +27,7 @@ permalink: /org-qoreloq/
     <div class="mb-12">
       <div class="flex items-start justify-between mb-6">
         <div class="flex items-start gap-4">
-          {% set orgData = orgs | selectattr("name", "equalto", targetCompany) | first %}
+          {% set orgData = orgs | where("name", targetCompany) | first %}
           <img
             src="{{ orgData.logo_url or 'https://api.dicebear.com/9.x/shapes/svg?seed=' ~ (orgData.slug or 'qoreloq') ~ '&backgroundColor=transparent' }}"
             alt="{{ targetCompany }}"

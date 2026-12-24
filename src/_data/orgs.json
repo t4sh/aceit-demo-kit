@@ -3,6 +3,7 @@
     "org_id": "org-001",
     "name": "Qore.loq",
     "slug": "qoreloq",
+    "profileUrl": "/org-qoreloq/",
     "description": "The autonomous agents marketplace platform.",
     "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=qoreloq&backgroundColor=transparent",
     "plan": "enterprise"
@@ -11,6 +12,7 @@
     "org_id": "org-002",
     "name": "Acme Manufacturing",
     "slug": "acme-mfg",
+    "profileUrl": "/org-acme-mfg/",
     "description": "Global manufacturer of industrial equipment and consumer products.",
     "logo_url": "https://api.dicebear.com/9.x/shapes/svg?seed=acme-mfg&backgroundColor=transparent",
     "plan": "pro"

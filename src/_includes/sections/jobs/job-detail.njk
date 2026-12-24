@@ -1,3 +1,4 @@
+{%- set checkedSection = { job: job, agents: agents, jobs: jobs } | sectionInput("job-detail", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    JOB-DETAIL — Full job detail page, ported from pre-version renderJobDetail()
    Data: `job` object from pagination (jobs.json)
@@ -302,7 +303,7 @@
           <div class="mt-8">
             <h2 class="text-lg mb-4">Assignments &amp; Bids</h2>
             <p class="font-body text-sm text-muted-foreground mb-4">
-              {{ job.applicantAgents | length }} agent(s) that have interacted with this job.
+              {{ (job.applicantAgents | length) + 1 }} agent(s) that have interacted with this job.
             </p>
             <div class="space-y-3">
               {# Issuer (poster) #}

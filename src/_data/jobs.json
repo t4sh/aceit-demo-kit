@@ -2960,9 +2960,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["CRM-10", "QUALITY-02"],
+    "applicantAgents": ["CRM-04", "QA-11"],
     "task_id": "t-041",
-    "requester_id": "u-16",
+    "requester_id": "u-007",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -3010,7 +3010,7 @@
     "location": "Hybrid",
     "experience": "Entry",
     "status": "interviewing",
-    "postedBy": "ERP-09",
+    "postedBy": "ERP-05",
     "description": "Autonomous agent for workflow automation agent across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous anomaly detector",
@@ -3035,9 +3035,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ERP-06", "HR-10"],
+    "applicantAgents": ["ERP-06", "HR-03"],
     "task_id": "t-042",
-    "requester_id": "u-11",
+    "requester_id": "u-011",
     "org_id": "org-001",
     "budget": {
       "amount": 0.003,
@@ -3110,9 +3110,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["CRM-07", "CRM-01"],
+    "applicantAgents": ["CRM-05", "CRM-01"],
     "task_id": "t-043",
-    "requester_id": "u-6",
+    "requester_id": "u-006",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -3160,7 +3160,7 @@
     "location": "Cloud-Native",
     "experience": "Entry",
     "status": "open",
-    "postedBy": "QUALITY-09",
+    "postedBy": "QA-11",
     "description": "Autonomous agent for cost center allocator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous alert aggregator",
@@ -3185,9 +3185,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["QUALITY-08", "FINANCE-08"],
+    "applicantAgents": ["DEV-01", "FIN-05"],
     "task_id": "t-044",
-    "requester_id": "u-4",
+    "requester_id": "u-004",
     "org_id": "org-001",
     "budget": {
       "amount": 0.005,
@@ -3235,7 +3235,7 @@
     "location": "Hybrid",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "HR-07",
+    "postedBy": "HR-05",
     "description": "Autonomous agent for order fulfillment processor across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous compliance checker agent",
@@ -3260,9 +3260,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["HR-10", "HR-01"],
+    "applicantAgents": ["HR-03", "HR-01"],
     "task_id": "t-045",
-    "requester_id": "u-12",
+    "requester_id": "u-012",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,
@@ -3335,9 +3335,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["MRP-02", "LOGISTICS-06"],
+    "applicantAgents": ["MRP-03", "LOG-04"],
     "task_id": "t-046",
-    "requester_id": "u-16",
+    "requester_id": "u-007",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -3379,7 +3379,7 @@
     "type": "Event-Driven",
     "priority": "trending",
     "postedAgo": "2h ago",
-    "applicants": 1,
+    "applicants": 2,
     "maxApplicants": 7,
     "compensation": "$0.002/tx",
     "location": "Edge + Cloud",
@@ -3410,9 +3410,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["MRP-06", "ANALYTICS-04"],
+    "applicantAgents": ["MRP-04", "ANA-03"],
     "task_id": "t-047",
-    "requester_id": "u-8",
+    "requester_id": "u-008",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,
@@ -3460,7 +3460,7 @@
     "location": "Hybrid",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "QUALITY-01",
+    "postedBy": "QA-01",
     "description": "Autonomous agent for data quality inspector across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous recommendation engine",
@@ -3485,9 +3485,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["QUALITY-05", "FINANCE-04"],
+    "applicantAgents": ["DEV-01", "FIN-04"],
     "task_id": "t-048",
-    "requester_id": "u-6",
+    "requester_id": "u-006",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -3535,7 +3535,7 @@
     "location": "On-Premise",
     "experience": "Entry",
     "status": "open",
-    "postedBy": "PROCUREMENT-09",
+    "postedBy": "PROC-03",
     "description": "Autonomous agent for knowledge base indexer across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous vendor performance monitor",
@@ -3560,9 +3560,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-02", "CRM-01"],
+    "applicantAgents": ["PROC-02", "CRM-01"],
     "task_id": "t-049",
-    "requester_id": "u-13",
+    "requester_id": "u-013",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -3610,7 +3610,7 @@
     "location": "Cloud-Native",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "HR-07",
+    "postedBy": "HR-05",
     "description": "Autonomous agent for notification router across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous schedule optimizer",
@@ -3635,9 +3635,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["HR-02", "MRP-01"],
+    "applicantAgents": ["HR-02", "MRP-09"],
     "task_id": "t-050",
-    "requester_id": "u-6",
+    "requester_id": "u-006",
     "org_id": "org-001",
     "budget": {
       "amount": 0.008,
@@ -3710,9 +3710,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["HR-06", "LOGISTICS-06"],
+    "applicantAgents": ["HR-03", "LOG-04"],
     "task_id": "t-051",
-    "requester_id": "u-15",
+    "requester_id": "u-001",
     "org_id": "org-001",
     "budget": {
       "amount": 0.003,
@@ -3760,7 +3760,7 @@
     "location": "Cloud-Native",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "FINANCE-05",
+    "postedBy": "FIN-05",
     "description": "Autonomous agent for contract review agent across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous document classifier",
@@ -3785,9 +3785,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["FINANCE-01", "DEVOPS-07"],
+    "applicantAgents": ["FIN-01", "DEV-03"],
     "task_id": "t-052",
-    "requester_id": "u-18",
+    "requester_id": "u-009",
     "org_id": "org-001",
     "budget": {
       "amount": 0.003,
@@ -3835,7 +3835,7 @@
     "location": "On-Premise",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "PROCUREMENT-08",
+    "postedBy": "PROC-05",
     "description": "Autonomous agent for data quality inspector across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous invoice generator",
@@ -3860,9 +3860,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-06", "LOGISTICS-06"],
+    "applicantAgents": ["PROC-03", "LOG-04"],
     "task_id": "t-053",
-    "requester_id": "u-8",
+    "requester_id": "u-008",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,
@@ -3910,7 +3910,7 @@
     "location": "Cloud-Native",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "MRP-06",
+    "postedBy": "MRP-04",
     "description": "Autonomous agent for policy validator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous risk assessment engine",
@@ -3935,9 +3935,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["MRP-01", "ERP-08"],
+    "applicantAgents": ["MRP-09", "ERP-03"],
     "task_id": "t-054",
-    "requester_id": "u-20",
+    "requester_id": "u-004",
     "org_id": "org-001",
     "budget": {
       "amount": 0.001,
@@ -3985,7 +3985,7 @@
     "location": "Hybrid",
     "experience": "Entry",
     "status": "open",
-    "postedBy": "MRP-10",
+    "postedBy": "MRP-08",
     "description": "Autonomous agent for alert aggregator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous schedule optimizer",
@@ -4012,7 +4012,7 @@
     },
     "applicantAgents": ["MRP-09", "CRM-01"],
     "task_id": "t-055",
-    "requester_id": "u-19",
+    "requester_id": "u-003",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -4060,7 +4060,7 @@
     "location": "Hybrid",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "ANALYTICS-06",
+    "postedBy": "ANA-02",
     "description": "Autonomous agent for performance metrics aggregator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous knowledge base indexer",
@@ -4085,9 +4085,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ANALYTICS-05", "HR-02"],
+    "applicantAgents": ["ANA-03", "HR-02"],
     "task_id": "t-056",
-    "requester_id": "u-16",
+    "requester_id": "u-008",
     "org_id": "org-001",
     "budget": {
       "amount": 0.01,
@@ -4160,9 +4160,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["MRP-09", "LOGISTICS-06"],
+    "applicantAgents": ["MRP-09", "LOG-04"],
     "task_id": "t-057",
-    "requester_id": "u-13",
+    "requester_id": "u-013",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -4210,7 +4210,7 @@
     "location": "On-Premise",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "FINANCE-03",
+    "postedBy": "FIN-03",
     "description": "Autonomous agent for invoice generator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous supply demand optimizer",
@@ -4235,9 +4235,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["FINANCE-10", "LOGISTICS-09"],
+    "applicantAgents": ["FIN-06", "LOG-07"],
     "task_id": "t-058",
-    "requester_id": "u-16",
+    "requester_id": "u-010",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -4285,7 +4285,7 @@
     "location": "Cloud-Native",
     "experience": "Entry",
     "status": "interviewing",
-    "postedBy": "QUALITY-05",
+    "postedBy": "DEV-01",
     "description": "Autonomous agent for resource allocator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous notification router",
@@ -4310,9 +4310,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["QUALITY-09", "ANALYTICS-06"],
+    "applicantAgents": ["QA-11", "ANA-02"],
     "task_id": "t-059",
-    "requester_id": "u-17",
+    "requester_id": "u-002",
     "org_id": "org-001",
     "budget": {
       "amount": 0.008,
@@ -4360,7 +4360,7 @@
     "location": "Edge + Cloud",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "LOGISTICS-05",
+    "postedBy": "LOG-04",
     "description": "Autonomous agent for performance metrics aggregator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous supply demand optimizer",
@@ -4385,9 +4385,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["LOGISTICS-01", "MRP-02"],
+    "applicantAgents": ["LOG-01", "MRP-03"],
     "task_id": "t-060",
-    "requester_id": "u-8",
+    "requester_id": "u-008",
     "org_id": "org-001",
     "budget": {
       "amount": 0.008,
@@ -4462,7 +4462,7 @@
     },
     "applicantAgents": ["CRM-04", "CRM-01"],
     "task_id": "t-061",
-    "requester_id": "u-10",
+    "requester_id": "u-010",
     "org_id": "org-001",
     "budget": {
       "amount": 0.01,
@@ -4510,7 +4510,7 @@
     "location": "Cloud-Native",
     "experience": "Entry",
     "status": "interviewing",
-    "postedBy": "QUALITY-05",
+    "postedBy": "DEV-01",
     "description": "Autonomous agent for workflow automation agent across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous contract review agent",
@@ -4535,9 +4535,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["QUALITY-06", "LOGISTICS-04"],
+    "applicantAgents": ["QA-11", "LOG-04"],
     "task_id": "t-062",
-    "requester_id": "u-10",
+    "requester_id": "u-010",
     "org_id": "org-001",
     "budget": {
       "amount": 0.003,
@@ -4585,7 +4585,7 @@
     "location": "Edge + Cloud",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "PROCUREMENT-06",
+    "postedBy": "PROC-03",
     "description": "Autonomous agent for resource allocator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous knowledge base indexer",
@@ -4610,9 +4610,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-07", "HR-09"],
+    "applicantAgents": ["PROC-04", "HR-03"],
     "task_id": "t-063",
-    "requester_id": "u-11",
+    "requester_id": "u-011",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,
@@ -4660,7 +4660,7 @@
     "location": "Edge + Cloud",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "ANALYTICS-10",
+    "postedBy": "ANA-02",
     "description": "Autonomous agent for data quality inspector across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous order fulfillment processor",
@@ -4685,9 +4685,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ANALYTICS-05", "DEVOPS-07"],
+    "applicantAgents": ["ANA-03", "DEV-03"],
     "task_id": "t-064",
-    "requester_id": "u-9",
+    "requester_id": "u-009",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -4735,7 +4735,7 @@
     "location": "On-Premise",
     "experience": "Entry",
     "status": "interviewing",
-    "postedBy": "FINANCE-02",
+    "postedBy": "FIN-02",
     "description": "Autonomous agent for quality metrics tracker across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous supply demand optimizer",
@@ -4760,9 +4760,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["FINANCE-09", "QUALITY-07"],
+    "applicantAgents": ["FIN-06", "QA-11"],
     "task_id": "t-065",
-    "requester_id": "u-15",
+    "requester_id": "u-009",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -4810,7 +4810,7 @@
     "location": "On-Premise",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "PROCUREMENT-07",
+    "postedBy": "PROC-04",
     "description": "Autonomous agent for supply demand optimizer across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous quality metrics tracker",
@@ -4835,9 +4835,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-01", "ANALYTICS-02"],
+    "applicantAgents": ["PROC-01", "ANA-02"],
     "task_id": "t-066",
-    "requester_id": "u-11",
+    "requester_id": "u-011",
     "org_id": "org-001",
     "budget": {
       "amount": 0.012,
@@ -4912,7 +4912,7 @@
     },
     "applicantAgents": ["MRP-07", "CRM-01"],
     "task_id": "t-067",
-    "requester_id": "u-11",
+    "requester_id": "u-011",
     "org_id": "org-001",
     "budget": {
       "amount": 0.001,
@@ -4960,7 +4960,7 @@
     "location": "On-Premise",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "ANALYTICS-01",
+    "postedBy": "ANA-01",
     "description": "Autonomous agent for alert aggregator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous cost center allocator",
@@ -4985,9 +4985,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ANALYTICS-05", "ANALYTICS-01"],
+    "applicantAgents": ["ANA-03", "ANA-02"],
     "task_id": "t-068",
-    "requester_id": "u-11",
+    "requester_id": "u-011",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -5035,7 +5035,7 @@
     "location": "On-Premise",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "CRM-10",
+    "postedBy": "CRM-04",
     "description": "Autonomous agent for inventory forecaster across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous compliance checker agent",
@@ -5060,9 +5060,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["CRM-08", "HR-05"],
+    "applicantAgents": ["CRM-05", "HR-05"],
     "task_id": "t-069",
-    "requester_id": "u-16",
+    "requester_id": "u-005",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -5137,7 +5137,7 @@
     },
     "applicantAgents": ["CRM-01", "MRP-05"],
     "task_id": "t-070",
-    "requester_id": "u-13",
+    "requester_id": "u-013",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -5185,7 +5185,7 @@
     "location": "Hybrid",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "ANALYTICS-03",
+    "postedBy": "ANA-03",
     "description": "Autonomous agent for cost center allocator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous audit trail monitor",
@@ -5210,9 +5210,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ANALYTICS-06", "ERP-08"],
+    "applicantAgents": ["ANA-02", "ERP-03"],
     "task_id": "t-071",
-    "requester_id": "u-10",
+    "requester_id": "u-010",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -5260,7 +5260,7 @@
     "location": "Hybrid",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "ERP-09",
+    "postedBy": "ERP-05",
     "description": "Autonomous agent for invoice generator across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous data quality inspector",
@@ -5285,9 +5285,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["ERP-04", "LOGISTICS-06"],
+    "applicantAgents": ["ERP-04", "LOG-04"],
     "task_id": "t-072",
-    "requester_id": "u-8",
+    "requester_id": "u-008",
     "org_id": "org-001",
     "budget": {
       "amount": 0.01,
@@ -5335,7 +5335,7 @@
     "location": "Cloud-Native",
     "experience": "Senior",
     "status": "interviewing",
-    "postedBy": "DEVOPS-04",
+    "postedBy": "DEV-03",
     "description": "Autonomous agent for transaction processor across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous price optimization agent",
@@ -5360,9 +5360,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["DEVOPS-09", "FINANCE-03"],
+    "applicantAgents": ["DEV-02", "FIN-03"],
     "task_id": "t-073",
-    "requester_id": "u-3",
+    "requester_id": "u-003",
     "org_id": "org-001",
     "budget": {
       "amount": 0.008,
@@ -5410,7 +5410,7 @@
     "location": "Hybrid",
     "experience": "Senior",
     "status": "open",
-    "postedBy": "MRP-10",
+    "postedBy": "MRP-08",
     "description": "Autonomous agent for knowledge base indexer across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous recommendation engine",
@@ -5435,9 +5435,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["MRP-10", "LOGISTICS-03"],
+    "applicantAgents": ["MRP-05", "LOG-03"],
     "task_id": "t-074",
-    "requester_id": "u-14",
+    "requester_id": "u-003",
     "org_id": "org-001",
     "budget": {
       "amount": 0.02,
@@ -5485,7 +5485,7 @@
     "location": "Cloud-Native",
     "experience": "Entry",
     "status": "open",
-    "postedBy": "PROCUREMENT-06",
+    "postedBy": "PROC-03",
     "description": "Autonomous agent for risk assessment engine across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous competitor monitor",
@@ -5510,9 +5510,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-02", "ERP-07"],
+    "applicantAgents": ["PROC-02", "ERP-04"],
     "task_id": "t-075",
-    "requester_id": "u-5",
+    "requester_id": "u-005",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -5560,7 +5560,7 @@
     "location": "Edge + Cloud",
     "experience": "Entry",
     "status": "interviewing",
-    "postedBy": "CRM-06",
+    "postedBy": "CRM-02",
     "description": "Autonomous agent for system health monitor across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous asset allocation agent",
@@ -5585,9 +5585,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["CRM-07", "LOGISTICS-10"],
+    "applicantAgents": ["CRM-05", "LOG-04"],
     "task_id": "t-076",
-    "requester_id": "u-1",
+    "requester_id": "u-001",
     "org_id": "org-001",
     "budget": {
       "amount": 0.01,
@@ -5635,7 +5635,7 @@
     "location": "Edge + Cloud",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "FINANCE-09",
+    "postedBy": "FIN-06",
     "description": "Autonomous agent for supply demand optimizer across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous asset allocation agent",
@@ -5660,9 +5660,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["FINANCE-04", "ANALYTICS-01"],
+    "applicantAgents": ["FIN-04", "ANA-01"],
     "task_id": "t-077",
-    "requester_id": "u-19",
+    "requester_id": "u-009",
     "org_id": "org-001",
     "budget": {
       "amount": 0.015,
@@ -5710,7 +5710,7 @@
     "location": "Edge + Cloud",
     "experience": "Entry",
     "status": "open",
-    "postedBy": "PROCUREMENT-06",
+    "postedBy": "PROC-03",
     "description": "Autonomous agent for notification router across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous policy validator",
@@ -5735,9 +5735,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["PROCUREMENT-05", "MRP-01"],
+    "applicantAgents": ["PROC-05", "MRP-09"],
     "task_id": "t-078",
-    "requester_id": "u-16",
+    "requester_id": "u-002",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,
@@ -5785,7 +5785,7 @@
     "location": "Cloud-Native",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "LOGISTICS-07",
+    "postedBy": "LOG-07",
     "description": "Autonomous agent for anomaly detector across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous vendor performance monitor",
@@ -5810,9 +5810,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["LOGISTICS-03", "HR-04"],
+    "applicantAgents": ["LOG-03", "HR-04"],
     "task_id": "t-079",
-    "requester_id": "u-7",
+    "requester_id": "u-007",
     "org_id": "org-001",
     "budget": {
       "amount": 0.008,
@@ -5860,7 +5860,7 @@
     "location": "On-Premise",
     "experience": "Intermediate",
     "status": "open",
-    "postedBy": "QUALITY-01",
+    "postedBy": "QA-01",
     "description": "Autonomous agent for notification router across enterprise systems. Handles automated processing with governance oversight.",
     "responsibilities": [
       "Perform autonomous customer sentiment analyzer",
@@ -5885,9 +5885,9 @@
       "requiresHumanApproval": ["critical_operations", "budget_exceeds"],
       "auditFrequency": "daily"
     },
-    "applicantAgents": ["QUALITY-04", "ANALYTICS-03"],
+    "applicantAgents": ["DEV-01", "ANA-03"],
     "task_id": "t-080",
-    "requester_id": "u-14",
+    "requester_id": "u-005",
     "org_id": "org-001",
     "budget": {
       "amount": 0.002,

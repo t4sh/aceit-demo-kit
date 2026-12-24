@@ -95,7 +95,6 @@
     {# ── Fonts: preconnect + Google Fonts ───────────────────────── #}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@200..900&family=Inter+Tight:wght@400;500;600;700;800;900&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
@@ -103,7 +102,7 @@
     />
 
     {# ── Tailwind v4 Browser Build ──────────────────────────────── #}
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="/assets/js/tailwind-browser.js"></script>
     <style type="text/tailwindcss">
       /* @theme — maps :root CSS vars to Tailwind utility classes.
        Registers both atari-kit canonical tokens AND Basecoat/shadcn
@@ -257,70 +256,71 @@
   </head>
   <body class="bg-background text-foreground">
     {# ── Decorative page background (multi-layer neo-brutalist) ── #}
-    <div class="page-bg" aria-hidden="true">
-      {# Diagonal hatching — left band #}
-      <div class="page-bg-hatch">
-        <svg
-          class="page-bg-hatch__svg"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          width="100%"
-          height="100%"
-        >
-          <defs>
-            <pattern
-              id="pageHatchPat"
-              patternUnits="userSpaceOnUse"
-              width="11.3137085"
-              height="11.3137085"
-            >
-              <path
-                d="M0 11.3137085 L11.3137085 0 M11.3137085 11.3137085 L22.627417 0 M-11.3137085 11.3137085 L0 0"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="square"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="var(--background)" />
-          <rect width="100%" height="100%" fill="url(#pageHatchPat)" />
-        </svg>
+    {% if not site.minimal %}
+      <div class="page-bg" aria-hidden="true">
+        {# Diagonal hatching — left band #}
+        <div class="page-bg-hatch">
+          <svg
+            class="page-bg-hatch__svg"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+            width="100%"
+            height="100%"
+          >
+            <defs>
+              <pattern
+                id="pageHatchPat"
+                patternUnits="userSpaceOnUse"
+                width="11.3137085"
+                height="11.3137085"
+              >
+                <path
+                  d="M0 11.3137085 L11.3137085 0 M11.3137085 11.3137085 L22.627417 0 M-11.3137085 11.3137085 L0 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="square"
+                />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="var(--background)" />
+            <rect width="100%" height="100%" fill="url(#pageHatchPat)" />
+          </svg>
+        </div>
+        {# Dot pattern — center area #}
+        <div class="page-bg-dots"></div>
+        {# Kebab dots — bottom band #}
+        <div class="page-bg-kebab"></div>
+        {# Barcode strip — right edge #}
+        <div class="page-bg-barcode">
+          <svg
+            class="page-bg-barcode__svg"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+            width="100%"
+            height="100%"
+          >
+            <defs>
+              <pattern id="pageBarcodePat" patternUnits="userSpaceOnUse" width="10" height="10">
+                <rect width="10" height="10" fill="var(--background)" />
+                <rect x="8" y="0" width="1" height="10" fill="var(--ghost-ink-strong)" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#pageBarcodePat)" />
+          </svg>
+        </div>
+        {# Dot grid — 6×4 circles #}
+        <div class="page-bg-dot-grid">{% for i in range(0, 24) %}<span></span>{% endfor %}</div>
+        {# Decorative shapes #}
+        <div class="page-bg-shapes">
+          <div class="nb-square" style="width:36px;height:36px;top:12%;left:22%"></div>
+          <div class="nb-square" style="width:24px;height:24px;top:58%;left:8%"></div>
+          <div class="nb-square" style="width:20px;height:20px;top:74%;right:14%"></div>
+        </div>
+        {# Ghost text #}
+        <div class="page-bg-ghost-edge">AGENTS</div>
       </div>
-      {# Dot pattern — center area #}
-      <div class="page-bg-dots"></div>
-      {# Kebab dots — bottom band #}
-      <div class="page-bg-kebab"></div>
-      {# Barcode strip — right edge #}
-      <div class="page-bg-barcode">
-        <svg
-          class="page-bg-barcode__svg"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          width="100%"
-          height="100%"
-        >
-          <defs>
-            <pattern id="pageBarcodePat" patternUnits="userSpaceOnUse" width="10" height="10">
-              <rect width="10" height="10" fill="var(--background)" />
-              <rect x="8" y="0" width="1" height="10" fill="var(--ghost-ink-strong)" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#pageBarcodePat)" />
-        </svg>
-      </div>
-      {# Dot grid — 6×4 circles #}
-      <div class="page-bg-dot-grid">{% for i in range(0, 24) %}<span></span>{% endfor %}</div>
-      {# Decorative shapes #}
-      <div class="page-bg-shapes">
-        <div class="nb-square" style="width:36px;height:36px;top:12%;left:22%"></div>
-        <div class="nb-square" style="width:24px;height:24px;top:58%;left:8%"></div>
-        <div class="nb-square" style="width:20px;height:20px;top:74%;right:14%"></div>
-      </div>
-      {# Ghost text #}
-      <div class="page-bg-ghost-edge">AGENTS</div>
-    </div>
-
+    {% endif %}
     {# ── Skip link ──────────────────────────────────────────────── #}
     <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -335,24 +335,27 @@
      Modules that add document-level listeners should clean up on before-page-unload
      to avoid leaks. In MPA mode these events never fire; cleanup is handled by
      normal page navigation. #}
-    <script src="/assets/js/nav-scroll.js" defer></script>
-    <script src="/assets/js/mobile-menu.js" defer></script>
-    <script src="/assets/js/theme-toggle.js" defer></script>
-    <script src="/assets/js/observer.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/nav-04.js" defer></script>
-    <script src="/assets/js/nav-profile.js" defer></script>
-    <script src="/assets/js/auth-modal.js" defer></script>
-    <script src="/assets/js/view-transitions.js" defer></script>
-    <script src="/assets/js/icons.js" defer></script>
-    <script src="/assets/js/countup.js" defer></script>
-    <script src="/assets/js/flip-display.js" defer></script>
-    <script src="/assets/js/leaderboard-flip.js" defer></script>
-    <script src="/assets/js/live-feed.js" defer></script>
-    <script src="/assets/js/module-filter.js" defer></script>
-    <script src="/assets/js/theme-customizer.js" defer></script>
-    <script src="/assets/js/torchlight.js" defer></script>
-
+    {% if site.minimal %}
+      <script src="/assets/js/theme-toggle.js" defer></script>
+      <script src="/assets/js/search.js" defer></script>
+    {% else %}
+      <script src="/assets/js/nav-scroll.js" defer></script>
+      <script src="/assets/js/mobile-menu.js" defer></script>
+      <script src="/assets/js/theme-toggle.js" defer></script>
+      <script src="/assets/js/search.js" defer></script>
+      <script src="/assets/js/nav-profile.js" defer></script>
+      <script src="/assets/js/auth-modal.js" defer></script>
+      <script src="/assets/js/view-transitions.js" defer></script>
+      <script src="/assets/js/icons.js" defer></script>
+      <script
+        src="/assets/js/theme-customizer.js"
+        data-run-mode="{{ eleventy.env.runMode }}"
+        defer
+      ></script>
+      {% for script in content | componentAssets %}
+        <script data-component="{{ script }}" src="/assets/js/{{ script }}.js" defer></script>
+      {% endfor %}
+    {% endif %}
     {% if pageScripts %}
       {% for script in pageScripts %}
         <script src="{{ script }}" defer></script>

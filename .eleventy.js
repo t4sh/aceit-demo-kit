@@ -1,8 +1,15 @@
+const assets = require('./scripts/component-assets.cjs');
+const recipes = require('./scripts/collections.cjs');
+const sections = require('./scripts/sections.cjs');
 const markdownIt = require('markdown-it');
-const path = require('path');
-const fs = require('fs');
 
 module.exports = function (eleventyConfig) {
+  recipes.register(eleventyConfig);
+  eleventyConfig.addFilter("componentAssets", assets.componentAssets);
+  eleventyConfig.on('eleventy.before', sections.reload);
+  eleventyConfig.addFilter('sectionInput', sections.validate);
+  eleventyConfig.addFilter('sectionPath', sections.sectionPath);
+
   // ── Markdown engine ──────────────────────────────────────────────
   const md = markdownIt({ html: false, linkify: true, typographer: true });
   eleventyConfig.setLibrary('md', md);
@@ -10,29 +17,16 @@ module.exports = function (eleventyConfig) {
   // ── Passthrough copy — shared assets ─────────────────────────────
   eleventyConfig.addPassthroughCopy({ 'src/assets/css': 'assets/css' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/js': 'assets/js' });
+  eleventyConfig.addPassthroughCopy({
+    'node_modules/@tailwindcss/browser/dist/index.global.js': 'assets/js/tailwind-browser.js',
+    'node_modules/@tailwindcss/browser/LICENSE': 'assets/licenses/tailwind-MIT.txt',
+  });
   eleventyConfig.addPassthroughCopy({ 'src/assets/images': 'assets/images' });
   eleventyConfig.addPassthroughCopy({ 'src/assets/icons': 'assets/icons' });
   eleventyConfig.addPassthroughCopy({
     'src/assets/images/favicon/favicon.ico': 'favicon.ico',
     'src/assets/images/favicon/favicon.svg': 'favicon.svg',
     'src/assets/images/favicon/apple-180.png': 'apple-touch-icon.png',
-  });
-
-  // ── Nunjucks shortcodes ──────────────────────────────────────────
-
-  /**
-   * {% section "hero/hero-01" %}              — no extra data
-   * {% section "hero/hero-02", heroData %}     — pass data as 2nd arg
-   *
-   * Renders src/_includes/sections/<name>.njk
-   */
-  eleventyConfig.addShortcode('section', function (name, data) {
-    // This is a convenience alias — you can also use {% include %} directly.
-    // The shortcode approach lets you pass data as a variable.
-    const tplPath = path.join('sections', name + '.njk');
-    // We return an include directive that Nunjucks will resolve
-    // For data passing, use Nunjucks set before include in templates
-    return `<!-- section: ${name} -->`;
   });
 
   // ── Filters ──────────────────────────────────────────────────────
@@ -74,6 +68,10 @@ module.exports = function (eleventyConfig) {
     if (!Array.isArray(arr)) return arr;
     return arr.filter((item) => item[key] === val);
   });
+
+  eleventyConfig.addFilter('whereIn', (items, key, values) =>
+    items.filter((item) => values.includes(item[key]))
+  );
 
   // Sort by key
   eleventyConfig.addFilter('sort_by', (arr, key) => {

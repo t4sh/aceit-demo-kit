@@ -1,3 +1,4 @@
+{%- set checkedSection = { jobs: jobs, modules: modules } | sectionInput("job-board-page", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    JOB-BOARD-PAGE — Full job listing with search, filters, sort
    Data: global `jobs` array (ALL jobs displayed)

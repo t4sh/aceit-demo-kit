@@ -1,3 +1,4 @@
+{%- set checkedSection = { stats: stats } | sectionInput("stats-01", page.inputPath) -%}
 {# ────────────────────────────────────────────────────────────────
    STATS-01 — 4-column stats grid with countup animation
    Data: `stats` array in page data with { num, label, bgClass } items

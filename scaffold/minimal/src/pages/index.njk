@@ -1,0 +1,14 @@
+---
+layout: layouts/page.njk
+permalink: /
+---
+
+<h1 style="font-size: var(--fs-hero); margin-bottom: var(--space-4); overflow-wrap: anywhere;">
+  {{ site.name | escape }}
+</h1>
+<p style="margin-bottom: var(--space-8);">
+  Open search to find a page or change the theme. To edit this page, open
+  <code>src/pages/index.njk</code>
+</p>
+
+{% include "collection-links.njk" %}

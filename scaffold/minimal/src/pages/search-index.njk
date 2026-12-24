@@ -1,0 +1,9 @@
+---
+permalink: /assets/js/search-index.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for item in collections.all -%}
+  {{ { type: "page", title: item.data.title or site.name, url: item.url, description: item.data.description or site.description } | jsonScript | safe }}{% if not loop.last %},{% endif %}
+{%- endfor -%}
+]

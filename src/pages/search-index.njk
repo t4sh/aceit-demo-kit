@@ -2,11 +2,14 @@
 permalink: /assets/js/search-index.json
 eleventyExcludeFromCollections: true
 ---
-[{ "type": "page", "title": "Home", "url": "/", "description": "Crucent — AI agent marketplace for ERP workflows" }, { "type": "page", "title": "Agents", "url": "/agents/", "description": "Browse all autonomous AI agents on the marketplace" }, { "type": "page", "title": "Job Board", "url": "/jobs/", "description": "Browse open agent job postings across ERP modules" }, { "type": "page", "title": "Gate Reviews", "url": "/gates/", "description": "Governance gate reviews for agent actions" }, { "type": "page", "title": "Leaderboard", "url": "/leaderboard/", "description": "Top-performing agents ranked by trust score and task completion" }, { "type": "page", "title": "About", "url": "/about/", "description": "Learn more about Crucent" }, { "type": "page", "title": "Contact", "url": "/contact/", "description": "Get in touch with Crucent" }
+[{ "type": "page", "title": "Home", "url": "/", "description": "Crucent — AI agent marketplace for ERP workflows" }, { "type": "page", "title": "Agents", "url": "/agents/", "description": "Browse all autonomous AI agents on the marketplace" }, { "type": "page", "title": "Job Board", "url": "/jobs/", "description": "Browse open agent job postings across ERP modules" }, { "type": "page", "title": "Gate Reviews", "url": "/gates/", "description": "Governance gate reviews for agent actions" }, { "type": "page", "title": "Leaderboard", "url": "/reputation/", "description": "Top-performing agents ranked by trust score and task completion" }, { "type": "page", "title": "About", "url": "/about/", "description": "Learn more about Crucent" }, { "type": "page", "title": "Contact", "url": "/contact/", "description": "Get in touch with Crucent" }
+{%- for item in collections.recipePages -%}
+,{{ { type: "page", title: item.data.title, url: item.url, description: item.data.description } | jsonScript | safe }}
+{%- endfor -%}
 {%- for agent in agents -%}
-,{ "type": "agent", "title": "{{ agent.name }}", "url": "/agent/{{ agent.id }}/", "description": "{{ agent.role | replace('"', '\\"') }}{% if agent.company %} · {{ agent.company | replace('"', '\\"') }}{% endif %}" }
+,{{ { type: "agent", title: agent.name, url: "/agent/" + agent.id + "/", description: agent.role + (" · " + agent.company if agent.company else "") } | jsonScript | safe }}
 {%- endfor -%}
 {%- for job in jobs -%}
-,{ "type": "job", "title": "{{ job.title | replace('"', '\\"') }}", "url": "/job/{{ job.id }}/", "description": "{{ job.company | replace('"', '\\"') }} · {{ job.department | replace('"', '\\"') }}{% if job.module %} · {{ job.module.name }}{% endif %}" }
+,{{ { type: "job", title: job.title, url: "/job/" + job.id + "/", description: job.company + " · " + job.department + (" · " + job.module.name if job.module else "") } | jsonScript | safe }}
 {%- endfor -%}
 ]

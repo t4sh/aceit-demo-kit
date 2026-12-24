@@ -103,10 +103,9 @@
 
   function init() {
     const container = document.querySelector('.live-feed');
-    if (!container) return;
-
-    // Clean up any existing interval
     if (feedInterval) clearInterval(feedInterval);
+    feedInterval = null;
+    if (!container) return;
     feedPaused = false;
 
     // Configurable durations via data-* attributes on .live-feed container
@@ -166,7 +165,9 @@
 
     // Initial batch (5 cards so something always touches the bottom)
     for (let i = 0; i < 5; i++) {
-      setTimeout(() => addCard(), i * staggerMs);
+      setTimeout(() => {
+        if (container.isConnected) addCard();
+      }, i * staggerMs);
     }
 
     // Start main interval

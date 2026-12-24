@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+
+<main id="main-content">
+  <div class="container mx-auto" style="padding: var(--space-16) var(--space-6);">
+    {{ content | safe }}
+    <button
+      class="btn btn--primary search-trigger"
+      type="button"
+      aria-keyshortcuts="Meta+K Control+K"
+    >
+      Search and commands
+    </button>
+  </div>
+</main>

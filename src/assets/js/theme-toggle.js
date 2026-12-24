@@ -47,20 +47,24 @@
     });
   }
 
-  function setTheme(newPref, clickEvent) {
+  function setTheme(newPref, { currentTarget, animate = true } = {}) {
     const oldResolved = resolveTheme(getStoredPref());
     const newResolved = resolveTheme(newPref);
 
     try {
       localStorage.setItem(STORAGE_KEY, newPref);
-    } catch (e) {
+    } catch {
       /* intentionally empty */
     }
 
     updateToggleUI(newPref);
 
     // No visual change needed — skip transition
-    if (oldResolved === newResolved) {
+    if (
+      oldResolved === newResolved ||
+      !animate ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       applyTheme(newResolved);
       return;
     }
@@ -70,8 +74,8 @@
       // Get click coordinates for circular reveal origin
       let x = window.innerWidth / 2,
         y = 0;
-      if (clickEvent) {
-        const rect = clickEvent.currentTarget.getBoundingClientRect();
+      if (currentTarget) {
+        const rect = currentTarget.getBoundingClientRect();
         x = rect.left + rect.width / 2;
         y = rect.top + rect.height / 2;
       }

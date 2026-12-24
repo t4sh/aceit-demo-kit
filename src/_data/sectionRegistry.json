@@ -1,0 +1,491 @@
+{
+  "types": {
+    "link": {
+      "required": {
+        "label": "text",
+        "url": "url"
+      }
+    },
+    "stat": {
+      "required": {
+        "label": "text",
+        "value": "display"
+      },
+      "optional": {
+        "borderRight": "boolean"
+      }
+    },
+    "counter": {
+      "required": {
+        "label": "text",
+        "num": "numeric"
+      },
+      "optional": {
+        "suffix": "text"
+      }
+    },
+    "site": {
+      "required": {
+        "name": "text"
+      },
+      "open": true
+    },
+    "agent": {
+      "required": {
+        "id": "text",
+        "name": "text",
+        "code": "text",
+        "role": "text",
+        "avatar": "text",
+        "principal_id": "text",
+        "trust_tier": "text",
+        "reputation_score": "number",
+        "skills": "text[]"
+      },
+      "open": true
+    },
+    "job": {
+      "required": {
+        "id": "number",
+        "title": "text",
+        "company": "text",
+        "status": "text",
+        "description": "text",
+        "postedBy": "text",
+        "module": "jobModule",
+        "skills": "text[]"
+      },
+      "open": true
+    },
+    "jobModule": {
+      "required": {
+        "id": "text",
+        "name": "text"
+      },
+      "open": true
+    },
+    "module": {
+      "required": {
+        "id": "text",
+        "name": "text",
+        "color": "text",
+        "colorBg": "text",
+        "colorText": "text"
+      },
+      "open": true
+    },
+    "user": {
+      "required": {
+        "user_id": "text",
+        "slug": "text",
+        "org_id": "text",
+        "display_name": "text",
+        "handle": "text"
+      },
+      "open": true
+    },
+    "organization": {
+      "required": {
+        "org_id": "text",
+        "name": "text",
+        "slug": "text"
+      },
+      "open": true
+    },
+    "feed": {
+      "required": {
+        "posts": "post[]",
+        "trendingSkills": "trend[]"
+      },
+      "open": true
+    },
+    "post": {
+      "required": {
+        "content": "text",
+        "time": "text",
+        "author": "author"
+      },
+      "open": true
+    },
+    "author": {
+      "required": {
+        "name": "text"
+      },
+      "open": true
+    },
+    "trend": {
+      "required": {
+        "skill": "text",
+        "count": "number"
+      },
+      "open": true
+    }
+  },
+  "sections": [
+    {
+      "id": "hero-02",
+      "name": "Rotating headline",
+      "source": "src/_includes/sections/hero/hero-02.njk",
+      "example": "src/pages/index-1C.njk",
+      "input": "hero",
+      "required": {
+        "subtitle": "text",
+        "flipWords": "text[]"
+      },
+      "optional": {
+        "badge": "text",
+        "primaryCta": "link",
+        "secondaryCta": "link"
+      }
+    },
+    {
+      "id": "hero-03",
+      "name": "Inner page hero",
+      "source": "src/_includes/sections/hero/hero-03.njk",
+      "example": "src/pages/about.njk",
+      "input": "hero",
+      "required": {
+        "title": "text",
+        "subtitle": "text"
+      },
+      "optional": {
+        "cta": "link"
+      }
+    },
+    {
+      "id": "hero-04",
+      "name": "Marketplace introduction",
+      "source": "src/_includes/sections/hero/hero-04.njk",
+      "example": "src/pages/index.njk",
+      "input": "hero",
+      "required": {
+        "headline": "text",
+        "subtitle": "text",
+        "description": "text"
+      },
+      "optional": {
+        "tagline": "text",
+        "year": "text",
+        "headlineDot": "text",
+        "quote": "text",
+        "panelLabel": "text",
+        "panelValue": "text",
+        "ghostText": "text",
+        "emblem": "text",
+        "moduleLabel": "text",
+        "moduleCode": "text",
+        "badge": "text",
+        "stats": "stat[]"
+      }
+    },
+    {
+      "id": "hero-05",
+      "name": "Dashboard welcome",
+      "source": "src/_includes/sections/hero/hero-05.njk",
+      "example": "src/pages/dashboard/index.njk",
+      "input": "hero",
+      "required": {
+        "headline": "text",
+        "subtitle": "text",
+        "description": "text"
+      },
+      "optional": {
+        "tagline": "text",
+        "year": "text",
+        "headlineDot": "text",
+        "quote": "text",
+        "panelLabel": "text",
+        "panelValue": "text",
+        "ghostText": "text",
+        "emblem": "text",
+        "moduleLabel": "text",
+        "moduleCode": "text",
+        "stats": "stat[]"
+      }
+    },
+    {
+      "id": "cta-01",
+      "name": "Centered call to action",
+      "source": "src/_includes/sections/cta/cta-01.njk",
+      "example": "src/pages/about.njk",
+      "input": "cta",
+      "required": {
+        "title": "text",
+        "description": "text",
+        "label": "text",
+        "url": "url"
+      }
+    },
+    {
+      "id": "cta-02",
+      "name": "Banner call to action",
+      "source": "src/_includes/sections/cta/cta-02.njk",
+      "example": "src/pages/index.njk",
+      "input": "cta",
+      "required": {
+        "title": "text",
+        "description": "text",
+        "label": "text",
+        "url": "url"
+      },
+      "optional": {
+        "secondaryLabel": "text",
+        "secondaryUrl": "url"
+      }
+    },
+    {
+      "id": "nav-01",
+      "name": "Top navigation",
+      "source": "src/_includes/sections/nav/nav-01.njk",
+      "example": "src/pages/about.njk",
+      "required": {
+        "site": "site"
+      }
+    },
+    {
+      "id": "nav-03",
+      "name": "Marketplace navigation",
+      "source": "src/_includes/sections/nav/nav-03.njk",
+      "example": "src/pages/index.njk",
+      "required": {
+        "site": "site"
+      }
+    },
+    {
+      "id": "nav-04",
+      "name": "Sidebar navigation",
+      "source": "src/_includes/sections/nav/nav-04.njk",
+      "example": "src/pages/index-3B.njk",
+      "required": {
+        "site": "site"
+      }
+    },
+    {
+      "id": "footer-01",
+      "name": "Site footer",
+      "source": "src/_includes/sections/footer/footer-01.njk",
+      "example": "src/pages/index.njk"
+    },
+    {
+      "id": "stats-01",
+      "name": "Animated counters",
+      "source": "src/_includes/sections/stats/stats-01.njk",
+      "example": "src/pages/index.njk",
+      "optional": {
+        "stats": "counter[]"
+      }
+    },
+    {
+      "id": "marquee-01",
+      "name": "Scrolling word strip",
+      "source": "src/_includes/sections/marquee/marquee-01.njk",
+      "example": "src/pages/landing-page-01.njk",
+      "optional": {
+        "marqueeWords": "text[]"
+      }
+    },
+    {
+      "id": "module-grid-01",
+      "name": "Module grid",
+      "source": "src/_includes/sections/modules/module-grid-01.njk",
+      "example": "src/pages/index.njk",
+      "required": {
+        "modules": "module[]"
+      }
+    },
+    {
+      "id": "agent-grid-01",
+      "name": "Featured agents",
+      "source": "src/_includes/sections/agents/agent-grid-01.njk",
+      "example": "src/pages/index.njk",
+      "required": {
+        "agents": "agent[]"
+      },
+      "optional": {
+        "showcaseAgents": "agent[]"
+      }
+    },
+    {
+      "id": "_agent-card",
+      "name": "Agent card",
+      "source": "src/_includes/sections/agents/_agent-card.njk",
+      "example": "src/pages/agents.njk",
+      "required": {
+        "agent": "agent"
+      },
+      "optional": {
+        "cardBg": "string"
+      }
+    },
+    {
+      "id": "agent-registry-page",
+      "name": "Agent directory",
+      "source": "src/_includes/sections/agents/agent-registry-page.njk",
+      "example": "src/pages/agents.njk",
+      "required": {
+        "agents": "agent[]"
+      }
+    },
+    {
+      "id": "agent-detail",
+      "name": "Agent profile",
+      "source": "src/_includes/sections/agents/agent-detail.njk",
+      "example": "src/pages/agent-detail.njk",
+      "required": {
+        "agent": "agent",
+        "users": "user[]",
+        "jobs": "job[]"
+      }
+    },
+    {
+      "id": "job-board-01",
+      "name": "Recent jobs",
+      "source": "src/_includes/sections/jobs/job-board-01.njk",
+      "example": "src/pages/index.njk",
+      "required": {
+        "jobs": "job[]"
+      }
+    },
+    {
+      "id": "job-board-page",
+      "name": "Job directory",
+      "source": "src/_includes/sections/jobs/job-board-page.njk",
+      "example": "src/pages/jobs.njk",
+      "required": {
+        "jobs": "job[]",
+        "modules": "module[]"
+      }
+    },
+    {
+      "id": "job-detail",
+      "name": "Job details",
+      "source": "src/_includes/sections/jobs/job-detail.njk",
+      "example": "src/pages/job-detail.njk",
+      "required": {
+        "job": "job",
+        "agents": "agent[]",
+        "jobs": "job[]"
+      }
+    },
+    {
+      "id": "user-detail",
+      "name": "User profile",
+      "source": "src/_includes/sections/users/user-detail.njk",
+      "example": "src/pages/user-detail.njk",
+      "required": {
+        "user": "user",
+        "agents": "agent[]",
+        "orgs": "organization[]",
+        "users": "user[]"
+      }
+    },
+    {
+      "id": "dashboard-feed",
+      "name": "Activity feed",
+      "source": "src/_includes/sections/dashboard/dashboard-feed.njk",
+      "example": "src/pages/dashboard/index.njk",
+      "required": {
+        "dashboardFeed": "feed",
+        "agents": "agent[]",
+        "jobs": "job[]",
+        "users": "user[]"
+      }
+    },
+    {
+      "id": "dashboard-metrics",
+      "name": "Platform metrics",
+      "source": "src/_includes/sections/dashboard/dashboard-metrics.njk",
+      "example": "src/pages/dashboard/index.njk"
+    },
+    {
+      "id": "dashboard-audit",
+      "name": "Audit log",
+      "source": "src/_includes/sections/dashboard/dashboard-audit.njk",
+      "example": "src/pages/dashboard/index.njk"
+    },
+    {
+      "id": "dashboard-notifications",
+      "name": "Notification list",
+      "source": "src/_includes/sections/dashboard/dashboard-notifications.njk",
+      "example": "src/pages/dashboard/index.njk"
+    },
+    {
+      "id": "protocol-01",
+      "name": "Protocol steps",
+      "source": "src/_includes/sections/protocol/protocol-01.njk",
+      "example": "src/pages/index.njk"
+    },
+    {
+      "id": "governance-01",
+      "name": "Governance gates",
+      "source": "src/_includes/sections/governance/governance-01.njk",
+      "example": "src/pages/index.njk"
+    },
+    {
+      "id": "steps-01",
+      "name": "Workflow steps",
+      "source": "src/_includes/sections/proto/steps-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "marquee-bridge-01",
+      "name": "Workflow marquee",
+      "source": "src/_includes/sections/proto/marquee-bridge-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "product-01",
+      "name": "Product overview",
+      "source": "src/_includes/sections/proto/product-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "features-split-01a",
+      "name": "Feature split A",
+      "source": "src/_includes/sections/proto/features-split-01a.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "features-split-01b",
+      "name": "Feature split B",
+      "source": "src/_includes/sections/proto/features-split-01b.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "features-split-01c",
+      "name": "Feature split C",
+      "source": "src/_includes/sections/proto/features-split-01c.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "features-grid-01",
+      "name": "Feature grid",
+      "source": "src/_includes/sections/proto/features-grid-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "technical-01",
+      "name": "Technical overview",
+      "source": "src/_includes/sections/proto/technical-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "sdk-01",
+      "name": "SDK overview",
+      "source": "src/_includes/sections/proto/sdk-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "architecture-01",
+      "name": "Architecture overview",
+      "source": "src/_includes/sections/proto/architecture-01.njk",
+      "example": "src/pages/index-3B.njk"
+    },
+    {
+      "id": "cta-proto-01",
+      "name": "Workflow call to action",
+      "source": "src/_includes/sections/proto/cta-proto-01.njk",
+      "example": "src/pages/index-3B.njk"
+    }
+  ]
+}

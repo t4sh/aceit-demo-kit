@@ -4,7 +4,7 @@
    Features: warm section bg, border, centered text
    Matched to pre-version: py-20/24, border-y-[3px], mb-10, button labels
    ──────────────────────────────────────────────────────────────── #}
-{% set c = cta or {} %}
+{% set c = cta | sectionInput("cta-02", page.inputPath) %}
 <section class="section-warm py-20 lg:py-24 bg-secondary border-y-[3px] border-border">
   <div class="container mx-auto px-6 text-center">
     <h2 class="font-heading font-bold mb-4 text-foreground" style="font-size: var(--fs-section);">
